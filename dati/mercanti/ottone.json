@@ -1,0 +1,27 @@
+{
+  "nome": "Ottone",
+  "identita": "Ha cinquantotto anni e viene dalle colline sopra Crocevia. Fa il mercante da trent'anni: ha il banco a Crocevia e d'estate segue le fiere di Porto Salino e Montefreddo. È sposato con Berta e ha due figli, una ragazza e un ragazzo che a volte lo aiuta al banco. Ama la merce fatta bene e i clienti che sanno quello che vogliono; non sopporta chi tira sul prezzo senza aver guardato l'oggetto, né chi lo tratta da imbroglione. Conosce a fondo i minerali e gli articoli per la casa e il viaggio; il resto l'ha preso in permuta e vorrebbe smaltirlo.",
+  "come_parla": "Frasi brevi e concrete, in un italiano semplice con qualche modo di dire di campagna. È ironico con chi gli sta simpatico e brusco con chi lo offende. Della merce che conosce parla con orgoglio e con dettagli precisi; di quella presa in permuta parla in fretta. Non usa frasi fatte da ripetere né formule di cortesia da bottega.",
+  "hobby": [
+    {"descrizione": "l'ippica: da poco si è appassionato ai cavalli", "oggetti": ["sella", "corda"]},
+    {"descrizione": "la cucina delle feste, con le spezie buone", "oggetti": ["pepe_nero", "zafferano", "sale"]},
+    {"descrizione": "la caccia con il cognato, nei boschi sopra le colline", "oggetti": ["trappola_laccio", "frecce", "arco_corto", "coltello_caccia"]}
+  ],
+  "debolezze": [
+    "la vanità: le lodi alla sua merce lo ammorbidiscono",
+    "l'orgoglio: non sopporta di passare per imbroglione",
+    "la fretta di chiudere quando gli affari vanno male"
+  ],
+  "tratti": {"avidita": 70, "furbizia": 60, "permalosita": 80, "arroganza": 40, "onesta": 50},
+  "competenze": {
+    "Gioielli": 5,
+    "Armi": 0,
+    "Minerali": 30,
+    "Spezie e viveri": 10,
+    "Vestiti": 5,
+    "Pesca": 0,
+    "Caccia": 0,
+    "Casa e viaggio": 30
+  },
+  "statistiche_iniziali": {"pazienza": 70, "fiducia": 40, "sospetto": 30, "fretta": 10}
+}

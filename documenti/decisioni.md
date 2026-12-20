@@ -20,3 +20,11 @@ Le decisioni prese durante la scrittura del codice, con data e motivo, dalla pi�
 - **Eventi con più effetti.** Ogni evento ha un elenco di fattori, per categoria o per singolo oggetto: la siccità tocca otre e viveri, le voci di guerra armi e caccia con fattori diversi, la nave di spezie pepe e zafferano. Motivo: sono gli effetti della scaletta; il diagramma delle classi dava a un evento una sola categoria, e con eventi a effetto singolo sarebbero diventati 7 invece dei 5 dei requisiti.
 - **Intervallo di manifattura con estremi interi.** Come la scala della manifattura; arrotondare gli estremi non lascia mai fuori la manifattura vera, che è intera.
 - **Controllo del file del mondo con Pydantic.** Il file si modifica a mano: un errore, come una categoria scritta male, ferma il programma con un messaggio che indica il campo.
+
+## 2026-12-21 — Mercante e statistiche
+
+- **Il mercante è Ottone.** Esperto di minerali e di casa e viaggio, appassionato di ippica, con i tratti d'esempio del passo 2.1 (avidità 70, furbizia 60, permalosità 80, arroganza 40, onestà 50). Motivo: i casi della scaletta e gli esempi già studiati restano validi. Ha il banco a Crocevia e segue le fiere delle altre due città, quindi può trattare in tutte e tre. Se affiancargli altri mercanti si decide con lo scenario.
+- **Modo di parlare a parte nel profilo.** La battuta di congedo del rifiuto imposto riceve solo il modo di parlare del mercante (RF-4.5), quindi `come_parla` è un campo separato dall'identità.
+- **Hobby con gli oggetti collegati.** Ogni hobby elenca gli oggetti del catalogo che gli servono. Gli hobby sono una delle fonti dei bisogni; l'altra sono i fatti della giornata, come un regalo per la moglie o un ingrediente per una festa.
+- **Variazioni delle statistiche.** Più variazioni della stessa statistica in un turno si sommano, e il totale si limita a 30 punti (RF-5.2); poi il valore resta tra 0 e 100.
+- **Due uscite nello stesso turno.** Se la pazienza arriva a 0 e la fretta a 100 insieme, il mercante caccia il cliente. Motivo: la pazienza persa dice di più sul comportamento del mercante ed è l'uscita da misurare.
