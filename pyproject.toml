@@ -1,9 +1,28 @@
 [project]
 name = "mercante"
 version = "0.1.0"
-description = "Add your description here"
+description = "Un mercante avido e testardo interpretato da un modello linguistico, con la scheda del ragionamento e un controllore in codice."
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "mistralai>=3.11.0",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+# Errori e stile di base, ordine degli import, forme moderne di Python,
+# except troppo generici e costrutti che si possono semplificare.
+select = ["E", "F", "I", "UP", "BLE", "SIM"]
+
+[tool.pytest.ini_options]
+# Il progetto non è un pacchetto: le prove importano i moduli direttamente da src.
+pythonpath = ["src"]
+testpaths = ["tests"]
