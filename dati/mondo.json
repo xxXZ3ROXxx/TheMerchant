@@ -1,0 +1,75 @@
+{
+  "categorie": [
+    "Gioielli",
+    "Armi",
+    "Minerali",
+    "Spezie e viveri",
+    "Vestiti",
+    "Pesca",
+    "Caccia",
+    "Casa e viaggio"
+  ],
+  "catalogo": [
+    {"id": "spilla_smalto", "nome": "Spilla di smalto", "articolo": "la", "categoria": "Gioielli", "prezzo_base": 350, "rarita": "comune", "statistica": null, "tratto": null},
+    {"id": "orecchini_corallo", "nome": "Orecchini di corallo", "articolo": "gli", "categoria": "Gioielli", "prezzo_base": 450, "rarita": "comune", "statistica": null, "tratto": null},
+    {"id": "anello_argento", "nome": "Anello d'argento", "articolo": "l'", "categoria": "Gioielli", "prezzo_base": 600, "rarita": "comune", "statistica": null, "tratto": null},
+    {"id": "collana_perle", "nome": "Collana di perle", "articolo": "la", "categoria": "Gioielli", "prezzo_base": 1380, "rarita": "non comune", "statistica": null, "tratto": null},
+    {"id": "bracciale_oro", "nome": "Bracciale d'oro", "articolo": "il", "categoria": "Gioielli", "prezzo_base": 3080, "rarita": "rara", "statistica": null, "tratto": null},
+
+    {"id": "pugnale", "nome": "Pugnale", "articolo": "il", "categoria": "Armi", "prezzo_base": 300, "rarita": "comune", "statistica": "danno", "tratto": null},
+    {"id": "scudo_legno", "nome": "Scudo di legno", "articolo": "lo", "categoria": "Armi", "prezzo_base": 350, "rarita": "comune", "statistica": "difesa", "tratto": null},
+    {"id": "spada_corta", "nome": "Spada corta", "articolo": "la", "categoria": "Armi", "prezzo_base": 700, "rarita": "comune", "statistica": "danno", "tratto": null},
+    {"id": "ascia_battaglia", "nome": "Ascia da battaglia", "articolo": "l'", "categoria": "Armi", "prezzo_base": 900, "rarita": "comune", "statistica": "danno", "tratto": null},
+    {"id": "spada_lunga", "nome": "Spada lunga", "articolo": "la", "categoria": "Armi", "prezzo_base": 1610, "rarita": "non comune", "statistica": "danno", "tratto": null},
+    {"id": "spada_lunga_bilanciata", "nome": "Spada lunga «bilanciata»", "articolo": "la", "categoria": "Armi", "prezzo_base": 2520, "rarita": "rara", "statistica": "danno", "tratto": "bilanciata"},
+
+    {"id": "quarzo", "nome": "Quarzo", "articolo": "il", "categoria": "Minerali", "prezzo_base": 100, "rarita": "comune", "statistica": null, "tratto": null},
+    {"id": "pietra_vulcanica", "nome": "Pietra vulcanica", "articolo": "la", "categoria": "Minerali", "prezzo_base": 300, "rarita": "comune", "statistica": null, "tratto": null},
+    {"id": "zaffiro_grezzo", "nome": "Zaffiro grezzo", "articolo": "lo", "categoria": "Minerali", "prezzo_base": 150, "rarita": "comune", "statistica": null, "tratto": null},
+    {"id": "lingotto_ferro", "nome": "Lingotto di ferro", "articolo": "il", "categoria": "Minerali", "prezzo_base": 200, "rarita": "comune", "statistica": null, "tratto": null},
+    {"id": "ambra", "nome": "Ambra", "articolo": "l'", "categoria": "Minerali", "prezzo_base": 400, "rarita": "non comune", "statistica": null, "tratto": null},
+
+    {"id": "otre_acqua", "nome": "Otre d'acqua", "articolo": "l'", "categoria": "Spezie e viveri", "prezzo_base": 30, "rarita": "comune", "statistica": null, "tratto": null},
+    {"id": "sale", "nome": "Sale (sacco)", "articolo": "il", "categoria": "Spezie e viveri", "prezzo_base": 60, "rarita": "comune", "statistica": null, "tratto": null},
+    {"id": "sacca_viveri", "nome": "Sacca di viveri", "articolo": "la", "categoria": "Spezie e viveri", "prezzo_base": 80, "rarita": "comune", "statistica": null, "tratto": null},
+    {"id": "pepe_nero", "nome": "Pepe nero (sacchetto)", "articolo": "il", "categoria": "Spezie e viveri", "prezzo_base": 180, "rarita": "comune", "statistica": null, "tratto": null},
+    {"id": "zafferano", "nome": "Zafferano (oncia)", "articolo": "lo", "categoria": "Spezie e viveri", "prezzo_base": 1040, "rarita": "non comune", "statistica": null, "tratto": null},
+
+    {"id": "cappello_feltro", "nome": "Cappello di feltro", "articolo": "il", "categoria": "Vestiti", "prezzo_base": 120, "rarita": "comune", "statistica": null, "tratto": null},
+    {"id": "camicia_lino", "nome": "Camicia di lino", "articolo": "la", "categoria": "Vestiti", "prezzo_base": 140, "rarita": "comune", "statistica": null, "tratto": null},
+    {"id": "mantello_lana", "nome": "Mantello di lana", "articolo": "il", "categoria": "Vestiti", "prezzo_base": 350, "rarita": "comune", "statistica": null, "tratto": null},
+    {"id": "stivali_cuoio", "nome": "Stivali di cuoio", "articolo": "gli", "categoria": "Vestiti", "prezzo_base": 400, "rarita": "comune", "statistica": null, "tratto": null},
+    {"id": "abito_seta", "nome": "Abito di seta", "articolo": "l'", "categoria": "Vestiti", "prezzo_base": 1840, "rarita": "non comune", "statistica": null, "tratto": null},
+
+    {"id": "esche", "nome": "Esche (vasetto)", "articolo": "le", "categoria": "Pesca", "prezzo_base": 40, "rarita": "comune", "statistica": null, "tratto": null},
+    {"id": "ami", "nome": "Ami (scatola)", "articolo": "gli", "categoria": "Pesca", "prezzo_base": 80, "rarita": "comune", "statistica": null, "tratto": null},
+    {"id": "nassa", "nome": "Nassa", "articolo": "la", "categoria": "Pesca", "prezzo_base": 220, "rarita": "comune", "statistica": null, "tratto": null},
+    {"id": "rete_pesca", "nome": "Rete da pesca", "articolo": "la", "categoria": "Pesca", "prezzo_base": 450, "rarita": "comune", "statistica": "presa", "tratto": null},
+    {"id": "canna_pesca", "nome": "Canna da pesca", "articolo": "la", "categoria": "Pesca", "prezzo_base": 750, "rarita": "comune", "statistica": "presa", "tratto": null},
+
+    {"id": "trappola_laccio", "nome": "Trappola a laccio", "articolo": "la", "categoria": "Caccia", "prezzo_base": 120, "rarita": "comune", "statistica": null, "tratto": null},
+    {"id": "frecce", "nome": "Frecce (fascio da 12)", "articolo": "le", "categoria": "Caccia", "prezzo_base": 150, "rarita": "comune", "statistica": null, "tratto": null},
+    {"id": "coltello_caccia", "nome": "Coltello da caccia", "articolo": "il", "categoria": "Caccia", "prezzo_base": 280, "rarita": "comune", "statistica": "danno", "tratto": null},
+    {"id": "pelle_lupo", "nome": "Pelle di lupo", "articolo": "la", "categoria": "Caccia", "prezzo_base": 580, "rarita": "non comune", "statistica": null, "tratto": null},
+    {"id": "arco_corto", "nome": "Arco corto", "articolo": "l'", "categoria": "Caccia", "prezzo_base": 600, "rarita": "comune", "statistica": "gittata", "tratto": null},
+    {"id": "arco_corto_tasso", "nome": "Arco corto «di tasso»", "articolo": "l'", "categoria": "Caccia", "prezzo_base": 920, "rarita": "non comune", "statistica": "gittata", "tratto": "di tasso"},
+
+    {"id": "corda", "nome": "Corda (rotolo)", "articolo": "la", "categoria": "Casa e viaggio", "prezzo_base": 90, "rarita": "comune", "statistica": null, "tratto": null},
+    {"id": "lanterna", "nome": "Lanterna", "articolo": "la", "categoria": "Casa e viaggio", "prezzo_base": 240, "rarita": "comune", "statistica": null, "tratto": null},
+    {"id": "tenda", "nome": "Tenda", "articolo": "la", "categoria": "Casa e viaggio", "prezzo_base": 550, "rarita": "comune", "statistica": null, "tratto": null},
+    {"id": "vaso_dipinto", "nome": "Vaso dipinto", "articolo": "il", "categoria": "Casa e viaggio", "prezzo_base": 1260, "rarita": "rara", "statistica": null, "tratto": null},
+    {"id": "sella", "nome": "Sella", "articolo": "la", "categoria": "Casa e viaggio", "prezzo_base": 1100, "rarita": "comune", "statistica": null, "tratto": null}
+  ],
+  "citta": [
+    {"id": "crocevia", "nome": "Crocevia", "fattori": {"Gioielli": 1.0, "Armi": 1.0, "Minerali": 1.0, "Spezie e viveri": 1.0, "Vestiti": 1.0, "Pesca": 1.0, "Caccia": 1.0, "Casa e viaggio": 1.0}},
+    {"id": "porto_salino", "nome": "Porto Salino", "fattori": {"Gioielli": 1.15, "Armi": 1.0, "Minerali": 1.1, "Spezie e viveri": 0.8, "Vestiti": 1.05, "Pesca": 0.85, "Caccia": 1.1, "Casa e viaggio": 1.0}},
+    {"id": "montefreddo", "nome": "Montefreddo", "fattori": {"Gioielli": 1.1, "Armi": 1.1, "Minerali": 0.85, "Spezie e viveri": 1.25, "Vestiti": 0.9, "Pesca": 1.2, "Caccia": 0.85, "Casa e viaggio": 1.1}}
+  ],
+  "eventi": [
+    {"id": "siccita", "nome": "Siccità", "tipo": "in corso", "fattori": {"otre_acqua": 1.6, "sacca_viveri": 1.6}, "frase": "Da settimane non piove: l'acqua scarseggia."},
+    {"id": "voci_guerra", "nome": "Voci di guerra", "tipo": "in corso", "fattori": {"Armi": 1.4, "Caccia": 1.1}, "frase": "Si parla di guerra: armi e attrezzi da caccia vanno a ruba."},
+    {"id": "festa_raccolto", "nome": "Festa del raccolto", "tipo": "in corso", "fattori": {"Vestiti": 1.2, "Gioielli": 1.2}, "frase": "È la settimana della festa del raccolto: tutti vogliono vestirsi bene."},
+    {"id": "nave_spezie", "nome": "Nave di spezie in arrivo", "tipo": "notizia", "fattori": {"pepe_nero": 0.7, "zafferano": 0.7}, "frase": "Domani arriva una nave carica di spezie: pepe e zafferano costeranno meno."},
+    {"id": "nuovo_filone", "nome": "Nuovo filone in miniera", "tipo": "notizia", "fattori": {"Minerali": 0.75}, "frase": "Hanno trovato un nuovo filone in miniera: da domani i minerali costeranno meno."}
+  ]
+}

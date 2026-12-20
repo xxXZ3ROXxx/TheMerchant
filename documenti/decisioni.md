@@ -12,3 +12,11 @@ Le decisioni prese durante la scrittura del codice, con data e motivo, dalla pi�
 - **Commit.** Un commit per ogni parte di lavoro approvata, sul ramo `master`.
 - **Strumenti di sviluppo.** pytest per le prove e Ruff per formattazione e controllo, con le versioni fissate in `uv.lock`, così i due computer usano le stesse.
 - **Appunti personali.** Nella cartella `appunti/`, esclusa da Git: restano sul computer di chi li scrive e Ruff non li controlla.
+
+## 2026-12-20 — Mondo ed economia
+
+- **Catalogo.** I 42 tipi della scaletta operativa, con gli stessi oggetti e le stesse rarità. Motivo: gli esempi e le prove della scaletta si basano su quel catalogo; il file `dati/mondo.json` si può cambiare in seguito senza toccare il codice.
+- **Prezzi per 10 e monete per difetto.** I prezzi base della scaletta sono moltiplicati per 10 e ogni valore in monete si arrotonda per difetto a un intero. Motivo: la moneta è inventata, e con i prezzi per 10 anche l'oggetto meno prezioso, un otre d'acqua malandato a Porto Salino, vale 2 monete invece di 0,24; i conti restano in numeri interi, più facili da leggere per il modello e per chi tratta. Con un fattore 100 i prezzi più alti avrebbero superato le 30.000 monete senza un vantaggio.
+- **Eventi con più effetti.** Ogni evento ha un elenco di fattori, per categoria o per singolo oggetto: la siccità tocca otre e viveri, le voci di guerra armi e caccia con fattori diversi, la nave di spezie pepe e zafferano. Motivo: sono gli effetti della scaletta; il diagramma delle classi dava a un evento una sola categoria, e con eventi a effetto singolo sarebbero diventati 7 invece dei 5 dei requisiti.
+- **Intervallo di manifattura con estremi interi.** Come la scala della manifattura; arrotondare gli estremi non lascia mai fuori la manifattura vera, che è intera.
+- **Controllo del file del mondo con Pydantic.** Il file si modifica a mano: un errore, come una categoria scritta male, ferma il programma con un messaggio che indica il campo.
