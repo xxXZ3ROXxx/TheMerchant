@@ -1,0 +1,53 @@
+{
+  "tempo": [
+    {"descrizione": "piove da tre giorni e il telo del banco perde", "oggetti": ["tenda"]},
+    {"descrizione": "un vento freddo spazza la piazza dall'alba", "oggetti": ["mantello_lana"]},
+    {"descrizione": "la nebbia è così fitta che non si vede la fontana", "oggetti": ["lanterna"]},
+    {"descrizione": "c'è il sole, ma le strade sono ancora piene di fango", "oggetti": ["stivali_cuoio"]},
+    {"descrizione": "fa caldo per la stagione e in piazza non c'è un filo d'ombra", "oggetti": ["otre_acqua", "cappello_feltro"]},
+    {"descrizione": "stanotte ha gelato e le mani restano fredde", "oggetti": ["mantello_lana"]},
+    {"descrizione": "le raffiche di vento portano via tutto ciò che non è legato", "oggetti": ["corda"]},
+    {"descrizione": "in questi giorni fa buio presto", "oggetti": ["lanterna"]},
+    {"descrizione": "il cielo è sereno e la gente si ferma volentieri", "oggetti": []},
+    {"descrizione": "ci sono nuvole basse, ma la pioggia non si decide", "oggetti": []},
+    {"descrizione": "un temporale è appena finito e tutto gocciola", "oggetti": []},
+    {"descrizione": "è una mattina limpida e si vedono le montagne", "oggetti": []},
+    {"descrizione": "pioviggina e la gente cammina in fretta", "oggetti": []},
+    {"descrizione": "c'è un'umidità che entra nelle ossa", "oggetti": []},
+    {"descrizione": "è una giornata tiepida, di quelle che fanno venire voglia di camminare", "oggetti": []}
+  ],
+  "affari": [
+    {"descrizione": "ieri non ha venduto niente", "spostamenti": {"fretta": 10}},
+    {"descrizione": "gli affari sono fermi da una settimana", "spostamenti": {"fretta": 10, "pazienza": -5}},
+    {"descrizione": "deve pagare un fornitore entro sera", "spostamenti": {"fretta": 8}},
+    {"descrizione": "ha comprato troppa merce e deve fare posto", "spostamenti": {"fretta": 7}},
+    {"descrizione": "c'è molta gente e il banco non resta mai vuoto", "spostamenti": {"fretta": 5}},
+    {"descrizione": "il banco di fronte vende le stesse cose a meno", "spostamenti": {"fretta": 5, "pazienza": -5}},
+    {"descrizione": "sono passati in tanti, ma hanno solo guardato", "spostamenti": {"pazienza": -8}},
+    {"descrizione": "ieri un cliente è andato via senza pagare", "spostamenti": {"sospetto": 10}},
+    {"descrizione": "nell'incasso di ieri c'era una moneta falsa", "spostamenti": {"sospetto": 8, "fiducia": -5}},
+    {"descrizione": "ieri ha venduto un pezzo buono a troppo poco", "spostamenti": {"sospetto": 5}},
+    {"descrizione": "un cliente affezionato ha portato due amici", "spostamenti": {"fiducia": 8}},
+    {"descrizione": "ha chiuso un buon affare con una carovana", "spostamenti": {"pazienza": 8}},
+    {"descrizione": "stamattina ha già venduto bene", "spostamenti": {"pazienza": 5, "fretta": -5}},
+    {"descrizione": "la settimana è andata meglio del previsto", "spostamenti": {"pazienza": 5}},
+    {"descrizione": "gli affari vanno come al solito", "spostamenti": {}}
+  ],
+  "umore": [
+    {"descrizione": "ha voglia di chiacchierare", "spostamenti": {"pazienza": 10, "fiducia": 5}},
+    {"descrizione": "si sente in forma e tratterebbe con chiunque", "spostamenti": {"pazienza": 8}},
+    {"descrizione": "canticchia e saluta tutti per nome", "spostamenti": {"fiducia": 8}},
+    {"descrizione": "guarda con orgoglio il banco appena sistemato", "spostamenti": {"pazienza": 5}},
+    {"descrizione": "oggi se la prende comoda", "spostamenti": {"pazienza": 5, "fretta": -5}},
+    {"descrizione": "ha nostalgia e parla volentieri dei tempi andati", "spostamenti": {"fiducia": 5}},
+    {"descrizione": "ha l'umore di sempre, né bello né brutto", "spostamenti": {}},
+    {"descrizione": "ha la testa altrove e ogni tanto perde il filo", "spostamenti": {}},
+    {"descrizione": "ha dormito male e si vede", "spostamenti": {"pazienza": -8}},
+    {"descrizione": "ha mal di schiena e non trova una posizione comoda", "spostamenti": {"pazienza": -10}},
+    {"descrizione": "ha i nervi a fior di pelle e risponde a mezze frasi", "spostamenti": {"pazienza": -10}},
+    {"descrizione": "ha litigato con il vicino di banco", "spostamenti": {"pazienza": -7, "sospetto": 3}},
+    {"descrizione": "ha un raffreddore che non dà tregua", "spostamenti": {"pazienza": -5, "fretta": 5}},
+    {"descrizione": "non vede l'ora di chiudere il banco e riposare", "spostamenti": {"fretta": 10}},
+    {"descrizione": "ha l'impressione che oggi tutti vogliano imbrogliare", "spostamenti": {"sospetto": 10, "fiducia": -5}}
+  ]
+}

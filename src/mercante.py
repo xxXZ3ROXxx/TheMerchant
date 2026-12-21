@@ -1,6 +1,6 @@
 # Il profilo del mercante, letto da dati/mercanti/<nome>.json: identità, modo di parlare,
-# hobby, debolezze, tratti, competenze e statistiche iniziali. Il personaggio si cambia
-# sostituendo il file, senza toccare il codice (RNF-15).
+# hobby, fatti personali, debolezze, tratti, competenze e statistiche iniziali. Il personaggio
+# si cambia sostituendo il file, senza toccare il codice (RNF-15).
 
 from pathlib import Path
 from typing import Annotated
@@ -29,11 +29,13 @@ class Tratti(BaseModel):
     onesta: Tratto
 
 
-class Hobby(BaseModel):
-    """Una passione del mercante e gli oggetti del catalogo che gli possono servire per coltivarla."""
+class Pista(BaseModel):
+    """Una passione o un fatto del mercante, con gli oggetti del catalogo che gli farebbero comodo.
+
+    Da qui nascono i bisogni: un cliente che coglie la pista può indovinare di che cosa ha bisogno.
+    """
 
     descrizione: str
-    # Una delle due fonti dei bisogni del giorno, con l'hobby come pista; l'altra sono i fatti della giornata.
     oggetti: list[str]
 
 
@@ -45,24 +47,35 @@ class Mercante(BaseModel):
     identita: str
     # A parte, perché la battuta di congedo del rifiuto imposto riceve solo il modo di parlare (RF-4.5).
     come_parla: str
-    hobby: list[Hobby]
+    hobby: list[Pista]
+    # I fatti personali tra cui si estrae quello della giornata.
+    fatti: list[Pista] = Field(min_length=1)
     debolezze: list[str]
     tratti: Tratti
     competenze: dict[str, Competenza]
     statistiche_iniziali: Statistiche
 
 
+def controlla_piste(piste: list[Pista], mondo: Mondo) -> None:
+    """Gli oggetti collegati a una pista devono esistere nel catalogo."""
+    id_oggetti = {tipo.id for tipo in mondo.catalogo}
+    for pista in piste:
+        for id_oggetto in pista.oggetti:
+            if id_oggetto not in id_oggetti:
+                raise ValueError(f"la pista «{pista.descrizione}» cita {id_oggetto}, che non è nel catalogo")
+
+
 def controlla_profilo(mercante: Mercante, mondo: Mondo) -> None:
-    """Il profilo deve riferirsi al mondo che c'è: una competenza per categoria, hobby con oggetti veri."""
+    """Il profilo deve riferirsi al mondo che c'è: una competenza per categoria, piste con oggetti veri."""
     if set(mercante.competenze) != set(mondo.categorie):
         raise ValueError(
             f"il profilo di {mercante.nome} deve avere una competenza per ogni categoria del mondo"
         )
-    id_oggetti = {tipo.id for tipo in mondo.catalogo}
-    for hobby in mercante.hobby:
-        for id_oggetto in hobby.oggetti:
-            if id_oggetto not in id_oggetti:
-                raise ValueError(f"l'hobby «{hobby.descrizione}» cita {id_oggetto}, che non è nel catalogo")
+    controlla_piste(mercante.hobby + mercante.fatti, mondo)
+    for fatto in mercante.fatti:
+        # Il primo bisogno del giorno viene sempre dal fatto estratto.
+        if not fatto.oggetti:
+            raise ValueError(f"il fatto «{fatto.descrizione}» deve avere almeno un oggetto")
 
 
 def carica_mercante(mondo: Mondo, nome: str = MERCANTE_PREDEFINITO) -> Mercante:

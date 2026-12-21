@@ -7,6 +7,28 @@
     {"descrizione": "la cucina delle feste, con le spezie buone", "oggetti": ["pepe_nero", "zafferano", "sale"]},
     {"descrizione": "la caccia con il cognato, nei boschi sopra le colline", "oggetti": ["trappola_laccio", "frecce", "arco_corto", "coltello_caccia"]}
   ],
+  "fatti": [
+    {"descrizione": "la figlia si sposa tra poche settimane", "oggetti": ["abito_seta", "collana_perle"]},
+    {"descrizione": "tra pochi giorni è l'anniversario di nozze con Berta", "oggetti": ["anello_argento", "orecchini_corallo"]},
+    {"descrizione": "domani è il compleanno di Berta", "oggetti": ["spilla_smalto", "orecchini_corallo"]},
+    {"descrizione": "domenica ci sono ospiti a pranzo e cucina lui", "oggetti": ["zafferano", "pepe_nero", "sacca_viveri"]},
+    {"descrizione": "il figlio vuole imparare a pescare", "oggetti": ["canna_pesca", "ami", "esche"]},
+    {"descrizione": "il figlio comincia ad andare a caccia", "oggetti": ["arco_corto", "coltello_caccia"]},
+    {"descrizione": "l'altra notte qualcuno ha tentato di rubare al banco", "oggetti": ["pugnale", "spada_corta"]},
+    {"descrizione": "si è spezzata la corda del carretto", "oggetti": ["corda"]},
+    {"descrizione": "il telo del banco si è strappato", "oggetti": ["tenda"]},
+    {"descrizione": "la lanterna di casa si è rotta", "oggetti": ["lanterna"]},
+    {"descrizione": "tra una settimana parte per Montefreddo, e lassù fa freddo", "oggetti": ["mantello_lana", "stivali_cuoio"]},
+    {"descrizione": "una volpe è entrata due volte nel pollaio", "oggetti": ["trappola_laccio"]},
+    {"descrizione": "il nipote è stato preso nella guardia di Crocevia", "oggetti": ["scudo_legno"]},
+    {"descrizione": "ieri il cappello gli è finito nel fiume", "oggetti": ["cappello_feltro"]},
+    {"descrizione": "il borgomastro l'ha invitato a cena", "oggetti": ["camicia_lino", "stivali_cuoio"]},
+    {"descrizione": "il cognato si è messo in testa di pescare con le reti", "oggetti": ["rete_pesca", "nassa"]},
+    {"descrizione": "le scorte per l'inverno sono quasi finite", "oggetti": ["sale", "sacca_viveri"]},
+    {"descrizione": "la sella che usa è vecchia e da buttare", "oggetti": ["sella"]},
+    {"descrizione": "Berta vuole abbellire la casa", "oggetti": ["vaso_dipinto"]},
+    {"descrizione": "la madre ha sempre freddo", "oggetti": ["mantello_lana"]}
+  ],
   "debolezze": [
     "la vanità: le lodi alla sua merce lo ammorbidiscono",
     "l'orgoglio: non sopporta di passare per imbroglione",

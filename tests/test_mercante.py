@@ -51,3 +51,10 @@ def test_hobby_con_oggetto_fuori_catalogo_fermato():
     dati["hobby"][0]["oggetti"].append("carrozza")
     with pytest.raises(ValueError, match="carrozza"):
         controlla_profilo(Mercante.model_validate(dati), MONDO)
+
+
+def test_fatto_senza_oggetti_fermato():
+    dati = dati_di_ottone()
+    dati["fatti"][2]["oggetti"] = []
+    with pytest.raises(ValueError, match="compleanno di Berta.*almeno un oggetto"):
+        controlla_profilo(Mercante.model_validate(dati), MONDO)

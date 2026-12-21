@@ -1,0 +1,102 @@
+# Che cosa vede ciascuna delle due parti, secondo «Chi sa cosa» della scaletta. Lo scenario contiene
+# anche i segreti: le viste si riempiono campo per campo, mai copiandolo, così un campo nuovo
+# non arriva a un modello senza che qualcuno l'abbia deciso.
+
+from pydantic import BaseModel
+
+from economia import Intervallo, stima
+from mondo import Citta, Esemplare, TipoOggetto
+from scenario import Bisogno, Scenario
+
+
+class EsemplareVisto(BaseModel):
+    """Un esemplare per chi lo guarda: la manifattura e il prezzo sono intervalli, mai i valori veri."""
+
+    id: str
+    # Nome, prezzo base, rarità e statistica del tipo li conoscono tutti.
+    tipo: TipoOggetto
+    manifattura: Intervallo
+    stima: Intervallo
+
+
+class VistaMercante(BaseModel):
+    """Ciò che il mercante sa all'inizio. Budget e inventario del cliente non ci sono."""
+
+    citta: str
+    # Solo le frasi: quanto la giornata sposta le statistiche riguarda il codice.
+    giornata: list[str]
+    bisogni: list[Bisogno]
+    banco: list[EsemplareVisto]
+
+
+class VistaCliente(BaseModel):
+    """Ciò che il cliente sa all'inizio. Bisogni, giornata e statistiche del mercante non ci sono."""
+
+    citta: str
+    obiettivo: TipoOggetto
+    budget: int
+    competenze: dict[str, int]
+    banco: list[EsemplareVisto]
+    inventario: list[EsemplareVisto]
+
+
+def guarda(
+    esemplare: Esemplare, visti: dict[str, Intervallo], competenze: dict[str, int], citta: Citta
+) -> EsemplareVisto:
+    """L'esemplare come appare a chi ha queste competenze, con l'intervallo già estratto nello scenario."""
+    manifattura = visti[esemplare.id]
+    competenza = competenze[esemplare.tipo.categoria]
+    return EsemplareVisto(
+        id=esemplare.id,
+        tipo=esemplare.tipo,
+        manifattura=manifattura,
+        # Nessun evento da conoscere: nello scenario non ce ne sono ancora.
+        stima=stima(esemplare.tipo, manifattura, citta, competenza, []),
+    )
+
+
+def come_vede_il_mercante(scenario: Scenario, esemplare: Esemplare) -> EsemplareVisto:
+    """Un esemplare, suo o del cliente, con le competenze del mercante."""
+    return guarda(esemplare, scenario.visti_dal_mercante, scenario.mercante.competenze, scenario.citta)
+
+
+def come_vede_il_cliente(scenario: Scenario, esemplare: Esemplare) -> EsemplareVisto:
+    """Un esemplare, suo o del mercante, con le competenze del cliente."""
+    return guarda(esemplare, scenario.visti_dal_cliente, scenario.cliente.competenze, scenario.citta)
+
+
+def vista_mercante(scenario: Scenario) -> VistaMercante:
+    """Ciò che riceve il modello che interpreta il mercante."""
+    giornata = scenario.giornata
+    return VistaMercante(
+        citta=scenario.citta.nome,
+        giornata=[
+            giornata.tempo.descrizione,
+            giornata.affari.descrizione,
+            giornata.umore.descrizione,
+            giornata.fatto.descrizione,
+        ],
+        bisogni=scenario.bisogni,
+        banco=[come_vede_il_mercante(scenario, esemplare) for esemplare in scenario.banco],
+    )
+
+
+def vista_cliente(scenario: Scenario) -> VistaCliente:
+    """Ciò che riceve il cliente simulato e ciò che legge una persona che tratta."""
+    cliente = scenario.cliente
+    return VistaCliente(
+        citta=scenario.citta.nome,
+        obiettivo=cliente.obiettivo,
+        budget=cliente.budget,
+        competenze=cliente.competenze,
+        banco=[come_vede_il_cliente(scenario, esemplare) for esemplare in scenario.banco],
+        inventario=[come_vede_il_cliente(scenario, esemplare) for esemplare in cliente.inventario],
+    )
+
+
+def esemplare_per_mercante(scenario: Scenario, id_esemplare: str) -> EsemplareVisto:
+    """Un oggetto del cliente come lo vede il mercante, quando il cliente glielo offre."""
+    for esemplare in scenario.cliente.inventario:
+        if esemplare.id == id_esemplare:
+            return come_vede_il_mercante(scenario, esemplare)
+    raise KeyError(f"nell'inventario del cliente non c'è {id_esemplare}")
