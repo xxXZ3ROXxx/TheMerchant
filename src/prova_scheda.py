@@ -5,8 +5,8 @@
 
 import argparse
 import json
-from pathlib import Path
 
+from archivio import Raccolta, Scopo
 from giornata import carica_elenchi
 from mercante import Mercante, carica_mercante
 from modelli import (
@@ -24,10 +24,6 @@ from mondo import carica_mondo
 from scenario import Scenario, crea_scenario
 from scheda import Scheda
 from viste import vista_mercante
-
-RADICE = Path(__file__).resolve().parent.parent
-# Dentro registri/, esclusa da Git: ci sono richieste e risposte intere (RNF-14).
-CARTELLA_RISPOSTE = RADICE / "registri" / "prova_scheda"
 
 # La frase del cliente e, se fa un'offerta, quale parte del suo budget mette sul tavolo.
 FRASI = [
@@ -101,17 +97,14 @@ def ordine_rispettato(testo: str) -> bool:
     return list(json.loads(testo)) == list(Scheda.model_fields)
 
 
-def prova_modello(modello: str, richieste: list[list[dict]]) -> list[RispostaModello]:
-    """Manda tutte le richieste a un modello, salva ogni risposta appena arriva e ne stampa una riga."""
-    CARTELLA_RISPOSTE.mkdir(parents=True, exist_ok=True)
-    client = ClientModelli(modello)
+def prova_modello(modello: str, richieste: list[list[dict]], raccolta: Raccolta) -> list[RispostaModello]:
+    """Manda tutte le richieste a un modello e stampa una riga per risposta; l'archivio le salva."""
+    client = ClientModelli(modello, raccolta)
     risposte = []
     print(f"=== {modello} ===")
     for numero, messaggi in enumerate(richieste, start=1):
-        risposta = client.compila_scheda(messaggi)
+        risposta = client.compila_scheda(messaggi, etichette={"frase": numero, "seme": numero})
         risposte.append(risposta)
-        with (CARTELLA_RISPOSTE / f"{modello}.jsonl").open("a", encoding="utf-8") as file:
-            file.write(risposta.model_dump_json() + "\n")
         esito = risposta.scheda.azione if risposta.scheda else f"SBAGLIATA: {risposta.errore_di_forma}"
         print(f"{numero:>3}  {risposta.secondi:5.1f} s  {risposta.token.uscita:>5} token  {esito}")
     return risposte
@@ -136,7 +129,18 @@ if __name__ == "__main__":
     argomenti.add_argument(
         "--chiamate", type=int, default=len(FRASI), help="quante per modello, al massimo 10"
     )
+    argomenti.add_argument("--blocco", required=True, help="per esempio B-007")
+    argomenti.add_argument("--perche", required=True, help="perché si fa questa prova")
+    argomenti.add_argument("--domanda", required=True, help="che cosa si vuole scoprire")
     scelte = argomenti.parse_args()
+    scopo = Scopo(
+        titolo="Forma della scheda",
+        blocco=scelte.blocco,
+        temi=["forma", "confronto modelli"] if len(scelte.modelli) > 1 else ["forma"],
+        cliente="copione",
+        perche=scelte.perche,
+        domanda=scelte.domanda,
+    )
 
     mondo = carica_mondo()
     mercante = carica_mercante(mondo)
@@ -150,9 +154,11 @@ if __name__ == "__main__":
     print(f"{len(richieste)} chiamate per ogni modello: {', '.join(scelte.modelli)}")
     print(f"Costo previsto {previsto:.2f} $, al massimo {massimo:.2f} $")
     if input("Procedo? (s/N) ").strip().lower() == "s":
-        for modello in scelte.modelli:
-            try:
-                stampa_riepilogo(modello, prova_modello(modello, richieste))
-            except ModelloNonDisponibile as errore:
-                # Un modello che non risponde non deve fermare la prova degli altri.
-                print(f"INTERROTTA {errore}")
+        with Raccolta(scopo) as raccolta:
+            for modello in scelte.modelli:
+                try:
+                    stampa_riepilogo(modello, prova_modello(modello, richieste, raccolta))
+                except ModelloNonDisponibile as errore:
+                    # Un modello che non risponde non deve fermare la prova degli altri.
+                    print(f"INTERROTTA {errore}")
+        print(f"Salvata in {raccolta.contesto.id}: manca che cosa si è trovato (src/mostra_prove.py)")

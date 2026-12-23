@@ -54,7 +54,8 @@ class Scheda(BaseModel):
     offerta: Offerta | None
     valori_dichiarati: list[ValoreDichiarato]
     # Ogni chiamata al modello parte da zero: l'appunto porta al turno dopo ciò che il mercante ha capito
-    # adesso. Contiene solo la nota nuova: a tenere quelle vecchie ci pensa la trattativa.
+    # adesso. Contiene solo la nota nuova, vuota se non c'è niente da ricordare: a tenere quelle
+    # vecchie ci pensa la trattativa.
     appunto: str
     battuta: str
 

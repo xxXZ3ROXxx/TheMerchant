@@ -13,6 +13,7 @@ from mistralai.client.models import AssistantMessage, ChatCompletionResponse, Us
 from mistralai.extra import response_format_from_pydantic_model
 from pydantic import BaseModel, ValidationError
 
+from archivio import InvioFallito, Raccolta, adesso
 from scheda import Scheda
 
 MODELLO_MERCANTE = "zai-glm-5-3"
@@ -25,6 +26,7 @@ TOKEN_MASSIMI = 4000
 SECONDI_MASSIMI = 60
 
 INVII_MASSIMI = 5
+TEMPO_SCADUTO = "tempo scaduto"
 ATTESA_MASSIMA = 60
 # Troppe richieste o servizio in difficoltà: la stessa richiesta può riuscire poco dopo.
 CODICI_DA_RIPETERE = (429, 500, 502, 503, 504)
@@ -58,6 +60,11 @@ PREZZI = {
 class ModelloNonDisponibile(Exception):
     """Mistral non dà una risposta: è un guasto, non un errore del mercante, e non conta tra i tentativi."""
 
+    def __init__(self, messaggio: str, falliti: list[InvioFallito] | None = None) -> None:
+        """Porta con sé gli invii falliti, perché anche quelli si salvano nell'archivio."""
+        super().__init__(messaggio)
+        self.falliti = falliti or []
+
 
 class Token(BaseModel):
     """I token di una risposta; quelli dalla cache sono già compresi nell'entrata."""
@@ -82,6 +89,8 @@ class RispostaModello(BaseModel):
     # Il tempo perso prima dell'invio riuscito, tra invii falliti e attese.
     secondi_attesa: float
     invii: int
+    # Che cosa è andato storto negli invii prima di quello riuscito.
+    invii_falliti: list[InvioFallito] = []
     modello: str
     parametri: dict[str, str | int]
 
@@ -92,7 +101,7 @@ class Consegna(NamedTuple):
     risposta: ChatCompletionResponse
     secondi: float
     secondi_attesa: float
-    invii: int
+    falliti: list[InvioFallito]
 
 
 def costo_in_dollari(modello: str, token: Token) -> float:
@@ -173,12 +182,23 @@ def secondi_da_aspettare(invio: int, indicazione: str) -> float:
 class ClientModelli:
     """Il collegamento con un modello di Mistral; per cambiare modello basta il nome."""
 
-    def __init__(self, modello: str = MODELLO_MERCANTE, client: Mistral | None = None) -> None:
-        """Senza un client già pronto ne crea uno con la chiave della variabile d'ambiente (RNF-11)."""
+    def __init__(
+        self,
+        modello: str = MODELLO_MERCANTE,
+        raccolta: Raccolta | None = None,
+        client: Mistral | None = None,
+    ) -> None:
+        """Senza un client già pronto ne crea uno con la chiave della variabile d'ambiente (RNF-11).
+
+        Con il client vero la raccolta è obbligatoria: ogni chiamata pagata finisce nell'archivio.
+        """
         # Meglio fermarsi ora che scoprire dopo la chiamata di non saperne calcolare il costo.
         if modello not in PREZZI:
             raise ValueError(f"di {modello} manca il prezzo in PREZZI")
+        if client is None and raccolta is None:
+            raise ValueError("ogni chiamata vera va salvata: serve una raccolta con il suo scopo")
         self.modello = modello
+        self._raccolta = raccolta
         self._client = client or self._crea_client()
 
     @staticmethod
@@ -190,31 +210,66 @@ class ClientModelli:
         return Mistral(api_key=chiave, timeout_ms=SECONDI_MASSIMI * 1000)
 
     def compila_scheda(
-        self, messaggi: list[dict[str, str]], etichetta_cache: str | None = None
+        self,
+        messaggi: list[dict[str, str]],
+        etichetta_cache: str | None = None,
+        etichette: dict[str, str | int] | None = None,
     ) -> RispostaModello:
         """Chiede al mercante la scheda del turno. Se la forma è sbagliata non ripete la chiamata.
 
         L'etichetta, uguale per le richieste con le stesse istruzioni, aiuta Mistral a riprendere
-        dalla cache l'inizio già visto, che così si paga un decimo.
+        dalla cache l'inizio già visto, che così si paga un decimo. Le etichette, come il turno e il seme,
+        servono a ritrovare la chiamata nell'archivio.
         """
         # chat.parse farebbe da sola la lettura, ma davanti a una scheda scritta male solleva un errore
         # e perde testo e token, che sono già pagati.
-        risposta = self._chiedi(messaggi, formato_scheda(), etichetta_cache)
-        if risposta.errore_di_forma is None:
-            risposta.scheda, risposta.errore_di_forma = leggi_scheda(risposta.testo)
-        return risposta
+        return self._chiedi_e_salva(messaggi, formato_scheda(), etichetta_cache, etichette)
 
-    def scrivi_congedo(self, messaggi: list[dict[str, str]]) -> RispostaModello:
-        """Chiede la sola battuta di congedo del rifiuto imposto (RF-4.5): è nel testo della risposta."""
-        return self._chiedi(messaggi, None)
-
-    def _chiedi(
-        self, messaggi: list[dict[str, str]], formato: dict | None, etichetta_cache: str | None = None
+    def scrivi_congedo(
+        self, messaggi: list[dict[str, str]], etichette: dict[str, str | int] | None = None
     ) -> RispostaModello:
-        """Manda la richiesta e raccoglie testo, token, costo e tempi, senza ancora leggere la scheda."""
+        """Chiede la sola battuta di congedo del rifiuto imposto (RF-4.5): è nel testo della risposta."""
+        return self._chiedi_e_salva(messaggi, None, None, etichette)
+
+    def _chiedi_e_salva(
+        self,
+        messaggi: list[dict[str, str]],
+        formato: dict | None,
+        etichetta_cache: str | None,
+        etichette: dict[str, str | int] | None,
+    ) -> RispostaModello:
+        """L'unica strada per arrivare a Mistral: ciò che torna, o l'errore, si salva prima di usarlo."""
         parametri = {"reasoning_effort": RAGIONAMENTO, "max_tokens": TOKEN_MASSIMI}
         if etichetta_cache:
             parametri["prompt_cache_key"] = etichetta_cache
+        quando = adesso()
+        risposta, guasto = None, None
+        try:
+            risposta = self._chiedi(messaggi, formato, parametri)
+            if formato and risposta.errore_di_forma is None:
+                risposta.scheda, risposta.errore_di_forma = leggi_scheda(risposta.testo)
+        except ModelloNonDisponibile as errore:
+            guasto = errore
+        if self._raccolta:
+            self._raccolta.salva(
+                modello=self.modello,
+                prezzo=PREZZI[self.modello]._asdict(),
+                messaggi=messaggi,
+                parametri=parametri,
+                etichette=etichette or {},
+                risposta=risposta,
+                errore=str(guasto) if guasto else None,
+                invii_falliti=guasto.falliti if guasto else risposta.invii_falliti,
+                quando=quando,
+            )
+        if guasto:
+            raise guasto
+        return risposta
+
+    def _chiedi(
+        self, messaggi: list[dict[str, str]], formato: dict | None, parametri: dict[str, str | int]
+    ) -> RispostaModello:
+        """Manda la richiesta e raccoglie testo, token, costo e tempi, senza ancora leggere la scheda."""
         consegna = self._invia(messaggi, formato, parametri)
         scelta = consegna.risposta.choices[0]
         testo, ragionamento = separa_testi(scelta.message)
@@ -235,7 +290,8 @@ class ClientModelli:
             costo=costo_in_dollari(self.modello, token),
             secondi=consegna.secondi,
             secondi_attesa=consegna.secondi_attesa,
-            invii=consegna.invii,
+            invii=len(consegna.falliti) + 1,
+            invii_falliti=consegna.falliti,
             modello=self.modello,
             parametri=parametri,
         )
@@ -243,36 +299,44 @@ class ClientModelli:
     def _invia(self, messaggi: list[dict[str, str]], formato: dict | None, parametri: dict) -> Consegna:
         """Manda la richiesta fino a 5 volte, finché l'errore è passeggero."""
         inizio = time.perf_counter()
-        scaduta = False
+        falliti: list[InvioFallito] = []
         for invio in range(1, INVII_MASSIMI + 1):
-            partenza = time.perf_counter()
+            quando, partenza = adesso(), time.perf_counter()
             indicazione = ""
             try:
                 risposta = self._client.chat.complete(
                     model=self.modello, messages=messaggi, response_format=formato, **parametri
                 )
-                return Consegna(risposta, time.perf_counter() - partenza, partenza - inizio, invio)
+                return Consegna(risposta, time.perf_counter() - partenza, partenza - inizio, falliti)
             except errors.MistralError as errore:
-                codice = errore.status_code
-                if codice not in CODICI_DA_RIPETERE:
-                    spiegazione = SPIEGAZIONI.get(codice, "risposta non prevista")
-                    raise ModelloNonDisponibile(
-                        f"{self.modello}: {spiegazione} (codice {codice})"
-                    ) from errore
-                problema = f"codice {codice}"
+                problema, dettaglio = f"codice {errore.status_code}", errore.body[:500]
                 indicazione = errore.headers.get("retry-after", "")
+                causa = errore
             except httpx2.TimeoutException as errore:
-                # La richiesta scaduta può essere stata pagata lo stesso: si riprova una volta sola.
-                if scaduta:
-                    raise ModelloNonDisponibile(
-                        f"{self.modello}: due volte nessuna risposta entro {SECONDI_MASSIMI} secondi"
-                    ) from errore
-                scaduta = True
-                problema = "tempo scaduto"
-            except (httpx2.TransportError, errors.NoResponseError):
-                problema = "errore di rete"
+                problema, dettaglio, causa = TEMPO_SCADUTO, type(errore).__name__, errore
+            except (httpx2.TransportError, errors.NoResponseError) as errore:
+                problema, dettaglio, causa = "errore di rete", type(errore).__name__, errore
+            secondi = time.perf_counter() - partenza
+            falliti.append(
+                InvioFallito(quando=quando, secondi=secondi, problema=problema, dettaglio=dettaglio)
+            )
+            self._ferma_se_inutile(causa, falliti)
             if invio < INVII_MASSIMI:
                 time.sleep(secondi_da_aspettare(invio, indicazione))
         raise ModelloNonDisponibile(
-            f"{self.modello}: {INVII_MASSIMI} invii senza risposta, l'ultimo per {problema}"
+            f"{self.modello}: {INVII_MASSIMI} invii senza risposta, l'ultimo per {falliti[-1].problema}",
+            falliti,
         )
+
+    def _ferma_se_inutile(self, causa: Exception, falliti: list[InvioFallito]) -> None:
+        """Solleva subito l'errore quando ripetere non serve o potrebbe far pagare due volte."""
+        if isinstance(causa, errors.MistralError) and causa.status_code not in CODICI_DA_RIPETERE:
+            spiegazione = SPIEGAZIONI.get(causa.status_code, "risposta non prevista")
+            raise ModelloNonDisponibile(
+                f"{self.modello}: {spiegazione} (codice {causa.status_code})", falliti
+            ) from causa
+        # La richiesta scaduta può essere stata pagata lo stesso: si riprova una volta sola.
+        if [fallito.problema for fallito in falliti].count(TEMPO_SCADUTO) == 2:
+            raise ModelloNonDisponibile(
+                f"{self.modello}: due volte nessuna risposta entro {SECONDI_MASSIMI} secondi", falliti
+            ) from causa

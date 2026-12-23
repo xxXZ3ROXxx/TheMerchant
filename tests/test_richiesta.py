@@ -99,6 +99,12 @@ def test_conversazione_e_appunti(avviata):
     ]
 
 
+def test_gli_appunti_vuoti_non_compaiono(trattativa):
+    for appunto in ("", "Ha mentito sui prezzi di Porto Salino.", " "):
+        trattativa.aggiungi(SALUTO, SCHEDA.model_copy(update={"appunto": appunto}))
+    assert parte(richiesta(trattativa), "appunti") == "- Ha mentito sui prezzi di Porto Salino."
+
+
 def test_conti_di_uno_scambio_con_un_bisogno(trattativa):
     sella = Offerta(oggetti_mercante=[CERCATO], oggetti_cliente=["sella"], monete=10)
     tavolo = parte(richiesta(trattativa, MessaggioCliente(testo="Scambiamo?", offerta=sella)), "tavolo")

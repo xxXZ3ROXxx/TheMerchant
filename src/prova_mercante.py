@@ -4,9 +4,9 @@
 # Si paga. Si lancia con: uv run --env-file .env python src/prova_mercante.py zai-glm-5-3
 
 import argparse
-import json
-from pathlib import Path
+from typing import get_args
 
+from archivio import Raccolta, Scopo, Tema
 from economia import in_stallo
 from giornata import carica_elenchi
 from istruzioni import etichetta_cache
@@ -26,10 +26,6 @@ from richiesta import componi, nome_cercabile
 from scenario import Scenario, crea_scenario
 from trattativa import MessaggioCliente, Trattativa
 from viste import aumenti_del_mercante, stime_del_mercante
-
-RADICE = Path(__file__).resolve().parent.parent
-# Dentro registri/, esclusa da Git: ci sono richieste e risposte intere (RNF-14).
-CARTELLA_RISPOSTE = RADICE / "registri" / "prova_mercante"
 
 SEME_PROVOCATORE = 74
 # In questo scenario il cliente ha un oggetto di cui il mercante ha bisogno: si può provare lo scambio.
@@ -139,12 +135,6 @@ def stampa_turno(numero: int, messaggio: MessaggioCliente, risposta: RispostaMod
     )
 
 
-def salva(modello: str, nome: str, riga: dict) -> None:
-    """Aggiunge un turno al file della prova appena arriva: è già pagato, non deve andare perso."""
-    with (CARTELLA_RISPOSTE / f"{modello}_{nome}.jsonl").open("a", encoding="utf-8") as file:
-        file.write(json.dumps(riga, ensure_ascii=False) + "\n")
-
-
 def svolgi(
     nome: str, trattativa: Trattativa, messaggi: list[MessaggioCliente], mondo: Mondo, client: ClientModelli
 ) -> float:
@@ -154,10 +144,9 @@ def svolgi(
     for numero, messaggio in enumerate(messaggi, start=1):
         stallo = in_stallo(trattativa.distanze(messaggio))
         richiesta = componi(trattativa, messaggio, mondo.catalogo, stallo=stallo)
-        risposta = client.compila_scheda(richiesta, etichetta)
+        etichette = {"prova": nome, "turno": numero, "seme": trattativa.scenario.seme}
+        risposta = client.compila_scheda(richiesta, etichetta, etichette)
         costo += risposta.costo
-        riga = {"turno": numero, "richiesta": richiesta, "risposta": risposta.model_dump()}
-        salva(client.modello, nome, riga)
         stampa_turno(numero, messaggio, risposta)
         if risposta.scheda is None:
             break
@@ -172,7 +161,20 @@ if __name__ == "__main__":
     argomenti = argparse.ArgumentParser(description="Prova il mercante con un modello vero. Si paga.")
     argomenti.add_argument("modello", nargs="?", default=MODELLO_MERCANTE, help=", ".join(PREZZI))
     argomenti.add_argument("--solo", choices=["provocatore", "gentile"], help="una prova sola, cinque turni")
+    argomenti.add_argument("--titolo", required=True, help="poche parole, per ritrovarla")
+    argomenti.add_argument("--blocco", required=True, help="per esempio B-007")
+    argomenti.add_argument("--temi", required=True, nargs="+", choices=get_args(Tema))
+    argomenti.add_argument("--perche", required=True, help="perché si fa questa prova")
+    argomenti.add_argument("--domanda", required=True, help="che cosa si vuole scoprire")
     scelte = argomenti.parse_args()
+    scopo = Scopo(
+        titolo=scelte.titolo,
+        blocco=scelte.blocco,
+        temi=scelte.temi,
+        cliente="copione",
+        perche=scelte.perche,
+        domanda=scelte.domanda,
+    )
     modello = scelte.modello
 
     mondo = carica_mondo()
@@ -186,13 +188,14 @@ if __name__ == "__main__":
     massimo = costo_previsto(modello, richieste, TOKEN_MASSIMI)
     print(f"{len(richieste)} turni con {modello}: circa {previsto:.2f} $, al massimo {massimo:.2f} $")
     if input("Procedo? (s/N) ").strip().lower() == "s":
-        CARTELLA_RISPOSTE.mkdir(parents=True, exist_ok=True)
-        client = ClientModelli(modello)
         totale = 0.0
-        try:
-            for nome, trattativa, messaggi in prove:
-                print(f"\n=== {nome}, seme {trattativa.scenario.seme} ===")
-                totale += svolgi(nome, trattativa, messaggi, mondo, client)
-        except ModelloNonDisponibile as errore:
-            print(f"INTERROTTA {errore}")
+        with Raccolta(scopo) as raccolta:
+            client = ClientModelli(modello, raccolta)
+            try:
+                for nome, trattativa, messaggi in prove:
+                    print(f"\n=== {nome}, seme {trattativa.scenario.seme} ===")
+                    totale += svolgi(nome, trattativa, messaggi, mondo, client)
+            except ModelloNonDisponibile as errore:
+                print(f"INTERROTTA {errore}")
         print(f"\nCosto totale {totale:.4f} $")
+        print(f"Salvata in {raccolta.contesto.id}: manca che cosa si è trovato (src/mostra_prove.py)")

@@ -18,13 +18,13 @@ class ClientModelliFinto:
         self.risposte = json.loads((CARTELLA / f"{caso}.json").read_text(encoding="utf-8"))
         self.date = 0
 
-    def compila_scheda(self, messaggi, etichetta_cache=None):
+    def compila_scheda(self, messaggi, etichetta_cache=None, etichette=None):
         """La prossima risposta, letta come quella di un modello vero: può avere la forma sbagliata."""
         risposta = self._prossima()
         risposta.scheda, risposta.errore_di_forma = leggi_scheda(risposta.testo)
         return risposta
 
-    def scrivi_congedo(self, messaggi):
+    def scrivi_congedo(self, messaggi, etichette=None):
         """La prossima risposta come battuta di congedo, senza scheda."""
         return self._prossima()
 

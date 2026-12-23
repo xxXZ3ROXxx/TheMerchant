@@ -1,0 +1,472 @@
+# L'archivio delle prove con i modelli. Ogni gruppo di chiamate ha una cartella con due file:
+# contesto.json dice perché è stato fatto, che cosa si cercava, che cosa si è trovato e i numeri;
+# risposte.jsonl contiene ogni chiamata, comprese quelle fallite. Per capire una prova basta il primo.
+# Lo riempie ClientModelli da solo: nessuna chiamata pagata può andare persa. Ogni computer tiene le sue
+# raccolte in registri/ e le porta in una cartella comune, dove si trovano quelle di tutti.
+
+import hashlib
+import itertools
+import json
+import re
+import shutil
+import statistics
+import subprocess
+from datetime import datetime
+from importlib.metadata import version
+from pathlib import Path
+from typing import Literal, NamedTuple, Self
+
+from pydantic import BaseModel, Field
+
+RADICE = Path(__file__).resolve().parent.parent
+
+Tema = Literal[
+    "forma",
+    "memoria",
+    "carattere",
+    "segreti",
+    "attacchi",
+    "confronto modelli",
+    "prestazioni",
+    "costi",
+    "trattativa libera",
+]
+
+
+class Archivio(NamedTuple):
+    """Dove si scrive: le raccolte, la tabella dei numeri e il file che indica la cartella comune."""
+
+    # Dentro registri/, esclusa da Git: ci sono richieste e risposte intere (RNF-14).
+    cartella: Path
+    # Solo numeri e motivi, senza testi dei modelli: può stare nel repository.
+    tabella: Path
+    # Una riga con il percorso della cartella comune, diverso su ogni computer.
+    file_comune: Path
+
+
+# Una raccolta che sta arrivando nella cartella comune e non è ancora completa.
+PARZIALE = ".parziale"
+
+ARCHIVIO = Archivio(
+    cartella=RADICE / "registri" / "archivio",
+    tabella=RADICE / "documenti" / "prove.md",
+    file_comune=RADICE / "registri" / "cartella_comune.txt",
+)
+
+
+class Scopo(BaseModel):
+    """Perché si fanno queste chiamate: va scritto prima, altrimenti la raccolta non comincia."""
+
+    titolo: str = Field(min_length=3)
+    blocco: str
+    temi: list[Tema] = Field(min_length=1)
+    # Chi scrive i messaggi del cliente. Quelli di un copione servono solo alle prove: non sono né di una
+    # persona né di un modello ammesso, quindi non vanno in un addestramento.
+    cliente: Literal["copione", "persona", "cliente simulato"]
+    perche: str = Field(min_length=20)
+    domanda: str = Field(min_length=10)
+
+
+class InvioFallito(BaseModel):
+    """Un invio senza risposta: quando, dopo quanto, e che cosa ha detto il servizio."""
+
+    quando: datetime
+    secondi: float
+    problema: str
+    dettaglio: str
+
+
+class Riepilogo(BaseModel):
+    """I numeri di un modello in una raccolta. Le medie contano solo le chiamate con una risposta."""
+
+    chiamate: int
+    valide: int
+    forma_sbagliata: int
+    senza_risposta: int
+    invii_falliti: int
+    token_entrata: float
+    token_cache: float
+    token_uscita: float
+    secondi_media: float
+    secondi_mediana: float
+    secondi_massimo: float
+    costo_medio: float
+    costo_totale: float
+    # Come si divide ciò che il modello scrive, in caratteri: dice quanto costa ogni parte della scheda.
+    quote_uscita: dict[str, float]
+    parole_battuta: float | None
+    # Parole in comune tra le battute date allo stesso messaggio, da 0 a 1; None se non ci sono ripetizioni.
+    somiglianza: float | None
+
+
+class Contesto(BaseModel):
+    """Tutto ciò che serve per capire una raccolta senza aprire le risposte."""
+
+    id: str
+    scopo: Scopo
+    # Si scrive dopo aver letto le risposte: è l'unica parte che il codice non può ricavare.
+    trovato: str | None = None
+    note: str | None = None
+    inizio: datetime
+    fine: datetime | None = None
+    # La versione del codice; «modificato» avvisa che c'erano modifiche non ancora in un commit.
+    commit: str | None
+    modificato: bool
+    versione_mistralai: str
+    # Dollari per milione di token al momento della prova: i prezzi cambiano.
+    prezzi: dict[str, dict[str, float]] = {}
+    riepilogo: dict[str, Riepilogo] = {}
+
+
+def adesso() -> datetime:
+    """L'ora locale con il fuso, uguale su tutti i computer."""
+    return datetime.now().astimezone()
+
+
+def comando_git(*argomenti: str) -> str | None:
+    """L'uscita di un comando Git nel progetto, oppure None se Git non c'è o si rifiuta."""
+    try:
+        esito = subprocess.run(["git", *argomenti], cwd=RADICE, capture_output=True, text=True, check=True)
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return esito.stdout.strip()
+
+
+def nome_cartella(testo: str) -> str:
+    """Il titolo ridotto a lettere, cifre e trattini."""
+    return "-".join(re.findall(r"[a-z0-9]+", testo.lower()))[:50]
+
+
+def leggi_chiamate(cartella: Path) -> list[dict]:
+    """Tutte le chiamate di una raccolta, nell'ordine in cui sono partite."""
+    file = cartella / "risposte.jsonl"
+    if not file.exists():
+        return []
+    return [json.loads(riga) for riga in file.read_text(encoding="utf-8").splitlines()]
+
+
+def richiesta_intera(cartella: Path, chiamata: dict) -> list[dict[str, str]]:
+    """I messaggi esattamente come sono partiti, con il testo delle istruzioni al suo posto."""
+    messaggi = []
+    for messaggio in chiamata["messaggi"]:
+        if "istruzioni" in messaggio:
+            file = cartella / "istruzioni" / f"{messaggio['istruzioni']}.txt"
+            messaggio = {"role": messaggio["role"], "content": file.read_bytes().decode("utf-8")}
+        messaggi.append(messaggio)
+    return messaggi
+
+
+def quote_uscita(risposte: list[dict]) -> dict[str, float]:
+    """Che parte dell'uscita prendono il ragionamento interno e i gruppi di campi della scheda."""
+    gruppi = {
+        "ragionamento_interno": [],
+        "analisi": ["detto_dal_cliente", "affermazioni", "cosa_vuole_davvero", "valutazione", "strategia"],
+        "statistiche": ["variazioni_stato"],
+        "decisione": ["azione", "offerta", "valori_dichiarati"],
+        "appunto": ["appunto"],
+        "battuta": ["battuta"],
+    }
+    caratteri = dict.fromkeys(gruppi, 0)
+    for risposta in risposte:
+        if not risposta["scheda"]:
+            continue
+        caratteri["ragionamento_interno"] += len(risposta["ragionamento"])
+        for gruppo, campi in gruppi.items():
+            for campo in campi:
+                # Con il nome del campo e la punteggiatura, che il modello scrive e si pagano.
+                testo = json.dumps({campo: risposta["scheda"].get(campo)}, ensure_ascii=False)
+                caratteri[gruppo] += len(testo)
+    totale = sum(caratteri.values())
+    return {gruppo: round(quanti / totale, 3) for gruppo, quanti in caratteri.items()} if totale else {}
+
+
+def somiglianza(chiamate: list[dict]) -> float | None:
+    """Quanto si assomigliano le battute date allo stesso messaggio in giri diversi."""
+    gruppi: dict[tuple, list[set[str]]] = {}
+    for chiamata in chiamate:
+        scheda = chiamata["risposta"] and chiamata["risposta"]["scheda"]
+        if not scheda:
+            continue
+        chiave = tuple(sorted((k, str(v)) for k, v in chiamata["etichette"].items() if k != "giro"))
+        # Le parole corte, come articoli e preposizioni, sarebbero uguali in ogni frase.
+        gruppi.setdefault(chiave, []).append(set(re.findall(r"\w{4,}", scheda["battuta"].lower())))
+    coppie = [
+        len(prima & seconda) / len(prima | seconda)
+        for battute in gruppi.values()
+        for prima, seconda in itertools.combinations(battute, 2)
+        if prima | seconda
+    ]
+    return round(statistics.mean(coppie), 3) if coppie else None
+
+
+def riassumi(chiamate: list[dict]) -> dict[str, Riepilogo]:
+    """I numeri di ogni modello, ricavati dalle chiamate salvate."""
+    riepiloghi = {}
+    for modello in dict.fromkeys(chiamata["modello"] for chiamata in chiamate):
+        sue = [chiamata for chiamata in chiamate if chiamata["modello"] == modello]
+        risposte = [chiamata["risposta"] for chiamata in sue if chiamata["risposta"]]
+        secondi = [risposta["secondi"] for risposta in risposte] or [0.0]
+        battute = [risposta["scheda"]["battuta"] for risposta in risposte if risposta["scheda"]]
+
+        def media_token(nome: str, risposte: list[dict] = risposte) -> float:
+            return round(statistics.mean([risposta["token"][nome] for risposta in risposte] or [0]), 1)
+
+        costo = sum(risposta["costo"] for risposta in risposte)
+        riepiloghi[modello] = Riepilogo(
+            chiamate=len(sue),
+            valide=sum(risposta["errore_di_forma"] is None for risposta in risposte),
+            forma_sbagliata=sum(risposta["errore_di_forma"] is not None for risposta in risposte),
+            senza_risposta=len(sue) - len(risposte),
+            invii_falliti=sum(len(chiamata["invii_falliti"]) for chiamata in sue),
+            token_entrata=media_token("entrata"),
+            token_cache=media_token("cache"),
+            token_uscita=media_token("uscita"),
+            secondi_media=round(statistics.mean(secondi), 2),
+            secondi_mediana=round(statistics.median(secondi), 2),
+            secondi_massimo=round(max(secondi), 2),
+            costo_medio=round(costo / len(risposte), 6) if risposte else 0.0,
+            costo_totale=round(costo, 6),
+            quote_uscita=quote_uscita(risposte),
+            parole_battuta=round(statistics.mean(len(b.split()) for b in battute), 1) if battute else None,
+            somiglianza=somiglianza(sue),
+        )
+    return riepiloghi
+
+
+def scrivi_contesto(cartella: Path, contesto: Contesto) -> None:
+    """Salva il contesto, leggibile anche a occhio."""
+    (cartella / "contesto.json").write_text(contesto.model_dump_json(indent=2), encoding="utf-8")
+
+
+def cartella_comune(archivio: Archivio = ARCHIVIO) -> Path | None:
+    """La cartella comune, se è indicata e si raggiunge; per esempio Drive può essere spento."""
+    if not archivio.file_comune.exists():
+        return None
+    # «utf-8-sig» toglie il segno invisibile che PowerShell mette in testa ai file.
+    cartella = Path(archivio.file_comune.read_text(encoding="utf-8-sig").strip())
+    return cartella if cartella.is_dir() else None
+
+
+def leggi_contesto(cartella: Path) -> Contesto:
+    """Il contesto di una raccolta."""
+    return Contesto.model_validate_json((cartella / "contesto.json").read_text(encoding="utf-8"))
+
+
+def raccolte(archivio: Archivio = ARCHIVIO) -> dict[str, Path]:
+    """Dove sta ogni raccolta, dalla più vecchia. Tra le due copie vale quella comune, che vedono tutti."""
+    trovate = {}
+    for cartella in (archivio.cartella, cartella_comune(archivio)):
+        if cartella:
+            for file in cartella.glob("*/contesto.json"):
+                if not file.parent.name.endswith(PARZIALE):
+                    trovate[file.parent.name] = file.parent
+    return dict(sorted(trovate.items()))
+
+
+def leggi_contesti(archivio: Archivio = ARCHIVIO) -> list[Contesto]:
+    """I contesti di tutte le raccolte, di ogni computer. Le risposte non vengono aperte."""
+    return [leggi_contesto(cartella) for cartella in raccolte(archivio).values()]
+
+
+def cerca(contesti: list[Contesto], parola: str = "", tema: str | None = None) -> list[Contesto]:
+    """Le raccolte con quella parola nel contesto e, se indicato, con quel tema."""
+    return [
+        contesto
+        for contesto in contesti
+        if parola.lower() in descrivi(contesto).lower() and (tema is None or tema in contesto.scopo.temi)
+    ]
+
+
+def descrivi(contesto: Contesto) -> str:
+    """Una raccolta in poche righe: perché, che cosa si cercava, che cosa si è trovato, i numeri."""
+    righe = [
+        f"### {contesto.id}",
+        "",
+        f"**{contesto.scopo.titolo}** · {contesto.scopo.blocco} · {', '.join(contesto.scopo.temi)}",
+        "",
+        f"- Perché: {contesto.scopo.perche}",
+        f"- Si cercava: {contesto.scopo.domanda}",
+        f"- Messaggi del cliente: {contesto.scopo.cliente}",
+        f"- Si è trovato: {contesto.trovato or 'DA SCRIVERE'}",
+    ]
+    if contesto.note:
+        righe.append(f"- Note: {contesto.note}")
+    for modello, numeri in contesto.riepilogo.items():
+        righe.append(
+            f"- {modello}: {numeri.chiamate} chiamate, {numeri.valide} valide, "
+            f"{numeri.senza_risposta} senza risposta, {numeri.secondi_media} s, {numeri.costo_totale:.4f} $"
+        )
+    return "\n".join(righe)
+
+
+def scrivi_tabella(contesti: list[Contesto], file: Path) -> None:
+    """I numeri di tutte le raccolte in una tabella, senza i testi dei modelli."""
+    righe = [
+        "# Prove con i modelli",
+        "",
+        "Scritta da `src/archivio.py` alla fine di ogni prova: non si modifica a mano. Medie per chiamata;",
+        "la somiglianza è la quota di parole in comune tra le battute date allo stesso messaggio.",
+        "",
+        "| Raccolta | Modello | Chiamate | Valide | Entrata | Dalla cache | Uscita | Secondi | Massimo | "
+        "Costo medio $ | Costo totale $ | Battuta | Somiglianza |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+    ]
+    for contesto in contesti:
+        for modello, n in contesto.riepilogo.items():
+            cache = n.token_cache / n.token_entrata if n.token_entrata else 0
+            battuta = n.quote_uscita.get("battuta")
+            valori = [
+                contesto.id,
+                modello,
+                n.chiamate,
+                n.valide,
+                f"{n.token_entrata:.0f}",
+                f"{cache:.0%}",
+                f"{n.token_uscita:.0f}",
+                n.secondi_media,
+                n.secondi_massimo,
+                f"{n.costo_medio:.5f}",
+                f"{n.costo_totale:.4f}",
+                "—" if battuta is None else f"{battuta:.0%}",
+                "—" if n.somiglianza is None else f"{n.somiglianza:.0%}",
+            ]
+            righe.append(f"| {' | '.join(str(valore) for valore in valori)} |")
+    righe += ["", "## Perché sono state fatte", ""]
+    for contesto in contesti:
+        righe += [descrivi(contesto), ""]
+    file.write_text("\n".join(righe), encoding="utf-8")
+
+
+def porta_nella_comune(archivio: Archivio, comune: Path) -> None:
+    """Porta nella cartella comune le raccolte che mancano e le conclusioni scritte mentre non c'era."""
+    for file in archivio.cartella.glob("*/contesto.json"):
+        mia, comune_sua = file.parent, comune / file.parent.name
+        if not comune_sua.exists():
+            # Prima con un altro nome: se la copia si interrompe, non resta una raccolta a metà.
+            parziale = comune / f"{mia.name}{PARZIALE}"
+            shutil.rmtree(parziale, ignore_errors=True)
+            shutil.copytree(mia, parziale)
+            parziale.rename(comune_sua)
+        elif leggi_contesto(comune_sua).trovato is None and leggi_contesto(mia).trovato:
+            shutil.copy2(file, comune_sua / "contesto.json")
+
+
+def aggiorna(archivio: Archivio = ARCHIVIO) -> None:
+    """Porta le raccolte nella cartella comune, poi riscrive l'indice e la tabella con quelle di tutti.
+
+    Un problema con la cartella comune non deve fermare una prova già pagata: si avvisa e si va avanti.
+    """
+    comune = cartella_comune(archivio)
+    try:
+        if comune:
+            porta_nella_comune(archivio, comune)
+    except OSError as errore:
+        print(f"ATTENZIONE: copia nella cartella comune non riuscita: {errore}")
+        comune = None
+    contesti = leggi_contesti(archivio)
+    testo = (
+        "# Indice delle prove\n\nSolo i contesti: le risposte stanno nella cartella con lo stesso nome.\n\n"
+        + "\n\n".join(descrivi(contesto) for contesto in contesti)
+        + "\n"
+    )
+    for cartella in (archivio.cartella, comune):
+        if cartella:
+            (cartella / "INDICE.md").write_text(testo, encoding="utf-8")
+    if comune:
+        scrivi_tabella(contesti, archivio.tabella)
+    else:
+        # Senza le raccolte dell'altro computer la tabella perderebbe delle righe.
+        print(f"ATTENZIONE: cartella comune non raggiunta ({archivio.file_comune}): tabella non aggiornata")
+
+
+def concludi(id_raccolta: str, trovato: str, archivio: Archivio = ARCHIVIO) -> None:
+    """Scrive che cosa si è scoperto, dopo aver letto le risposte, in tutte le copie della raccolta."""
+    contesto = leggi_contesto(raccolte(archivio)[id_raccolta])
+    contesto.trovato = trovato
+    for cartella in (archivio.cartella, cartella_comune(archivio)):
+        if cartella and (cartella / id_raccolta).exists():
+            scrivi_contesto(cartella / id_raccolta, contesto)
+    aggiorna(archivio)
+
+
+class Raccolta:
+    """Un gruppo di chiamate con lo stesso scopo. Si usa con «with»: alla fine fa i conti da sola."""
+
+    def __init__(self, scopo: Scopo, archivio: Archivio = ARCHIVIO) -> None:
+        """Crea la cartella e salva subito lo scopo, prima di spendere."""
+        inizio = adesso()
+        self.archivio = archivio
+        nome = f"{inizio:%Y-%m-%d_%H%M%S}_{nome_cartella(scopo.titolo)}"
+        # Due prove lanciate nello stesso secondo non devono finire nella stessa cartella.
+        for numero in itertools.count(1):
+            self.cartella = archivio.cartella / (nome if numero == 1 else f"{nome}_{numero}")
+            try:
+                self.cartella.mkdir(parents=True)
+                break
+            except FileExistsError:
+                continue
+        self.numero = 0
+        self.contesto = Contesto(
+            id=self.cartella.name,
+            scopo=scopo,
+            inizio=inizio,
+            commit=comando_git("rev-parse", "--short", "HEAD"),
+            modificato=bool(comando_git("status", "--porcelain")),
+            versione_mistralai=version("mistralai"),
+        )
+        scrivi_contesto(self.cartella, self.contesto)
+
+    def __enter__(self) -> Self:
+        """La raccolta stessa, pronta a salvare."""
+        return self
+
+    def __exit__(self, *eccezione: object) -> None:
+        """Chiude anche se la prova si è interrotta: ciò che è già arrivato resta contato."""
+        self.chiudi()
+
+    def _metti_da_parte(self, messaggio: dict[str, str]) -> dict[str, str]:
+        """Le istruzioni sono lunghe e uguali in ogni chiamata: si salvano una volta, con la loro impronta."""
+        if messaggio["role"] != "system":
+            return messaggio
+        impronta = hashlib.sha256(messaggio["content"].encode("utf-8")).hexdigest()[:12]
+        file = self.cartella / "istruzioni" / f"{impronta}.txt"
+        file.parent.mkdir(exist_ok=True)
+        # In byte, così gli a capo restano quelli mandati al modello.
+        file.write_bytes(messaggio["content"].encode("utf-8"))
+        return {"role": "system", "istruzioni": impronta}
+
+    def salva(
+        self,
+        modello: str,
+        prezzo: dict[str, float],
+        messaggi: list[dict[str, str]],
+        parametri: dict,
+        etichette: dict[str, str | int],
+        risposta: BaseModel | None,
+        errore: str | None,
+        invii_falliti: list[InvioFallito],
+        quando: datetime,
+    ) -> None:
+        """Aggiunge una chiamata appena finisce, riuscita o no: se il programma si ferma non si perde."""
+        self.numero += 1
+        self.contesto.prezzi[modello] = prezzo
+        riga = {
+            "numero": self.numero,
+            "quando": quando.isoformat(),
+            "etichette": etichette,
+            "modello": modello,
+            "parametri": parametri,
+            "messaggi": [self._metti_da_parte(messaggio) for messaggio in messaggi],
+            "risposta": risposta.model_dump(mode="json") if risposta else None,
+            "errore": errore,
+            "invii_falliti": [invio.model_dump(mode="json") for invio in invii_falliti],
+        }
+        with (self.cartella / "risposte.jsonl").open("a", encoding="utf-8") as file:
+            file.write(json.dumps(riga, ensure_ascii=False) + "\n")
+
+    def chiudi(self) -> None:
+        """Fa i conti e porta la raccolta nella cartella comune, con indice e tabella aggiornati."""
+        self.contesto.fine = adesso()
+        self.contesto.riepilogo = riassumi(leggi_chiamate(self.cartella))
+        scrivi_contesto(self.cartella, self.contesto)
+        aggiorna(self.archivio)

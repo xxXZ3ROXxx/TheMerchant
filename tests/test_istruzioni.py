@@ -65,8 +65,30 @@ def test_battute_di_esempio(battuta):
     assert len(battuta.split()) <= 50
 
 
-def test_appunti_di_esempio_brevi():
-    assert all(len(scheda.appunto.split()) <= 25 for _, _, scheda in ESEMPI)
+def test_appunti_di_esempio():
+    schede = [scheda for _, _, scheda in ESEMPI]
+    assert all(len(scheda.appunto.split()) <= 25 for scheda in schede)
+    # Un esempio mostra che si può lasciare vuoto, ma mai dopo una bugia scoperta.
+    assert any(scheda.appunto == "" for scheda in schede)
+    for scheda in schede:
+        if any(affermazione.giudizio == "falso" for affermazione in scheda.affermazioni):
+            assert scheda.appunto
+
+
+def test_quando_l_appunto_e_d_obbligo():
+    regola = ISTRUZIONI[ISTRUZIONI.index("- appunto:") : ISTRUZIONI.index("- battuta: che cosa")]
+    assert "lasci il testo vuoto" in regola
+    casi = [
+        "bugia",
+        "insulto",
+        "promessa",
+        "imbroglio",
+        "svela qualcosa",
+        "che cosa ti serve",
+        "cambiato idea",
+    ]
+    assert all(caso in regola for caso in casi)
+    assert regola.count("\n    - ") == len(casi)
 
 
 def test_etichetta_della_cache():

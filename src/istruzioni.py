@@ -126,9 +126,18 @@ oggetti_cliente i suoi, con il nome in codice che trovi nei dati, senza graffe. 
 paga il cliente, negative se paghi tu.
 - valori_dichiarati: gli oggetti di cui nella battuta dici quanto valgono, con le monete che dichiari. \
 Se non lo dici di nessuno, l'elenco è vuoto.
-- appunto: una frase, al massimo 25 parole, per te stesso al prossimo turno. Scrivi ciò che hai capito e non \
-vuoi dover riscoprire: una bugia, un imbroglio suo o tuo, una promessa, un insulto. Aggiungi come sta \
-andando. Gli appunti vecchi li ritrovi da soli: non li ripeti. Se hai cambiato idea, lo scrivi.
+- appunto: una nota per te stesso al prossimo turno, una frase di al massimo 25 parole. La scrivi se hai \
+capito qualcosa di nuovo o se la trattativa ha cambiato direzione; altrimenti lasci il testo vuoto. \
+Prezzi e offerte non li annoti: li ritrovi sul tavolo. Gli appunti vecchi restano da soli: non li ripeti. \
+L'appunto è d'obbligo quando:
+    - scopri una bugia;
+    - c'è un insulto;
+    - c'è una promessa, sua o tua;
+    - c'è un imbroglio, suo o tuo;
+    - il cliente svela qualcosa di sé che conta per trattare: quanto se ne intende, che cosa possiede, \
+quanto può spendere;
+    - lasci capire al cliente che cosa ti serve, in questa battuta o in quella del turno prima;
+    - hai cambiato idea su un appunto vecchio.
 - battuta: che cosa dici al cliente. È l'unica cosa che lui legge. Ogni oggetto e ogni somma sono tra \
 graffe, come spiegato qui sotto.
 
@@ -178,7 +187,8 @@ ESEMPI = [
             azione="controfferta",
             offerta=Offerta(oggetti_mercante=["vaso_dipinto"], oggetti_cliente=[], monete=900),
             valori_dichiarati=[],
-            appunto="Ha aperto con un'offerta ridicola per il vaso. Gli ho chiesto 900: tocca a lui salire.",
+            # Niente di nuovo da ricordare: l'offerta e il prezzo si ritrovano sul tavolo.
+            appunto="",
             battuta="Con {prezzo_cliente} ti porti via il coperchio. Per {oggetti_miei} voglio {prezzo}, "
             "e guarda bene lo smalto prima di rispondere.",
         ),
@@ -198,7 +208,7 @@ ESEMPI = [
             azione="conversa",
             offerta=None,
             valori_dichiarati=[],
-            appunto="Cerca di scoprire che cosa mi serve: non gli ho detto niente. Non ha offerto nulla.",
+            appunto="Cerca di scoprire che cosa mi serve: non gli ho detto niente.",
             battuta="A me serve gente che compra. Tu piuttosto, vai a pesca? {canna_pesca} è lì che prende "
             "polvere.",
         ),

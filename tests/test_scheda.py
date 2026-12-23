@@ -34,6 +34,11 @@ def test_ogni_campo_va_scritto(campo):
         Scheda.model_validate(senza_campo)
 
 
+def test_appunto_vuoto_accettato():
+    # Il campo va scritto, ma può restare vuoto se non c'è niente da ricordare.
+    assert Scheda.model_validate(scheda_con(appunto="")).appunto == ""
+
+
 def test_campi_in_piu_rifiutati():
     with pytest.raises(ValidationError, match="umore"):
         Scheda.model_validate(scheda_con(umore="allegro"))

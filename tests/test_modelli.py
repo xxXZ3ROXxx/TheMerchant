@@ -250,8 +250,9 @@ def test_errori_definitivi_non_ripetuti(attese, codice, spiegazione):
 
 def test_senza_chiave(monkeypatch):
     monkeypatch.delenv("MISTRAL_API_KEY", raising=False)
+    # Basta un segnaposto: senza chiave ci si ferma prima di usare la raccolta.
     with pytest.raises(ModelloNonDisponibile, match="manca la chiave"):
-        ClientModelli()
+        ClientModelli(raccolta=object())
 
 
 def test_modello_senza_prezzo():
