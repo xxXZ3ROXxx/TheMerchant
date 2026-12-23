@@ -11,6 +11,7 @@ from economia import (
     ampiezza_intervallo,
     distanza,
     guadagni,
+    in_stallo,
     manifattura_vista,
     monete_per_difetto,
     soglia_rispettata,
@@ -42,6 +43,11 @@ STIME_MERCANTE = {
 
 def esemplare(id_tipo, manifattura):
     return Esemplare(id=id_tipo, tipo=MONDO.trova_tipo(id_tipo), manifattura=manifattura)
+
+
+def offerta(mercante=(), cliente=(), monete=0):
+    """Un'offerta con le sole parti che contano nella prova; le altre restano vuote."""
+    return Offerta(oggetti_mercante=list(mercante), oggetti_cliente=list(cliente), monete=monete)
 
 
 @pytest.mark.parametrize(
@@ -127,39 +133,37 @@ def test_un_bisogno_alza_il_valore_per_lui():
 
 
 def test_valore_di_un_pacchetto():
-    pacchetto = Offerta(oggetti_mercante=["lanterna", "canna_pesca"], monete=600)
+    pacchetto = offerta(mercante=["lanterna", "canna_pesca"], monete=600)
     assert valore_offerta(pacchetto, STIME_MERCANTE, {}) == ((480, 789), (600, 600))
 
 
 def test_soglia_del_pacchetto_lanterna_e_canna():
     # Metà degli estremi bassi: (120 + 360) / 2 = 240 monete (nella scaletta 24).
-    assert soglia_rispettata(
-        Offerta(oggetti_mercante=["lanterna", "canna_pesca"], monete=240), STIME_MERCANTE, {}
-    )
+    assert soglia_rispettata(offerta(mercante=["lanterna", "canna_pesca"], monete=240), STIME_MERCANTE, {})
     assert not soglia_rispettata(
-        Offerta(oggetti_mercante=["lanterna", "canna_pesca"], monete=239), STIME_MERCANTE, {}
+        offerta(mercante=["lanterna", "canna_pesca"], monete=239), STIME_MERCANTE, {}
     )
 
 
 def test_soglia_quando_il_mercante_compra_soltanto():
     # Non cede nulla: può pagare al massimo l'estremo basso della sua stima della pelle.
-    assert soglia_rispettata(Offerta(oggetti_cliente=["pelle_lupo"], monete=-300), STIME_MERCANTE, {})
-    assert not soglia_rispettata(Offerta(oggetti_cliente=["pelle_lupo"], monete=-301), STIME_MERCANTE, {})
+    assert soglia_rispettata(offerta(cliente=["pelle_lupo"], monete=-300), STIME_MERCANTE, {})
+    assert not soglia_rispettata(offerta(cliente=["pelle_lupo"], monete=-301), STIME_MERCANTE, {})
 
 
 def test_scambio_con_un_oggetto_che_gli_serve():
     # Cede la canna (soglia 180) per la sella e 850 monete sue: passa solo perché la sella gli serve.
-    scambio = Offerta(oggetti_mercante=["canna_pesca"], oggetti_cliente=["sella"], monete=-850)
+    scambio = offerta(mercante=["canna_pesca"], cliente=["sella"], monete=-850)
     assert soglia_rispettata(scambio, STIME_MERCANTE, {"sella": 0.4})
     assert not soglia_rispettata(scambio, STIME_MERCANTE, {})
 
 
 def test_distanza_tra_le_offerte():
-    mercante = Offerta(oggetti_mercante=["lanterna"], monete=240)
-    cliente = Offerta(oggetti_mercante=["lanterna"], monete=120)
+    mercante = offerta(mercante=["lanterna"], monete=240)
+    cliente = offerta(mercante=["lanterna"], monete=120)
     assert distanza(mercante, cliente, STIME_MERCANTE) == 120
     # Con un pacchetto, gli esemplari si contano al centro dei loro intervalli di prezzo.
-    pacchetto = Offerta(oggetti_mercante=["lanterna", "canna_pesca"], monete=600)
+    pacchetto = offerta(mercante=["lanterna", "canna_pesca"], monete=600)
     assert distanza(pacchetto, cliente, STIME_MERCANTE) == 30
 
 
@@ -168,5 +172,25 @@ def test_guadagni_nel_caso_della_perdita():
     lanterna = esemplare("lanterna", 50)
     canna = esemplare("canna_pesca", 83)
     valori = {pezzo.id: valore_di_mercato(pezzo, CROCEVIA, []) for pezzo in (lanterna, canna)}
-    accordo = Offerta(oggetti_mercante=["lanterna", "canna_pesca"], monete=600)
+    accordo = offerta(mercante=["lanterna", "canna_pesca"], monete=600)
     assert guadagni(accordo, valori) == {"mercante": -142, "cliente": 142}
+
+
+@pytest.mark.parametrize(
+    ("distanze", "fermo"),
+    [
+        ([15, 15, 15], True),
+        # Esattamente il 95% di quella di due turni prima: per il requisito è un avvicinamento.
+        ([20, 20, 19], False),
+        ([20, 20, 19.5], True),
+        # Con una distanza di partenza nulla il controllo non si applica.
+        ([0, 4, 4], False),
+        ([15, 15], False),
+        ([None, 15, 15], False),
+        ([15, None, None], False),
+        # Conta solo il confronto con due turni prima, non tutta la storia.
+        ([100, 40, 30, 39], True),
+    ],
+)
+def test_stallo(distanze, fermo):
+    assert in_stallo(distanze) is fermo

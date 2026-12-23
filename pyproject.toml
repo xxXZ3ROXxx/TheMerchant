@@ -5,6 +5,7 @@ description = "Un mercante avido e testardo interpretato da un modello linguisti
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "httpx2>=2.17.1",
     "mistralai>=3.11.0",
     "pydantic>=2.14.4",
 ]
@@ -17,6 +18,8 @@ dev = [
 
 [tool.ruff]
 line-length = 110
+# I moduli del progetto stanno in queste cartelle: gli import si ordinano di conseguenza.
+src = ["src", "tests"]
 
 [tool.ruff.lint]
 # Errori e stile di base, ordine degli import, forme moderne di Python,

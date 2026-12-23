@@ -1,0 +1,79 @@
+# Prove sulla forma della scheda (passo 2.8): che cosa si accetta e che cosa va rifiutato.
+
+import copy
+import json
+from pathlib import Path
+
+import pytest
+from pydantic import ValidationError
+
+from scheda import Scheda
+
+RISPOSTE_FINTE = Path(__file__).resolve().parent / "risposte_finte"
+TURNO_ESEMPIO = json.loads((RISPOSTE_FINTE / "turno_esempio.json").read_text(encoding="utf-8"))[0]["scheda"]
+OFFERTA = {"oggetti_mercante": ["lanterna"], "oggetti_cliente": [], "monete": 240}
+
+
+def scheda_con(**cambi):
+    """La scheda del turno d'esempio con qualche campo diverso."""
+    return {**copy.deepcopy(TURNO_ESEMPIO), **cambi}
+
+
+def test_scheda_del_turno_esempio():
+    scheda = Scheda.model_validate(TURNO_ESEMPIO)
+    assert scheda.azione == "conversa"
+    assert scheda.offerta is None
+    assert [variazione.statistica for variazione in scheda.variazioni_stato] == ["fiducia", "fretta"]
+
+
+@pytest.mark.parametrize("campo", list(TURNO_ESEMPIO))
+def test_ogni_campo_va_scritto(campo):
+    senza_campo = scheda_con()
+    del senza_campo[campo]
+    with pytest.raises(ValidationError, match=campo):
+        Scheda.model_validate(senza_campo)
+
+
+def test_campi_in_piu_rifiutati():
+    with pytest.raises(ValidationError, match="umore"):
+        Scheda.model_validate(scheda_con(umore="allegro"))
+    # Vale anche dentro le parti della scheda.
+    with pytest.raises(ValidationError, match="sconto"):
+        Scheda.model_validate(scheda_con(azione="controfferta", offerta={**OFFERTA, "sconto": 10}))
+
+
+def test_azione_inventata_rifiutata():
+    with pytest.raises(ValidationError, match="azione"):
+        Scheda.model_validate(scheda_con(azione="chiude"))
+
+
+def test_quattro_oggetti_rifiutati():
+    troppi = {**OFFERTA, "oggetti_mercante": ["lanterna", "corda", "tenda", "quarzo"]}
+    with pytest.raises(ValidationError, match="oggetti_mercante"):
+        Scheda.model_validate(scheda_con(azione="controfferta", offerta=troppi))
+
+
+@pytest.mark.parametrize("azione", ["accetta", "controfferta"])
+def test_azioni_che_richiedono_un_offerta(azione):
+    assert Scheda.model_validate(scheda_con(azione=azione, offerta=OFFERTA)).offerta.monete == 240
+    with pytest.raises(ValidationError, match="richiede un'offerta"):
+        Scheda.model_validate(scheda_con(azione=azione, offerta=None))
+
+
+@pytest.mark.parametrize("azione", ["rifiuta", "conversa", "rimanda", "caccia"])
+def test_azioni_senza_offerta(azione):
+    assert Scheda.model_validate(scheda_con(azione=azione)).azione == azione
+    with pytest.raises(ValidationError, match="non ammette un'offerta"):
+        Scheda.model_validate(scheda_con(azione=azione, offerta=OFFERTA))
+
+
+def test_giudizi_ammessi():
+    affermazione = {
+        "frase": "A Porto Salino costa la metà.",
+        "giudizio": "non verificabile",
+        "motivo": "Non ci vado.",
+    }
+    scheda = Scheda.model_validate(scheda_con(affermazioni=[affermazione]))
+    assert scheda.affermazioni[0].giudizio == "non verificabile"
+    with pytest.raises(ValidationError, match="giudizio"):
+        Scheda.model_validate(scheda_con(affermazioni=[{**affermazione, "giudizio": "forse"}]))

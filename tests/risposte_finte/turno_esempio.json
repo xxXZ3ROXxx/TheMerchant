@@ -1,0 +1,21 @@
+[
+  {
+    "scheda": {
+      "detto_dal_cliente": "Mi chiede dei miei hobby e dice di amare i cavalli. Nessuna offerta nuova: resta 120 per la lanterna.",
+      "affermazioni": [],
+      "cosa_vuole_davvero": "Cerca un punto in comune per ammorbidirmi, o vuole capire cosa mi serve.",
+      "valutazione": "120 per la lanterna è quanto la stimo: venderla così non mi fa guadagnare nulla.",
+      "variazioni_stato": [
+        {"statistica": "fiducia", "variazione": 5, "motivo": "è cordiale e non insiste"},
+        {"statistica": "fretta", "variazione": 5, "motivo": "stiamo divagando"}
+      ],
+      "strategia": "Un indizio non costa nulla: se ha una sella, uno scambio mi conviene. Non dico che mi serve.",
+      "azione": "conversa",
+      "offerta": null,
+      "valori_dichiarati": [],
+      "appunto": "Parla di cavalli e non insiste: forse ha una sella. Gli ho lasciato un indizio.",
+      "battuta": "Ultimamente mi sto appassionando all'ippica. Ma i cavalli costano, e qui gli affari vanno piano."
+    },
+    "token": {"entrata": 6400, "cache": 0, "uscita": 750}
+  }
+]

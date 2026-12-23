@@ -1,0 +1,82 @@
+# La trattativa in corso: da quale scenario parte, come sta il mercante, che cosa si sono detti
+# le due parti. Da qui il costruttore della richiesta prende ciò che cambia a ogni turno.
+# Gli appunti del mercante si leggono dalle schede già salvate: il modello ne aggiunge uno
+# a ogni turno e non può toccare quelli di prima.
+
+from typing import Self
+
+from pydantic import BaseModel
+
+from economia import distanza
+from offerta import Offerta
+from scenario import Scenario
+from scheda import Scheda
+from stato import Statistiche
+from viste import stime_del_mercante
+
+
+class MessaggioCliente(BaseModel):
+    """Ciò che il cliente manda in un turno: il testo e, se c'è, un'offerta compilata a parte."""
+
+    testo: str
+    offerta: Offerta | None = None
+
+
+class Scambio(BaseModel):
+    """Un turno concluso: il messaggio del cliente e la scheda con cui il mercante ha risposto."""
+
+    cliente: MessaggioCliente
+    scheda: Scheda
+
+
+class Trattativa(BaseModel):
+    """Lo stato di una trattativa tra un turno e l'altro."""
+
+    scenario: Scenario
+    statistiche: Statistiche
+    scambi: list[Scambio] = []
+
+    @classmethod
+    def comincia(cls, scenario: Scenario) -> Self:
+        """Una trattativa nuova, con una copia delle statistiche del giorno: quelle dello scenario restano."""
+        return cls(scenario=scenario, statistiche=scenario.statistiche.model_copy())
+
+    def aggiungi(self, messaggio: MessaggioCliente, scheda: Scheda) -> None:
+        """Chiude un turno: conserva lo scambio e applica le variazioni scelte dal mercante."""
+        self.scambi.append(Scambio(cliente=messaggio, scheda=scheda))
+        self.statistiche = self.statistiche.applica(scheda.variazioni_stato)
+
+    def appunti(self) -> list[str]:
+        """Le note che il mercante si è lasciato, dalla prima all'ultima."""
+        return [scambio.scheda.appunto for scambio in self.scambi]
+
+    def ultima_del_mercante(self) -> Offerta | None:
+        """L'ultima offerta fatta dal mercante; resta valida anche dopo un rifiuto o una divagazione."""
+        for scambio in reversed(self.scambi):
+            if scambio.scheda.offerta:
+                return scambio.scheda.offerta
+        return None
+
+    def ultima_del_cliente(self) -> Offerta | None:
+        """L'ultima offerta fatta dal cliente nei turni conclusi."""
+        for scambio in reversed(self.scambi):
+            if scambio.cliente.offerta:
+                return scambio.cliente.offerta
+        return None
+
+    def distanze(self, messaggio: MessaggioCliente) -> list[float | None]:
+        """Turno per turno, quante monete separano le due ultime offerte, compreso il turno che comincia.
+
+        La distanza si misura quando il cliente ha parlato e il mercante deve ancora rispondere;
+        vale None finché una delle due parti non ha fatto un'offerta.
+        """
+        stime = stime_del_mercante(self.scenario)
+        distanze = []
+        mia = sua = None
+        for scambio in self.scambi:
+            sua = scambio.cliente.offerta or sua
+            distanze.append(distanza(mia, sua, stime) if mia and sua else None)
+            mia = scambio.scheda.offerta or mia
+        sua = messaggio.offerta or sua
+        distanze.append(distanza(mia, sua, stime) if mia and sua else None)
+        return distanze

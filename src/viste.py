@@ -100,3 +100,23 @@ def esemplare_per_mercante(scenario: Scenario, id_esemplare: str) -> EsemplareVi
         if esemplare.id == id_esemplare:
             return come_vede_il_mercante(scenario, esemplare)
     raise KeyError(f"nell'inventario del cliente non c'è {id_esemplare}")
+
+
+def stime_del_mercante(scenario: Scenario) -> dict[str, Intervallo]:
+    """La stima del mercante per ogni esemplare in gioco, suo e del cliente.
+
+    Serve ai conti del codice. Comprende oggetti che il cliente non ha ancora mostrato,
+    quindi non va mai copiata intera in una richiesta.
+    """
+    esemplari = scenario.banco + scenario.cliente.inventario
+    return {esemplare.id: come_vede_il_mercante(scenario, esemplare).stima for esemplare in esemplari}
+
+
+def aumenti_del_mercante(scenario: Scenario) -> dict[str, float]:
+    """Quanto valgono in più per il mercante gli esemplari del cliente di cui ha bisogno."""
+    maggiorazioni = {bisogno.oggetto.id: bisogno.maggiorazione for bisogno in scenario.bisogni}
+    return {
+        esemplare.id: maggiorazioni[esemplare.tipo.id]
+        for esemplare in scenario.cliente.inventario
+        if esemplare.tipo.id in maggiorazioni
+    }

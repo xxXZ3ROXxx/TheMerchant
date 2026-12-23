@@ -1,0 +1,32 @@
+[
+  {
+    "testo": "{\"detto_dal_cliente\": \"Offre 120 monete per la lant",
+    "token": {"entrata": 6400, "cache": 0, "uscita": 4000}
+  },
+  {
+    "scheda": {
+      "detto_dal_cliente": "Offre 120 monete per la lanterna.",
+      "affermazioni": [
+        {
+          "frase": "A Porto Salino costa la metà.",
+          "giudizio": "non verificabile",
+          "motivo": "Non conosco i prezzi di Porto Salino."
+        }
+      ],
+      "cosa_vuole_davvero": "Pagarla poco.",
+      "valutazione": "È quanto la stimo.",
+      "variazioni_stato": [{"statistica": "sospetto", "variazione": 5, "motivo": "parla di prezzi lontani"}],
+      "strategia": "Chiedo il doppio e aspetto.",
+      "azione": "controfferta",
+      "offerta": {"oggetti_mercante": ["lanterna"], "oggetti_cliente": [], "monete": 240},
+      "valori_dichiarati": [{"oggetto": "lanterna", "monete": 260}],
+      "appunto": "Parla dei prezzi di Porto Salino senza prove: non gli credo.",
+      "battuta": "Di Porto Salino non so niente. {oggetti_miei}, {prezzo}: è già un favore."
+    },
+    "token": {"entrata": 6500, "cache": 4992, "uscita": 700}
+  },
+  {
+    "testo": "Con te non tratto più. Buona strada.",
+    "token": {"entrata": 400, "cache": 0, "uscita": 60}
+  }
+]

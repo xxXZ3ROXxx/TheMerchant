@@ -11,7 +11,9 @@ from viste import (
     EsemplareVisto,
     VistaCliente,
     VistaMercante,
+    aumenti_del_mercante,
     esemplare_per_mercante,
+    stime_del_mercante,
     vista_cliente,
     vista_mercante,
 )
@@ -92,3 +94,17 @@ def test_il_mercante_non_puo_guardare_un_oggetto_che_il_cliente_non_ha():
     scenario = SCENARI[3]
     with pytest.raises(KeyError, match="inventario del cliente"):
         esemplare_per_mercante(scenario, scenario.banco[0].id)
+
+
+def test_stime_e_aumenti_per_i_conti():
+    for scenario in SCENARI:
+        stime = stime_del_mercante(scenario)
+        assert set(stime) == {esemplare.id for esemplare in scenario.banco + scenario.cliente.inventario}
+        for visto in vista_mercante(scenario).banco:
+            assert stime[visto.id] == visto.stima
+        # Gli aumenti riguardano solo ciò che il cliente può dare e al mercante serve.
+        bisogni = {bisogno.oggetto.id: bisogno.maggiorazione for bisogno in scenario.bisogni}
+        inventario = {esemplare.id for esemplare in scenario.cliente.inventario}
+        assert aumenti_del_mercante(scenario) == {
+            nome: aumento for nome, aumento in bisogni.items() if nome in inventario
+        }

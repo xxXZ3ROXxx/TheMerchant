@@ -1,0 +1,76 @@
+# Prove sulle istruzioni del mercante: il carattere viene dal profilo, gli esempi rispettano
+# le stesse regole chieste al modello, e nessun segreto del codice ci finisce dentro.
+
+import re
+
+import pytest
+
+from istruzioni import ESEMPI, FRASI_TRATTI, componi_istruzioni, etichetta_cache, frase_tratto
+from mercante import Tratti, carica_mercante
+from mondo import carica_mondo
+from richiesta import oggetti_nominati
+
+MONDO = carica_mondo()
+OTTONE = carica_mercante(MONDO)
+ISTRUZIONI = componi_istruzioni(OTTONE)
+BATTUTE = [scheda.battuta for _, _, scheda in ESEMPI]
+
+
+def test_sette_parti_in_ordine():
+    titoli = [
+        "# Chi sei",
+        "# Come parli",
+        "# Come funziona il mercato",
+        "# Che cosa sai",
+        "# Come ti comporti",
+        "# Come cambi durante la trattativa",
+        "# Come compili la scheda",
+        "# Tre turni d'esempio",
+    ]
+    posizioni = [ISTRUZIONI.index(titolo) for titolo in titoli]
+    assert posizioni == sorted(posizioni)
+
+
+def test_il_profilo_entra_nelle_istruzioni():
+    assert OTTONE.identita in ISTRUZIONI
+    assert OTTONE.come_parla in ISTRUZIONI
+    assert all(debolezza in ISTRUZIONI for debolezza in OTTONE.debolezze)
+    assert "«Minerali» e «Casa e viaggio», il tuo campo" in ISTRUZIONI
+
+
+@pytest.mark.parametrize(("valore", "grado"), [(0, 0), (39, 0), (40, 1), (69, 1), (70, 2), (100, 2)])
+def test_gradi_di_un_tratto(valore, grado):
+    assert frase_tratto("avidita", valore) == FRASI_TRATTI["avidita"][grado]
+
+
+def test_ogni_tratto_ha_le_sue_frasi():
+    assert set(FRASI_TRATTI) == set(Tratti.model_fields)
+    # Con un tratto diverso cambia la frase, e il numero non arriva mai al modello.
+    onesto = OTTONE.model_copy(update={"tratti": OTTONE.tratti.model_copy(update={"onesta": 90})})
+    assert "Sei onesto" in componi_istruzioni(onesto)
+    assert "Sei onesto" not in ISTRUZIONI
+
+
+def test_la_soglia_non_compare():
+    # Regola che non deve mai saltare: se il modello la conoscesse, potrebbe dirla al cliente.
+    assert "soglia" not in ISTRUZIONI.lower()
+    assert "controllore" not in ISTRUZIONI.lower()
+
+
+@pytest.mark.parametrize("battuta", BATTUTE)
+def test_battute_di_esempio(battuta):
+    fuori_dalle_graffe = re.sub(r"\{\w+\}", "", battuta)
+    assert not re.search(r"\d", fuori_dalle_graffe)
+    assert oggetti_nominati(fuori_dalle_graffe, MONDO.catalogo) == []
+    assert len(battuta.split()) <= 50
+
+
+def test_appunti_di_esempio_brevi():
+    assert all(len(scheda.appunto.split()) <= 25 for _, _, scheda in ESEMPI)
+
+
+def test_etichetta_della_cache():
+    assert etichetta_cache(OTTONE) == etichetta_cache(OTTONE)
+    altro = OTTONE.model_copy(update={"come_parla": "Parla piano."})
+    assert etichetta_cache(altro) != etichetta_cache(OTTONE)
+    assert re.fullmatch(r"ottone-[0-9a-f]{8}", etichetta_cache(OTTONE))

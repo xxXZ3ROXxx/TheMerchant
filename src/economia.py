@@ -15,6 +15,8 @@ Intervallo = tuple[int, int]
 COMPETENZA_MASSIMA = 30
 # La soglia: ciò che il mercante riceve deve valere almeno questa quota di ciò che cede.
 QUOTA_SOGLIA = 0.5
+# Lo stallo: in due turni la distanza tra le offerte deve scendere almeno del 5%.
+QUOTA_STALLO = 0.95
 
 
 def monete_per_difetto(valore: float) -> int:
@@ -150,6 +152,20 @@ def saldo_al_centro(offerta: Offerta, stime: dict[str, Intervallo]) -> float:
 def distanza(offerta_mercante: Offerta, offerta_cliente: Offerta, stime: dict[str, Intervallo]) -> float:
     """Quante monete separano l'ultima offerta del mercante dall'ultima del cliente; serve allo stallo."""
     return abs(saldo_al_centro(offerta_mercante, stime) - saldo_al_centro(offerta_cliente, stime))
+
+
+def in_stallo(distanze: list[float | None]) -> bool:
+    """Vero se la trattativa è ferma: in due turni le offerte si sono avvicinate meno del 5% (RF-3.7).
+
+    Riceve la distanza di ogni turno, l'ultima in fondo; None dove una delle due offerte mancava ancora.
+    """
+    if len(distanze) < 3:
+        return False
+    adesso, due_turni_prima = distanze[-1], distanze[-3]
+    # Con una distanza iniziale nulla o sconosciuta non c'è un avvicinamento da misurare.
+    if adesso is None or not due_turni_prima:
+        return False
+    return adesso > QUOTA_STALLO * due_turni_prima
 
 
 def guadagni(accordo: Offerta, valori: dict[str, int]) -> dict[str, int]:
