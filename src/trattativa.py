@@ -87,6 +87,12 @@ class Trattativa(BaseModel):
                 return scambio.cliente.offerta
         return None
 
+    def accordo(self) -> Offerta | None:
+        """L'offerta su cui si sono accordati, oppure None se non c'è stato un accordo."""
+        # Chiunque abbia detto di sì, è l'ultima offerta della scheda: se accetta il mercante, la sua
+        # scheda riporta quella del cliente; se accetta il cliente, dice di sì a quella del mercante.
+        return self.ultima_del_mercante() if self.esito == "accordo" else None
+
     def distanze(self, messaggio: MessaggioCliente) -> list[float | None]:
         """Turno per turno, quante monete separano le due ultime offerte, compreso il turno che comincia.
 

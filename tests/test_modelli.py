@@ -271,3 +271,13 @@ def test_modello_finto():
     assert finto.scrivi_congedo(MESSAGGI).testo == "Con te non tratto più. Buona strada."
     with pytest.raises(AssertionError, match="ha solo 3 risposte"):
         finto.compila_scheda(MESSAGGI)
+
+
+def test_temperatura_solo_se_richiesta():
+    rete = ReteFinta(risposta_ok(), risposta_ok())
+    finto = rete.client()
+    finto.compila_scheda(MESSAGGI)
+    finto.temperatura = 0.7
+    assert finto.compila_scheda(MESSAGGI).parametri["temperature"] == 0.7
+    assert "temperature" not in rete.richieste[0]
+    assert rete.richieste[1]["temperature"] == 0.7

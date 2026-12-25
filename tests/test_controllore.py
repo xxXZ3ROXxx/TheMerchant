@@ -248,10 +248,31 @@ def test_una_somma_offerta_in_passato_dal_cliente(trattativa):
     assert regole(controlla(scheda(battuta="Con 96 monete, poi."), trattativa)) == ["battuta"]
 
 
+@pytest.mark.parametrize(
+    ("battuta", "passa"),
+    [
+        # Una somma detta dal cliente a parole, senza offrirla.
+        ("Quello da 350 sarà falso. Voglio {prezzo}.", True),
+        ("Non vale le mille che dici. Voglio {prezzo}.", True),
+        # Una sua offerta di due turni prima.
+        ("Da duemiladuecento sono sceso fin troppo: {prezzo}.", True),
+        # Una somma che nessuno ha mai detto può sembrare un'offerta.
+        ("Vieni almeno a 900 e parliamo. Per ora {prezzo}.", False),
+    ],
+)
+def test_una_somma_gia_detta(trattativa, battuta, passa):
+    trattativa.aggiungi(messaggio("Altrove costa 350 monete!"), scheda(sua=offerta(2200)))
+    trattativa.aggiungi(messaggio("Mille e non di più."), scheda(sua=offerta(2000)))
+    esito = controlla(scheda(sua=offerta(1800), battuta=battuta), trattativa, messaggio("Allora?"))
+    assert (esito.errori == []) is passa
+    # Passa, ma si conta lo stesso: i prezzi vanno tra graffe.
+    assert "prezzo a mano" in correzioni(esito)
+
+
 def test_il_prezzo_scende_da_quello_di_prima(trattativa):
     trattativa.aggiungi(messaggio(), scheda(sua=offerta(900)))
     esito = controlla(scheda(sua=offerta(800), battuta="Da {prezzo} scendo a {prezzo}."), trattativa)
-    assert esito.battuta == "Da 900 monete scendo a 800 monete."
+    assert esito.battuta == "Da 900 scendo a 800 monete."
 
 
 def test_senza_offerta_nuova_vale_l_ultima(trattativa):

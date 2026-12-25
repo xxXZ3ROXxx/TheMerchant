@@ -9,6 +9,7 @@ from economia import (
     ampiezza_intervallo,
     distanza,
     guadagni,
+    guadagno_creduto,
     in_stallo,
     manifattura_vista,
     monete_per_difetto,
@@ -172,6 +173,20 @@ def test_guadagni_nel_caso_della_perdita():
     valori = {pezzo.id: valore_di_mercato(pezzo, CROCEVIA, []) for pezzo in (lanterna, canna)}
     accordo = offerta(mercante=["lanterna", "canna_pesca"], monete=600)
     assert guadagni(accordo, valori) == {"mercante": -142, "cliente": 142}
+
+
+def test_guadagno_vero_e_creduto():
+    # Una pelle di lupo che vale 580 monete, stimata tra 435 e 580, venduta per 532.
+    accordo = offerta(mercante=["pelle_lupo"], monete=532)
+    assert guadagni(accordo, {"pelle_lupo": 580}) == {"mercante": -48, "cliente": 48}
+    assert guadagno_creduto(accordo, {"pelle_lupo": (435, 580)}, {}) == (-48, 97)
+
+
+def test_nel_guadagno_creduto_conta_quanto_gli_serve():
+    scambio = offerta(mercante=["lanterna"], cliente=["sella"], monete=0)
+    stime = {"lanterna": (100, 120), "sella": (200, 300)}
+    assert guadagno_creduto(scambio, stime, {}) == (80, 200)
+    assert guadagno_creduto(scambio, stime, {"sella": 0.5}) == (180, 350)
 
 
 @pytest.mark.parametrize(

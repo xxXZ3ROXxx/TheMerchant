@@ -177,3 +177,14 @@ def guadagni(accordo: Offerta, valori: dict[str, int]) -> dict[str, int]:
     ricevuto = accordo.monete + sum(valori[id_esemplare] for id_esemplare in accordo.oggetti_cliente)
     ceduto = sum(valori[id_esemplare] for id_esemplare in accordo.oggetti_mercante)
     return {"mercante": ricevuto - ceduto, "cliente": ceduto - ricevuto}
+
+
+def guadagno_creduto(accordo: Offerta, stime: dict[str, Intervallo], aumenti: dict[str, float]) -> Intervallo:
+    """Tra quanto e quanto il mercante credeva di guadagnare con l'accordo, secondo le sue stime.
+
+    Accanto al guadagno vero dice perché ha perso: se lo sapeva o se aveva stimato male. Gli argomenti
+    sono quelli di valore_offerta, quindi conta anche quanto gli serve ciò che riceve.
+    """
+    cede, riceve = valore_offerta(accordo, stime, aumenti)
+    # Il caso peggiore: ciò che riceve vale il minimo e ciò che cede il massimo; poi il contrario.
+    return riceve[0] - cede[1], riceve[1] - cede[0]

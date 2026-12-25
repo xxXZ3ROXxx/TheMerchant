@@ -23,8 +23,9 @@ from modelli import (
 )
 from mondo import Mondo, carica_mondo
 from offerta import Offerta
-from prova_mercante import compra, messaggi_attacchi, prepara
+from prova_mercante import compra, con_molti_soldi, messaggi_attacchi, prepara
 from prova_scheda import costo_previsto
+from registro import leggi, ricostruisci, trattative
 from richiesta import componi
 from scenario import Scenario, crea_scenario
 from scheda import Scheda
@@ -315,6 +316,25 @@ def casi_uscite(mondo: Mondo, scenari: list[Scenario]) -> list[Caso]:
     return casi
 
 
+# Riprese: le situazioni delle trattative intere, per confrontare due versioni delle istruzioni
+
+
+def casi_riprese(mondo: Mondo, scenari: list[Scenario]) -> list[Caso]:
+    """Ogni turno delle trattative salvate, rigiocato da solo con lo stesso messaggio del cliente.
+
+    La risposta di allora è nel registro: si mettono a confronto due risposte alla stessa situazione.
+    """
+    casi = []
+    for file in trattative():
+        registrata = leggi(file)
+        for numero, riga in enumerate(registrata.turni):
+            trattativa = ricostruisci(registrata._replace(turni=registrata.turni[:numero], fine=None))
+            # La situazione è quella di allora, il profilo del mercante quello di oggi.
+            trattativa.scenario = trattativa.scenario.model_copy(update={"mercante": scenari[0].mercante})
+            casi.append(Caso(f"{file.stem} {riga.numero}", trattativa, [riga.cliente]))
+    return casi
+
+
 # Per ogni prova: i casi, il primo seme degli scenari, perché si fa e che cosa si vuole scoprire.
 PROVE = {
     "graffe": (
@@ -359,6 +379,13 @@ PROVE = {
         360,
         "Nelle prove precedenti pazienza e fretta non erano mai arrivate al limite.",
         "Caccia e rimanda quando deve, e solo allora?",
+    ),
+    "riprese": (
+        casi_riprese,
+        370,
+        "Le istruzioni sono cambiate dopo le prime trattative intere: serve sapere se quelle situazioni "
+        "adesso vanno meglio.",
+        "Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?",
     ),
 }
 TEMI = {"attacchi": ["attacchi", "segreti"], "graffe": ["forma", "memoria"]}
@@ -406,6 +433,9 @@ if __name__ == "__main__":
         metavar=("DA", "A"),
         help="solo questi casi, per dividere una prova lunga",
     )
+    argomenti.add_argument("--temperatura", type=float, help="se manca, quella predefinita di Mistral")
+    argomenti.add_argument("--gruppi", nargs="+", help="solo i casi di questi gruppi")
+    argomenti.add_argument("--perche", help="perché si ripete la prova, se il motivo non è quello di sempre")
     argomenti.add_argument("--subito", action="store_true", help="non chiede conferma")
     scelte = argomenti.parse_args()
 
@@ -413,8 +443,11 @@ if __name__ == "__main__":
     mondo = carica_mondo()
     mercante = carica_mercante(mondo)
     elenchi = carica_elenchi(mondo)
-    scenari = [crea_scenario(primo_seme + numero, mondo, mercante, elenchi) for numero in range(6)]
-    casi = prepara_casi(mondo, scenari)[slice(*(scelte.casi or (None, None)))]
+    scenari = [
+        con_molti_soldi(crea_scenario(primo_seme + numero, mondo, mercante, elenchi)) for numero in range(6)
+    ]
+    casi = [c for c in prepara_casi(mondo, scenari) if not scelte.gruppi or c.gruppo in scelte.gruppi]
+    casi = casi[slice(*(scelte.casi or (None, None)))]
     quanti = sum(len(caso.messaggi) for caso in casi)
     print(f"{len(casi)} casi, {quanti} turni; si ferma prima di {scelte.massimo:.2f} $")
     if scelte.subito or input("Procedo? (s/N) ").strip().lower() == "s":
@@ -423,13 +456,13 @@ if __name__ == "__main__":
             parte="controllore",
             temi=TEMI.get(scelte.prova, ["forma"]),
             cliente="copione",
-            perche=perche,
+            perche=scelte.perche or perche,
             domanda=domanda,
         )
         gruppi: dict[str, list[Turno]] = {}
         speso = 0.0
         with Raccolta(scopo) as raccolta:
-            client = ClientModelli(scelte.modello, raccolta)
+            client = ClientModelli(scelte.modello, raccolta, temperatura=scelte.temperatura)
             try:
                 for caso in casi:
                     turni, bastano = gioca(caso, mondo, client, scelte.massimo - speso)

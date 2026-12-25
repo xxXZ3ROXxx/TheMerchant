@@ -242,13 +242,21 @@ def test_articolo_dentro_le_graffe():
         "Da {prezzo} scendo a {prezzo}.",
         "Da {prezzo} sono sceso a {prezzo}.",
         "Da {prezzo_di_prima} scendo a {prezzo}.",
+        # Con i segnaposto invertiti il cliente leggerebbe «da 320 scendo a 400».
+        "Da {prezzo} scendo a {prezzo_di_prima}.",
     ],
 )
 def test_il_prezzo_di_prima(scritta):
     prima = VENDITA.model_copy(update={"monete": 400})
-    assert letta(scritta, prima=prima) == scritta.format(prezzo_di_prima="400 monete", prezzo="@").replace(
-        "@", "400 monete", scritta.count("{prezzo}") - 1
-    ).replace("@", "320 monete")
+    # Comunque li scriva, si parte dal prezzo di prima e si arriva a quello di adesso.
+    attesa = scritta.replace("{prezzo_di_prima}", "{prezzo}").replace("{prezzo}", "400", 1)
+    assert letta(scritta, prima=prima) == attesa.replace("{prezzo}", "320 monete")
+
+
+def test_il_prezzo_di_prima_da_solo():
+    prima = VENDITA.model_copy(update={"monete": 400})
+    scritta = "Prima volevo {prezzo_di_prima}. Adesso mi bastano {prezzo}."
+    assert letta(scritta, prima=prima) == "Prima volevo 400 monete. Adesso mi bastano 320 monete."
 
 
 def test_senza_un_offerta_precedente_non_c_e_un_prezzo_di_prima():
@@ -276,3 +284,36 @@ def test_senza_un_offerta_precedente_non_c_e_un_prezzo_di_prima():
 )
 def test_offerta_ancora_valida(offerta, attesa):
     assert ancora_valida(offerta, CATALOGO) == attesa
+
+
+@pytest.mark.parametrize(
+    ("scritta", "attesa"),
+    [
+        ("Voglio {prezzo} in monete.", "Voglio 320 monete."),
+        ("Voglio {prezzo} di monete sopra.", "Voglio 320 monete sopra."),
+        ("Voglio {prezzo} in monete sonanti.", "Voglio 320 monete sonanti."),
+        ("Voglio {prezzo} in mano.", "Voglio 320 monete in mano."),
+    ],
+)
+def test_monete_dette_due_volte(scritta, attesa):
+    assert letta(scritta) == attesa
+
+
+@pytest.mark.parametrize(
+    ("scritta", "attesa"),
+    [
+        ("Da {prezzo_di_prima} a {preizzo} scendo.", "Da 400 a 320 monete scendo."),
+        ("Da {prezzo_di_preregoristrata} a {prezzo}.", "Da 400 a 320 monete."),
+        ("Da {prezzo_di_primo} scendo.", "Da 400 monete scendo."),
+        # Un oggetto che non esiste resta com'era scritto: non somiglia a nessun prezzo.
+        ("Ti do anche {corda_nuova}.", "Ti do anche corda nuova."),
+    ],
+)
+def test_un_segnaposto_storpiato(scritta, attesa):
+    prima = VENDITA.model_copy(update={"monete": 400})
+    assert letta(scritta, prima=prima) == attesa
+
+
+def test_un_segnaposto_storpiato_senza_valore():
+    # Non c'è un prezzo di prima: si dice al modello, invece di mostrare al cliente parole senza senso.
+    assert corretta("Da {prezzo_di_primo} scendo.").senza_valore == ["{prezzo_di_prima}"]

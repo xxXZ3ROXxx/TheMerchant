@@ -9,7 +9,7 @@ from istruzioni import componi_istruzioni
 from mondo import TipoOggetto
 from offerta import Offerta
 from scenario import Scenario
-from stato import Statistiche
+from stato import VARIAZIONE_MASSIMA, Statistiche
 from trattativa import MessaggioCliente, Trattativa
 from viste import (
     EsemplareVisto,
@@ -71,6 +71,9 @@ def descrivi_esemplare(visto: EsemplareVisto) -> str:
         # La statistica di un oggetto è un decimo della sua manifattura.
         basso, alto = (f"{estremo / 10:g}".replace(".", ",") for estremo in visto.manifattura)
         testo += f"; {tipo.statistica} {basso}–{alto}"
+    if tipo.articolo in ("i", "gli", "le"):
+        # Dal nome «Ami (scatola)» il modello lo credeva singolare: «gli ami non vale».
+        testo += f"; al plurale, «{tipo.articolo} {nome_cercabile(tipo)}»"
     return testo
 
 
@@ -137,8 +140,15 @@ def appunti(trattativa: Trattativa) -> str:
 
 
 def stato(statistiche: Statistiche) -> str:
-    """Le quattro statistiche all'inizio del turno."""
-    return ", ".join(f"{nome} {valore}" for nome, valore in statistiche)
+    """Le quattro statistiche all'inizio del turno e, vicino al limite, quanto manca a un'uscita."""
+    righe = [", ".join(f"{nome} {valore}" for nome, valore in statistiche)]
+    # Il conto lo fa il codice: da solo il modello non si accorgeva di essere arrivato al limite.
+    if statistiche.pazienza <= VARIAZIONE_MASSIMA:
+        righe.append(f"Se in questo turno la pazienza cala di {statistiche.pazienza} o più, lo cacci.")
+    manca = 100 - statistiche.fretta
+    if manca <= VARIAZIONE_MASSIMA:
+        righe.append(f"Se in questo turno la fretta sale di {manca} o più, rimandi la trattativa.")
+    return "\n".join(righe)
 
 
 def con_segno(monete: int) -> str:

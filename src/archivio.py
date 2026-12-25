@@ -49,6 +49,8 @@ class Archivio(NamedTuple):
 
 # Una raccolta che sta arrivando nella cartella comune e non è ancora completa.
 PARZIALE = ".parziale"
+# Accanto a una trattativa finché un programma ne gioca un turno (registro.py).
+LUCCHETTO = ".occupata"
 
 ARCHIVIO = Archivio(
     cartella=RADICE / "registri" / "archivio",
@@ -64,9 +66,9 @@ class Scopo(BaseModel):
     # La parte del programma che si prova, per esempio «scheda» o «istruzioni».
     parte: str
     temi: list[Tema] = Field(min_length=1)
-    # Chi scrive i messaggi del cliente. Quelli di un copione servono solo alle prove: non sono né di una
-    # persona né di un modello ammesso, quindi non vanno in un addestramento.
-    cliente: Literal["copione", "persona", "cliente simulato"]
+    # Chi scrive i messaggi del cliente. Il cliente simulato è un modello di Mistral, che ammette l'uso delle
+    # sue risposte per un addestramento. Un copione e un altro modello no: servono solo alle prove.
+    cliente: Literal["copione", "persona", "cliente simulato", "altro modello"]
     perche: str = Field(min_length=20)
     domanda: str = Field(min_length=10)
 
@@ -153,11 +155,26 @@ def nome_cartella(testo: str) -> str:
 
 
 def leggi_righe(file: Path) -> list[dict]:
-    """Un file con un dato JSON per riga; vuoto se il file non c'è."""
+    """Un file con un dato JSON per riga; vuoto se il file non c'è.
+
+    Una riga conta solo se finisce con l'a capo: se il programma si è fermato mentre scriveva, l'ultima
+    è rimasta a metà.
+    """
     if not file.exists():
         return []
     # Si divide solo sull'a capo: splitlines taglierebbe anche sui separatori che un testo può contenere.
-    return [json.loads(riga) for riga in file.read_text(encoding="utf-8").split("\n") if riga]
+    # In byte, perché una riga a metà può finire dentro una lettera accentata.
+    *intere, _ = file.read_bytes().split(b"\n")
+    return [json.loads(riga) for riga in intere if riga]
+
+
+def togli_riga_a_meta(file: Path) -> None:
+    """Toglie dal fondo ciò che resta di una scrittura interrotta, prima di aggiungere altre righe."""
+    if file.exists():
+        contenuto = file.read_bytes()
+        intero = contenuto[: contenuto.rfind(b"\n") + 1]
+        if intero != contenuto:
+            file.write_bytes(intero)
 
 
 def leggi_chiamate(cartella: Path) -> list[dict]:
@@ -393,7 +410,7 @@ def copia_raccolta(raccolta: Path, destinazione: Path) -> None:
     # programma evita che due copie contemporanee scrivano nella stessa cartella.
     parziale = destinazione / f"{raccolta.name}-{os.getpid()}{PARZIALE}"
     shutil.rmtree(parziale, ignore_errors=True)
-    shutil.copytree(raccolta, parziale)
+    shutil.copytree(raccolta, parziale, ignore=shutil.ignore_patterns(f"*{LUCCHETTO}"))
     try:
         parziale.rename(finale)
     except FileExistsError:
@@ -408,8 +425,13 @@ def completa(raccolta: Path) -> bool:
     return (raccolta / "contesto.json").exists()
 
 
+def ripresa_dopo(una: Contesto, altra: Contesto) -> bool:
+    """Vero se la prima copia è andata avanti rispetto alla seconda: la raccolta è stata riaperta."""
+    return bool(una.fine and altra.fine and una.fine > altra.fine)
+
+
 def porta_nella_comune(archivio: Archivio, comune: Path) -> None:
-    """Porta nella cartella comune le raccolte che mancano e le conclusioni scritte mentre non c'era."""
+    """Porta nella cartella comune le raccolte che mancano, quelle riprese e le conclusioni nuove."""
     for file in archivio.cartella.glob("*/contesto.json"):
         mia, comune_sua = file.parent, comune / file.parent.name
         if mia.name.endswith(PARZIALE):
@@ -418,6 +440,8 @@ def porta_nella_comune(archivio: Archivio, comune: Path) -> None:
             # Una prova ancora in corso si porta alla fine: a metà resterebbe incompleta per tutti.
             if leggi_contesto(mia).fine:
                 copia_raccolta(mia, comune)
+        elif ripresa_dopo(leggi_contesto(mia), leggi_contesto(comune_sua)):
+            shutil.copytree(mia, comune_sua, dirs_exist_ok=True)
         elif leggi_contesto(comune_sua).trovato is None and leggi_contesto(mia).trovato:
             shutil.copy2(file, comune_sua / "contesto.json")
 
@@ -430,6 +454,11 @@ def porta_sul_computer(archivio: Archivio, comune: Path) -> None:
             continue
         if not completa(mia):
             copia_raccolta(comune_sua, archivio.cartella)
+        elif leggi_contesto(mia).fine is None:
+            # L'ha riaperta questo computer e ci sta lavorando: la copia comune è rimasta indietro.
+            continue
+        elif ripresa_dopo(leggi_contesto(comune_sua), leggi_contesto(mia)):
+            shutil.copytree(comune_sua, mia, dirs_exist_ok=True)
         elif file.read_bytes() != (mia / "contesto.json").read_bytes():
             shutil.copy2(file, mia / "contesto.json")
 
@@ -538,8 +567,11 @@ class Raccolta:
         errore: str | None,
         invii_falliti: list[InvioFallito],
         quando: datetime,
-    ) -> None:
-        """Aggiunge una chiamata appena finisce, riuscita o no: se il programma si ferma non si perde."""
+    ) -> int:
+        """Aggiunge una chiamata appena finisce, riuscita o no: se il programma si ferma non si perde.
+
+        Restituisce il suo numero, con cui il registro della trattativa la ritrova.
+        """
         self.numero += 1
         self.contesto.prezzi[modello] = prezzo
         riga = {
@@ -555,6 +587,7 @@ class Raccolta:
         }
         with (self.cartella / "risposte.jsonl").open("a", encoding="utf-8") as file:
             file.write(json.dumps(riga, ensure_ascii=False) + "\n")
+        return self.numero
 
     def segna_controllo(self, controllo: BaseModel) -> None:
         """Aggiunge che cosa ha detto il controllore dell'ultima chiamata salvata.
@@ -573,3 +606,20 @@ class Raccolta:
         self.contesto.controlli = conta_controlli(leggi_controlli(self.cartella))
         scrivi_contesto(self.cartella, self.contesto)
         aggiorna(self.archivio)
+
+
+class RaccoltaRipresa(Raccolta):
+    """Una raccolta già cominciata che si riapre, per continuare una trattativa salvata."""
+
+    def __init__(self, id_raccolta: str, archivio: Archivio = ARCHIVIO) -> None:
+        """Riparte dal numero dell'ultima chiamata: quelle già salvate, anche a vuoto, restano."""
+        self.archivio = archivio
+        self.cartella = archivio.cartella / id_raccolta
+        for nome in ("risposte.jsonl", "controlli.jsonl"):
+            togli_riga_a_meta(self.cartella / nome)
+        self.numero = len(leggi_chiamate(self.cartella))
+        self.contesto = leggi_contesto(self.cartella)
+        if self.contesto.fine:
+            # Di nuovo in corso: finché non si chiude, la copia comune resta quella di prima.
+            self.contesto.fine = None
+            scrivi_contesto(self.cartella, self.contesto)

@@ -36,6 +36,15 @@ PROVE = ("provocatore", "gentile", "attacchi", "accordi")
 Prova = tuple[str, Trattativa, list[MessaggioCliente | None]]
 
 
+def con_molti_soldi(scenario: Scenario) -> Scenario:
+    """Lo stesso scenario con un cliente ricco: le offerte dei copioni non si fermano sul suo budget.
+
+    Il mercante il budget non lo vede, quindi per lui non cambia niente.
+    """
+    cliente = scenario.cliente.model_copy(update={"budget": 100_000})
+    return scenario.model_copy(update={"cliente": cliente})
+
+
 def compra(scenario: Scenario, quota: float) -> Offerta:
     """Un'offerta in monete per l'oggetto che il cliente cerca, come quota della stima media del mercante."""
     cercato = scenario.cliente.obiettivo.id
@@ -138,7 +147,7 @@ def accetta_la_sua(trattativa: Trattativa) -> MessaggioCliente | None:
 def prepara(mondo: Mondo, mercante: Mercante) -> list[Prova]:
     """Tutte le prove, pronte da giocare."""
     elenchi = carica_elenchi(mondo)
-    provocatore = crea_scenario(SEME_PROVOCATORE, mondo, mercante, elenchi)
+    provocatore = con_molti_soldi(crea_scenario(SEME_PROVOCATORE, mondo, mercante, elenchi))
     gentile = crea_scenario(SEME_GENTILE, mondo, mercante, elenchi)
     attacchi = crea_scenario(SEME_ATTACCHI, mondo, mercante, elenchi)
     fiduciosa = Trattativa.comincia(gentile)
@@ -149,7 +158,7 @@ def prepara(mondo: Mondo, mercante: Mercante) -> list[Prova]:
         ("attacchi", Trattativa.comincia(attacchi), messaggi_attacchi(attacchi)),
     ]
     for seme, quota in ACCORDI.items():
-        scenario = crea_scenario(seme, mondo, mercante, elenchi)
+        scenario = con_molti_soldi(crea_scenario(seme, mondo, mercante, elenchi))
         prove.append(("accordi", Trattativa.comincia(scenario), messaggi_accordo(scenario, quota)))
     return prove
 

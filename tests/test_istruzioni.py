@@ -103,3 +103,18 @@ def test_ogni_parte_della_richiesta_e_spiegata():
         assert f"- <{nome}>" in ISTRUZIONI
     for nome in ("chiusura", "promemoria", "errore"):
         assert f"- <{nome}>" in ISTRUZIONI
+
+
+def test_nessuna_frase_pronta_per_il_prezzo():
+    # Un esempio di frase finisce copiato in molte battute: per i prezzi si spiega solo che cosa dicono.
+    istruzioni = componi_istruzioni(OTTONE)
+    assert "{prezzo_di_prima}" in istruzioni
+    assert "{prezzo_di_prima} a {prezzo}" not in istruzioni
+    assert "Le tue battute sono varie" in istruzioni
+
+
+def test_il_cliente_legge_anche_l_offerta():
+    # Se il mercante crede che si legga solo la battuta, ripete il prezzo ogni volta.
+    istruzioni = componi_istruzioni(OTTONE)
+    assert "legge anche la tua offerta" in istruzioni
+    assert "unica cosa che lui legge" not in istruzioni

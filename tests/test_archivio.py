@@ -260,7 +260,7 @@ def test_senza_cartella_comune_la_prova_resta_salva(archivio, comune, capsys):
 def test_una_copia_interrotta_si_rifa(archivio, comune, monkeypatch, capsys):
     copia_vera = archivio_modulo.shutil.copytree
 
-    def copia_a_meta(origine, destinazione):
+    def copia_a_meta(origine, destinazione, **opzioni):
         destinazione.mkdir()
         (destinazione / "contesto.json").write_bytes((origine / "contesto.json").read_bytes())
         raise OSError("Drive si è fermato")

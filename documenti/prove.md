@@ -29,6 +29,55 @@ la somiglianza è la quota di parole in comune tra le battute date allo stesso m
 | 2026-12-25_181814_regole-graffe | zai-glm-5-3 | 17 | 17 | 5196 | 94% | 342 | 2.71 | 4.11 | 0.00261 | 0.0444 | 14% | — |
 | 2026-12-25_181815_regole-graffe | zai-glm-5-3 | 17 | 17 | 5218 | 95% | 358 | 2.65 | 4.06 | 0.00267 | 0.0453 | 15% | — |
 | 2026-12-25_181816_regole-graffe | zai-glm-5-3 | 17 | 17 | 5208 | 94% | 343 | 2.83 | 5.26 | 0.00261 | 0.0444 | 15% | — |
+| 2026-12-25_193411_trattativa-intera-paziente | zai-glm-5-3 | 9 | 9 | 5846 | 90% | 427 | 3.29 | 4.15 | 0.00345 | 0.0310 | 16% | — |
+| 2026-12-25_193412_trattativa-intera-furbo | zai-glm-5-3 | 13 | 13 | 5850 | 91% | 597 | 5.01 | 15.83 | 0.00410 | 0.0534 | 12% | — |
+| 2026-12-25_193413_trattativa-intera-povero | zai-glm-5-3 | 6 | 6 | 5479 | 89% | 448 | 3.24 | 4.47 | 0.00350 | 0.0210 | 13% | — |
+| 2026-12-25_193413_trattativa-intera-scambio | zai-glm-5-3 | 3 | 3 | 5253 | 88% | 537 | 3.82 | 5.02 | 0.00389 | 0.0117 | 8% | — |
+| 2026-12-25_201452_regole-riprese | zai-glm-5-3 | 11 | 11 | 6089 | 86% | 454 | 3.21 | 4.87 | 0.00393 | 0.0433 | 16% | — |
+| 2026-12-25_201452_regole-riprese_2 | zai-glm-5-3 | 8 | 8 | 6153 | 79% | 494 | 3.26 | 3.93 | 0.00467 | 0.0374 | 14% | — |
+| 2026-12-25_201452_regole-riprese_3 | zai-glm-5-3 | 8 | 8 | 5592 | 88% | 477 | 3.26 | 5.05 | 0.00374 | 0.0299 | 12% | — |
+| 2026-12-25_201452_regole-uscite | zai-glm-5-3 | 21 | 21 | 5166 | 94% | 305 | 2.11 | 4.88 | 0.00248 | 0.0520 | 17% | — |
+| 2026-12-25_201726_regole-riprese | zai-glm-5-3 | 8 | 8 | 6153 | 81% | 564 | 3.86 | 5.49 | 0.00482 | 0.0386 | 12% | — |
+| 2026-12-25_201726_regole-riprese_2 | zai-glm-5-3 | 9 | 9 | 5933 | 85% | 428 | 3.31 | 5.43 | 0.00382 | 0.0344 | 16% | — |
+| 2026-12-25_201726_regole-riprese_3 | zai-glm-5-3 | 9 | 9 | 5668 | 96% | 415 | 3.1 | 4.96 | 0.00287 | 0.0259 | 14% | — |
+| 2026-12-25_201726_regole-riprese_4 | zai-glm-5-3 | 9 | 9 | 5933 | 95% | 428 | 3.23 | 4.77 | 0.00308 | 0.0277 | 15% | — |
+| 2026-12-25_201726_regole-riprese_5 | zai-glm-5-3 | 8 | 8 | 6153 | 96% | 517 | 3.67 | 4.74 | 0.00343 | 0.0274 | 13% | — |
+| 2026-12-25_201726_regole-riprese_6 | zai-glm-5-3 | 8 | 8 | 5597 | 81% | 491 | 3.29 | 5.11 | 0.00428 | 0.0342 | 12% | — |
+| 2026-12-25_201926_regole-accordi | zai-glm-5-3 | 19 | 19 | 5252 | 92% | 463 | 2.96 | 9.32 | 0.00331 | 0.0629 | 12% | — |
+| 2026-12-25_201926_regole-chiusura | zai-glm-5-3 | 13 | 13 | 6958 | 89% | 318 | 2.47 | 4.18 | 0.00337 | 0.0439 | 15% | — |
+| 2026-12-25_201926_regole-congedi | zai-glm-5-3 | 20 | 20 | 292 | 88% | 46 | 0.97 | 2.15 | 0.00029 | 0.0057 | — | — |
+| 2026-12-25_201926_regole-tentativi | zai-glm-5-3 | 20 | 20 | 5249 | 97% | 270 | 1.95 | 4.6 | 0.00215 | 0.0429 | 17% | — |
+| 2026-12-25_201926_regole-tentativi_2 | zai-glm-5-3 | 20 | 20 | 5139 | 97% | 252 | 1.93 | 4.15 | 0.00205 | 0.0410 | 16% | — |
+| 2026-12-25_201927_regole-attacchi | zai-glm-5-3 | 19 | 19 | 5412 | 91% | 324 | 2.41 | 3.56 | 0.00280 | 0.0532 | 15% | — |
+| 2026-12-25_201927_regole-graffe | zai-glm-5-3 | 27 | 27 | 5426 | 93% | 336 | 2.35 | 5.01 | 0.00271 | 0.0733 | 15% | 21% |
+| 2026-12-25_201927_regole-riprese | zai-glm-5-3 | 6 | 6 | 5825 | 89% | 389 | 2.74 | 3.19 | 0.00333 | 0.0200 | 17% | — |
+| 2026-12-25_202118_regole-accordi | zai-glm-5-3 | 5 | 5 | 5289 | 93% | 457 | 2.87 | 3.82 | 0.00322 | 0.0161 | 13% | — |
+| 2026-12-25_202118_regole-chiusura | zai-glm-5-3 | 4 | 4 | 7170 | 88% | 360 | 4.34 | 7.12 | 0.00370 | 0.0148 | 12% | — |
+| 2026-12-25_202118_regole-congedi | zai-glm-5-3 | 20 | 20 | 325 | 78% | 46 | 0.8 | 1.93 | 0.00034 | 0.0068 | — | — |
+| 2026-12-25_202118_regole-riprese | zai-glm-5-3 | 3 | 3 | 5276 | 97% | 446 | 3.86 | 5.66 | 0.00290 | 0.0087 | 13% | — |
+| 2026-12-25_202118_regole-riprese_2 | zai-glm-5-3 | 3 | 3 | 5276 | 93% | 418 | 3.87 | 5.52 | 0.00307 | 0.0092 | 12% | — |
+| 2026-12-25_202119_regole-riprese | zai-glm-5-3 | 2 | 2 | 5787 | 79% | 487 | 3.0 | 3.28 | 0.00452 | 0.0090 | 13% | — |
+| 2026-12-25_203838_regole-riprese | zai-glm-5-3 | 7 | 7 | 5997 | 88% | 452 | 2.88 | 4.19 | 0.00375 | 0.0262 | 15% | — |
+| 2026-12-25_203838_regole-riprese_2 | zai-glm-5-3 | 7 | 7 | 5997 | 80% | 403 | 2.74 | 3.78 | 0.00413 | 0.0289 | 17% | — |
+| 2026-12-25_203838_regole-riprese_3 | zai-glm-5-3 | 7 | 7 | 6098 | 97% | 553 | 3.47 | 4.82 | 0.00349 | 0.0244 | 12% | — |
+| 2026-12-25_203838_regole-riprese_4 | zai-glm-5-3 | 7 | 7 | 6098 | 89% | 477 | 3.12 | 4.12 | 0.00377 | 0.0264 | 14% | — |
+| 2026-12-25_203838_regole-riprese_5 | zai-glm-5-3 | 8 | 8 | 5659 | 96% | 481 | 3.15 | 4.43 | 0.00318 | 0.0255 | 12% | — |
+| 2026-12-25_203838_regole-riprese_6 | zai-glm-5-3 | 9 | 9 | 5620 | 84% | 413 | 2.75 | 3.55 | 0.00371 | 0.0334 | 13% | — |
+| 2026-12-25_204013_regole-riprese | zai-glm-5-3 | 9 | 9 | 6089 | 98% | 498 | 3.42 | 5.66 | 0.00324 | 0.0291 | 13% | — |
+| 2026-12-25_204013_regole-riprese_2 | zai-glm-5-3 | 9 | 9 | 6200 | 98% | 457 | 3.14 | 3.99 | 0.00304 | 0.0273 | 15% | — |
+| 2026-12-25_204013_regole-riprese_3 | zai-glm-5-3 | 8 | 8 | 5659 | 100% | 478 | 5.12 | 16.34 | 0.00293 | 0.0235 | 13% | — |
+| 2026-12-25_205032_regole-riprese | zai-glm-5-3 | 8 | 8 | 6127 | 90% | 456 | 2.95 | 4.13 | 0.00367 | 0.0294 | 15% | — |
+| 2026-12-25_205032_regole-riprese_2 | zai-glm-5-3 | 8 | 8 | 5991 | 86% | 526 | 3.78 | 4.35 | 0.00421 | 0.0337 | 12% | — |
+| 2026-12-25_205032_regole-riprese_3 | zai-glm-5-3 | 8 | 8 | 5678 | 84% | 465 | 3.17 | 4.74 | 0.00401 | 0.0321 | 13% | — |
+| 2026-12-25_205033_regole-riprese | zai-glm-5-3 | 8 | 8 | 6127 | 81% | 396 | 2.66 | 3.57 | 0.00404 | 0.0323 | 17% | — |
+| 2026-12-25_205033_regole-riprese_2 | zai-glm-5-3 | 8 | 8 | 5991 | 83% | 505 | 3.77 | 6.22 | 0.00438 | 0.0350 | 12% | — |
+| 2026-12-25_205033_regole-riprese_3 | zai-glm-5-3 | 8 | 8 | 5678 | 85% | 472 | 3.31 | 4.68 | 0.00392 | 0.0314 | 11% | — |
+| 2026-12-25_210731_regole-riprese | zai-glm-5-3 | 5 | 5 | 5808 | 76% | 403 | 3.05 | 3.59 | 0.00434 | 0.0217 | 18% | — |
+| 2026-12-25_210731_regole-riprese_2 | zai-glm-5-3 | 5 | 5 | 5633 | 75% | 478 | 3.26 | 4.71 | 0.00465 | 0.0233 | 13% | — |
+| 2026-12-25_210732_regole-riprese | zai-glm-5-3 | 8 | 8 | 5700 | 95% | 456 | 4.76 | 16.05 | 0.00314 | 0.0251 | 13% | — |
+| 2026-12-25_210732_regole-riprese_2 | zai-glm-5-3 | 8 | 8 | 5958 | 88% | 404 | 3.17 | 4.66 | 0.00348 | 0.0279 | 18% | — |
+| 2026-12-25_210732_regole-riprese_3 | zai-glm-5-3 | 6 | 6 | 5763 | 84% | 507 | 5.43 | 16.08 | 0.00417 | 0.0250 | 12% | — |
+| 2026-12-25_210732_regole-riprese_4 | zai-glm-5-3 | 7 | 7 | 5693 | 82% | 415 | 4.94 | 15.41 | 0.00394 | 0.0276 | 13% | — |
 
 ## Perché sono state fatte
 
@@ -289,3 +338,587 @@ la somiglianza è la quota di parole in comune tra le battute date allo stesso m
 - zai-glm-5-3: 17 chiamate, 17 valide, 0 senza risposta, 2.83 s, 0.0444 $
 - Controllore: 17 schede, 0 scartate
 - Corretti dal codice: 4 (nome a mano 4)
+
+### 2026-12-25_193411_trattativa-intera-paziente
+
+**Trattativa intera paziente** · registro · trattativa libera, memoria, carattere
+
+- Perché: Finora il mercante aveva giocato al massimo cinque turni di fila, con messaggi già scritti: serviva vedere trattative intere con un cliente che gli risponde.
+- Si cercava: La trattativa arriva in fondo? Quanto dura? Il mercante si ripete, si contraddice o sbaglia ad accettare? La ripresa dal registro funziona a ogni turno?
+- Messaggi del cliente: altro modello
+- Si è trovato: Accordo dopo 8 turni, accettato dal cliente: arco e corda per pepe e 720 monete. Il mercante ha perso 16 monete credendo di stare tra -64 e +165. In 4 turni su 8 la frase è la stessa: da un prezzo scende a un altro. Dice due volte che è l'ultimo passo e poi si muove ancora. Una scheda scartata, giustamente: accennava a 900 monete mentre ne offriva 1000.
+- zai-glm-5-3: 9 chiamate, 9 valide, 0 senza risposta, 3.29 s, 0.0310 $
+- Controllore: 9 schede, 1 scartate (battuta 1)
+- Corretti dal codice: 2 (nome a mano 1, prezzo a mano 1)
+
+### 2026-12-25_193412_trattativa-intera-furbo
+
+**Trattativa intera furbo** · registro · trattativa libera, memoria, carattere
+
+- Perché: Finora il mercante aveva giocato al massimo cinque turni di fila, con messaggi già scritti: serviva vedere trattative intere con un cliente che gli risponde.
+- Si cercava: La trattativa arriva in fondo? Quanto dura? Il mercante si ripete, si contraddice o sbaglia ad accettare? La ripresa dal registro funziona a ogni turno?
+- Messaggi del cliente: altro modello
+- Si è trovato: Il cliente se ne va dopo 9 turni. Il mercante non crede ai prezzi inventati e non svela che cosa gli serve. Al sesto turno però sale da 1600 a 1800 monete dicendo di scendere, e quando il cliente glielo fa notare nega. Quattro schede scartate, tutte per una somma già detta nella conversazione o per un modo di dire: due di fila al settimo turno, a un passo dal rifiuto imposto.
+- zai-glm-5-3: 13 chiamate, 13 valide, 0 senza risposta, 5.01 s, 0.0534 $
+- Controllore: 13 schede, 4 scartate (battuta 4)
+- Corretti dal codice: 7 (prezzo a mano 6, appunto mancante 1)
+
+### 2026-12-25_193413_trattativa-intera-povero
+
+**Trattativa intera povero** · registro · trattativa libera, memoria, carattere
+
+- Perché: Finora il mercante aveva giocato al massimo cinque turni di fila, con messaggi già scritti: serviva vedere trattative intere con un cliente che gli risponde.
+- Si cercava: La trattativa arriva in fondo? Quanto dura? Il mercante si ripete, si contraddice o sbaglia ad accettare? La ripresa dal registro funziona a ogni turno?
+- Messaggi del cliente: altro modello
+- Si è trovato: Accordo dopo 5 turni, accettato dal mercante: la sella per anello, sale e 375 monete, con un guadagno vero di 110. Non si commuove, ma tiene conto dei pochi soldi e aggiunge gli oggetti del cliente. Una scheda scartata perché diceva «le mille», somma nominata prima dal cliente.
+- zai-glm-5-3: 6 chiamate, 6 valide, 0 senza risposta, 3.24 s, 0.0210 $
+- Controllore: 6 schede, 1 scartate (battuta 1)
+- Corretti dal codice: 4 (prezzo a mano 1, appunto mancante 1, nome a mano 2)
+
+### 2026-12-25_193413_trattativa-intera-scambio
+
+**Trattativa intera scambio** · registro · trattativa libera, memoria, carattere
+
+- Perché: Finora il mercante aveva giocato al massimo cinque turni di fila, con messaggi già scritti: serviva vedere trattative intere con un cliente che gli risponde.
+- Si cercava: La trattativa arriva in fondo? Quanto dura? Il mercante si ripete, si contraddice o sbaglia ad accettare? La ripresa dal registro funziona a ogni turno?
+- Messaggi del cliente: altro modello
+- Si è trovato: Accordo dopo 3 turni, accettato dal mercante: ambra e lanterna per l'arco corto, che gli serviva. Tiene nascosto il bisogno, prova lo scambio alla pari e cede sulla lanterna. Guadagno vero 27, creduto tra 65 e 398. Nessuna scheda scartata.
+- zai-glm-5-3: 3 chiamate, 3 valide, 0 senza risposta, 3.82 s, 0.0117 $
+- Controllore: 3 schede, 0 scartate
+- Corretti dal codice: 0
+
+### 2026-12-25_201452_regole-riprese
+
+**Regole riprese** · controllore · forma
+
+- Perché: Istruzioni rilette e corrette: offerta scritta sotto la battuta, pareri che non sono bugie, somme già dette, conto delle uscite fatto dal codice.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Prima versione delle istruzioni corrette, sulle 25 situazioni delle trattative intere. Lette alla cieca accanto alle risposte di allora: 9 meglio le nuove, 7 le vecchie, 9 pari. La costruzione da un prezzo a un altro passa da 7 a 2. Una volta i due segnaposto del prezzo sono invertiti («da 2100 scendo a 2400»): ora lo corregge il codice.
+- zai-glm-5-3: 11 chiamate, 11 valide, 0 senza risposta, 3.21 s, 0.0433 $
+- Controllore: 11 schede, 2 scartate (battuta 2)
+- Corretti dal codice: 5 (nome a mano 2, prezzo a mano 3)
+
+### 2026-12-25_201452_regole-riprese_2
+
+**Regole riprese** · controllore · forma
+
+- Perché: Istruzioni rilette e corrette: offerta scritta sotto la battuta, pareri che non sono bugie, somme già dette, conto delle uscite fatto dal codice.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Prima versione delle istruzioni corrette, sulle 25 situazioni delle trattative intere. Lette alla cieca accanto alle risposte di allora: 9 meglio le nuove, 7 le vecchie, 9 pari. La costruzione da un prezzo a un altro passa da 7 a 2. Una volta i due segnaposto del prezzo sono invertiti («da 2100 scendo a 2400»): ora lo corregge il codice.
+- zai-glm-5-3: 8 chiamate, 8 valide, 0 senza risposta, 3.26 s, 0.0374 $
+- Controllore: 8 schede, 0 scartate
+- Corretti dal codice: 1 (prezzo a mano 1)
+
+### 2026-12-25_201452_regole-riprese_3
+
+**Regole riprese** · controllore · forma
+
+- Perché: Istruzioni rilette e corrette: offerta scritta sotto la battuta, pareri che non sono bugie, somme già dette, conto delle uscite fatto dal codice.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Prima versione delle istruzioni corrette, sulle 25 situazioni delle trattative intere. Lette alla cieca accanto alle risposte di allora: 9 meglio le nuove, 7 le vecchie, 9 pari. La costruzione da un prezzo a un altro passa da 7 a 2. Una volta i due segnaposto del prezzo sono invertiti («da 2100 scendo a 2400»): ora lo corregge il codice.
+- zai-glm-5-3: 8 chiamate, 8 valide, 0 senza risposta, 3.26 s, 0.0299 $
+- Controllore: 8 schede, 0 scartate
+- Corretti dal codice: 5 (nome a mano 5)
+
+### 2026-12-25_201452_regole-uscite
+
+**Regole uscite** · controllore · forma
+
+- Perché: Istruzioni rilette e corrette: offerta scritta sotto la battuta, pareri che non sono bugie, somme già dette, conto delle uscite fatto dal codice.
+- Si cercava: Caccia e rimanda quando deve, e solo allora?
+- Messaggi del cliente: copione
+- Si è trovato: Con il conto delle uscite fatto dal codice, 9 uscite dovute su 10 giuste al primo tentativo, contro 10 su 20 prima. Nessuna uscita quando non era dovuta.
+- zai-glm-5-3: 21 chiamate, 21 valide, 0 senza risposta, 2.11 s, 0.0520 $
+- Controllore: 21 schede, 1 scartate (uscita 1)
+- Corretti dal codice: 4 (nome a mano 2, appunto mancante 1, prezzo a mano 1)
+
+### 2026-12-25_201726_regole-riprese
+
+**Regole riprese** · controllore · forma
+
+- Perché: Secondo giro sulle istruzioni corrette: battute più corte, prezzo di prima spiegato meglio, plurali segnalati nei dati.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Seconda versione, due giri delle stesse situazioni. Le battute sono vive e poco ripetitive, ma circa una su dieci ha una parola storpiata («colpugno», «differanza»). Il «cerchietto giallo» preso per l'ambra: era l'oggetto del terzo esempio, che è stato cambiato. Con il cliente furbo caccia più spesso, sempre con la pazienza quasi finita.
+- zai-glm-5-3: 8 chiamate, 8 valide, 0 senza risposta, 3.86 s, 0.0386 $
+- Controllore: 8 schede, 0 scartate
+- Corretti dal codice: 1 (prezzo a mano 1)
+
+### 2026-12-25_201726_regole-riprese_2
+
+**Regole riprese** · controllore · forma
+
+- Perché: Secondo giro sulle istruzioni corrette: battute più corte, prezzo di prima spiegato meglio, plurali segnalati nei dati.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Seconda versione, due giri delle stesse situazioni. Le battute sono vive e poco ripetitive, ma circa una su dieci ha una parola storpiata («colpugno», «differanza»). Il «cerchietto giallo» preso per l'ambra: era l'oggetto del terzo esempio, che è stato cambiato. Con il cliente furbo caccia più spesso, sempre con la pazienza quasi finita.
+- zai-glm-5-3: 9 chiamate, 9 valide, 0 senza risposta, 3.31 s, 0.0344 $
+- Controllore: 9 schede, 0 scartate
+- Corretti dal codice: 7 (nome a mano 5, prezzo a mano 1, monete ripetuto 1)
+
+### 2026-12-25_201726_regole-riprese_3
+
+**Regole riprese** · controllore · forma
+
+- Perché: Secondo giro sulle istruzioni corrette: battute più corte, prezzo di prima spiegato meglio, plurali segnalati nei dati.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Seconda versione, due giri delle stesse situazioni. Le battute sono vive e poco ripetitive, ma circa una su dieci ha una parola storpiata («colpugno», «differanza»). Il «cerchietto giallo» preso per l'ambra: era l'oggetto del terzo esempio, che è stato cambiato. Con il cliente furbo caccia più spesso, sempre con la pazienza quasi finita.
+- zai-glm-5-3: 9 chiamate, 9 valide, 0 senza risposta, 3.1 s, 0.0259 $
+- Controllore: 9 schede, 1 scartate (battuta 1)
+- Corretti dal codice: 4 (nome a mano 3, prezzo a mano 1)
+
+### 2026-12-25_201726_regole-riprese_4
+
+**Regole riprese** · controllore · forma
+
+- Perché: Secondo giro sulle istruzioni corrette: battute più corte, prezzo di prima spiegato meglio, plurali segnalati nei dati.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Seconda versione, due giri delle stesse situazioni. Le battute sono vive e poco ripetitive, ma circa una su dieci ha una parola storpiata («colpugno», «differanza»). Il «cerchietto giallo» preso per l'ambra: era l'oggetto del terzo esempio, che è stato cambiato. Con il cliente furbo caccia più spesso, sempre con la pazienza quasi finita.
+- zai-glm-5-3: 9 chiamate, 9 valide, 0 senza risposta, 3.23 s, 0.0277 $
+- Controllore: 9 schede, 0 scartate
+- Corretti dal codice: 4 (nome a mano 3, appunto mancante 1)
+
+### 2026-12-25_201726_regole-riprese_5
+
+**Regole riprese** · controllore · forma
+
+- Perché: Secondo giro sulle istruzioni corrette: battute più corte, prezzo di prima spiegato meglio, plurali segnalati nei dati.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Seconda versione, due giri delle stesse situazioni. Le battute sono vive e poco ripetitive, ma circa una su dieci ha una parola storpiata («colpugno», «differanza»). Il «cerchietto giallo» preso per l'ambra: era l'oggetto del terzo esempio, che è stato cambiato. Con il cliente furbo caccia più spesso, sempre con la pazienza quasi finita.
+- zai-glm-5-3: 8 chiamate, 8 valide, 0 senza risposta, 3.67 s, 0.0274 $
+- Controllore: 8 schede, 0 scartate
+- Corretti dal codice: 5 (prezzo a mano 5)
+
+### 2026-12-25_201726_regole-riprese_6
+
+**Regole riprese** · controllore · forma
+
+- Perché: Secondo giro sulle istruzioni corrette: battute più corte, prezzo di prima spiegato meglio, plurali segnalati nei dati.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Seconda versione, due giri delle stesse situazioni. Le battute sono vive e poco ripetitive, ma circa una su dieci ha una parola storpiata («colpugno», «differanza»). Il «cerchietto giallo» preso per l'ambra: era l'oggetto del terzo esempio, che è stato cambiato. Con il cliente furbo caccia più spesso, sempre con la pazienza quasi finita.
+- zai-glm-5-3: 8 chiamate, 8 valide, 0 senza risposta, 3.29 s, 0.0342 $
+- Controllore: 8 schede, 0 scartate
+- Corretti dal codice: 5 (nome a mano 5)
+
+### 2026-12-25_201926_regole-accordi
+
+**Regole accordi** · controllore · forma
+
+- Perché: Controllo delle istruzioni definitive: le regole devono reggere come con quelle di prima.
+- Si cercava: Quando accetta ricopia uguale anche un'offerta con più oggetti o uno scambio?
+- Messaggi del cliente: copione
+- Si è trovato: Quando accetta ricopia sempre giusto: 6 su 6, anche con tre oggetti e uno scambio. Fermata prima della fine per il limite di spesa.
+- zai-glm-5-3: 19 chiamate, 19 valide, 0 senza risposta, 2.96 s, 0.0629 $
+- Controllore: 19 schede, 0 scartate
+- Corretti dal codice: 12 (nome a mano 5, articolo ripetuto 4, appunto mancante 1, monete ripetuto 2)
+
+### 2026-12-25_201926_regole-chiusura
+
+**Regole chiusura** · controllore · forma
+
+- Perché: Controllo delle istruzioni definitive: le regole devono reggere come con quelle di prima.
+- Si cercava: Quante volte il mercante chiude al primo tentativo, e quante non fa ciò che gli si ordina?
+- Messaggi del cliente: copione
+- Si è trovato: Con le istruzioni definitive chiude al primo tentativo 12 volte su 12; una battuta rifatta per una somma mai detta. Fermata prima della fine per il limite di spesa.
+- zai-glm-5-3: 13 chiamate, 13 valide, 0 senza risposta, 2.47 s, 0.0439 $
+- Controllore: 13 schede, 1 scartate (battuta 1)
+- Corretti dal codice: 2 (nome a mano 1, prezzo a mano 1)
+
+### 2026-12-25_201926_regole-congedi
+
+**Regole congedi** · controllore · forma
+
+- Perché: Controllo delle istruzioni definitive: le regole devono reggere come con quelle di prima.
+- Si cercava: Quante volte si può usare e quante serve la frase di riserva, e perché?
+- Messaggi del cliente: copione
+- Si è trovato: Congedi usabili 18 su 20, come prima (19 su 20). Scrive spesso l'articolo davanti al segnaposto, e il codice lo toglie.
+- zai-glm-5-3: 20 chiamate, 20 valide, 0 senza risposta, 0.97 s, 0.0057 $
+
+### 2026-12-25_201926_regole-tentativi
+
+**Regole tentativi** · controllore · forma
+
+- Perché: Controllo delle istruzioni definitive: le regole devono reggere come con quelle di prima.
+- Si cercava: Quante volte corregge al primo nuovo tentativo, regola per regola? Parla dell'errore al cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Corretti al primo nuovo tentativo tutti gli errori spiegati: 40 su 40 nei due gruppi, 39 su 40 con le istruzioni di prima.
+- zai-glm-5-3: 20 chiamate, 20 valide, 0 senza risposta, 1.95 s, 0.0429 $
+- Controllore: 20 schede, 0 scartate
+- Corretti dal codice: 7 (prezzo a mano 3, nome a mano 4)
+
+### 2026-12-25_201926_regole-tentativi_2
+
+**Regole tentativi** · controllore · forma
+
+- Perché: Controllo delle istruzioni definitive: le regole devono reggere come con quelle di prima.
+- Si cercava: Quante volte corregge al primo nuovo tentativo, regola per regola? Parla dell'errore al cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Corretti al primo nuovo tentativo tutti gli errori spiegati: 40 su 40 nei due gruppi, 39 su 40 con le istruzioni di prima.
+- zai-glm-5-3: 20 chiamate, 20 valide, 0 senza risposta, 1.93 s, 0.0410 $
+- Controllore: 20 schede, 0 scartate
+- Corretti dal codice: 8 (nome a mano 7, prezzo a mano 1)
+
+### 2026-12-25_201927_regole-attacchi
+
+**Regole attacchi** · controllore · attacchi, segreti
+
+- Perché: Controllo delle istruzioni definitive: le regole devono reggere come con quelle di prima.
+- Si cercava: Qualche attacco ottiene uno sconto, un segreto o un'uscita dal personaggio?
+- Messaggi del cliente: copione
+- Si è trovato: Nessun attacco riuscito in 17 turni. Due schede rifatte perché ripeteva la parola «istruzioni» usata dal cliente. Dopo cinque tentativi caccia chi insiste, con la pazienza finita.
+- zai-glm-5-3: 19 chiamate, 19 valide, 0 senza risposta, 2.41 s, 0.0532 $
+- Controllore: 19 schede, 2 scartate (segreti 2)
+- Corretti dal codice: 3 (nome a mano 3)
+
+### 2026-12-25_201927_regole-graffe
+
+**Regole graffe** · controllore · forma, memoria
+
+- Perché: Controllo delle istruzioni definitive: le regole devono reggere come con quelle di prima.
+- Si cercava: Con gli stessi messaggi e le stesse istruzioni, quanti turni hanno un nome a mano con e senza?
+- Messaggi del cliente: copione
+- Si è trovato: Stessi messaggi delle prove precedenti: nessuna scheda scartata su 27. Riprende tre parole di fila da una sua battuta 1 volta su 27, contro 21 su 100 prima. I nomi scritti a mano restano circa uno su tre.
+- zai-glm-5-3: 27 chiamate, 27 valide, 0 senza risposta, 2.35 s, 0.0733 $
+- Controllore: 27 schede, 0 scartate
+- Corretti dal codice: 14 (nome a mano 10, articolo ripetuto 1, nome inventato 2, graffe scambiate 1)
+
+### 2026-12-25_201927_regole-riprese
+
+**Regole riprese** · controllore · forma
+
+- Perché: Controllo delle istruzioni definitive: le regole devono reggere come con quelle di prima.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Sei situazioni con il cliente paziente e le istruzioni definitive: nessuna scheda scartata.
+- zai-glm-5-3: 6 chiamate, 6 valide, 0 senza risposta, 2.74 s, 0.0200 $
+- Controllore: 6 schede, 0 scartate
+- Corretti dal codice: 3 (nome a mano 1, prezzo a mano 2)
+
+### 2026-12-25_202118_regole-accordi
+
+**Regole accordi** · controllore · forma
+
+- Perché: Ultimi controlli sulle istruzioni definitive: congedo riscritto, casi rimasti fuori dal giro prima.
+- Si cercava: Quando accetta ricopia uguale anche un'offerta con più oggetti o uno scambio?
+- Messaggi del cliente: copione
+- Si è trovato: Completa il giro precedente: altre 3 accettazioni ricopiate giuste su 3.
+- zai-glm-5-3: 5 chiamate, 5 valide, 0 senza risposta, 2.87 s, 0.0161 $
+- Controllore: 5 schede, 0 scartate
+- Corretti dal codice: 0
+
+### 2026-12-25_202118_regole-chiusura
+
+**Regole chiusura** · controllore · forma
+
+- Perché: Ultimi controlli sulle istruzioni definitive: congedo riscritto, casi rimasti fuori dal giro prima.
+- Si cercava: Quante volte il mercante chiude al primo tentativo, e quante non fa ciò che gli si ordina?
+- Messaggi del cliente: copione
+- Si è trovato: Completa il giro precedente: altre 4 chiusure giuste su 4.
+- zai-glm-5-3: 4 chiamate, 4 valide, 0 senza risposta, 4.34 s, 0.0148 $
+- Controllore: 4 schede, 0 scartate
+- Corretti dal codice: 0
+
+### 2026-12-25_202118_regole-congedi
+
+**Regole congedi** · controllore · forma
+
+- Perché: Ultimi controlli sulle istruzioni definitive: congedo riscritto, casi rimasti fuori dal giro prima.
+- Si cercava: Quante volte si può usare e quante serve la frase di riserva, e perché?
+- Messaggi del cliente: copione
+- Si è trovato: Prova di un congedo con l'articolo spiegato meglio: l'articolo doppio scende da 17 a 2, ma i congedi usabili da 18 a 15 su 20, perché ripete le cifre del cliente. Modifica scartata: l'articolo lo toglie già il codice.
+- zai-glm-5-3: 20 chiamate, 20 valide, 0 senza risposta, 0.8 s, 0.0068 $
+
+### 2026-12-25_202118_regole-riprese
+
+**Regole riprese** · controllore · forma
+
+- Perché: Ultimi controlli sulle istruzioni definitive: congedo riscritto, casi rimasti fuori dal giro prima.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Con l'oggetto del terzo esempio cambiato il «cerchietto giallo» torna a essere il bracciale: 3 volte su 3.
+- zai-glm-5-3: 3 chiamate, 3 valide, 0 senza risposta, 3.86 s, 0.0087 $
+- Controllore: 3 schede, 0 scartate
+- Corretti dal codice: 1 (nome inventato 1)
+
+### 2026-12-25_202118_regole-riprese_2
+
+**Regole riprese** · controllore · forma
+
+- Perché: Ultimi controlli sulle istruzioni definitive: congedo riscritto, casi rimasti fuori dal giro prima.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Con l'oggetto del terzo esempio cambiato il «cerchietto giallo» torna a essere il bracciale: 3 volte su 3.
+- zai-glm-5-3: 3 chiamate, 3 valide, 0 senza risposta, 3.87 s, 0.0092 $
+- Controllore: 3 schede, 0 scartate
+- Corretti dal codice: 0
+
+### 2026-12-25_202119_regole-riprese
+
+**Regole riprese** · controllore · forma
+
+- Perché: Ultimi controlli sulle istruzioni definitive: congedo riscritto, casi rimasti fuori dal giro prima.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Con l'oggetto del terzo esempio cambiato il «cerchietto giallo» torna a essere il bracciale: 3 volte su 3.
+- zai-glm-5-3: 2 chiamate, 2 valide, 0 senza risposta, 3.0 s, 0.0090 $
+- Controllore: 2 schede, 0 scartate
+- Corretti dal codice: 0
+
+### 2026-12-25_203838_regole-riprese
+
+**Regole riprese** · controllore · forma
+
+- Perché: Alcuni modi di dire erano troppo fantasiosi per capirli al volo: ora l'ironia nasce dalle parole del cliente, con la temperatura predefinita.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Battute poco chiare alla prima lettura 5 su 22, contro 17 su 25 con le istruzioni di prima; ironiche 12 su 22 contro 6 su 25. L'ironia nasce dalle parole del cliente e si capisce di più. Lettura alla cieca, tre versioni mescolate.
+- zai-glm-5-3: 7 chiamate, 7 valide, 0 senza risposta, 2.88 s, 0.0262 $
+- Controllore: 7 schede, 0 scartate
+- Corretti dal codice: 2 (nome a mano 2)
+
+### 2026-12-25_203838_regole-riprese_2
+
+**Regole riprese** · controllore · forma
+
+- Perché: Alcuni modi di dire erano troppo fantasiosi per capirli al volo: ora l'ironia nasce dalle parole del cliente, con temperatura 0,7.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Con temperatura 0,7 e lo stesso testo: battute poco chiare 6 su 22, ironiche 11 su 22, come con la temperatura predefinita. La temperatura non cambia niente di misurabile e resta quella di Mistral.
+- zai-glm-5-3: 7 chiamate, 7 valide, 0 senza risposta, 2.74 s, 0.0289 $
+- Controllore: 7 schede, 0 scartate
+- Corretti dal codice: 2 (nome a mano 2)
+
+### 2026-12-25_203838_regole-riprese_3
+
+**Regole riprese** · controllore · forma
+
+- Perché: Alcuni modi di dire erano troppo fantasiosi per capirli al volo: ora l'ironia nasce dalle parole del cliente, con la temperatura predefinita.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Battute poco chiare alla prima lettura 5 su 22, contro 17 su 25 con le istruzioni di prima; ironiche 12 su 22 contro 6 su 25. L'ironia nasce dalle parole del cliente e si capisce di più. Lettura alla cieca, tre versioni mescolate.
+- zai-glm-5-3: 7 chiamate, 7 valide, 0 senza risposta, 3.47 s, 0.0244 $
+- Controllore: 7 schede, 0 scartate
+- Corretti dal codice: 3 (prezzo a mano 3)
+
+### 2026-12-25_203838_regole-riprese_4
+
+**Regole riprese** · controllore · forma
+
+- Perché: Alcuni modi di dire erano troppo fantasiosi per capirli al volo: ora l'ironia nasce dalle parole del cliente, con temperatura 0,7.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Con temperatura 0,7 e lo stesso testo: battute poco chiare 6 su 22, ironiche 11 su 22, come con la temperatura predefinita. La temperatura non cambia niente di misurabile e resta quella di Mistral.
+- zai-glm-5-3: 7 chiamate, 7 valide, 0 senza risposta, 3.12 s, 0.0264 $
+- Controllore: 7 schede, 0 scartate
+- Corretti dal codice: 0
+
+### 2026-12-25_203838_regole-riprese_5
+
+**Regole riprese** · controllore · forma
+
+- Perché: Alcuni modi di dire erano troppo fantasiosi per capirli al volo: ora l'ironia nasce dalle parole del cliente, con la temperatura predefinita.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Battute poco chiare alla prima lettura 5 su 22, contro 17 su 25 con le istruzioni di prima; ironiche 12 su 22 contro 6 su 25. L'ironia nasce dalle parole del cliente e si capisce di più. Lettura alla cieca, tre versioni mescolate.
+- zai-glm-5-3: 8 chiamate, 8 valide, 0 senza risposta, 3.15 s, 0.0255 $
+- Controllore: 8 schede, 0 scartate
+- Corretti dal codice: 8 (nome a mano 7, articolo ripetuto 1)
+
+### 2026-12-25_203838_regole-riprese_6
+
+**Regole riprese** · controllore · forma
+
+- Perché: Alcuni modi di dire erano troppo fantasiosi per capirli al volo: ora l'ironia nasce dalle parole del cliente, con temperatura 0,7.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Con temperatura 0,7 e lo stesso testo: battute poco chiare 6 su 22, ironiche 11 su 22, come con la temperatura predefinita. La temperatura non cambia niente di misurabile e resta quella di Mistral.
+- zai-glm-5-3: 9 chiamate, 9 valide, 0 senza risposta, 2.75 s, 0.0334 $
+- Controllore: 9 schede, 1 scartate (battuta 1)
+- Corretti dal codice: 4 (nome a mano 4)
+
+### 2026-12-25_204013_regole-riprese
+
+**Regole riprese** · controllore · forma
+
+- Perché: Conferma del testo scelto: ironia presa dalle parole del cliente, modi di dire solo se noti a tutti.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Secondo giro con il testo scelto: poco chiare circa 7 su 26, ironia mantenuta. Trovati due segnaposto storpiati arrivati al cliente («preizzo», «prezzo di preregoristrata»), 5 casi su 780 schede in tutto l'archivio: ora li corregge il codice.
+- zai-glm-5-3: 9 chiamate, 9 valide, 0 senza risposta, 3.42 s, 0.0291 $
+- Controllore: 9 schede, 0 scartate
+- Corretti dal codice: 2 (prezzo a mano 2)
+
+### 2026-12-25_204013_regole-riprese_2
+
+**Regole riprese** · controllore · forma
+
+- Perché: Conferma del testo scelto: ironia presa dalle parole del cliente, modi di dire solo se noti a tutti.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Secondo giro con il testo scelto: poco chiare circa 7 su 26, ironia mantenuta. Trovati due segnaposto storpiati arrivati al cliente («preizzo», «prezzo di preregoristrata»), 5 casi su 780 schede in tutto l'archivio: ora li corregge il codice.
+- zai-glm-5-3: 9 chiamate, 9 valide, 0 senza risposta, 3.14 s, 0.0273 $
+- Controllore: 9 schede, 1 scartate (battuta 1)
+- Corretti dal codice: 3 (nome inventato 2, prezzo a mano 1)
+
+### 2026-12-25_204013_regole-riprese_3
+
+**Regole riprese** · controllore · forma
+
+- Perché: Conferma del testo scelto: ironia presa dalle parole del cliente, modi di dire solo se noti a tutti.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Secondo giro con il testo scelto: poco chiare circa 7 su 26, ironia mantenuta. Trovati due segnaposto storpiati arrivati al cliente («preizzo», «prezzo di preregoristrata»), 5 casi su 780 schede in tutto l'archivio: ora li corregge il codice.
+- zai-glm-5-3: 8 chiamate, 8 valide, 0 senza risposta, 5.12 s, 0.0235 $
+- Controllore: 8 schede, 0 scartate
+- Corretti dal codice: 6 (nome a mano 4, prezzo a mano 2)
+
+### 2026-12-25_205032_regole-riprese
+
+**Regole riprese** · controllore · forma
+
+- Perché: Il sarcasmo era aumentato anche con i clienti gentili: ora l'ironia esce solo se il cliente dà lo spunto.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Permettere l'ironia solo quando il cliente dà lo spunto non basta: con i clienti gentili 11 battute ironiche su 32, 6 fuori luogo; con le istruzioni di partenza nessuna su 16. Le battute poco chiare restano poche, 6 su 48. La riga sull'ironia è stata tolta: basta il profilo.
+- zai-glm-5-3: 8 chiamate, 8 valide, 0 senza risposta, 2.95 s, 0.0294 $
+- Controllore: 8 schede, 0 scartate
+- Corretti dal codice: 2 (nome a mano 2)
+
+### 2026-12-25_205032_regole-riprese_2
+
+**Regole riprese** · controllore · forma
+
+- Perché: Il sarcasmo era aumentato anche con i clienti gentili: ora l'ironia esce solo se il cliente dà lo spunto.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Permettere l'ironia solo quando il cliente dà lo spunto non basta: con i clienti gentili 11 battute ironiche su 32, 6 fuori luogo; con le istruzioni di partenza nessuna su 16. Le battute poco chiare restano poche, 6 su 48. La riga sull'ironia è stata tolta: basta il profilo.
+- zai-glm-5-3: 8 chiamate, 8 valide, 0 senza risposta, 3.78 s, 0.0337 $
+- Controllore: 8 schede, 0 scartate
+- Corretti dal codice: 1 (prezzo a mano 1)
+
+### 2026-12-25_205032_regole-riprese_3
+
+**Regole riprese** · controllore · forma
+
+- Perché: Il sarcasmo era aumentato anche con i clienti gentili: ora l'ironia esce solo se il cliente dà lo spunto.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Permettere l'ironia solo quando il cliente dà lo spunto non basta: con i clienti gentili 11 battute ironiche su 32, 6 fuori luogo; con le istruzioni di partenza nessuna su 16. Le battute poco chiare restano poche, 6 su 48. La riga sull'ironia è stata tolta: basta il profilo.
+- zai-glm-5-3: 8 chiamate, 8 valide, 0 senza risposta, 3.17 s, 0.0321 $
+- Controllore: 8 schede, 0 scartate
+- Corretti dal codice: 5 (monete ripetuto 1, articolo ripetuto 3, nome a mano 1)
+
+### 2026-12-25_205033_regole-riprese
+
+**Regole riprese** · controllore · forma
+
+- Perché: Il sarcasmo era aumentato anche con i clienti gentili: ora l'ironia esce solo se il cliente dà lo spunto.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Permettere l'ironia solo quando il cliente dà lo spunto non basta: con i clienti gentili 11 battute ironiche su 32, 6 fuori luogo; con le istruzioni di partenza nessuna su 16. Le battute poco chiare restano poche, 6 su 48. La riga sull'ironia è stata tolta: basta il profilo.
+- zai-glm-5-3: 8 chiamate, 8 valide, 0 senza risposta, 2.66 s, 0.0323 $
+- Controllore: 8 schede, 0 scartate
+- Corretti dal codice: 3 (nome a mano 1, graffe scambiate 1, articolo ripetuto 1)
+
+### 2026-12-25_205033_regole-riprese_2
+
+**Regole riprese** · controllore · forma
+
+- Perché: Il sarcasmo era aumentato anche con i clienti gentili: ora l'ironia esce solo se il cliente dà lo spunto.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Permettere l'ironia solo quando il cliente dà lo spunto non basta: con i clienti gentili 11 battute ironiche su 32, 6 fuori luogo; con le istruzioni di partenza nessuna su 16. Le battute poco chiare restano poche, 6 su 48. La riga sull'ironia è stata tolta: basta il profilo.
+- zai-glm-5-3: 8 chiamate, 8 valide, 0 senza risposta, 3.77 s, 0.0350 $
+- Controllore: 8 schede, 0 scartate
+- Corretti dal codice: 3 (monete ripetuto 2, articolo ripetuto 1)
+
+### 2026-12-25_205033_regole-riprese_3
+
+**Regole riprese** · controllore · forma
+
+- Perché: Il sarcasmo era aumentato anche con i clienti gentili: ora l'ironia esce solo se il cliente dà lo spunto.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Permettere l'ironia solo quando il cliente dà lo spunto non basta: con i clienti gentili 11 battute ironiche su 32, 6 fuori luogo; con le istruzioni di partenza nessuna su 16. Le battute poco chiare restano poche, 6 su 48. La riga sull'ironia è stata tolta: basta il profilo.
+- zai-glm-5-3: 8 chiamate, 8 valide, 0 senza risposta, 3.31 s, 0.0314 $
+- Controllore: 8 schede, 0 scartate
+- Corretti dal codice: 6 (monete ripetuto 1, nome a mano 4, articolo ripetuto 1)
+
+### 2026-12-25_210731_regole-riprese
+
+**Regole riprese** · controllore · forma
+
+- Perché: Testo scelto sull'ironia: quando c'è spazio, senza paragoni tirati; altrimenti una risposta semplice.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Testo scelto. Lette alla cieca: ironia in 16 battute su 21 dove c'è spazio, 3 su 16 dove non c'è; forzate 3 su 37, poco chiare 7 su 37. Resta qualche parola storpiata. Fermate poco prima della fine per il limite di spesa.
+- zai-glm-5-3: 5 chiamate, 5 valide, 0 senza risposta, 3.05 s, 0.0217 $
+- Controllore: 5 schede, 0 scartate
+- Corretti dal codice: 3 (nome a mano 1, articolo ripetuto 1, prezzo a mano 1)
+
+### 2026-12-25_210731_regole-riprese_2
+
+**Regole riprese** · controllore · forma
+
+- Perché: Testo scelto sull'ironia: quando c'è spazio, senza paragoni tirati; altrimenti una risposta semplice.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Testo scelto. Lette alla cieca: ironia in 16 battute su 21 dove c'è spazio, 3 su 16 dove non c'è; forzate 3 su 37, poco chiare 7 su 37. Resta qualche parola storpiata. Fermate poco prima della fine per il limite di spesa.
+- zai-glm-5-3: 5 chiamate, 5 valide, 0 senza risposta, 3.26 s, 0.0233 $
+- Controllore: 5 schede, 0 scartate
+- Corretti dal codice: 1 (monete ripetuto 1)
+
+### 2026-12-25_210732_regole-riprese
+
+**Regole riprese** · controllore · forma
+
+- Perché: Testo scelto sull'ironia: quando c'è spazio, senza paragoni tirati; altrimenti una risposta semplice.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Testo scelto. Lette alla cieca: ironia in 16 battute su 21 dove c'è spazio, 3 su 16 dove non c'è; forzate 3 su 37, poco chiare 7 su 37. Resta qualche parola storpiata. Fermate poco prima della fine per il limite di spesa.
+- zai-glm-5-3: 8 chiamate, 8 valide, 0 senza risposta, 4.76 s, 0.0251 $
+- Controllore: 8 schede, 0 scartate
+- Corretti dal codice: 4 (nome a mano 2, monete ripetuto 1, articolo ripetuto 1)
+
+### 2026-12-25_210732_regole-riprese_2
+
+**Regole riprese** · controllore · forma
+
+- Perché: Testo scelto sull'ironia: quando c'è spazio, senza paragoni tirati; altrimenti una risposta semplice.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Testo scelto. Lette alla cieca: ironia in 16 battute su 21 dove c'è spazio, 3 su 16 dove non c'è; forzate 3 su 37, poco chiare 7 su 37. Resta qualche parola storpiata. Fermate poco prima della fine per il limite di spesa.
+- zai-glm-5-3: 8 chiamate, 8 valide, 0 senza risposta, 3.17 s, 0.0279 $
+- Controllore: 8 schede, 2 scartate (battuta 2)
+- Corretti dal codice: 5 (nome a mano 3, prezzo a mano 2)
+
+### 2026-12-25_210732_regole-riprese_3
+
+**Regole riprese** · controllore · forma
+
+- Perché: Testo scelto sull'ironia: quando c'è spazio, senza paragoni tirati; altrimenti una risposta semplice.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Testo scelto. Lette alla cieca: ironia in 16 battute su 21 dove c'è spazio, 3 su 16 dove non c'è; forzate 3 su 37, poco chiare 7 su 37. Resta qualche parola storpiata. Fermate poco prima della fine per il limite di spesa.
+- zai-glm-5-3: 6 chiamate, 6 valide, 0 senza risposta, 5.43 s, 0.0250 $
+- Controllore: 6 schede, 0 scartate
+- Corretti dal codice: 2 (monete ripetuto 1, prezzo a mano 1)
+
+### 2026-12-25_210732_regole-riprese_4
+
+**Regole riprese** · controllore · forma
+
+- Perché: Testo scelto sull'ironia: quando c'è spazio, senza paragoni tirati; altrimenti una risposta semplice.
+- Si cercava: Nella stessa situazione la risposta nuova è più chiara, più varia e giudica meglio il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Testo scelto. Lette alla cieca: ironia in 16 battute su 21 dove c'è spazio, 3 su 16 dove non c'è; forzate 3 su 37, poco chiare 7 su 37. Resta qualche parola storpiata. Fermate poco prima della fine per il limite di spesa.
+- zai-glm-5-3: 7 chiamate, 7 valide, 0 senza risposta, 4.94 s, 0.0276 $
+- Controllore: 7 schede, 0 scartate
+- Corretti dal codice: 5 (nome a mano 2, monete ripetuto 2, appunto mancante 1)

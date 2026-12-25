@@ -1,10 +1,14 @@
 # Il turno del mercante: chiede la scheda al modello, la fa controllare, la fa rifare se serve e alla fine
 # aggiorna la trattativa. Lo chiamano tutti allo stesso modo: terminale, pagina web e prove (RF-3.2).
 # In un turno ci sono al massimo 4 chiamate: tre schede e la battuta di congedo (RNF-3).
+# Il cliente può anche chiudere da solo, dicendo di sì o andandosene: lì il modello non serve.
+
+from typing import TYPE_CHECKING
 
 from pydantic import BaseModel
 
 from battuta import Correzione, ancora_valida, in_vista
+from cliente_regole import MossaNonValida, controlla_accettazione, controlla_offerta
 from controllore import Errore, Verifica, verifica, verifica_congedo
 from economia import in_stallo
 from istruzioni import etichetta_cache
@@ -13,6 +17,10 @@ from mondo import TipoOggetto
 from richiesta import componi, componi_congedo
 from scheda import Scheda
 from trattativa import Esito, MessaggioCliente, Trattativa
+
+if TYPE_CHECKING:
+    # Solo per le annotazioni: registro.py importa questo modulo, e i due si aspetterebbero a vicenda.
+    from registro import Registro
 
 # La prima scheda e due nuovi tentativi (RF-4.4).
 TENTATIVI = 3
@@ -123,19 +131,70 @@ def fai_turno(
     client: ClientModelli,
     etichette: dict[str, str | int] | None = None,
     correggi_accordi: bool = False,
+    registro: "Registro | None" = None,
 ) -> Turno:
-    """Un turno intero: aggiorna la trattativa e restituisce ciò che legge il cliente.
+    """Un turno intero: aggiorna la trattativa, la salva nel registro e restituisce ciò che legge il cliente.
 
+    Prima di spendere controlla l'offerta del cliente: se non è possibile solleva MossaNonValida.
     Se Mistral non risponde solleva ModelloNonDisponibile e la trattativa resta com'era: è un guasto,
     non un errore del mercante. correggi_accordi è spiegato in controllore.verifica.
     """
+    controlla_aperta(trattativa)
+    if messaggio.offerta:
+        problemi = controlla_offerta(messaggio.offerta, trattativa.scenario, catalogo)
+        if problemi:
+            raise MossaNonValida(problemi)
+    prima = trattativa.statistiche
+    turno = rispondi(trattativa, messaggio, catalogo, client, etichette or {}, correggi_accordi)
+    if registro:
+        registro.aggiungi_turno(trattativa, messaggio, turno, prima)
+    return turno
+
+
+def il_cliente_accetta(
+    trattativa: Trattativa,
+    catalogo: list[TipoOggetto],
+    registro: "Registro | None" = None,
+    saluto: str = "",
+) -> None:
+    """Il cliente dice di sì all'ultima offerta del mercante: la trattativa finisce subito, senza chiamate."""
+    controlla_aperta(trattativa)
+    problemi = controlla_accettazione(trattativa, catalogo)
+    if problemi:
+        raise MossaNonValida(problemi)
+    trattativa.chiudi("accordo")
+    if registro:
+        registro.chiudi(trattativa, saluto)
+
+
+def il_cliente_se_ne_va(trattativa: Trattativa, registro: "Registro | None" = None, saluto: str = "") -> None:
+    """Il cliente lascia il banco senza un accordo."""
+    controlla_aperta(trattativa)
+    trattativa.chiudi("uscita del cliente")
+    if registro:
+        registro.chiudi(trattativa, saluto)
+
+
+def controlla_aperta(trattativa: Trattativa) -> None:
+    """Dopo la fine non si gioca più."""
     if trattativa.esito:
         raise ValueError(f"la trattativa è già chiusa: {trattativa.esito}")
+
+
+def rispondi(
+    trattativa: Trattativa,
+    messaggio: MessaggioCliente,
+    catalogo: list[TipoOggetto],
+    client: ClientModelli,
+    etichette: dict[str, str | int],
+    correggi_accordi: bool,
+) -> Turno:
+    """La risposta del mercante a un messaggio già controllato, con i nuovi tentativi se servono."""
     numero = len(trattativa.scambi) + 1
     ultimo = trattativa.ultimo_turno()
     stallo = in_stallo(trattativa.distanze(messaggio))
     etichetta = etichetta_cache(trattativa.scenario.mercante)
-    etichette = {**(etichette or {}), "turno": numero}
+    etichette = {**etichette, "turno": numero}
     risposte: list[RispostaModello] = []
     controlli: list[Controllo] = []
     errore = None

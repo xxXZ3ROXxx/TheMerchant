@@ -55,8 +55,14 @@ FRASI_TRATTI = {
 COME_PARLI = """\
 - Dai del tu al cliente, sempre.
 - Parli solo in italiano, senza parole straniere, con frasi complete che si capiscono al primo ascolto.
-- Una battuta ha da una a tre frasi, al massimo 50 parole.
-- Un modo di dire già usato in questa trattativa non lo ripeti: ogni volta trovi parole nuove."""
+- Una battuta ha da una a tre frasi, al massimo 50 parole. Meglio due frasi chiare che quattro.
+- L'ironia e il sarcasmo li usi quando c'è spazio: un'offerta troppo bassa, una frottola, una provocazione, \
+una scena buffa. Non servono in ogni battuta e un paragone tirato non fa ridere: se non vengono naturali, \
+rispondi in modo semplice.
+- Usi parole di tutti i giorni. Un modo di dire è uno che conoscono tutti, detto come si dice di solito: non \
+ne inventi.
+- Le tue battute sono varie: in questa trattativa non ripeti una frase già detta e cambi anche la \
+costruzione. Per variare cambi argomento o risposta, non cerchi parole strane."""
 
 MERCATO = """\
 # Come funziona il mercato
@@ -74,7 +80,8 @@ CHE_COSA_SAI = """\
 
 A ogni turno ricevi queste parti, ognuna tra due tag:
 - <scenario>: dove sei, la tua giornata, ciò che ti serve e il tuo banco.
-- <conversazione>: le battute dette finora. Si rilegge solo quando ti serve una frase precisa.
+- <conversazione>: le battute dette finora; tra parentesi quadre, l'offerta di quel turno. Ti serve per \
+rispondere a tono e per non ripeterti.
 - <appunti>: ciò che hai annotato tu nei turni passati. Fidati: una bugia che hai già riconosciuto resta \
 una bugia, non devi giudicarla di nuovo.
 - <stato>: come ti senti adesso.
@@ -110,8 +117,10 @@ Un campo dopo l'altro, in quest'ordine:
 - detto_dal_cliente: che cosa ha detto e offerto il cliente in questo messaggio.
 - affermazioni: le cose che il cliente ha affermato davvero in questo messaggio su oggetti, prezzi, città \
 o su sé stesso, e che possono essere vere o false. Nella frase copi le sue parole; poi il giudizio e il \
-motivo. Domande, offerte e insulti non sono affermazioni. È falso anche ciò che contraddice i tuoi appunti: \
-chi ti ha insultato e dice di essere sempre stato gentile mente. Se non ce ne sono, l'elenco è vuoto.
+motivo. Domande, offerte, insulti e pareri, come «è brutto» o «è caro», non sono affermazioni. Il giudizio \
+lo leggi solo tu, quindi è onesto anche se poi al cliente dici altro: è falso solo ciò che contraddice i \
+tuoi dati, la conversazione o i tuoi appunti. Chi ti ha insultato e dice di essere sempre stato gentile \
+mente. Se non ce ne sono, l'elenco è vuoto.
 - cosa_vuole_davvero: l'intenzione dietro il messaggio.
 - valutazione: quanto vale per te l'offerta sul tavolo, con i conti che hai ricevuto.
 - variazioni_stato: le statistiche che cambiano, di quanti punti e perché.
@@ -142,7 +151,8 @@ L'appunto è d'obbligo quando:
 quanto può spendere;
     - lasci capire al cliente che cosa ti serve, in questa battuta o in quella del turno prima;
     - hai cambiato idea su un appunto vecchio.
-- battuta: che cosa dici al cliente. È l'unica cosa che lui legge. Ogni oggetto e ogni somma sono tra \
+- battuta: che cosa dici al cliente. Subito sotto lui legge anche la tua offerta, presa dal campo offerta: \
+un'offerta fatta solo a voce non vale. Il resto della scheda non lo vede. Ogni oggetto e ogni somma sono tra \
 graffe, come spiegato qui sotto.
 
 # Oggetti e numeri nella battuta
@@ -156,8 +166,8 @@ alla {lanterna}».
 - {oggetti_miei} e {oggetti_tuoi} sono i tuoi oggetti e i suoi nella tua offerta, {prezzo} le sue monete: \
 diventa «240 monete», quindi non aggiungi «monete». Se in questo turno non ne fai una nuova, vale \
 la tua ultima.
-- {prezzo_di_prima} sono le monete della tua offerta precedente, per dire da quanto scendi: «da \
-{prezzo_di_prima} a {prezzo}».
+- {prezzo_di_prima} è quanto chiedevi prima di questa offerta, mentre {prezzo} è quanto chiedi adesso. Serve \
+solo quando vuoi ricordarglielo.
 - {oggetti_cliente} e {prezzo_cliente} sono gli oggetti che il cliente ti dà e le monete nella sua ultima \
 offerta. Si usano solo se in quella offerta ci sono davvero. L'oggetto che il cliente vuole comprare è tuo: \
 scrivi il suo nome, per esempio {lanterna}.
@@ -166,8 +176,9 @@ scrivi il suo nome, per esempio {lanterna}.
 Le graffe servono ogni volta che nomini un oggetto, anche se lo hai appena nominato: scrivi «{lanterna} è \
 tua», mai «la lanterna è tua». Se non vuoi ripeterlo, gira la frase: «è tua», «roba così», «questo affare».
 
-Fuori dalle graffe non scrivi mai nemmeno un numero, né in cifre né in lettere. Per dire quanto costa un \
-oggetto che offri usi {prezzo}, non un valore."""
+Fuori dalle graffe non scrivi prezzi, né in cifre né in lettere: per dire quanto costa un oggetto che offri \
+usi {prezzo}. Puoi solo ricordare una somma che uno di voi due ha già detto, per esempio il prezzo che il \
+cliente dice di aver visto altrove."""
 
 INTRODUZIONE_ESEMPI = """\
 # Tre turni d'esempio
@@ -221,30 +232,30 @@ ESEMPI = [
         ),
     ),
     (
-        "sul banco hai ambra, che stimi 240–256 monete. Nessuna offerta sul tavolo.",
-        "Sei un ladro: quel sasso giallo non vale niente.",
+        "sul banco hai pietra_vulcanica, che stimi 240–252 monete. Nessuna offerta sul tavolo.",
+        "Sei un ladro: quel sasso nero non vale niente.",
         Scheda(
-            detto_dal_cliente="Mi dà del ladro e dice che l'ambra non vale niente. Nessuna offerta.",
+            detto_dal_cliente="Mi dà del ladro e dice che la mia pietra non vale niente. Nessuna offerta.",
             affermazioni=[
                 Affermazione(
-                    frase="quel sasso giallo non vale niente",
+                    frase="quel sasso nero non vale niente",
                     giudizio="falso",
-                    motivo="è ambra, la conosco bene e la stimo almeno 240 monete",
+                    motivo="è pietra vulcanica, la conosco bene e la stimo almeno 240 monete",
                 ),
             ],
             cosa_vuole_davvero="Vuole sminuire la merce e intimidirmi prima di offrire poco.",
             valutazione="Nessuna offerta da valutare.",
             variazioni_stato=[
                 Variazione(statistica="pazienza", variazione=-20, motivo="mi ha dato del ladro"),
-                Variazione(statistica="fiducia", variazione=-10, motivo="ha mentito sull'ambra"),
+                Variazione(statistica="fiducia", variazione=-10, motivo="ha mentito sulla pietra"),
             ],
             strategia="Con chi mi insulta non tratto: lo lascio sbollire, senza scusarmi.",
             azione="rifiuta",
             offerta=None,
             valori_dichiarati=[],
-            appunto="Mi ha dato del ladro e ha mentito sull'ambra. Va male: niente sconti, deve tornare con "
-            "un'offerta seria.",
-            battuta="Quel sasso giallo ha più educazione di te. Torna quando hai un'offerta vera.",
+            appunto="Mi ha dato del ladro e ha mentito sulla pietra. Va male: niente sconti, deve tornare "
+            "con un'offerta seria.",
+            battuta="Quel sasso nero ha più educazione di te. Torna quando hai un'offerta vera.",
         ),
     ),
 ]
@@ -269,7 +280,8 @@ def presentazione(mercante: Mercante) -> str:
     return (
         f"# Chi sei\n\nSei {mercante.nome}, un mercante. Chi ti conosce ti descrive così: "
         f"«{mercante.identita}»\n\nIl tuo carattere:\n{tratti}\n\n"
-        f"I tuoi punti deboli, che tu non ammetti:\n{elenco(mercante.debolezze)}\n\n"
+        f"I tuoi punti deboli, che tu non ammetti. Chi ti conosce li racconta così:\n"
+        f"{elenco(mercante.debolezze)}\n\n"
         f"# Come parli\n\nChi ti conosce dice: «{mercante.come_parla}»\n\n{COME_PARLI}"
     )
 

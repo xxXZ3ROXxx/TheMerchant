@@ -11,7 +11,7 @@ import httpx2
 from mistralai.client import Mistral, errors
 from mistralai.client.models import AssistantMessage, ChatCompletionResponse, UsageInfo
 from mistralai.extra import response_format_from_pydantic_model
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel, Field, ValidationError
 
 from archivio import InvioFallito, Raccolta, adesso
 from scheda import Scheda
@@ -92,7 +92,9 @@ class RispostaModello(BaseModel):
     # Che cosa è andato storto negli invii prima di quello riuscito.
     invii_falliti: list[InvioFallito] = []
     modello: str
-    parametri: dict[str, str | int]
+    parametri: dict[str, str | int | float]
+    # Il numero nella raccolta, per ritrovarla dal registro. Non si salva con la risposta: c'è già accanto.
+    chiamata: int | None = Field(default=None, exclude=True)
 
 
 class Consegna(NamedTuple):
@@ -187,10 +189,12 @@ class ClientModelli:
         modello: str = MODELLO_MERCANTE,
         raccolta: Raccolta | None = None,
         client: Mistral | None = None,
+        temperatura: float | None = None,
     ) -> None:
         """Senza un client già pronto ne crea uno con la chiave della variabile d'ambiente (RNF-11).
 
         Con il client vero la raccolta è obbligatoria: ogni chiamata pagata finisce nell'archivio.
+        La temperatura dice quanto il modello sceglie a caso le parole; se manca, vale quella di Mistral.
         """
         # Meglio fermarsi ora che scoprire dopo la chiamata di non saperne calcolare il costo.
         if modello not in PREZZI:
@@ -198,6 +202,7 @@ class ClientModelli:
         if client is None and raccolta is None:
             raise ValueError("ogni chiamata vera va salvata: serve una raccolta con il suo scopo")
         self.modello = modello
+        self.temperatura = temperatura
         self._raccolta = raccolta
         self._client = client or self._crea_client()
 
@@ -245,6 +250,8 @@ class ClientModelli:
     ) -> RispostaModello:
         """L'unica strada per arrivare a Mistral: ciò che torna, o l'errore, si salva prima di usarlo."""
         parametri = {"reasoning_effort": RAGIONAMENTO, "max_tokens": TOKEN_MASSIMI}
+        if self.temperatura is not None:
+            parametri["temperature"] = self.temperatura
         if etichetta_cache:
             parametri["prompt_cache_key"] = etichetta_cache
         quando = adesso()
@@ -256,7 +263,7 @@ class ClientModelli:
         except ModelloNonDisponibile as errore:
             guasto = errore
         if self._raccolta:
-            self._raccolta.salva(
+            numero = self._raccolta.salva(
                 modello=self.modello,
                 prezzo=PREZZI[self.modello]._asdict(),
                 messaggi=messaggi,
@@ -267,6 +274,8 @@ class ClientModelli:
                 invii_falliti=guasto.falliti if guasto else risposta.invii_falliti,
                 quando=quando,
             )
+            if risposta:
+                risposta.chiamata = numero
         if guasto:
             raise guasto
         return risposta

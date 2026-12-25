@@ -8,7 +8,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from battuta import NUMERI, Correzione, riempi, sistema, valori_segnaposto
+from battuta import NUMERI, Correzione, riempi, sistema, somme_dette, valori_segnaposto
 from economia import soglia_rispettata
 from mondo import TipoOggetto
 from offerta import Offerta
@@ -193,10 +193,26 @@ def errori_della_battuta(senza_valore: list[str], diverse: list[int]) -> list[Er
     ]
     if diverse:
         problemi.append(
-            "nella battuta c'è una somma scritta a mano, diversa da quella dell'offerta: per il prezzo "
-            "usa {prezzo}."
+            "nella battuta c'è una somma scritta a mano che nessuno dei due ha ancora detto: per il tuo "
+            "prezzo usa {prezzo}."
         )
     return [Errore(regola="battuta", messaggio=testo) for testo in problemi]
+
+
+def somme_gia_dette(scheda: Scheda, trattativa: Trattativa, messaggio: MessaggioCliente) -> set[int]:
+    """I prezzi che il mercante può citare senza segnaposto: quelli della scheda e tutti quelli già detti.
+
+    Possono averli detti il mercante o il cliente, in un'offerta o a parole: «mi hai chiamato
+    ladro con 95 monete sul tavolo». Una somma mai sentita potrebbe invece sembrare un'offerta.
+    """
+    schede = [*(scambio.scheda for scambio in trattativa.scambi), scheda]
+    messaggi = [*(scambio.cliente for scambio in trattativa.scambi), messaggio]
+    offerte = [detto.offerta for detto in [*schede, *messaggi] if detto.offerta]
+    somme = {abs(offerta.monete) for offerta in offerte}
+    somme |= {valore.monete for una in schede for valore in una.valori_dichiarati}
+    for detto in messaggi:
+        somme |= somme_dette(detto.testo)
+    return somme
 
 
 def verifica(
@@ -224,9 +240,6 @@ def verifica(
     errori += verifica_uscita(scheda, trattativa)
 
     mie = [offerta for offerta in (scheda.offerta, trattativa.ultima_del_mercante()) if offerta]
-    # Anche le offerte passate del cliente: «mi hai chiamato ladro con 95 monete sul tavolo».
-    passate = [scambio.cliente.offerta for scambio in trattativa.scambi if scambio.cliente.offerta]
-    offerte = [*mie, *passate, *([sua] if sua else [])]
     valori = valori_segnaposto(
         mie[0] if mie else None,
         sua,
@@ -238,7 +251,7 @@ def verifica(
         scheda.battuta,
         valori,
         catalogo,
-        somme={abs(o.monete) for o in offerte} | {v.monete for v in scheda.valori_dichiarati},
+        somme=somme_gia_dette(scheda, trattativa, messaggio),
         chiesti=sua.oggetti_mercante if sua else [],
     )
     correzioni += sistemata.correzioni

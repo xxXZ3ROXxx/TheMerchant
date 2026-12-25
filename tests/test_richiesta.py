@@ -10,11 +10,20 @@ from mercante import carica_mercante
 from modello_finto import ClientModelliFinto
 from mondo import carica_mondo
 from offerta import Offerta
-from richiesta import AVVISO_STALLO, ORDINE_DI_CHIUDERE, componi, componi_congedo, oggetti_nominati
+from richiesta import (
+    AVVISO_STALLO,
+    ORDINE_DI_CHIUDERE,
+    componi,
+    componi_congedo,
+    descrivi_esemplare,
+    oggetti_nominati,
+    stato,
+)
 from scenario import crea_scenario
 from scheda import ValoreDichiarato
+from stato import Statistiche
 from trattativa import TURNI_MASSIMI, MessaggioCliente, Trattativa
-from viste import aumenti_del_mercante, stime_del_mercante
+from viste import EsemplareVisto, aumenti_del_mercante, stime_del_mercante
 
 MONDO = carica_mondo()
 OTTONE = carica_mercante(MONDO)
@@ -235,3 +244,29 @@ def test_un_oggetto_gia_offerto_si_vede_anche_dopo(trattativa):
     # L'inventario che non ha mostrato resta nascosto.
     nascosti = [e.id for e in SCENARIO.cliente.inventario if e.id != "sella"]
     assert all(nome not in testo for nome in nascosti)
+
+
+@pytest.mark.parametrize(
+    ("pazienza", "fretta", "avvisi"),
+    [
+        (31, 69, []),
+        (12, 20, ["la pazienza cala di 12 o più, lo cacci"]),
+        (60, 95, ["la fretta sale di 5 o più, rimandi"]),
+        (30, 70, ["la pazienza cala di 30", "la fretta sale di 30"]),
+    ],
+)
+def test_vicino_al_limite_il_conto_e_gia_fatto(pazienza, fretta, avvisi):
+    testo = stato(Statistiche(pazienza=pazienza, fiducia=40, sospetto=30, fretta=fretta))
+    prima, *altre = testo.split("\n")
+    assert prima == f"pazienza {pazienza}, fiducia 40, sospetto 30, fretta {fretta}"
+    assert len(altre) == len(avvisi)
+    assert all(avviso in riga for avviso, riga in zip(avvisi, altre, strict=True))
+
+
+def test_un_nome_plurale_si_vede():
+    plurali = [tipo for tipo in MONDO.catalogo if tipo.articolo in ("i", "gli", "le")]
+    ami = next(tipo for tipo in plurali if tipo.id == "ami")
+    visto = EsemplareVisto(id="ami", tipo=ami, manifattura=(40, 60), stima=(30, 50))
+    assert descrivi_esemplare(visto).endswith("; al plurale, «gli ami»")
+    tenda = next(tipo for tipo in MONDO.catalogo if tipo.id == "tenda")
+    assert "plurale" not in descrivi_esemplare(visto.model_copy(update={"tipo": tenda}))

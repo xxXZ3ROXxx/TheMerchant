@@ -3,6 +3,7 @@
 # delle graffe, con gli articoli giusti. Che cosa sia grave lo decide il controllore.
 
 import re
+from difflib import get_close_matches
 from typing import Literal, NamedTuple
 
 from pydantic import BaseModel
@@ -100,6 +101,14 @@ NON_SONO_PREZZI = (
 PREZZO_IN_LETTERE = 20
 
 
+# Un numero in cifre o in lettere, fuori dalle graffe: con che parola continua dice se è un prezzo.
+SOMMA = re.compile(
+    r"\{[^{}]*\}|(?<!\w)(?:(?P<cifre>\d{1,3}(?:\.\d{3})+|\d+)|(?P<parola>[a-zé]{3,}))\b"
+    r"(?P<monete>\s+monet[ae]\b)?(?=\s*(?P<dopo>\w*))",
+    flags=re.I,
+)
+
+
 def in_lettere(numero: int) -> str:
     """Un numero da 1 a 9999 scritto in lettere, senza accenti: 328 è «trecentoventotto»."""
     if numero >= 1000:
@@ -145,7 +154,7 @@ def in_vista(offerta: Offerta, catalogo: list[TipoOggetto]) -> str:
     chiede = [con_articolo(tipi[nome], "di") for nome in offerta.oggetti_cliente]
     if offerta.monete > 0:
         chiede.append(f"di {in_monete(offerta.monete)}")
-    return f"{in_fila(cede)} in cambio {in_fila(chiede)}"
+    return f"{in_fila(cede) or 'niente'} in cambio {in_fila(chiede)}"
 
 
 def ancora_valida(offerta: Offerta, catalogo: list[TipoOggetto]) -> str:
@@ -191,6 +200,17 @@ def _parole(voci: list[str]) -> str:
     return "|".join(re.escape(voce) for voce in sorted(voci, key=len, reverse=True))
 
 
+def _segnaposto_vicino(nome: str) -> str | None:
+    """Il segnaposto che il modello voleva scrivere: «preizzo» è prezzo, «prezzo_di_primo» quello di prima.
+
+    Sciolti in parole arriverebbero al cliente così come sono; gli oggetti inventati invece restano fuori.
+    """
+    if nome.startswith("prezzo_di"):
+        return "prezzo_di_prima"
+    vicini = get_close_matches(nome, SEGNAPOSTO, n=1, cutoff=0.8)
+    return vicini[0] if vicini else None
+
+
 def _sistema_graffe(
     testo: str, valori: dict[str, Valore], nomi: dict[str, str], chiesti: list[str]
 ) -> tuple[str, list[Correzione], list[str]]:
@@ -210,6 +230,12 @@ def _sistema_graffe(
         davanti = trovato[1] or ""
         if nome in valori:
             return f"{davanti}{{{nome}}}"
+        vero = _segnaposto_vicino(nome)
+        if vero and vero != nome:
+            correzioni.append(Correzione(tipo="graffe scambiate", testo=trovato[0]))
+            if vero in valori:
+                return f"{davanti}{{{vero}}}"
+            nome = vero
         giusto = None
         if gemelli.get(nome) in valori:
             giusto = f"{{{gemelli[nome]}}}"
@@ -235,9 +261,10 @@ def _sistema_graffe(
         return f"{trovato[1]}{{prezzo_di_prima}}{trovato[2]}{{prezzo}}"
 
     if "prezzo_di_prima" in valori:
-        # «Da {prezzo} scendo a {prezzo}» direbbe due volte lo stesso prezzo.
+        # «Da {prezzo} scendo a {prezzo}» direbbe due volte lo stesso prezzo, e con i due segnaposto
+        # invertiti il cliente leggerebbe il contrario: si parte sempre dal prezzo di prima.
         testo = re.sub(
-            r"\b(da\s+)\{prezzo\}((?:\s+\w+){0,4}\s+a\s+)\{prezzo\}",
+            r"\b(da\s+)\{prezzo\}((?:\s+\w+){0,4}\s+a\s+)\{prezzo(?:_di_prima)?\}",
             cita_il_prezzo_di_prima,
             testo,
             flags=re.I,
@@ -247,8 +274,11 @@ def _sistema_graffe(
         correzioni.append(Correzione(tipo="monete ripetuto", testo=trovato[0]))
         return trovato[1]
 
+    # «{prezzo} monete», «{prezzo} in monete», «{prezzo} di monete»: la parola c'è già nel segnaposto.
     testo = re.sub(
-        r"(\{(?:prezzo|prezzo_cliente|prezzo_di_prima|valore_\w+)\})\s+monet[ae]\b", togli_monete, testo
+        r"(\{(?:prezzo|prezzo_cliente|prezzo_di_prima|valore_\w+)\})\s+(?:(?:in|di)\s+)?monet[ae]\b",
+        togli_monete,
+        testo,
     )
 
     def togli_articolo(trovato: re.Match) -> str:
@@ -302,38 +332,44 @@ def _sistema_nomi(
     return re.sub(cerca, correggi, testo, flags=re.I), correzioni, estranei
 
 
+def _somma(trovato: re.Match) -> int | None:
+    """Quante monete dice un numero trovato da SOMMA; None se non è un prezzo."""
+    if trovato["cifre"]:
+        return int(trovato["cifre"].replace(".", ""))
+    if not trovato["parola"]:
+        return None
+    somma = NUMERI.get(trovato["parola"].lower().replace("é", "e"))
+    dopo = (trovato["dopo"] or "").lower()
+    da_solo = (somma or 0) >= PREZZO_IN_LETTERE and not re.fullmatch(NON_SONO_PREZZI, dopo)
+    return somma if trovato["monete"] or da_solo else None
+
+
+def somme_dette(testo: str) -> set[int]:
+    """Tutte le somme scritte in un messaggio, in cifre o in lettere."""
+    return {somma for trovato in SOMMA.finditer(testo) if (somma := _somma(trovato)) is not None}
+
+
 def _sistema_somme(
     testo: str, valori: dict[str, Valore], somme: set[int]
 ) -> tuple[str, list[Correzione], list[int]]:
-    """Trova i prezzi scritti a mano. Quelli uguali a una somma sul tavolo passano, gli altri no."""
+    """Trova i prezzi scritti a mano. Quelli uguali a una somma già detta passano, gli altri no."""
     correzioni: list[Correzione] = []
     diverse: list[int] = []
 
     def correggi(trovato: re.Match) -> str:
-        if trovato["cifre"] is None and trovato["parola"] is None:
+        somma = _somma(trovato)
+        if somma is None:
             return trovato[0]
-        monete, dopo = trovato["monete"], (trovato["dopo"] or "").lower()
-        if trovato["cifre"]:
-            somma = int(trovato["cifre"].replace(".", ""))
-        else:
-            somma = NUMERI.get(trovato["parola"].lower().replace("é", "e"))
-            da_solo = (somma or 0) >= PREZZO_IN_LETTERE and not re.fullmatch(NON_SONO_PREZZI, dopo)
-            if somma is None or not (monete or da_solo):
-                return trovato[0]
         correzioni.append(Correzione(tipo="prezzo a mano", testo=trovato[0].strip()))
         if somma not in somme:
             diverse.append(somma)
-        if trovato["cifre"] and monete:
+        if trovato["cifre"] and trovato["monete"]:
             for nome in ("prezzo", "prezzo_cliente"):
                 if valori.get(nome) == somma:
                     return f"{{{nome}}}"
         return trovato[0]
 
-    cerca = (
-        r"\{[^{}]*\}|(?<!\w)(?:(?P<cifre>\d{1,3}(?:\.\d{3})+|\d+)|(?P<parola>[a-zé]{3,}))\b"
-        r"(?P<monete>\s+monet[ae]\b)?(?=\s*(?P<dopo>\w*))"
-    )
-    return re.sub(cerca, correggi, testo, flags=re.I), correzioni, diverse
+    return SOMMA.sub(correggi, testo), correzioni, diverse
 
 
 def sistema(
@@ -346,7 +382,7 @@ def sistema(
 ) -> Sistemata:
     """Corregge una battuta e segnala ciò che solo il modello può correggere.
 
-    somme sono i prezzi sul tavolo, chiesti gli oggetti che il cliente vuole comprare. ammessi limita
+    somme sono i prezzi già detti, chiesti gli oggetti che il cliente vuole comprare. ammessi limita
     gli oggetti che si possono nominare: serve al congedo, nelle altre battute si nomina qualsiasi cosa.
     """
     tipi = {tipo.id: tipo for tipo in catalogo}
@@ -365,7 +401,11 @@ def riempi(battuta: str, valori: dict[str, Valore]) -> str:
         davanti, valore = trovato["davanti"] or "", valori[trovato["nome"]]
         parola = davanti.strip().lower()
         if isinstance(valore, int):
-            testo = davanti + in_monete(valore)
+            # «da 1200 scendo a 1100 monete»: la seconda somma, poco dopo, dice già che sono monete.
+            segue = trovato["nome"] == "prezzo_di_prima" and re.match(
+                r"[^.!?]*\{prezzo\}", battuta[trovato.end() :]
+            )
+            testo = davanti + (str(valore) if segue else in_monete(valore))
         elif parola in RADICI:
             testo = _come(davanti, in_fila([con_articolo(tipo, parola) for tipo in valore]))
         elif parola:

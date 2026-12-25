@@ -12,12 +12,13 @@ from modelli import MODELLO_MERCANTE, ModelloNonDisponibile, Token, costo_in_dol
 from modello_finto import ClientModelliFinto
 from mondo import carica_mondo
 from offerta import Offerta
+from prova_mercante import con_molti_soldi
 from scenario import crea_scenario
 from trattativa import TURNI_MASSIMI, MessaggioCliente, Trattativa
 from turno import SENZA_OFFERTA, fai_turno
 
 MONDO = carica_mondo()
-SCENARIO = crea_scenario(101, MONDO, carica_mercante(MONDO), carica_elenchi(MONDO))
+SCENARIO = con_molti_soldi(crea_scenario(101, MONDO, carica_mercante(MONDO), carica_elenchi(MONDO)))
 CERCATO = SCENARIO.cliente.obiettivo.id
 DI_RISERVA = SCENARIO.mercante.congedo_di_riserva
 TOKEN = {"entrata": 5000, "cache": 4000, "uscita": 350}
