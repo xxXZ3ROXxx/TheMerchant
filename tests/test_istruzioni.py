@@ -96,3 +96,10 @@ def test_etichetta_della_cache():
     altro = OTTONE.model_copy(update={"come_parla": "Parla piano."})
     assert etichetta_cache(altro) != etichetta_cache(OTTONE)
     assert re.fullmatch(r"ottone-[0-9a-f]{8}", etichetta_cache(OTTONE))
+
+
+def test_ogni_parte_della_richiesta_e_spiegata():
+    for nome in ("scenario", "conversazione", "appunti", "stato", "tavolo", "avviso", "messaggio_cliente"):
+        assert f"- <{nome}>" in ISTRUZIONI
+    for nome in ("chiusura", "promemoria", "errore"):
+        assert f"- <{nome}>" in ISTRUZIONI

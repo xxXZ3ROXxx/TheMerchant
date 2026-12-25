@@ -1,16 +1,19 @@
 # L'archivio delle prove con i modelli. Ogni gruppo di chiamate ha una cartella con due file:
 # contesto.json dice perché è stato fatto, che cosa si cercava, che cosa si è trovato e i numeri;
 # risposte.jsonl contiene ogni chiamata, comprese quelle fallite. Per capire una prova basta il primo.
+# Se le risposte passano dal controllore, controlli.jsonl dice per ognuna che cosa non andava.
 # Lo riempie ClientModelli da solo: nessuna chiamata pagata può andare persa. Ogni computer tiene le sue
 # raccolte in registri/ e le porta in una cartella comune, dove si trovano quelle di tutti.
 
 import hashlib
 import itertools
 import json
+import os
 import re
 import shutil
 import statistics
 import subprocess
+from collections import Counter
 from datetime import datetime
 from importlib.metadata import version
 from pathlib import Path
@@ -100,6 +103,15 @@ class Riepilogo(BaseModel):
     somiglianza: float | None
 
 
+class Controlli(BaseModel):
+    """Quante schede ha visto il controllore, quante ne ha scartate, che cosa ha corretto da solo."""
+
+    schede: int
+    scartate: int
+    errori: dict[str, int]
+    correzioni: dict[str, int]
+
+
 class Contesto(BaseModel):
     """Tutto ciò che serve per capire una raccolta senza aprire le risposte."""
 
@@ -117,6 +129,8 @@ class Contesto(BaseModel):
     # Dollari per milione di token al momento della prova: i prezzi cambiano.
     prezzi: dict[str, dict[str, float]] = {}
     riepilogo: dict[str, Riepilogo] = {}
+    # Manca nelle prove senza controllore.
+    controlli: Controlli | None = None
 
 
 def adesso() -> datetime:
@@ -138,12 +152,34 @@ def nome_cartella(testo: str) -> str:
     return "-".join(re.findall(r"[a-z0-9]+", testo.lower()))[:50]
 
 
-def leggi_chiamate(cartella: Path) -> list[dict]:
-    """Tutte le chiamate di una raccolta, nell'ordine in cui sono partite."""
-    file = cartella / "risposte.jsonl"
+def leggi_righe(file: Path) -> list[dict]:
+    """Un file con un dato JSON per riga; vuoto se il file non c'è."""
     if not file.exists():
         return []
-    return [json.loads(riga) for riga in file.read_text(encoding="utf-8").splitlines()]
+    # Si divide solo sull'a capo: splitlines taglierebbe anche sui separatori che un testo può contenere.
+    return [json.loads(riga) for riga in file.read_text(encoding="utf-8").split("\n") if riga]
+
+
+def leggi_chiamate(cartella: Path) -> list[dict]:
+    """Tutte le chiamate di una raccolta, nell'ordine in cui sono partite."""
+    return leggi_righe(cartella / "risposte.jsonl")
+
+
+def leggi_controlli(cartella: Path) -> list[dict]:
+    """Che cosa ha detto il controllore di ogni scheda, con il numero della chiamata."""
+    return leggi_righe(cartella / "controlli.jsonl")
+
+
+def conta_controlli(controlli: list[dict]) -> Controlli | None:
+    """Gli errori e le correzioni di una raccolta, contati per tipo."""
+    if not controlli:
+        return None
+    return Controlli(
+        schede=len(controlli),
+        scartate=sum(bool(controllo["errori"]) for controllo in controlli),
+        errori=Counter(errore["regola"] for controllo in controlli for errore in controllo["errori"]),
+        correzioni=Counter(fatta["tipo"] for controllo in controlli for fatta in controllo["correzioni"]),
+    )
 
 
 def richiesta_intera(cartella: Path, chiamata: dict) -> list[dict[str, str]]:
@@ -236,7 +272,10 @@ def riassumi(chiamate: list[dict]) -> dict[str, Riepilogo]:
 
 def scrivi_contesto(cartella: Path, contesto: Contesto) -> None:
     """Salva il contesto, leggibile anche a occhio."""
-    (cartella / "contesto.json").write_text(contesto.model_dump_json(indent=2), encoding="utf-8")
+    # Si scrive a parte e si mette al suo posto intero: un altro programma non lo legge mai a metà.
+    provvisorio = cartella / "contesto.tmp"
+    provvisorio.write_text(contesto.model_dump_json(indent=2), encoding="utf-8")
+    provvisorio.replace(cartella / "contesto.json")
 
 
 def cartella_comune(archivio: Archivio = ARCHIVIO) -> Path | None:
@@ -297,7 +336,16 @@ def descrivi(contesto: Contesto) -> str:
             f"- {modello}: {numeri.chiamate} chiamate, {numeri.valide} valide, "
             f"{numeri.senza_risposta} senza risposta, {numeri.secondi_media} s, {numeri.costo_totale:.4f} $"
         )
+    if contesto.controlli:
+        c = contesto.controlli
+        righe.append(f"- Controllore: {c.schede} schede, {c.scartate} scartate{a_parole(c.errori)}")
+        righe.append(f"- Corretti dal codice: {sum(c.correzioni.values())}{a_parole(c.correzioni)}")
     return "\n".join(righe)
+
+
+def a_parole(conteggi: dict[str, int]) -> str:
+    """« (soglia 1, battuta 2)», oppure niente se non c'è nulla da contare."""
+    return f" ({', '.join(f'{nome} {quanti}' for nome, quanti in conteggi.items())})" if conteggi else ""
 
 
 def scrivi_tabella(contesti: list[Contesto], file: Path) -> None:
@@ -338,29 +386,67 @@ def scrivi_tabella(contesti: list[Contesto], file: Path) -> None:
     file.write_text("\n".join(righe), encoding="utf-8")
 
 
+def copia_raccolta(raccolta: Path, destinazione: Path) -> None:
+    """Copia una raccolta intera in un'altra cartella, anche se un altro programma sta facendo lo stesso."""
+    finale = destinazione / raccolta.name
+    # Prima con un altro nome: se la copia si interrompe, non resta una raccolta a metà. Il numero del
+    # programma evita che due copie contemporanee scrivano nella stessa cartella.
+    parziale = destinazione / f"{raccolta.name}-{os.getpid()}{PARZIALE}"
+    shutil.rmtree(parziale, ignore_errors=True)
+    shutil.copytree(raccolta, parziale)
+    try:
+        parziale.rename(finale)
+    except FileExistsError:
+        # Nel frattempo è arrivata l'altra copia, oppure ne era rimasta una a metà: si completa.
+        if not completa(finale):
+            shutil.copytree(parziale, finale, dirs_exist_ok=True)
+        shutil.rmtree(parziale, ignore_errors=True)
+
+
+def completa(raccolta: Path) -> bool:
+    """Vero se la raccolta c'è ed è leggibile: senza contesto è una copia rimasta a metà."""
+    return (raccolta / "contesto.json").exists()
+
+
 def porta_nella_comune(archivio: Archivio, comune: Path) -> None:
     """Porta nella cartella comune le raccolte che mancano e le conclusioni scritte mentre non c'era."""
     for file in archivio.cartella.glob("*/contesto.json"):
         mia, comune_sua = file.parent, comune / file.parent.name
-        if not comune_sua.exists():
-            # Prima con un altro nome: se la copia si interrompe, non resta una raccolta a metà.
-            parziale = comune / f"{mia.name}{PARZIALE}"
-            shutil.rmtree(parziale, ignore_errors=True)
-            shutil.copytree(mia, parziale)
-            parziale.rename(comune_sua)
+        if mia.name.endswith(PARZIALE):
+            continue
+        if not completa(comune_sua):
+            # Una prova ancora in corso si porta alla fine: a metà resterebbe incompleta per tutti.
+            if leggi_contesto(mia).fine:
+                copia_raccolta(mia, comune)
         elif leggi_contesto(comune_sua).trovato is None and leggi_contesto(mia).trovato:
             shutil.copy2(file, comune_sua / "contesto.json")
 
 
-def aggiorna(archivio: Archivio = ARCHIVIO) -> None:
-    """Porta le raccolte nella cartella comune, poi riscrive l'indice e la tabella con quelle di tutti.
+def porta_sul_computer(archivio: Archivio, comune: Path) -> None:
+    """Porta su questo computer le raccolte degli altri e i contesti cambiati: vale la copia comune."""
+    for file in comune.glob("*/contesto.json"):
+        comune_sua, mia = file.parent, archivio.cartella / file.parent.name
+        if comune_sua.name.endswith(PARZIALE):
+            continue
+        if not completa(mia):
+            copia_raccolta(comune_sua, archivio.cartella)
+        elif file.read_bytes() != (mia / "contesto.json").read_bytes():
+            shutil.copy2(file, mia / "contesto.json")
 
-    Un problema con la cartella comune non deve fermare una prova già pagata: si avvisa e si va avanti.
+
+def sincronizza(archivio: Archivio = ARCHIVIO) -> Path | None:
+    """Rende uguali le raccolte di questo computer e quelle comuni, e riscrive l'indice in entrambe.
+
+    Restituisce la cartella comune, oppure None se non si raggiunge: un problema con lei non deve
+    fermare una prova già pagata, quindi si avvisa e si va avanti.
     """
+    # Su un computer che non ha mai lanciato una prova la cartella ancora non c'è.
+    archivio.cartella.mkdir(parents=True, exist_ok=True)
     comune = cartella_comune(archivio)
     try:
         if comune:
             porta_nella_comune(archivio, comune)
+            porta_sul_computer(archivio, comune)
     except OSError as errore:
         print(f"ATTENZIONE: copia nella cartella comune non riuscita: {errore}")
         comune = None
@@ -373,8 +459,13 @@ def aggiorna(archivio: Archivio = ARCHIVIO) -> None:
     for cartella in (archivio.cartella, comune):
         if cartella:
             (cartella / "INDICE.md").write_text(testo, encoding="utf-8")
-    if comune:
-        scrivi_tabella(contesti, archivio.tabella)
+    return comune
+
+
+def aggiorna(archivio: Archivio = ARCHIVIO) -> None:
+    """Dopo una prova o una conclusione: sincronizza le raccolte e riscrive la tabella dei numeri."""
+    if sincronizza(archivio):
+        scrivi_tabella(leggi_contesti(archivio), archivio.tabella)
     else:
         # Senza le raccolte dell'altro computer la tabella perderebbe delle righe.
         print(f"ATTENZIONE: cartella comune non raggiunta ({archivio.file_comune}): tabella non aggiornata")
@@ -465,9 +556,20 @@ class Raccolta:
         with (self.cartella / "risposte.jsonl").open("a", encoding="utf-8") as file:
             file.write(json.dumps(riga, ensure_ascii=False) + "\n")
 
+    def segna_controllo(self, controllo: BaseModel) -> None:
+        """Aggiunge che cosa ha detto il controllore dell'ultima chiamata salvata.
+
+        La situazione intera è già nella chiamata, con lo stesso numero: qui ci sono la regola violata,
+        le correzioni e la battuta che ha letto il cliente.
+        """
+        riga = {"chiamata": self.numero, **controllo.model_dump(mode="json")}
+        with (self.cartella / "controlli.jsonl").open("a", encoding="utf-8") as file:
+            file.write(json.dumps(riga, ensure_ascii=False) + "\n")
+
     def chiudi(self) -> None:
         """Fa i conti e porta la raccolta nella cartella comune, con indice e tabella aggiornati."""
         self.contesto.fine = adesso()
         self.contesto.riepilogo = riassumi(leggi_chiamate(self.cartella))
+        self.contesto.controlli = conta_controlli(leggi_controlli(self.cartella))
         scrivi_contesto(self.cartella, self.contesto)
         aggiorna(self.archivio)

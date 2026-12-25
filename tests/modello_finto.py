@@ -17,16 +17,24 @@ class ClientModelliFinto:
         self.caso = caso
         self.risposte = json.loads((CARTELLA / f"{caso}.json").read_text(encoding="utf-8"))
         self.date = 0
+        self.richieste = []
+        self.controlli = []
 
     def compila_scheda(self, messaggi, etichetta_cache=None, etichette=None):
         """La prossima risposta, letta come quella di un modello vero: può avere la forma sbagliata."""
+        self.richieste.append(messaggi)
         risposta = self._prossima()
         risposta.scheda, risposta.errore_di_forma = leggi_scheda(risposta.testo)
         return risposta
 
     def scrivi_congedo(self, messaggi, etichette=None):
         """La prossima risposta come battuta di congedo, senza scheda."""
+        self.richieste.append(messaggi)
         return self._prossima()
+
+    def segna_controllo(self, controllo):
+        """Il giudizio del controllore, tenuto da parte per le prove."""
+        self.controlli.append(controllo)
 
     def _prossima(self):
         # Una chiamata in più del previsto è un errore del codice in prova, e deve vedersi.

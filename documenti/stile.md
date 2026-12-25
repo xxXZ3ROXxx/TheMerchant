@@ -44,4 +44,4 @@ Il formato e i controlli di Ruff sono configurati in `pyproject.toml`.
 
 - Le prove non chiamano mai Mistral. Usano un client finto con le stesse operazioni del client vero, che legge le risposte da `tests/risposte_finte/<caso>.json`.
 - Un file per caso. Dentro, la lista delle risposte nell'ordine in cui il modello le darebbe: per ognuna la scheda come la scriverebbe il modello (`"scheda"`) oppure un testo malformato (`"testo"`), più i token d'esempio (`"token"`, con `"entrata"`, `"uscita"` e `"cache"`).
-- Le garanzie più importanti hanno una prova dedicata: la soglia non compare nelle istruzioni del modello, i segreti del mercante non arrivano nella vista del cliente, ogni chiamata a un modello si salva.
+- Le garanzie più importanti hanno una prova dedicata: la soglia non compare nelle istruzioni del modello, i segreti del mercante non arrivano nella vista del cliente, nessuna offerta sotto la soglia arriva al cliente, dopo tre errori il rifiuto è imposto, ogni chiamata a un modello si salva.

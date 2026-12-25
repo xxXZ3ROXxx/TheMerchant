@@ -47,6 +47,8 @@ class Mercante(BaseModel):
     identita: str
     # A parte, perché la battuta di congedo del rifiuto imposto riceve solo il modo di parlare (RF-4.5).
     come_parla: str
+    # Il congedo quando quello scritto dal modello non si può usare o non arriva (RF-4.6).
+    congedo_di_riserva: str = Field(min_length=1)
     hobby: list[Pista]
     # I fatti personali tra cui si estrae quello della giornata.
     fatti: list[Pista] = Field(min_length=1)

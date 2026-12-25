@@ -231,6 +231,11 @@ class ClientModelli:
         """Chiede la sola battuta di congedo del rifiuto imposto (RF-4.5): è nel testo della risposta."""
         return self._chiedi_e_salva(messaggi, None, None, etichette)
 
+    def segna_controllo(self, controllo: BaseModel) -> None:
+        """Salva accanto all'ultima chiamata che cosa ne ha detto il controllore (RF-6.2)."""
+        if self._raccolta:
+            self._raccolta.segna_controllo(controllo)
+
     def _chiedi_e_salva(
         self,
         messaggi: list[dict[str, str]],

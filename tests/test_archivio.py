@@ -11,6 +11,7 @@ from pydantic import ValidationError
 import archivio as archivio_modulo
 import modelli
 from archivio import (
+    PARZIALE,
     Archivio,
     Raccolta,
     Scopo,
@@ -18,10 +19,15 @@ from archivio import (
     concludi,
     leggi_chiamate,
     leggi_contesti,
+    leggi_controlli,
     richiesta_intera,
+    sincronizza,
 )
+from battuta import Correzione
+from controllore import Errore
 from modelli import ClientModelli, ModelloNonDisponibile
 from test_modelli import CHIAVE_FINTA, TESTO_ESEMPIO, ReteFinta, risposta_errore, risposta_ok
+from turno import Controllo
 
 MESSAGGI = [
     {"role": "system", "content": "Sei un mercante.\nParli poco."},
@@ -267,3 +273,90 @@ def test_una_copia_interrotta_si_rifa(archivio, comune, monkeypatch, capsys):
     prova_breve(archivio)
     assert leggi_chiamate(comune / id_raccolta)
     assert not list(comune.glob("*.parziale"))
+
+
+def test_i_controlli_si_salvano_e_si_contano(archivio):
+    scartata = Controllo(
+        turno=1,
+        tentativo=1,
+        azione="controfferta",
+        errori=[Errore(regola="soglia", messaggio="l'offerta è troppo bassa per te.")],
+        correzioni=[Correzione(tipo="nome a mano", testo="la tenda")],
+        battuta="",
+    )
+    buona = scartata.model_copy(update={"tentativo": 2, "errori": [], "battuta": "La tenda è tua."})
+    with Raccolta(SCOPO, archivio) as raccolta:
+        finto = client(ReteFinta(risposta_ok(), risposta_ok()), raccolta)
+        for controllo in (scartata, buona):
+            finto.compila_scheda(MESSAGGI)
+            finto.segna_controllo(controllo)
+    prima, seconda = leggi_controlli(raccolta.cartella)
+    # Con il numero si risale alla chiamata, che contiene tutta la situazione di quel momento.
+    assert [prima["chiamata"], seconda["chiamata"]] == [1, 2]
+    assert prima["errori"][0]["regola"] == "soglia"
+    assert richiesta_intera(raccolta.cartella, leggi_chiamate(raccolta.cartella)[0]) == MESSAGGI
+    numeri = leggi_contesti(archivio)[0].controlli
+    assert (numeri.schede, numeri.scartate) == (2, 1)
+    assert (numeri.errori, numeri.correzioni) == ({"soglia": 1}, {"nome a mano": 2})
+    assert "2 schede, 1 scartate (soglia 1)" in archivio.tabella.read_text(encoding="utf-8")
+
+
+def test_senza_controllore_i_conteggi_mancano(archivio):
+    prova_breve(archivio)
+    assert leggi_contesti(archivio)[0].controlli is None
+    assert "Controllore" not in archivio.tabella.read_text(encoding="utf-8")
+
+
+def test_un_computer_senza_prove_scrive_le_conclusioni_degli_altri(archivio, comune, tmp_path):
+    id_raccolta = prova_breve(archivio)
+    altro = archivio_di(tmp_path / "secondo", comune)
+    assert not altro.cartella.exists()
+    concludi(id_raccolta, "Le bugie si annotano sempre.", altro)
+    assert "Le bugie si annotano sempre." in (comune / "INDICE.md").read_text(encoding="utf-8")
+
+
+def test_sincronizzare_porta_le_prove_degli_altri(archivio, comune, tmp_path):
+    id_raccolta = prova_breve(archivio)
+    altro = archivio_di(tmp_path / "secondo", comune)
+    assert sincronizza(altro) == comune
+    assert leggi_chiamate(altro.cartella / id_raccolta) == leggi_chiamate(archivio.cartella / id_raccolta)
+    # Una conclusione scritta altrove arriva alla volta dopo; la tabella del repository non si tocca.
+    concludi(id_raccolta, "Le bugie si annotano sempre.", archivio)
+    sincronizza(altro)
+    comune.rename(comune.with_name("spenta"))
+    assert leggi_contesti(altro)[0].trovato == "Le bugie si annotano sempre."
+    assert sincronizza(altro) is None
+    assert not altro.tabella.exists()
+
+
+def test_una_prova_in_corso_non_si_copia(archivio, comune):
+    with Raccolta(SCOPO, archivio) as raccolta:
+        client(ReteFinta(risposta_ok()), raccolta).compila_scheda(MESSAGGI)
+        sincronizza(archivio)
+        assert not (comune / raccolta.contesto.id).exists()
+    assert leggi_chiamate(comune / raccolta.contesto.id)
+    assert not list(comune.glob(f"*{PARZIALE}"))
+
+
+def test_una_copia_rimasta_a_meta_si_completa(archivio, comune):
+    id_raccolta = prova_breve(archivio)
+    (comune / id_raccolta / "contesto.json").unlink()
+    sincronizza(archivio)
+    assert leggi_chiamate(comune / id_raccolta)
+    assert (comune / id_raccolta / "contesto.json").exists()
+    assert not list(comune.glob(f"*{PARZIALE}"))
+
+
+def test_due_programmi_copiano_la_stessa_raccolta(archivio, comune, monkeypatch):
+    copia_vera = archivio_modulo.shutil.copytree
+
+    def arriva_prima_l_altro(origine, destinazione, *altri, **opzioni):
+        # Solo per la raccolta intera: copytree richiama sé stessa per ogni sottocartella.
+        if str(destinazione).endswith(PARZIALE) and not (comune / origine.name).exists():
+            copia_vera(origine, comune / origine.name)
+        return copia_vera(origine, destinazione, *altri, **opzioni)
+
+    monkeypatch.setattr(archivio_modulo.shutil, "copytree", arriva_prima_l_altro)
+    id_raccolta = prova_breve(archivio)
+    assert leggi_chiamate(comune / id_raccolta) == leggi_chiamate(archivio.cartella / id_raccolta)
+    assert not list(comune.glob(f"*{PARZIALE}"))

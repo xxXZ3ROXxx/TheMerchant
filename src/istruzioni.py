@@ -81,6 +81,8 @@ una bugia, non devi giudicarla di nuovo.
 - <tavolo>: le ultime offerte, con i conti.
 - <avviso>, solo qualche volta: un suggerimento, che puoi anche ignorare.
 - <messaggio_cliente>: ciò che il cliente ti dice ora.
+- <chiusura>, solo se la trattativa dura troppo: l'ordine di finirla adesso. Va seguito.
+- <promemoria>: come si scrivono oggetti e prezzi nella battuta.
 - <errore>, solo qualche volta: che cosa correggere nella scheda che hai appena scritto."""
 
 REGOLE = """\
@@ -119,10 +121,12 @@ chi ti ha insultato e dice di essere sempre stato gentile mente. Se non ce ne so
     - controfferta: proponi un'offerta tua. Puoi cambiare il prezzo, gli oggetti o chiedere uno scambio.
     - rifiuta: dici di no senza proporre altro.
     - conversa: rispondi a una domanda, a una chiacchiera o a una critica, senza offerte.
-    - rimanda: solo quando la fretta arriva a 100, contando le variazioni di questo turno.
+    - rimanda: solo quando la fretta arriva a 100, contando le variazioni di questo turno, o se te lo \
+chiede <chiusura>.
     - caccia: solo quando la pazienza arriva a 0, contando le variazioni di questo turno.
 - offerta: solo con accetta e controfferta, altrimenti null. In oggetti_mercante vanno i tuoi oggetti, in \
-oggetti_cliente i suoi, con il nome in codice che trovi nei dati, senza graffe. Le monete sono positive se \
+oggetti_cliente i suoi, solo quelli di cui ti ha parlato, con il nome in codice che trovi nei dati, senza \
+graffe. Le monete sono positive se \
 paga il cliente, negative se paghi tu.
 - valori_dichiarati: gli oggetti di cui nella battuta dici quanto valgono, con le monete che dichiari. \
 Se non lo dici di nessuno, l'elenco è vuoto.
@@ -152,8 +156,11 @@ alla {lanterna}».
 - {oggetti_miei} e {oggetti_tuoi} sono i tuoi oggetti e i suoi nella tua offerta, {prezzo} le sue monete: \
 diventa «240 monete», quindi non aggiungi «monete». Se in questo turno non ne fai una nuova, vale \
 la tua ultima.
+- {prezzo_di_prima} sono le monete della tua offerta precedente, per dire da quanto scendi: «da \
+{prezzo_di_prima} a {prezzo}».
 - {oggetti_cliente} e {prezzo_cliente} sono gli oggetti che il cliente ti dà e le monete nella sua ultima \
-offerta. Si usano solo se in quella offerta ci sono davvero.
+offerta. Si usano solo se in quella offerta ci sono davvero. L'oggetto che il cliente vuole comprare è tuo: \
+scrivi il suo nome, per esempio {lanterna}.
 - {valore_lanterna} è quanto dichiari che vale la lanterna, preso da valori_dichiarati: diventa «260 monete».
 
 Le graffe servono ogni volta che nomini un oggetto, anche se lo hai appena nominato: scrivi «{lanterna} è \

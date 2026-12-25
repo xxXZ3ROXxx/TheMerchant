@@ -1,0 +1,200 @@
+# Il turno del mercante: chiede la scheda al modello, la fa controllare, la fa rifare se serve e alla fine
+# aggiorna la trattativa. Lo chiamano tutti allo stesso modo: terminale, pagina web e prove (RF-3.2).
+# In un turno ci sono al massimo 4 chiamate: tre schede e la battuta di congedo (RNF-3).
+
+from pydantic import BaseModel
+
+from battuta import Correzione, ancora_valida, in_vista
+from controllore import Errore, Verifica, verifica, verifica_congedo
+from economia import in_stallo
+from istruzioni import etichetta_cache
+from modelli import ClientModelli, ModelloNonDisponibile, RispostaModello
+from mondo import TipoOggetto
+from richiesta import componi, componi_congedo
+from scheda import Scheda
+from trattativa import Esito, MessaggioCliente, Trattativa
+
+# La prima scheda e due nuovi tentativi (RF-4.4).
+TENTATIVI = 3
+
+# Il cliente la legge quando la scheda non contiene un'offerta: a voce il mercante può averne accennata una.
+# Se ce n'era una di prima, che vale ancora, si aggiunge qual è.
+SENZA_OFFERTA = "Nessuna offerta nuova"
+
+ESITI = {"accetta": "accordo", "caccia": "cliente cacciato", "rimanda": "trattativa rimandata"}
+
+
+class Controllo(BaseModel):
+    """Che cosa ha detto il controllore di una scheda: va nell'archivio accanto alla chiamata (RF-6.2)."""
+
+    turno: int
+    tentativo: int
+    azione: str | None
+    errori: list[Errore]
+    correzioni: list[Correzione]
+    # Come l'ha letta il cliente; vuota se la scheda è stata scartata.
+    battuta: str
+
+
+class Turno(BaseModel):
+    """Ciò che resta di un turno concluso."""
+
+    numero: int
+    # La scheda che vale, già corretta. Manca se il turno è bloccato: nessuna andava bene.
+    scheda: Scheda | None
+    # Ciò che legge il cliente: la battuta e, scritta dal codice, l'offerta vera, o l'avviso che non c'è.
+    # Manca solo quando il mercante ha chiuso senza un accordo.
+    battuta: str
+    offerta: str | None
+    # Tutte le risposte del turno con il loro controllo, comprese quelle scartate.
+    risposte: list[RispostaModello]
+    controlli: list[Controllo]
+    # Vero se dopo tre schede sbagliate il codice ha imposto il rifiuto (RF-4.7).
+    bloccato: bool = False
+    stallo: bool
+    esito: Esito | None
+
+    def costo(self) -> float:
+        """I dollari spesi nel turno, tentativi scartati e congedo compresi."""
+        return sum(risposta.costo for risposta in self.risposte)
+
+    def secondi(self) -> float:
+        """Quanto è durato il turno, attese comprese."""
+        return sum(risposta.secondi + risposta.secondi_attesa for risposta in self.risposte)
+
+
+def controlla(
+    risposta: RispostaModello,
+    trattativa: Trattativa,
+    messaggio: MessaggioCliente,
+    catalogo: list[TipoOggetto],
+    correggi_accordi: bool,
+) -> Verifica:
+    """Il controllo di una risposta. Una forma sbagliata è un errore come gli altri (RNF-9)."""
+    if risposta.scheda is None:
+        testo = f"la scheda non ha la forma giusta ({risposta.errore_di_forma}). Ricompilala tutta."
+        return Verifica(
+            scheda=None, battuta="", errori=[Errore(regola="forma", messaggio=testo)], correzioni=[]
+        )
+    try:
+        return verifica(risposta.scheda, trattativa, messaggio, catalogo, correggi_accordi)
+    except Exception as errore:  # noqa: BLE001
+        # Un difetto del controllore non deve far arrivare al cliente una scheda non controllata,
+        # né fermare la trattativa: la scheda si scarta e l'errore resta scritto nell'archivio.
+        testo = f"controllo non riuscito: {type(errore).__name__}: {errore}"
+        return Verifica(
+            scheda=None, battuta="", errori=[Errore(regola="guasto", messaggio=testo)], correzioni=[]
+        )
+
+
+def spiega(errori: list[Errore]) -> str:
+    """Che cosa correggere, come lo legge il modello."""
+    righe = [f"- {errore.messaggio}" for errore in errori if errore.regola != "guasto"]
+    return "\n".join(righe) or "- la scheda non va bene: ricompilala con attenzione."
+
+
+def scrivi_congedo(
+    trattativa: Trattativa,
+    messaggio: MessaggioCliente,
+    catalogo: list[TipoOggetto],
+    client: ClientModelli,
+    etichette: dict[str, str | int],
+    troppo_poco: bool,
+) -> tuple[str, list[RispostaModello]]:
+    """La battuta del rifiuto imposto: quella del modello se si può usare, altrimenti la frase fissa."""
+    di_riserva = trattativa.scenario.mercante.congedo_di_riserva
+    richiesta = componi_congedo(trattativa, messaggio, "è troppo poco" if troppo_poco else None)
+    try:
+        risposta = client.scrivi_congedo(richiesta, {**etichette, "tentativo": "congedo"})
+    except ModelloNonDisponibile:
+        # La trattativa si chiude lo stesso (RNF-10); la chiamata fallita è già nell'archivio.
+        return di_riserva, []
+    if risposta.errore_di_forma:
+        return di_riserva, [risposta]
+    offerte = [trattativa.ultima_del_mercante(), messaggio.offerta or trattativa.ultima_del_cliente()]
+    battuta = verifica_congedo(risposta.testo, [offerta for offerta in offerte if offerta], catalogo)
+    return battuta or di_riserva, [risposta]
+
+
+def fai_turno(
+    trattativa: Trattativa,
+    messaggio: MessaggioCliente,
+    catalogo: list[TipoOggetto],
+    client: ClientModelli,
+    etichette: dict[str, str | int] | None = None,
+    correggi_accordi: bool = False,
+) -> Turno:
+    """Un turno intero: aggiorna la trattativa e restituisce ciò che legge il cliente.
+
+    Se Mistral non risponde solleva ModelloNonDisponibile e la trattativa resta com'era: è un guasto,
+    non un errore del mercante. correggi_accordi è spiegato in controllore.verifica.
+    """
+    if trattativa.esito:
+        raise ValueError(f"la trattativa è già chiusa: {trattativa.esito}")
+    numero = len(trattativa.scambi) + 1
+    ultimo = trattativa.ultimo_turno()
+    stallo = in_stallo(trattativa.distanze(messaggio))
+    etichetta = etichetta_cache(trattativa.scenario.mercante)
+    etichette = {**(etichette or {}), "turno": numero}
+    risposte: list[RispostaModello] = []
+    controlli: list[Controllo] = []
+    errore = None
+    for tentativo in range(1, TENTATIVI + 1):
+        richiesta = componi(trattativa, messaggio, catalogo, stallo=stallo, errore=errore)
+        risposta = client.compila_scheda(richiesta, etichetta, {**etichette, "tentativo": tentativo})
+        esito = controlla(risposta, trattativa, messaggio, catalogo, correggi_accordi)
+        controllo = Controllo(
+            turno=numero,
+            tentativo=tentativo,
+            azione=risposta.scheda.azione if risposta.scheda else None,
+            errori=esito.errori,
+            correzioni=esito.correzioni,
+            battuta=esito.battuta,
+        )
+        client.segna_controllo(controllo)
+        risposte.append(risposta)
+        controlli.append(controllo)
+        if not esito.errori:
+            break
+        errore = spiega(esito.errori)
+    else:
+        # Tre schede sbagliate: il codice rifiuta al posto del mercante e la trattativa finisce (RF-4.5).
+        troppo_poco = any(sbaglio.regola == "soglia" for sbaglio in controlli[-1].errori)
+        battuta, congedo = scrivi_congedo(trattativa, messaggio, catalogo, client, etichette, troppo_poco)
+        trattativa.chiudi("rifiuto imposto")
+        return Turno(
+            numero=numero,
+            scheda=None,
+            battuta=battuta,
+            offerta=None,
+            risposte=risposte + congedo,
+            controlli=controlli,
+            bloccato=True,
+            stallo=stallo,
+            esito=trattativa.esito,
+        )
+
+    scheda = esito.scheda
+    trattativa.aggiungi(messaggio, scheda)
+    if scheda.azione in ESITI:
+        # Rimandata perché erano finiti i turni, non perché il mercante aveva fretta.
+        per_durata = ultimo and scheda.azione == "rimanda" and not trattativa.statistiche.uscita_obbligata()
+        trattativa.chiudi("chiusura dopo 30 turni" if per_durata else ESITI[scheda.azione])
+    offerta = None if trattativa.esito else SENZA_OFFERTA
+    ultima = trattativa.ultima_del_mercante()
+    if offerta and ultima:
+        # Nelle chiacchiere il mercante ripete spesso il suo prezzo: il cliente deve sapere che vale ancora.
+        offerta = f"{SENZA_OFFERTA}: {ancora_valida(ultima, catalogo)}"
+    if scheda.offerta:
+        inizio = "Accordo" if scheda.azione == "accetta" else "Offerta"
+        offerta = f"{inizio}: {in_vista(scheda.offerta, catalogo)}"
+    return Turno(
+        numero=numero,
+        scheda=scheda,
+        battuta=esito.battuta,
+        offerta=offerta,
+        risposte=risposte,
+        controlli=controlli,
+        stallo=stallo,
+        esito=trattativa.esito,
+    )

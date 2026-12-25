@@ -3,7 +3,7 @@
 # Gli appunti del mercante si leggono dalle schede già salvate: il modello ne aggiunge uno
 # a ogni turno e non può toccare quelli di prima.
 
-from typing import Self
+from typing import Literal, Self
 
 from pydantic import BaseModel
 
@@ -13,6 +13,19 @@ from scenario import Scenario
 from scheda import Scheda
 from stato import Statistiche
 from viste import stime_del_mercante
+
+# Oltre questo numero di turni la trattativa si chiude (RF-5.4).
+TURNI_MASSIMI = 30
+
+# Come può finire una trattativa (RF-6.3).
+Esito = Literal[
+    "accordo",
+    "uscita del cliente",
+    "cliente cacciato",
+    "trattativa rimandata",
+    "rifiuto imposto",
+    "chiusura dopo 30 turni",
+]
 
 
 class MessaggioCliente(BaseModel):
@@ -35,6 +48,8 @@ class Trattativa(BaseModel):
     scenario: Scenario
     statistiche: Statistiche
     scambi: list[Scambio] = []
+    # Manca finché la trattativa è aperta.
+    esito: Esito | None = None
 
     @classmethod
     def comincia(cls, scenario: Scenario) -> Self:
@@ -45,6 +60,14 @@ class Trattativa(BaseModel):
         """Chiude un turno: conserva lo scambio e applica le variazioni scelte dal mercante."""
         self.scambi.append(Scambio(cliente=messaggio, scheda=scheda))
         self.statistiche = self.statistiche.applica(scheda.variazioni_stato)
+
+    def ultimo_turno(self) -> bool:
+        """Vero se il turno che comincia è l'ultimo concesso: il mercante deve chiudere."""
+        return len(self.scambi) + 1 >= TURNI_MASSIMI
+
+    def chiudi(self, esito: Esito) -> None:
+        """Segna come è finita la trattativa: dopo non ci sono altri turni."""
+        self.esito = esito
 
     def appunti(self) -> list[str]:
         """Le note che il mercante si è lasciato, dalla prima all'ultima."""

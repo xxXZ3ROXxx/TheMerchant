@@ -10,10 +10,10 @@ from mercante import carica_mercante
 from modello_finto import ClientModelliFinto
 from mondo import carica_mondo
 from offerta import Offerta
-from richiesta import AVVISO_STALLO, componi, componi_congedo, oggetti_nominati
+from richiesta import AVVISO_STALLO, ORDINE_DI_CHIUDERE, componi, componi_congedo, oggetti_nominati
 from scenario import crea_scenario
 from scheda import ValoreDichiarato
-from trattativa import MessaggioCliente, Trattativa
+from trattativa import TURNI_MASSIMI, MessaggioCliente, Trattativa
 from viste import aumenti_del_mercante, stime_del_mercante
 
 MONDO = carica_mondo()
@@ -209,3 +209,29 @@ def test_tono_del_congedo(trattativa):
     assert "in tono asciutto" in componi_congedo(trattativa, SALUTO)[0]["content"]
     trattativa.statistiche.pazienza = 39
     assert "in tono brusco" in componi_congedo(trattativa, SALUTO)[0]["content"]
+
+
+def test_promemoria_con_gli_oggetti_di_cui_si_parla(avviata):
+    assert "{" not in parte(richiesta(Trattativa.comincia(SCENARIO)), "promemoria")
+    detto = MessaggioCliente(testo="E la corda?")
+    assert parte(richiesta(avviata, detto), "promemoria").endswith(
+        f"Qui: {{corda}}, {{{CERCATO}}}, {{prezzo}}."
+    )
+
+
+def test_ordine_di_chiudere_solo_all_ultimo_turno(trattativa):
+    for _ in range(TURNI_MASSIMI - 1):
+        assert "<chiusura>" not in richiesta(trattativa)
+        trattativa.aggiungi(SALUTO, SCHEDA.model_copy(update={"variazioni_stato": []}))
+    assert parte(richiesta(trattativa), "chiusura") == ORDINE_DI_CHIUDERE
+
+
+def test_un_oggetto_gia_offerto_si_vede_anche_dopo(trattativa):
+    scambio = Offerta(oggetti_mercante=[CERCATO], oggetti_cliente=["sella"], monete=0)
+    trattativa.aggiungi(MessaggioCliente(testo="Ti do la sella.", offerta=scambio), SCHEDA)
+    dopo = MessaggioCliente(testo="Allora 300 monete.", offerta=in_monete(300))
+    testo = parte(richiesta(trattativa, dopo), "tavolo")
+    assert testo.count("Del cliente vedi sella") == 1
+    # L'inventario che non ha mostrato resta nascosto.
+    nascosti = [e.id for e in SCENARIO.cliente.inventario if e.id != "sella"]
+    assert all(nome not in testo for nome in nascosti)

@@ -21,6 +21,12 @@ from viste import (
 )
 
 AVVISO_STALLO = "La trattativa è ferma: puoi proporre un pacchetto o uno scambio."
+ORDINE_DI_CHIUDERE = (
+    "Questa trattativa va avanti da troppo: chiudila adesso, con una battuta che lo faccia capire. "
+    "Puoi solo accettare l'ultima offerta del cliente, se ti va bene, oppure rimandare."
+)
+# Quanti oggetti ricordare per nome al massimo: di più allungherebbe la richiesta senza aiutare.
+OGGETTI_DA_RICORDARE = 4
 # Sotto questa pazienza il congedo è brusco, sopra è solo asciutto.
 PAZIENZA_BRUSCA = 40
 
@@ -154,11 +160,11 @@ def conti(offerta: Offerta, scenario: Scenario) -> str:
     )
 
 
-def oggetti_offerti(offerta: Offerta, scenario: Scenario) -> list[str]:
-    """Gli oggetti del cliente come li vede il mercante, solo quando li mette sul tavolo."""
+def oggetti_offerti(nomi: list[str], scenario: Scenario) -> list[str]:
+    """Gli oggetti del cliente come li vede il mercante, solo dopo che li ha messi sul tavolo."""
     aumenti = aumenti_del_mercante(scenario)
     righe = []
-    for id_esemplare in offerta.oggetti_cliente:
+    for id_esemplare in nomi:
         visto = esemplare_per_mercante(scenario, id_esemplare)
         riga = f"Del cliente vedi {descrivi_esemplare(visto)}"
         if id_esemplare in aumenti:
@@ -191,23 +197,39 @@ def tavolo(trattativa: Trattativa, messaggio: MessaggioCliente, catalogo: list[T
     scenario = trattativa.scenario
     mia = trattativa.ultima_del_mercante()
     sua = messaggio.offerta or trattativa.ultima_del_cliente()
+    # Anche quelli di un'offerta passata: il mercante può chiederli ancora, e senza la stima andrebbe a caso.
+    sue = [scambio.cliente.offerta for scambio in trattativa.scambi] + [messaggio.offerta]
+    mostrati = list(dict.fromkeys(nome for offerta in sue if offerta for nome in offerta.oggetti_cliente))
     righe = []
     if mia:
         righe.append(f"La tua ultima offerta: {a_parole(mia)}. {conti(mia, scenario)}")
     if sua:
         quando = "Offerta del cliente, fatta ora" if messaggio.offerta else "Ultima offerta del cliente"
         righe.append(f"{quando}: {a_parole(sua)}. {conti(sua, scenario)}")
-        righe += oggetti_offerti(sua, scenario)
+    righe += oggetti_offerti(mostrati, scenario)
     if not righe:
         righe.append("Nessuna offerta sul tavolo.")
     # Senza il nome in codice il mercante non saprebbe come scriverli nella battuta.
     noti = {esemplare.id for esemplare in scenario.banco} | {b.oggetto.id for b in scenario.bisogni}
-    if sua:
-        noti |= set(sua.oggetti_cliente)
+    noti |= set(mostrati)
     altri = [nome for nome in oggetti_nominati(messaggio.testo, catalogo) if nome not in noti]
     if altri:
         righe.append(f"Il cliente nomina anche {', '.join(altri)}: sul tuo banco non c'è.")
     return "\n".join(righe)
+
+
+def promemoria(trattativa: Trattativa, messaggio: MessaggioCliente, catalogo: list[TipoOggetto]) -> str:
+    """La regola delle graffe, con i nomi degli oggetti di cui si sta parlando.
+
+    È scritta già nelle istruzioni, ma il modello se ne dimentica proprio per gli oggetti in trattativa:
+    ripeterla in fondo, con il nome giusto, costa pochi token.
+    """
+    offerte = [trattativa.ultima_del_mercante(), messaggio.offerta or trattativa.ultima_del_cliente()]
+    nomi = oggetti_nominati(messaggio.testo, catalogo)
+    nomi += [nome for o in offerte if o for nome in o.oggetti_mercante + o.oggetti_cliente]
+    testo = "Nella battuta ogni oggetto e ogni somma stanno tra graffe, anche se li hai appena nominati."
+    scritti = [f"{{{nome}}}" for nome in dict.fromkeys(nomi)][:OGGETTI_DA_RICORDARE]
+    return f"{testo} Qui: {', '.join(scritti)}, {{prezzo}}." if scritti else testo
 
 
 def componi(
@@ -220,7 +242,7 @@ def componi(
     """La richiesta di un turno: le istruzioni nel messaggio di sistema, il resto in quello dell'utente.
 
     stallo aggiunge il suggerimento di proporre un pacchetto; errore spiega che cosa correggere
-    quando il controllore ha respinto la scheda precedente.
+    quando il controllore ha respinto la scheda precedente. All'ultimo turno c'è l'ordine di chiudere.
     """
     scenario = trattativa.scenario
     parti = [
@@ -234,6 +256,9 @@ def componi(
     if stallo:
         parti.append(sezione("avviso", AVVISO_STALLO))
     parti.append(sezione("messaggio_cliente", senza_tag(messaggio.testo)))
+    if trattativa.ultimo_turno():
+        parti.append(sezione("chiusura", ORDINE_DI_CHIUDERE))
+    parti.append(sezione("promemoria", promemoria(trattativa, messaggio, catalogo)))
     if errore:
         parti.append(sezione("errore", errore))
     return [
