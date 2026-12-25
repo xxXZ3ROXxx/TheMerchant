@@ -1,6 +1,6 @@
 # La giornata del mercante: il tempo, gli affari, l'umore e un fatto personale, estratti a sorte
 # a ogni trattativa. Tempo e fatto fanno nascere i bisogni; affari e umore spostano di poco
-# le statistiche con cui il mercante comincia (passi 2.5 e 2.7 della scaletta).
+# le statistiche con cui il mercante comincia (RF-2.1).
 
 import random
 from pathlib import Path

@@ -19,7 +19,7 @@ def test_profilo_di_ottone():
     ottone = carica_mercante(MONDO)
     assert ottone.nome == "Ottone"
     assert set(ottone.competenze) == set(MONDO.categorie)
-    # Esperto nelle sue due categorie, come chiede la scaletta.
+    # Esperto solo in due categorie: nelle altre stima con meno precisione.
     esperto_in = [categoria for categoria, valore in ottone.competenze.items() if valore == 30]
     assert esperto_in == ["Minerali", "Casa e viaggio"]
     assert ottone.statistiche_iniziali.pazienza == 70

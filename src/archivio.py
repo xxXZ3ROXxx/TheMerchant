@@ -58,7 +58,8 @@ class Scopo(BaseModel):
     """Perché si fanno queste chiamate: va scritto prima, altrimenti la raccolta non comincia."""
 
     titolo: str = Field(min_length=3)
-    blocco: str
+    # La parte del programma che si prova, per esempio «scheda» o «istruzioni».
+    parte: str
     temi: list[Tema] = Field(min_length=1)
     # Chi scrive i messaggi del cliente. Quelli di un copione servono solo alle prove: non sono né di una
     # persona né di un modello ammesso, quindi non vanno in un addestramento.
@@ -282,7 +283,7 @@ def descrivi(contesto: Contesto) -> str:
     righe = [
         f"### {contesto.id}",
         "",
-        f"**{contesto.scopo.titolo}** · {contesto.scopo.blocco} · {', '.join(contesto.scopo.temi)}",
+        f"**{contesto.scopo.titolo}** · {contesto.scopo.parte} · {', '.join(contesto.scopo.temi)}",
         "",
         f"- Perché: {contesto.scopo.perche}",
         f"- Si cercava: {contesto.scopo.domanda}",

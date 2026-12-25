@@ -89,7 +89,7 @@ def stima(
     massima la stima è un intervallo.
     """
     # Chi ha la competenza massima in una categoria conosce i prezzi della città per quella
-    # categoria; gli altri stimano dal solo prezzo base (scaletta, «Competenze e stime»).
+    # categoria; gli altri stimano dal solo prezzo base (RF-1.5).
     fattore_citta = citta.fattore(tipo.categoria) if competenza == COMPETENZA_MASSIMA else 1.0
     # Gli eventi entrano nella stima solo se chi guarda ne è al corrente.
     fattore = fattore_citta * fattore_eventi(tipo, eventi_noti)

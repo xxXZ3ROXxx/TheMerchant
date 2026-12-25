@@ -13,7 +13,7 @@ from modello_finto import ClientModelliFinto
 from scheda import Scheda
 
 MESSAGGI = [{"role": "user", "content": "C'è qualche hobby che ti piace?"}]
-# La scheda del turno d'esempio della scaletta, come testo e come dizionario.
+# La scheda di un turno d'esempio, come testo e come dizionario.
 TESTO_ESEMPIO = ClientModelliFinto("turno_esempio").compila_scheda(MESSAGGI).testo
 TURNO_ESEMPIO = json.loads(TESTO_ESEMPIO)
 CHIAVE_FINTA = "chiave-di-prova"
@@ -185,7 +185,7 @@ def test_congedo_senza_scheda():
 @pytest.mark.parametrize(
     ("modello", "cache", "atteso"),
     [
-        # Il turno tipico della scaletta: 6400 token in entrata e 750 in uscita.
+        # Un turno tipico: 6400 token in entrata e 750 in uscita.
         ("zai-glm-5-3", 0, 0.01226),
         ("zai-glm-5-3", 4992, 0.00597),
         ("mistral-large-4-0", 0, 0.00606),

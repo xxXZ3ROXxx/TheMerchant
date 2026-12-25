@@ -1,4 +1,4 @@
-# Prove sulle statistiche del mercante: i limiti che il codice tiene e le uscite obbligate (passo 2.7).
+# Prove sulle statistiche del mercante: i limiti che il codice tiene e le uscite obbligate (RF-5.1–RF-5.3).
 
 import pytest
 from pydantic import ValidationError

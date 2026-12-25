@@ -1,7 +1,5 @@
-# Prove sui calcoli in monete, con i casi della scaletta operativa («Il valore di mercato»,
-# «Competenze e stime», «La soglia», «I tre casi tipici»). I prezzi del catalogo sono quelli
-# della scaletta moltiplicati per 10 e le monete si arrotondano per difetto: la lanterna
-# che nella scaletta vale 12 qui vale 120.
+# Prove sui calcoli in monete, su casi d'esempio con il risultato già noto: valore di mercato,
+# stime, soglia, distanza tra le offerte e guadagni. Le monete si arrotondano per difetto.
 
 import random
 
@@ -31,7 +29,7 @@ GUERRA = MONDO.trova_evento("voci_guerra")
 SICCITA = MONDO.trova_evento("siccita")
 NAVE_SPEZIE = MONDO.trova_evento("nave_spezie")
 
-# Le stime del mercante nei casi della scaletta: la lanterna, del suo campo, vista tra 50 e 54;
+# Le stime del mercante nei casi d'esempio: la lanterna, del suo campo, vista tra 50 e 54;
 # la canna, fuori dal suo campo, vista tra 48 e 88; pelle di lupo e sella per acquisti e scambi.
 STIME_MERCANTE = {
     "lanterna": (120, 129),
@@ -106,7 +104,7 @@ def test_intervallo_tagliato_ai_limiti_della_scala():
 
 
 def test_stima_della_canna_fuori_dal_suo_campo():
-    # Competenza 0 in pesca: vista tra 48 e 88, stimata tra 360 e 660 (nella scaletta 36 e 66).
+    # Competenza 0 in pesca: vista tra 48 e 88, stimata tra 360 e 660.
     canna = MONDO.trova_tipo("canna_pesca")
     assert stima(canna, (48, 88), CROCEVIA, 0, []) == (360, 660)
 
@@ -138,7 +136,7 @@ def test_valore_di_un_pacchetto():
 
 
 def test_soglia_del_pacchetto_lanterna_e_canna():
-    # Metà degli estremi bassi: (120 + 360) / 2 = 240 monete (nella scaletta 24).
+    # Metà degli estremi bassi: (120 + 360) / 2 = 240 monete.
     assert soglia_rispettata(offerta(mercante=["lanterna", "canna_pesca"], monete=240), STIME_MERCANTE, {})
     assert not soglia_rispettata(
         offerta(mercante=["lanterna", "canna_pesca"], monete=239), STIME_MERCANTE, {}
@@ -168,7 +166,7 @@ def test_distanza_tra_le_offerte():
 
 
 def test_guadagni_nel_caso_della_perdita():
-    # Lanterna (120) e canna (622) cedute per 600: il mercante perde 142 (nella scaletta 14).
+    # Lanterna (120) e canna (622) cedute per 600: il mercante perde 142.
     lanterna = esemplare("lanterna", 50)
     canna = esemplare("canna_pesca", 83)
     valori = {pezzo.id: valore_di_mercato(pezzo, CROCEVIA, []) for pezzo in (lanterna, canna)}

@@ -1,4 +1,4 @@
-# Stampa lo scenario di uno o più semi, per leggerlo a mano (passo 2.5 della scaletta): prima ciò
+# Stampa lo scenario di uno o più semi, per leggerlo a mano: prima ciò
 # che nessuna delle due parti vede, poi la vista del mercante e quella del cliente.
 # Si lancia dalla radice del progetto con: uv run python src/mostra_scenario.py 1 2 3
 

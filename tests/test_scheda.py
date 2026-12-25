@@ -1,4 +1,4 @@
-# Prove sulla forma della scheda (passo 2.8): che cosa si accetta e che cosa va rifiutato.
+# Prove sulla forma della scheda (RF-3.3–RF-3.6): che cosa si accetta e che cosa va rifiutato.
 
 import copy
 import json

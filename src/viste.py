@@ -1,4 +1,4 @@
-# Che cosa vede ciascuna delle due parti, secondo «Chi sa cosa» della scaletta. Lo scenario contiene
+# Che cosa vede ciascuna delle due parti (RF-1.2, RF-1.4, RF-1.6). Lo scenario contiene
 # anche i segreti: le viste si riempiono campo per campo, mai copiandolo, così un campo nuovo
 # non arriva a un modello senza che qualcuno l'abbia deciso.
 

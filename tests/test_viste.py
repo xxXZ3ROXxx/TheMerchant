@@ -1,5 +1,5 @@
-# Prove sulle viste: ognuno vede solo ciò che gli spetta («Chi sa cosa» della scaletta).
-# I segreti mai nella vista del cliente è una regola che non deve mai saltare.
+# Prove sulle viste: ognuno vede solo ciò che gli spetta, e i segreti del mercante
+# non arrivano al cliente (RF-1.6).
 
 import pytest
 

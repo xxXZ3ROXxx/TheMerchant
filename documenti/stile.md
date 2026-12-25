@@ -1,11 +1,11 @@
 # Stile del codice
 
-Regole comuni per scrivere e rileggere il codice del progetto. Valgono per tutti i file; se una regola cambia, cambia per tutto il progetto e si annota in `decisioni.md`.
+Com'è scritto il codice del progetto. Le stesse convenzioni valgono per tutti i file.
 
 ## Lingua e nomi
 
-- Italiano per nomi, commenti, docstring, messaggi e commit; inglese solo per le parole di Python e delle librerie.
-- Nomi senza accenti, come nei file JSON (`onesta`, `rarita`), presi dal glossario della scaletta operativa. Mai nomi generici come `data`, `result` o `item`.
+- Nomi, commenti, docstring e messaggi sono in italiano; in inglese restano le parole di Python e delle librerie.
+- I nomi sono senza accenti, come nei file JSON (`onesta`, `rarita`), e usano i termini del glossario dei requisiti. Dicono che cosa contengono: niente nomi generici come `data`, `result` o `item`.
 - Funzioni e variabili in snake_case, classi in CamelCase, costanti in maiuscolo.
 - Le prove di `src/<modulo>.py` stanno in `tests/test_<modulo>.py`.
 
@@ -28,7 +28,9 @@ Regole comuni per scrivere e rileggere il codice del progetto. Valgono per tutti
 - Comandi lanciati dalla radice con `uv run`; quelli che chiamano Mistral con `uv run --env-file .env`.
 - Cartelle: `src` il codice, `tests` le prove, `web` la pagina, `dati` i file JSON del mondo, del mercante, dei clienti e delle conversazioni guida, `documenti` decisioni, problemi e guide. Fuori da Git: `.env`, `registri/`, `dati/dataset/`, `modello/` e `appunti/`.
 
-## Controlli prima di un commit
+## Formato e controlli
+
+Questi comandi formattano il codice, lo controllano ed eseguono le prove:
 
 ```text
 uv run ruff format
@@ -42,4 +44,4 @@ Il formato e i controlli di Ruff sono configurati in `pyproject.toml`.
 
 - Le prove non chiamano mai Mistral. Usano un client finto con le stesse operazioni del client vero, che legge le risposte da `tests/risposte_finte/<caso>.json`.
 - Un file per caso. Dentro, la lista delle risposte nell'ordine in cui il modello le darebbe: per ognuna la scheda come la scriverebbe il modello (`"scheda"`) oppure un testo malformato (`"testo"`), più i token d'esempio (`"token"`, con `"entrata"`, `"uscita"` e `"cache"`).
-- Una regola che non deve mai saltare ha la sua prova nella parte di codice in cui nasce: la soglia mai nelle istruzioni del modello, i segreti mai nella vista del cliente, il rifiuto imposto dopo tre errori.
+- Le garanzie più importanti hanno una prova dedicata: la soglia non compare nelle istruzioni del modello, i segreti del mercante non arrivano nella vista del cliente, ogni chiamata a un modello si salva.

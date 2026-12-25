@@ -1,6 +1,6 @@
-# La prova della scheda con i modelli veri (passo 2.8 della scaletta): 10 chiamate per modello, ognuna
+# La prova della scheda con i modelli veri: 10 chiamate per modello, ognuna
 # con uno scenario e una frase del cliente diversi. Controlla che la forma sia rispettata e che la battuta
-# sia scritta per ultima. Le istruzioni sono ridotte: quelle vere del mercante arrivano dopo.
+# sia scritta per ultima. Le istruzioni sono ridotte: quelle intere le prova prova_mercante.py.
 # Si paga. Si lancia con: uv run --env-file .env python src/prova_scheda.py zai-glm-5-3
 
 import argparse
@@ -129,13 +129,13 @@ if __name__ == "__main__":
     argomenti.add_argument(
         "--chiamate", type=int, default=len(FRASI), help="quante per modello, al massimo 10"
     )
-    argomenti.add_argument("--blocco", required=True, help="per esempio B-007")
+    argomenti.add_argument("--parte", required=True, help="la parte del programma provata")
     argomenti.add_argument("--perche", required=True, help="perché si fa questa prova")
     argomenti.add_argument("--domanda", required=True, help="che cosa si vuole scoprire")
     scelte = argomenti.parse_args()
     scopo = Scopo(
         titolo="Forma della scheda",
-        blocco=scelte.blocco,
+        parte=scelte.parte,
         temi=["forma", "confronto modelli"] if len(scelte.modelli) > 1 else ["forma"],
         cliente="copione",
         perche=scelte.perche,

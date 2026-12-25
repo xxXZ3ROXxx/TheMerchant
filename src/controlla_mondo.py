@@ -1,4 +1,4 @@
-# Controllo del file del mondo (passi 2.2 e 2.3 della scaletta): legge dati/mondo.json,
+# Controllo del file del mondo (RF-1.1, RF-1.3): legge dati/mondo.json,
 # conta i tipi di oggetto per categoria e stampa la tabella dei fattori delle città.
 # Si lancia dalla radice del progetto con: uv run python src/controlla_mondo.py
 

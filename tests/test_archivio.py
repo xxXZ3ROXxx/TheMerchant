@@ -29,7 +29,7 @@ MESSAGGI = [
 ]
 SCOPO = Scopo(
     titolo="Memoria degli appunti",
-    blocco="B-007",
+    parte="istruzioni",
     temi=["memoria"],
     cliente="copione",
     perche="Gli appunti sono diventati facoltativi e non sono mai stati provati.",
@@ -125,7 +125,7 @@ def test_il_congedo_si_salva(archivio):
 
 
 def test_senza_raccolta_il_client_vero_non_parte(monkeypatch):
-    # Regola che non deve mai saltare: nessuna chiamata pagata senza salvarla.
+    # Le risposte si pagano: nessuna chiamata deve andare persa.
     monkeypatch.setenv("MISTRAL_API_KEY", CHIAVE_FINTA)
     with pytest.raises(ValueError, match="va salvata"):
         ClientModelli()

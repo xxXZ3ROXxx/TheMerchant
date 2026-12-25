@@ -52,7 +52,7 @@ def test_ogni_tratto_ha_le_sue_frasi():
 
 
 def test_la_soglia_non_compare():
-    # Regola che non deve mai saltare: se il modello la conoscesse, potrebbe dirla al cliente.
+    # Se il modello la conoscesse, potrebbe dirla al cliente.
     assert "soglia" not in ISTRUZIONI.lower()
     assert "controllore" not in ISTRUZIONI.lower()
 

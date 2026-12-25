@@ -130,7 +130,7 @@ def test_stallo_ed_errore_solo_quando_servono(avviata):
 
 
 def test_i_segreti_non_arrivano_al_modello():
-    # Regola che non deve mai saltare: se cambiano i valori che il mercante non conosce,
+    # Se cambiano i valori che il mercante non conosce,
     # la richiesta resta identica. Vuol dire che dentro non ce n'è traccia.
     for seme in range(40):
         scenario = crea_scenario(seme, MONDO, OTTONE, ELENCHI)

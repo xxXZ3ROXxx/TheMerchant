@@ -1,4 +1,4 @@
-# La prova del mercante con i modelli veri (passo 2.9 della scaletta): due brevi trattative con i messaggi
+# La prova del mercante con i modelli veri: due brevi trattative con i messaggi
 # del cliente già scritti, dieci turni in tutto. Serve a vedere se resta nel personaggio, se tiene
 # i suoi segreti e se si ricorda di ciò che ha annotato. Il controllore ancora non c'è: si legge a mano.
 # Si paga. Si lancia con: uv run --env-file .env python src/prova_mercante.py zai-glm-5-3
@@ -162,14 +162,14 @@ if __name__ == "__main__":
     argomenti.add_argument("modello", nargs="?", default=MODELLO_MERCANTE, help=", ".join(PREZZI))
     argomenti.add_argument("--solo", choices=["provocatore", "gentile"], help="una prova sola, cinque turni")
     argomenti.add_argument("--titolo", required=True, help="poche parole, per ritrovarla")
-    argomenti.add_argument("--blocco", required=True, help="per esempio B-007")
+    argomenti.add_argument("--parte", required=True, help="la parte del programma provata")
     argomenti.add_argument("--temi", required=True, nargs="+", choices=get_args(Tema))
     argomenti.add_argument("--perche", required=True, help="perché si fa questa prova")
     argomenti.add_argument("--domanda", required=True, help="che cosa si vuole scoprire")
     scelte = argomenti.parse_args()
     scopo = Scopo(
         titolo=scelte.titolo,
-        blocco=scelte.blocco,
+        parte=scelte.parte,
         temi=scelte.temi,
         cliente="copione",
         perche=scelte.perche,

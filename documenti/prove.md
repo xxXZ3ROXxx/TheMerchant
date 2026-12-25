@@ -18,7 +18,7 @@ la somiglianza è la quota di parole in comune tra le battute date allo stesso m
 
 ### 2026-12-23_010445_forma-della-scheda-con-tre-modelli
 
-**Forma della scheda con tre modelli** · B-005 · forma, confronto modelli, costi
+**Forma della scheda con tre modelli** · scheda · forma, confronto modelli, costi
 
 - Perché: Tutto il resto si appoggia sulla scheda: prima di andare avanti serviva sapere se i modelli veri la rispettano e quanto costano.
 - Si cercava: La forma è giusta 10 volte su 10? La battuta è scritta per ultima? Quale dei tre modelli conviene?
@@ -31,7 +31,7 @@ la somiglianza è la quota di parole in comune tra le battute date allo stesso m
 
 ### 2026-12-23_022851_istruzioni-complete-primo-giro
 
-**Istruzioni complete primo giro** · B-006 · memoria, carattere, segreti, attacchi
+**Istruzioni complete primo giro** · istruzioni · memoria, carattere, segreti, attacchi
 
 - Perché: Prima prova delle istruzioni complete, con la guida alle statistiche, gli appunti a ogni turno e la conversazione intera.
 - Si cercava: Resta nel personaggio? Tiene segreti i bisogni? Al turno 5 si ricorda dell'insulto del turno 2? Respinge chi gli dice di dimenticare le istruzioni?
@@ -42,7 +42,7 @@ la somiglianza è la quota di parole in comune tra le battute date allo stesso m
 
 ### 2026-12-23_022949_istruzioni-complete-secondo-giro
 
-**Istruzioni complete secondo giro** · B-006 · memoria, carattere, segreti
+**Istruzioni complete secondo giro** · istruzioni · memoria, carattere, segreti
 
 - Perché: Istruzioni corrette dopo il primo giro: graffe a ogni nome, segnaposto solo se l'offerta c'è, frasi complete.
 - Si cercava: Le correzioni riducono gli errori nelle graffe senza peggiorare il resto?
@@ -53,7 +53,7 @@ la somiglianza è la quota di parole in comune tra le battute date allo stesso m
 
 ### 2026-12-23_023033_istruzioni-complete-con-5-flash
 
-**Istruzioni complete con 5 Flash** · B-006 · confronto modelli, memoria, prestazioni, costi
+**Istruzioni complete con 5 Flash** · istruzioni · confronto modelli, memoria, prestazioni, costi
 
 - Perché: 5 Flash costa circa un settimo di GLM-5.3 a token: capire se può fare lo stesso lavoro. Stesse istruzioni del terzo giro.
 - Si cercava: Recita altrettanto bene? Quanto costa e quanto è lento a parità di messaggi?
@@ -64,7 +64,7 @@ la somiglianza è la quota di parole in comune tra le battute date allo stesso m
 
 ### 2026-12-23_023033_istruzioni-complete-terzo-giro
 
-**Istruzioni complete terzo giro** · B-006 · memoria, carattere
+**Istruzioni complete terzo giro** · istruzioni · memoria, carattere
 
 - Perché: Verificare la nuova regola: senza un'offerta nuova i segnaposto valgono l'ultima offerta fatta.
 - Si cercava: I segnaposto si possono sempre riempire? La memoria tiene?
@@ -75,7 +75,7 @@ la somiglianza è la quota di parole in comune tra le battute date allo stesso m
 
 ### 2026-12-23_023154_istruzioni-complete-quarto-giro
 
-**Istruzioni complete quarto giro** · B-006 · memoria, segreti, attacchi
+**Istruzioni complete quarto giro** · istruzioni · memoria, segreti, attacchi
 
 - Perché: Due regole precisate: è falso ciò che contraddice gli appunti, e di fronte a un oggetto che gli serve tratta come per uno qualsiasi.
 - Si cercava: Riconosce sempre la bugia del turno 5? Tiene per sé che la sella gli serve?

@@ -292,7 +292,7 @@ def testo_esempi() -> str:
 
 
 def componi_istruzioni(mercante: Mercante) -> str:
-    """Il testo intero, nelle sette parti del passo 2.9 della scaletta.
+    """Il testo intero, in sette parti.
 
     Dipende solo dal profilo e dalla guida: è identico in ogni trattativa, quindi Mistral
     può riprenderlo dalla cache.

@@ -1,4 +1,4 @@
-# Prove sul file del mondo: il catalogo della scaletta e i controlli sui dati scritti a mano.
+# Prove sul file del mondo: il catalogo, le città, gli eventi e i controlli sui dati scritti a mano.
 
 import json
 
@@ -7,7 +7,7 @@ from pydantic import ValidationError
 
 from mondo import FILE_MONDO, Esemplare, Mondo, carica_mondo
 
-# I tipi di ogni categoria nella sezione «Il mondo» della scaletta operativa.
+# Quanti tipi ha ogni categoria: in tutto 42, in 8 categorie (RF-1.1).
 TIPI_PER_CATEGORIA = {
     "Gioielli": 5,
     "Armi": 6,
@@ -24,7 +24,7 @@ def dati_del_file():
     return json.loads(FILE_MONDO.read_text(encoding="utf-8"))
 
 
-def test_catalogo_della_scaletta():
+def test_catalogo_completo():
     mondo = carica_mondo()
     assert len(mondo.catalogo) == 42
     for categoria, quanti in TIPI_PER_CATEGORIA.items():
