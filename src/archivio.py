@@ -214,7 +214,14 @@ def quote_uscita(risposte: list[dict]) -> dict[str, float]:
     """Che parte dell'uscita prendono il ragionamento interno e i gruppi di campi della scheda."""
     gruppi = {
         "ragionamento_interno": [],
-        "analisi": ["detto_dal_cliente", "affermazioni", "cosa_vuole_davvero", "valutazione", "strategia"],
+        "analisi": [
+            "detto_dal_cliente",
+            "offerta_del_cliente",
+            "affermazioni",
+            "cosa_vuole_davvero",
+            "valutazione",
+            "strategia",
+        ],
         "statistiche": ["variazioni_stato"],
         "decisione": ["azione", "offerta", "valori_dichiarati"],
         "appunto": ["appunto"],
@@ -227,8 +234,11 @@ def quote_uscita(risposte: list[dict]) -> dict[str, float]:
         caratteri["ragionamento_interno"] += len(risposta["ragionamento"])
         for gruppo, campi in gruppi.items():
             for campo in campi:
+                # Nelle risposte più vecchie l'offerta del cliente non c'era.
+                if campo not in risposta["scheda"]:
+                    continue
                 # Con il nome del campo e la punteggiatura, che il modello scrive e si pagano.
-                testo = json.dumps({campo: risposta["scheda"].get(campo)}, ensure_ascii=False)
+                testo = json.dumps({campo: risposta["scheda"][campo]}, ensure_ascii=False)
                 caratteri[gruppo] += len(testo)
     totale = sum(caratteri.values())
     return {gruppo: round(quanti / totale, 3) for gruppo, quanti in caratteri.items()} if totale else {}

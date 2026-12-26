@@ -14,7 +14,7 @@ from pathlib import Path
 from pydantic import BaseModel
 
 from offerta import Offerta
-from registro import RigaTurno, leggi, trattative
+from registro import Registrata, RigaTurno, leggi, trattative
 
 # «Da {prezzo_di_prima} scendo a {prezzo}», in qualunque ordine dentro la stessa frase.
 DA_UN_PREZZO_ALL_ALTRO = r"\{prezzo_di_prima\}[^.!?]*\{prezzo\}|\{prezzo\}[^.!?]*\{prezzo_di_prima\}"
@@ -44,6 +44,10 @@ class Osservato(BaseModel):
     sequenze: Counter[str] = Counter()
     schede: int = 0
     scartate: Counter[str] = Counter()
+    # Offerte dette a voce che il mercante ha capito in un modo impossibile, corrette dal codice o rifatte.
+    capite_male: int = 0
+    # Quante note ha lasciato chi trattava: ogni nota è qualcosa che non lo convinceva.
+    note: int = 0
 
 
 def stessi_oggetti(una: Offerta, altra: Offerta) -> bool:
@@ -62,6 +66,11 @@ def sequenze_di(battuta: str) -> set[str]:
     return {" ".join(parole[i : i + PAROLE_DI_FILA]) for i in range(len(parole) - PAROLE_DI_FILA + 1)}
 
 
+def si_conta(registrata: Registrata) -> bool:
+    """Falso se la trattativa è interrotta o se chi trattava leggeva i pensieri del mercante."""
+    return bool(registrata.fine) and not registrata.partenza.carte_scoperte
+
+
 def osserva(file: Path) -> Osservato:
     """Legge un registro e conta."""
     registrata = leggi(file)
@@ -69,10 +78,13 @@ def osserva(file: Path) -> Osservato:
         nome=registrata.partenza.nome,
         istruzioni=registrata.partenza.istruzioni,
         turni=len(registrata.turni),
+        note=len(registrata.note),
     )
     for riga in registrata.turni:
         visto.schede += len(riga.controlli)
         visto.scartate.update(errore.regola for controllo in riga.controlli for errore in controllo.errori)
+        corretti = [fatta.tipo for controllo in riga.controlli for fatta in controllo.correzioni]
+        visto.capite_male += corretti.count("offerta capita male")
     # Un turno bloccato non ha una battuta sua: quella del congedo non è una mossa della trattativa.
     mosse = [riga for riga in registrata.turni if riga.scheda]
     osserva_prezzi(mosse, visto)
@@ -134,6 +146,8 @@ def riassunto(osservati: list[Osservato]) -> str:
     schede, scartate = sum(v.schede for v in osservati), sum((v.scartate for v in osservati), Counter())
     regole = ", ".join(f"{regola} {quante}" for regola, quante in scartate.most_common()) or "nessuno"
     righe.append(f"schede {schede}; errori trovati dal controllore: {regole}")
+    capite_male, note = sum(v.capite_male for v in osservati), sum(v.note for v in osservati)
+    righe.append(f"offerte a voce capite male: {capite_male}; note di chi trattava: {note}")
     comuni = sum((v.sequenze for v in osservati), Counter()).most_common(5)
     if comuni:
         righe.append("più ripetute: " + "; ".join(f"«{testo}» {quante}" for testo, quante in comuni))
@@ -157,13 +171,16 @@ if __name__ == "__main__":
     # Il terminale di Windows può non avere tutte le lettere accentate e le virgolette del testo.
     sys.stdout.reconfigure(encoding="utf-8")
 
-    trovate = {
-        file: osserva(file)
+    cercate = [
+        file
         for file in trattative()
         if scelte.parola.lower() in f"{file.parent.parent.name} {file.stem}".lower()
-    }
+    ]
+    trovate = {file: osserva(file) for file in cercate if si_conta(leggi(file))}
+    if len(trovate) < len(cercate):
+        print(f"Fuori dai conti {len(cercate) - len(trovate)} trattative interrotte o a carte scoperte.\n")
     if not trovate:
-        raise SystemExit("Nessuna trattativa salvata con questo nome.")
+        raise SystemExit("Nessuna trattativa da contare con questo nome.")
     for versione in dict.fromkeys(visto.istruzioni for visto in trovate.values()):
         print(riassunto([visto for visto in trovate.values() if visto.istruzioni == versione]) + "\n")
     if scelte.frasi:

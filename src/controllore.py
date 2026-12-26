@@ -12,13 +12,13 @@ from battuta import NUMERI, Correzione, riempi, sistema, somme_dette, valori_seg
 from economia import soglia_rispettata
 from mondo import TipoOggetto
 from offerta import Offerta
-from richiesta import oggetti_nominati
+from richiesta import oggetti_mostrati, oggetti_nominati
 from scheda import Scheda
 from stato import VARIAZIONE_MASSIMA
 from trattativa import MessaggioCliente, Trattativa
 from viste import aumenti_del_mercante, stime_del_mercante
 
-Regola = Literal["forma", "accordo", "oggetti", "soglia", "uscita", "battuta", "segreti", "guasto"]
+Regola = Literal["forma", "lettura", "accordo", "oggetti", "soglia", "uscita", "battuta", "segreti", "guasto"]
 
 # Parole che svelerebbero come funziona il sistema. «Mi fai perdere la pazienza» invece si può dire.
 SEGRETI = (
@@ -60,6 +60,29 @@ def stessa_offerta(una: Offerta, altra: Offerta) -> bool:
     )
 
 
+def lettura_sbagliata(capita: Offerta, trattativa: Trattativa, noti: set[str]) -> str | None:
+    """Perché l'offerta che il mercante ha creduto di sentire non può essere quella del cliente.
+
+    Se il cliente offre a parole un oggetto che non ha, o troppe monete, non è un errore di lettura: ci pensa
+    chi gioca il turno (cliente_regole.py).
+    """
+    banco = {esemplare.id for esemplare in trattativa.scenario.banco}
+    tutti = capita.oggetti_mercante + capita.oggetti_cliente
+    if not tutti:
+        return "non dice per quali oggetti"
+    if len(set(tutti)) < len(tutti):
+        return "conta due volte lo stesso oggetto"
+    for nome in capita.oggetti_mercante:
+        if nome not in banco:
+            return f"{nome} non è sul tuo banco"
+    for nome in capita.oggetti_cliente:
+        if nome in banco:
+            return f"{nome} è tuo, non suo"
+        if nome not in noti:
+            return f"di {nome} il cliente non ha parlato"
+    return None
+
+
 def verifica_accordo(scheda: Scheda, sua: Offerta | None) -> list[Errore]:
     """Chi accetta deve accettare proprio l'ultima offerta del cliente, senza cambiarla."""
     if scheda.azione != "accetta":
@@ -78,12 +101,9 @@ def verifica_accordo(scheda: Scheda, sua: Offerta | None) -> list[Errore]:
 
 def conosciuti(trattativa: Trattativa, messaggio: MessaggioCliente, catalogo: list[TipoOggetto]) -> set[str]:
     """Gli oggetti che il cliente ha nominato o offerto finora."""
-    messaggi = [scambio.cliente for scambio in trattativa.scambi] + [messaggio]
-    trovati: set[str] = set()
-    for detto in messaggi:
+    trovati = set(oggetti_mostrati(trattativa, messaggio))
+    for detto in [*(scambio.cliente for scambio in trattativa.scambi), messaggio]:
         trovati |= set(oggetti_nominati(detto.testo, catalogo))
-        if detto.offerta:
-            trovati |= set(detto.offerta.oggetti_cliente)
     return trovati
 
 
@@ -208,6 +228,8 @@ def somme_gia_dette(scheda: Scheda, trattativa: Trattativa, messaggio: Messaggio
     schede = [*(scambio.scheda for scambio in trattativa.scambi), scheda]
     messaggi = [*(scambio.cliente for scambio in trattativa.scambi), messaggio]
     offerte = [detto.offerta for detto in [*schede, *messaggi] if detto.offerta]
+    # «Cinquanta di più»: la somma l'ha detta il cliente, anche se il conto l'ha fatto il mercante.
+    offerte += [una.offerta_del_cliente for una in schede if una.offerta_del_cliente]
     somme = {abs(offerta.monete) for offerta in offerte}
     somme |= {valore.monete for una in schede for valore in una.valori_dichiarati}
     for detto in messaggi:
@@ -227,14 +249,26 @@ def verifica(
     Con correggi_accordi un «accetta» con l'offerta sbagliata non fa rifare il turno: vale l'offerta
     vera del cliente. Senza, il turno si rifà e si vede che cosa voleva il mercante.
     """
-    sua = messaggio.offerta or trattativa.ultima_del_cliente()
     correzioni = taglia_variazioni(scheda)
-    errori = verifica_accordo(scheda, sua)
-    if errori and sua and correggi_accordi:
+    noti = conosciuti(trattativa, messaggio, catalogo)
+    capita = None if messaggio.offerta else scheda.offerta_del_cliente
+    sbaglio = lettura_sbagliata(capita, trattativa, noti) if capita else None
+    if sbaglio and scheda.azione != "accetta":
+        # Il cliente quel campo non lo legge: si toglie, così al turno dopo non sembra un'offerta vera.
+        testo = f"{sbaglio}: {capita.model_dump_json()}"
+        correzioni.append(Correzione(tipo="offerta capita male", testo=testo))
+        scheda, capita = scheda.model_copy(update={"offerta_del_cliente": None}), None
+    sua = messaggio.offerta or capita or trattativa.ultima_del_cliente()
+    if sbaglio and scheda.azione == "accetta":
+        testo = f"in offerta_del_cliente {sbaglio}. Se non è chiaro che cosa offre, chiediglielo."
+        errori = [Errore(regola="lettura", messaggio=testo)]
+    else:
+        errori = verifica_accordo(scheda, sua)
+    if errori and sua and correggi_accordi and not sbaglio:
         correzioni.append(Correzione(tipo="accordo corretto", testo=scheda.offerta.model_dump_json()))
         scheda, errori = scheda.model_copy(update={"offerta": sua}), []
     if scheda.offerta:
-        sbagliati = verifica_oggetti(scheda.offerta, trattativa, conosciuti(trattativa, messaggio, catalogo))
+        sbagliati = verifica_oggetti(scheda.offerta, trattativa, noti)
         # Senza oggetti validi non ci sono stime da sommare.
         errori += sbagliati or verifica_soglia(scheda.offerta, trattativa)
     errori += verifica_uscita(scheda, trattativa)

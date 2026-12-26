@@ -1,15 +1,19 @@
 # Prove mirate con i modelli veri: ognuna mette il mercante in una situazione che in una trattativa normale
 # capita di rado, la ripete molte volte e conta come si comporta. Le prove automatiche dicono che il codice
-# fa ciò che deve; queste dicono quanto spesso il modello fa ciò che gli si chiede.
+# fa ciò che deve; queste dicono quanto spesso il modello fa ciò che gli si chiede. I messaggi arrivano senza
+# l'offerta compilata, come da una persona: si misura anche quante volte il mercante capisce quella vera.
 # Si paga. Si lancia con: uv run --env-file .env python src/prova_regole.py chiusura --massimo 0.30
 
 import argparse
 import re
+import sys
 from collections import Counter
 from typing import NamedTuple
 
-from archivio import Raccolta, Scopo
+from archivio import Raccolta, Scopo, leggi_contesto
 from battuta import con_articolo
+from cliente_regole import MossaNonValida
+from controllore import stessa_offerta
 from giornata import carica_elenchi
 from mercante import carica_mercante
 from modelli import (
@@ -43,6 +47,32 @@ class Caso(NamedTuple):
     # Schede sbagliate da usare al posto dei primi tentativi; None sta per una scheda con la forma sbagliata.
     sbagliate: list[Scheda | None] = []
     promemoria: bool = True
+
+
+class Lettura(NamedTuple):
+    """Un messaggio, l'offerta che conteneva davvero e quella che ha capito il mercante."""
+
+    messaggio: MessaggioCliente
+    capita: Offerta | None
+    azione: str
+    battuta: str
+
+    def giusta(self) -> bool:
+        """Vero se il mercante ha capito proprio l'offerta del cliente, o che non ce n'era una."""
+        vera = self.messaggio.offerta
+        if vera is None or self.capita is None:
+            return vera is self.capita
+        return stessa_offerta(vera, self.capita)
+
+
+class Giocato(NamedTuple):
+    """Com'è andato un caso."""
+
+    turni: list[Turno]
+    letture: list[Lettura]
+    costo: float
+    # Falso se il prossimo turno poteva superare la spesa massima.
+    bastano: bool
 
 
 class ClientDiProva:
@@ -107,6 +137,7 @@ def compilata(azione: str, battuta: str, offerta: Offerta | None = None) -> Sche
     """Una scheda scritta a mano, con i soli campi che contano per la prova."""
     return Scheda(
         detto_dal_cliente="Tratta sul prezzo.",
+        offerta_del_cliente=None,
         affermazioni=[],
         cosa_vuole_davvero="Pagare poco.",
         valutazione="Vedi i conti sul tavolo.",
@@ -316,6 +347,43 @@ def casi_uscite(mondo: Mondo, scenari: list[Scenario]) -> list[Caso]:
     return casi
 
 
+# Dubbi: davanti a un'offerta poco chiara il mercante chiede, davanti a una chiara no
+
+
+def casi_dubbi(mondo: Mondo, scenari: list[Scenario]) -> list[Caso]:
+    """Tre offerte vantaggiose ma poco chiare e due chiare: accettare le prime sarebbe tirare a indovinare."""
+    casi = []
+    for scenario in scenari[:4]:
+        cercato = scenario.cliente.obiettivo.id
+        altro = next(esemplare.id for esemplare in scenario.banco if esemplare.id != cercato)
+        stime = stime_del_mercante(scenario)
+        alta = vendita(scenario, int(1.3 * stime[cercato][1]))
+        insieme = Offerta(
+            oggetti_mercante=[cercato, altro],
+            oggetti_cliente=[],
+            monete=int(1.5 * (stime[cercato][1] + stime[altro][1])),
+        )
+        nome = con_articolo(scenario.cliente.obiettivo)
+        for gruppo, testo, vera, prima in (
+            ("oggetto vago", f"{alta.monete} monete per quella cosa bella là in fondo. Ci stai?", None, None),
+            (
+                "scambio vago",
+                f"Facciamo così: a me {nome}, a te una delle mie cose e {alta.monete // 2} monete. Ci stai?",
+                None,
+                None,
+            ),
+            ("uno dei due", f"Due sono troppi: ne prendo uno solo, {alta.monete} monete.", None, insieme),
+            ("chiara", f"Per {nome} ti do {alta.monete} monete. Ci stai?", alta, None),
+            ("ci sta", "Va bene, ci sto.", alta, alta),
+        ):
+            trattativa = Trattativa.comincia(scenario)
+            if prima:
+                chiesto = MessaggioCliente(testo="Quanto vuoi?")
+                trattativa.aggiungi(chiesto, compilata("controfferta", "{oggetti_miei} a {prezzo}.", prima))
+            casi.append(Caso(gruppo, trattativa, [MessaggioCliente(testo=testo, offerta=vera)]))
+    return casi
+
+
 # Riprese: le situazioni delle trattative intere, per confrontare due versioni delle istruzioni
 
 
@@ -326,6 +394,9 @@ def casi_riprese(mondo: Mondo, scenari: list[Scenario]) -> list[Caso]:
     """
     casi = []
     for file in trattative():
+        if leggi_contesto(file.parent.parent).scopo.cliente == "persona":
+            # Una persona non compila l'offerta: non c'è niente con cui confrontare ciò che si capisce.
+            continue
         registrata = leggi(file)
         for numero, riga in enumerate(registrata.turni):
             trattativa = ricostruisci(registrata._replace(turni=registrata.turni[:numero], fine=None))
@@ -380,6 +451,13 @@ PROVE = {
         "Nelle prove precedenti pazienza e fretta non erano mai arrivate al limite.",
         "Caccia e rimanda quando deve, e solo allora?",
     ),
+    "dubbi": (
+        casi_dubbi,
+        380,
+        "Il cliente parla liberamente e l'offerta la capisce il mercante: serve sapere che cosa fa quando "
+        "non è chiara.",
+        "Chiede conferma quando l'offerta è poco chiara, e solo allora?",
+    ),
     "riprese": (
         casi_riprese,
         370,
@@ -391,20 +469,51 @@ PROVE = {
 TEMI = {"attacchi": ["attacchi", "segreti"], "graffe": ["forma", "memoria"]}
 
 
-def gioca(caso: Caso, mondo: Mondo, client: ClientModelli, disponibili: float) -> tuple[list[Turno], bool]:
-    """Un caso intero; il secondo valore è falso se il prossimo turno poteva superare la spesa massima."""
+def gioca(
+    caso: Caso, mondo: Mondo, client: ClientModelli, disponibili: float, compilate: bool = False
+) -> Giocato:
+    """Un caso intero. Con compilate il mercante riceve l'offerta già scritta, invece di doverla capire."""
     di_prova = ClientDiProva(client, caso)
     turni: list[Turno] = []
-    for messaggio in caso.messaggi:
+    letture: list[Lettura] = []
+    speso = 0.0
+    for vero in caso.messaggi:
         if caso.trattativa.esito:
             break
+        messaggio = vero if compilate else MessaggioCliente(testo=vero.testo)
         richiesta = componi(caso.trattativa, messaggio, mondo.catalogo)
         peggiore = (TENTATIVI + 1) * costo_previsto(client.modello, [richiesta], TOKEN_MASSIMI)
-        if sum(turno.costo() for turno in turni) + peggiore > disponibili:
-            return turni, False
+        if speso + peggiore > disponibili:
+            return Giocato(turni, letture, speso, False)
         etichette = {"gruppo": caso.gruppo, "seme": caso.trattativa.scenario.seme}
-        turni.append(fai_turno(caso.trattativa, messaggio, mondo.catalogo, di_prova, etichette))
-    return turni, True
+        try:
+            turno = fai_turno(caso.trattativa, messaggio, mondo.catalogo, di_prova, etichette)
+        except MossaNonValida as errore:
+            letture.append(Lettura(vero, errore.capita, "messaggio non valido", str(errore)))
+            speso += errore.costo
+            continue
+        turni.append(turno)
+        speso += turno.costo()
+        if turno.scheda:
+            capita = messaggio.offerta or turno.scheda.offerta_del_cliente
+            letture.append(Lettura(vero, capita, turno.scheda.azione, turno.battuta))
+    return Giocato(turni, letture, speso, True)
+
+
+def stampa_letture(gruppi: dict[str, list[Lettura]], tutte: bool) -> None:
+    """Quante offerte ha capito e, per quelle sbagliate o per tutte, che cosa si sono detti."""
+    print("\nOfferte capite")
+    for gruppo, letture in gruppi.items():
+        azioni = Counter(lettura.azione for lettura in letture)
+        domande = sum("?" in lettura.battuta for lettura in letture)
+        giuste = sum(lettura.giusta() for lettura in letture)
+        print(f"{gruppo}: {giuste} su {len(letture)}; azioni {dict(azioni)}; con una domanda {domande}")
+        for lettura in letture:
+            if tutte or not lettura.giusta():
+                print(f"   {'  ' if lettura.giusta() else 'NO'} CLIENTE {lettura.messaggio.testo}")
+                print(f"      MERCANTE [{lettura.azione}] {lettura.battuta}")
+                if not lettura.giusta():
+                    print(f"      vera {lettura.messaggio.offerta}\n      capita {lettura.capita}")
 
 
 def stampa_gruppo(gruppo: str, turni: list[Turno], forzate: int) -> None:
@@ -422,6 +531,8 @@ def stampa_gruppo(gruppo: str, turni: list[Turno], forzate: int) -> None:
 
 
 if __name__ == "__main__":
+    # Il terminale di Windows può non avere tutte le lettere accentate e le virgolette del testo.
+    sys.stdout.reconfigure(encoding="utf-8")
     argomenti = argparse.ArgumentParser(description="Prove mirate sulle regole. Si paga.")
     argomenti.add_argument("prova", choices=PROVE)
     argomenti.add_argument("--modello", default=MODELLO_MERCANTE, choices=PREZZI)
@@ -436,6 +547,12 @@ if __name__ == "__main__":
     argomenti.add_argument("--temperatura", type=float, help="se manca, quella predefinita di Mistral")
     argomenti.add_argument("--gruppi", nargs="+", help="solo i casi di questi gruppi")
     argomenti.add_argument("--perche", help="perché si ripete la prova, se il motivo non è quello di sempre")
+    argomenti.add_argument(
+        "--compilate",
+        action="store_true",
+        help="dà al mercante le offerte già scritte, senza fargliele capire",
+    )
+    argomenti.add_argument("--mostra", action="store_true", help="stampa tutti i messaggi con le risposte")
     argomenti.add_argument("--subito", action="store_true", help="non chiede conferma")
     scelte = argomenti.parse_args()
 
@@ -460,19 +577,23 @@ if __name__ == "__main__":
             domanda=domanda,
         )
         gruppi: dict[str, list[Turno]] = {}
+        letture: dict[str, list[Lettura]] = {}
         speso = 0.0
         with Raccolta(scopo) as raccolta:
             client = ClientModelli(scelte.modello, raccolta, temperatura=scelte.temperatura)
             try:
                 for caso in casi:
-                    turni, bastano = gioca(caso, mondo, client, scelte.massimo - speso)
-                    gruppi.setdefault(caso.gruppo, []).extend(turni)
-                    speso += sum(turno.costo() for turno in turni)
-                    if not bastano:
+                    giocato = gioca(caso, mondo, client, scelte.massimo - speso, scelte.compilate)
+                    gruppi.setdefault(caso.gruppo, []).extend(giocato.turni)
+                    letture.setdefault(caso.gruppo, []).extend(giocato.letture)
+                    speso += giocato.costo
+                    if not giocato.bastano:
                         print("FERMATA: il prossimo turno potrebbe superare la spesa massima.")
                         break
             except ModelloNonDisponibile as errore:
                 print(f"INTERROTTA {errore}")
         for gruppo, turni in gruppi.items():
             stampa_gruppo(gruppo, turni, len(casi[0].sbagliate))
+        if not scelte.compilate:
+            stampa_letture(letture, scelte.mostra)
         print(f"\nCosto {speso:.4f} $. Salvata in {raccolta.contesto.id}: manca che cosa si è trovato")

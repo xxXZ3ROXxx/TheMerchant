@@ -120,6 +120,31 @@ def test_una_riga_scritta_a_meta_si_rigioca(aperta, taglio):
     assert len(leggi(registro.file).turni) == 2
 
 
+def test_si_rilegge_anche_una_scheda_senza_l_offerta_del_cliente(aperta):
+    # Le trattative più vecchie non hanno questo campo: valgono ancora.
+    trattativa, registro = aperta
+    gioca(trattativa, registro, MESSAGGI[1], RISPOSTE[1])
+    testo = registro.file.read_text(encoding="utf-8")
+    registro.file.write_text(testo.replace('"offerta_del_cliente":null,', ""), encoding="utf-8")
+    assert "offerta_del_cliente" not in registro.file.read_text(encoding="utf-8")
+    assert ricostruisci(leggi(registro.file)) == trattativa
+
+
+def test_le_note_non_disturbano_la_trattativa(aperta):
+    trattativa, registro = aperta
+    gioca(trattativa, registro, MESSAGGI[0], RISPOSTE[0])
+    registro.aggiungi_nota("Questa è forzata.", 1)
+    il_cliente_se_ne_va(trattativa, registro)
+    registro.aggiungi_nota("Bravo, ma avaro.")
+    registrata = leggi(registro.file)
+    assert [(nota.turno, nota.testo) for nota in registrata.note] == [
+        (1, "Questa è forzata."),
+        (None, "Bravo, ma avaro."),
+    ]
+    assert registrata.fine.esito == "uscita del cliente"
+    assert ricostruisci(registrata) == trattativa
+
+
 def test_un_taglio_dentro_una_lettera_accentata(aperta):
     trattativa, registro = aperta
     gioca(trattativa, registro, MESSAGGI[0], RISPOSTE[0])

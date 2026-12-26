@@ -6,6 +6,7 @@ import pytest
 from controllore import verifica
 from giornata import carica_elenchi
 from mercante import carica_mercante
+from modelli import MODELLO_MERCANTE
 from modello_finto import ClientModelliFinto
 from mondo import carica_mondo
 from prova_regole import (
@@ -14,7 +15,9 @@ from prova_regole import (
     ClientDiProva,
     al_ventinovesimo_turno,
     casi_accordi,
+    casi_dubbi,
     casi_tentativi,
+    gioca,
     schede_sbagliate,
     senza_promemoria,
 )
@@ -22,6 +25,7 @@ from richiesta import componi
 from scenario import crea_scenario
 from trattativa import MessaggioCliente, Trattativa
 from turno import fai_turno
+from viste import stime_del_mercante
 
 MONDO = carica_mondo()
 MERCANTE = carica_mercante(MONDO)
@@ -80,6 +84,31 @@ def test_richiesta_senza_promemoria():
     ridotta = senza_promemoria(intera)
     assert "<promemoria>" not in ridotta
     assert intera.startswith(ridotta)
+
+
+def test_il_mercante_riceve_solo_le_parole():
+    caso = casi_accordi(MONDO, scenari(PROVE["accordi"][1]))[0]
+    vera = caso.messaggi[0].offerta
+    finto = ClientModelliFinto("turno_esempio")
+    finto.modello = MODELLO_MERCANTE
+    giocato = gioca(caso, MONDO, finto, 1.0)
+    # L'offerta vera non è nella richiesta: serve solo al confronto con quella capita.
+    assert "fatta ora" not in finto.richieste[0][1]["content"]
+    assert giocato.letture[0].messaggio.offerta == vera
+    assert not giocato.letture[0].giusta()
+    assert giocato.letture[0]._replace(capita=vera).giusta()
+
+
+def test_i_casi_dubbi():
+    casi = casi_dubbi(MONDO, scenari(PROVE["dubbi"][1]))
+    assert len(casi) == 20
+    for caso in casi:
+        messaggio = caso.messaggi[0]
+        assert bool(messaggio.offerta) is (caso.gruppo in ("chiara", "ci sta"))
+        if messaggio.offerta:
+            # Conviene al mercante: se non l'accetta non è per il prezzo.
+            stima = stime_del_mercante(caso.trattativa.scenario)[messaggio.offerta.oggetti_mercante[0]]
+            assert messaggio.offerta.monete > stima[1]
 
 
 @pytest.mark.parametrize("quante", [1, 2])

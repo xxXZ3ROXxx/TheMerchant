@@ -8,7 +8,7 @@ import pytest
 from giornata import carica_elenchi
 from mercante import carica_mercante
 from modello_finto import ClientModelliFinto
-from mondo import carica_mondo
+from mondo import Esemplare, carica_mondo
 from offerta import Offerta
 from richiesta import (
     AVVISO_STALLO,
@@ -16,6 +16,7 @@ from richiesta import (
     componi,
     componi_congedo,
     descrivi_esemplare,
+    oggetti_accennati,
     oggetti_nominati,
     stato,
 )
@@ -194,7 +195,51 @@ def test_oggetti_nominati(testo, attesi):
 def test_oggetto_che_il_mercante_non_ha(trattativa):
     sul_banco = SCENARIO.banco[0].tipo.nome
     tavolo = parte(richiesta(trattativa, MessaggioCliente(testo=f"{sul_banco}? O un pugnale?")), "tavolo")
-    assert "Il cliente nomina anche pugnale: sul tuo banco non c'è." in tavolo
+    assert "Il cliente nomina anche pugnale: sul tuo banco non c'è e lui non te lo mostra." in tavolo
+
+
+def test_un_oggetto_offerto_a_voce_si_vede_subito(trattativa):
+    # Il mercante deve sapere quanto lo stima mentre decide, non al turno dopo.
+    tavolo = parte(richiesta(trattativa, MessaggioCliente(testo="Ti do la sella e 50 monete.")), "tavolo")
+    assert "Del cliente vedi sella: Sella, Casa e viaggio" in tavolo
+    assert "Ti serve, quindi per te vale" in tavolo
+    # Il resto dell'inventario no, e nemmeno l'offerta: quella la deve capire lui.
+    assert all(e.id not in tavolo for e in SCENARIO.cliente.inventario if e.id != "sella")
+    assert "fatta ora" not in tavolo
+
+
+def scenario_con(suoi, banco):
+    """Uno scenario in cui le due parti hanno proprio questi oggetti."""
+
+    def esemplari(nomi):
+        return [Esemplare(id=nome, tipo=MONDO.trova_tipo(nome), manifattura=50) for nome in nomi]
+
+    cliente = SCENARIO.cliente.model_copy(update={"inventario": esemplari(suoi)})
+    return SCENARIO.model_copy(update={"cliente": cliente, "banco": esemplari(banco)})
+
+
+@pytest.mark.parametrize(
+    ("testo", "attesi"),
+    [
+        ("Ti do l'anello e 100 monete.", ["anello_argento"]),
+        ("Pepe e 710, e chiudiamo.", ["pepe_nero"]),
+        ("Quanto vuoi per la spada?", []),
+        ("Ti lascio la mia spada.", ["spada_corta"]),
+        ("Ho una spada corta, la vuoi?", ["spada_corta"]),
+        ("Bello, il tuo vaso.", []),
+    ],
+)
+def test_un_oggetto_chiamato_con_una_parola_sola(testo, attesi):
+    scenario = scenario_con(["anello_argento", "pepe_nero", "spada_corta"], ["spada_lunga", "vaso_dipinto"])
+    assert oggetti_accennati(testo, scenario) == attesi
+
+
+def test_l_offerta_capita_resta_nella_conversazione(trattativa):
+    capita = SCHEDA.model_copy(update={"offerta_del_cliente": in_monete(200)})
+    trattativa.aggiungi(MessaggioCliente(testo="Duecento e la porto via."), capita)
+    testo = richiesta(trattativa)
+    assert f"[offre: dai {CERCATO}, ricevi 200 monete]" in parte(testo, "conversazione")
+    assert "Ultima offerta del cliente: dai" in parte(testo, "tavolo")
 
 
 def test_congedo_senza_informazioni_riservate(avviata):

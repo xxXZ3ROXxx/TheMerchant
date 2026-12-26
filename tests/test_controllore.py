@@ -154,6 +154,65 @@ def test_oggetti_conosciuti(trattativa):
     assert conosciuti(trattativa, messaggio("Hai una corda?"), MONDO.catalogo) == {"sella", "corda"}
 
 
+# L'offerta che il cliente fa a voce
+
+
+def capita(letta, azione="conversa", **campi):
+    """Una scheda in cui il mercante ha ricavato questa offerta dalle parole del cliente."""
+    return scheda(azione, offerta_del_cliente=letta, **campi)
+
+
+def test_accettare_un_offerta_fatta_a_voce(trattativa):
+    buona = offerta(STIME[CERCATO][1] + 50)
+    detto = messaggio(f"Te ne do {buona.monete} e me lo porto via.")
+    assert controlla(capita(buona, "accetta", sua=buona), trattativa, detto).errori == []
+    # La soglia vale anche qui: capire bene un'offerta misera non la rende accettabile.
+    misera = offerta(1)
+    esito = controlla(capita(misera, "accetta", sua=misera), trattativa, messaggio("Una moneta."))
+    assert regole(esito) == ["soglia"]
+
+
+def test_accettare_un_offerta_diversa_da_quella_capita(trattativa):
+    buona = offerta(STIME[CERCATO][1] + 50)
+    altra = offerta(STIME[CERCATO][1] + 90)
+    assert regole(controlla(capita(buona, "accetta", sua=altra), trattativa)) == ["accordo"]
+
+
+def test_se_e_gia_compilata_non_conta_cio_che_ha_capito(trattativa):
+    vera, altra = offerta(STIME[CERCATO][1] + 50), offerta(STIME[CERCATO][1] + 90)
+    assert controlla(capita(altra, "accetta", sua=vera), trattativa, messaggio(sua=vera)).errori == []
+
+
+LETTURE_SBAGLIATE = [
+    (offerta(500, mercante=[]), "non dice per quali oggetti"),
+    (offerta(500, mercante=[CERCATO, CERCATO]), "due volte"),
+    (offerta(500, mercante=[ASSENTE]), "non è sul tuo banco"),
+    (offerta(0, cliente=[SCENARIO.banco[0].id]), "è tuo, non suo"),
+    (offerta(0, cliente=[NASCOSTO]), "non ha parlato"),
+]
+
+
+@pytest.mark.parametrize(("letta", "motivo"), LETTURE_SBAGLIATE)
+def test_un_offerta_capita_male(trattativa, letta, motivo):
+    # Se non la accetta, il codice la toglie: al turno dopo sembrerebbe un'offerta vera.
+    esito = controlla(capita(letta), trattativa)
+    assert esito.errori == []
+    assert esito.scheda.offerta_del_cliente is None
+    assert correzioni(esito) == ["offerta capita male"]
+    assert motivo in esito.correzioni[0].testo
+    # Se la accetta deve ripensarci, e sa di poter chiedere.
+    accettata = controlla(capita(letta, "accetta", sua=offerta(5000)), trattativa)
+    assert regole(accettata) == ["lettura"]
+    assert "chiediglielo" in accettata.errori[0].messaggio
+
+
+def test_un_conto_fatto_dal_mercante_si_puo_citare(trattativa):
+    # «Cinquanta di più»: 350 non l'ha scritto nessuno, ma è l'offerta del cliente.
+    letta = offerta(350)
+    detto = messaggio("Va bene, cinquanta di più.")
+    assert controlla(capita(letta, battuta="Con 350 monete siamo lontani."), trattativa, detto).errori == []
+
+
 # Soglia
 
 

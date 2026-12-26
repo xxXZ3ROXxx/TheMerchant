@@ -76,6 +76,7 @@ def test_schema_mandato_al_modello():
     schema = formato_scheda()["json_schema"]
     campi = [
         "detto_dal_cliente",
+        "offerta_del_cliente",
         "affermazioni",
         "cosa_vuole_davvero",
         "valutazione",

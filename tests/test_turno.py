@@ -6,6 +6,7 @@ import json
 import pytest
 
 import turno as turno_modulo
+from cliente_regole import MossaNonValida
 from giornata import carica_elenchi
 from mercante import carica_mercante
 from modelli import MODELLO_MERCANTE, ModelloNonDisponibile, Token, costo_in_dollari
@@ -66,6 +67,12 @@ def gioca(trattativa, finto, messaggio=None, **opzioni):
     )
 
 
+def a_voce(dette, cliente=(), azione="conversa", **campi):
+    """Una scheda in cui il mercante ha ricavato questa offerta dalle parole del cliente."""
+    letta = {"oggetti_mercante": [CERCATO], "oggetti_cliente": list(cliente), "monete": dette}
+    return voce(azione, offerta_del_cliente=letta, **campi)
+
+
 def ultimo_errore(finto):
     """La sezione con l'errore dell'ultima richiesta mandata."""
     return finto.richieste[-1][1]["content"].split("<errore>\n")[1].split("\n</errore>")[0]
@@ -80,6 +87,47 @@ def test_turno_senza_errori(trattativa):
     assert finto.date == 1
     assert "<errore>" not in finto.richieste[0][1]["content"]
     assert len(trattativa.scambi) == 1
+
+
+def test_accordo_su_un_offerta_a_voce(trattativa):
+    detto = MessaggioCliente(testo="Facciamo 900 e me lo porto via.")
+    turno = gioca(trattativa, modello(a_voce(900, azione="accetta", monete=900, battuta="Andata.")), detto)
+    assert (turno.esito, turno.offerta) == ("accordo", "Accordo: lo zafferano per 900 monete")
+    assert trattativa.accordo().monete == 900
+
+
+def test_nel_dubbio_chiede_e_poi_si_chiude(trattativa):
+    # Ripete ciò che ha capito come offerta sua: al cliente basta dire di sì.
+    dubbio = voce("controfferta", 900, "Allora {oggetti_miei} per {prezzo}, ho capito bene?")
+    turno = gioca(trattativa, modello(dubbio), MessaggioCliente(testo="Novecento per quella roba gialla."))
+    assert turno.esito is None
+    si = a_voce(900, azione="accetta", monete=900, battuta="Andata.")
+    assert gioca(trattativa, modello(si), MessaggioCliente(testo="Sì, quella.")).esito == "accordo"
+
+
+@pytest.mark.parametrize(
+    ("letta", "testo", "problema"),
+    [
+        (a_voce(200_000), "Te ne do duecentomila.", "ma ne hai"),
+        (a_voce(10, ["pugnale"]), "Ti do il pugnale e 10 monete.", "non c'è tra i tuoi oggetti"),
+    ],
+)
+def test_a_voce_non_si_offre_cio_che_non_si_ha(trattativa, letta, testo, problema):
+    finto = modello(letta)
+    with pytest.raises(MossaNonValida, match=problema) as errore:
+        gioca(trattativa, finto, MessaggioCliente(testo=testo))
+    # La risposta si è pagata e resta nell'archivio, ma il turno non conta.
+    assert errore.value.costo > 0
+    assert errore.value.capita.monete == letta["scheda"]["offerta_del_cliente"]["monete"]
+    assert len(finto.controlli) == 1
+    assert trattativa.scambi == []
+
+
+def test_il_congedo_conosce_gli_oggetti_offerti_a_voce(trattativa):
+    svendita = a_voce(5, azione="accetta", monete=5, battuta="Andata.")
+    finto = modello(svendita, svendita, svendita, congedo("Io mi tengo {zafferano}."))
+    turno = gioca(trattativa, finto, MessaggioCliente(testo="Cinque monete."))
+    assert (turno.battuta, turno.esito) == ("Io mi tengo lo zafferano.", "rifiuto imposto")
 
 
 @pytest.mark.parametrize("sbagliate", [1, 2])

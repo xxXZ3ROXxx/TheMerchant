@@ -113,6 +113,15 @@ def test_nessuna_frase_pronta_per_il_prezzo():
     assert "Le tue battute sono varie" in istruzioni
 
 
+def test_l_offerta_a_voce_e_il_dubbio():
+    istruzioni = componi_istruzioni(OTTONE)
+    assert "- offerta_del_cliente:" in istruzioni
+    # Chiede conferma nel dubbio, ma solo allora; e senza una frase pronta, che finirebbe ripetuta.
+    assert "hai un dubbio vero" in istruzioni
+    assert "mai per sicurezza" in istruzioni
+    assert "affare fatto?" not in istruzioni
+
+
 def test_il_cliente_legge_anche_l_offerta():
     # Se il mercante crede che si legga solo la battuta, ripete il prezzo ogni volta.
     istruzioni = componi_istruzioni(OTTONE)

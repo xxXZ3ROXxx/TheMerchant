@@ -29,9 +29,11 @@ Esito = Literal[
 
 
 class MessaggioCliente(BaseModel):
-    """Ciò che il cliente manda in un turno: il testo e, se c'è, un'offerta compilata a parte."""
+    """Ciò che il cliente manda in un turno."""
 
     testo: str
+    # Solo se è già compilata, come nei copioni delle prove. Chi parla e basta non la scrive: la capisce il
+    # mercante, e sta nella sua scheda.
     offerta: Offerta | None = None
 
 
@@ -40,6 +42,10 @@ class Scambio(BaseModel):
 
     cliente: MessaggioCliente
     scheda: Scheda
+
+    def offerta_del_cliente(self) -> Offerta | None:
+        """L'offerta fatta dal cliente in questo turno: quella compilata, se c'è, o quella capita."""
+        return self.cliente.offerta or self.scheda.offerta_del_cliente
 
 
 class Trattativa(BaseModel):
@@ -83,8 +89,8 @@ class Trattativa(BaseModel):
     def ultima_del_cliente(self) -> Offerta | None:
         """L'ultima offerta fatta dal cliente nei turni conclusi."""
         for scambio in reversed(self.scambi):
-            if scambio.cliente.offerta:
-                return scambio.cliente.offerta
+            if scambio.offerta_del_cliente():
+                return scambio.offerta_del_cliente()
         return None
 
     def accordo(self) -> Offerta | None:
@@ -94,18 +100,19 @@ class Trattativa(BaseModel):
         return self.ultima_del_mercante() if self.esito == "accordo" else None
 
     def distanze(self, messaggio: MessaggioCliente) -> list[float | None]:
-        """Turno per turno, quante monete separano le due ultime offerte, compreso il turno che comincia.
+        """Turno per turno, quante monete separano le due ultime offerte.
 
         La distanza si misura quando il cliente ha parlato e il mercante deve ancora rispondere;
-        vale None finché una delle due parti non ha fatto un'offerta.
+        vale None finché una delle due parti non ha fatto un'offerta. Il turno che comincia c'è solo se
+        l'offerta è già compilata: una detta a voce si conosce dopo la risposta del mercante.
         """
         stime = stime_del_mercante(self.scenario)
         distanze = []
         mia = sua = None
         for scambio in self.scambi:
-            sua = scambio.cliente.offerta or sua
+            sua = scambio.offerta_del_cliente() or sua
             distanze.append(distanza(mia, sua, stime) if mia and sua else None)
             mia = scambio.scheda.offerta or mia
-        sua = messaggio.offerta or sua
-        distanze.append(distanza(mia, sua, stime) if mia and sua else None)
+        if messaggio.offerta:
+            distanze.append(distanza(mia, messaggio.offerta, stime) if mia else None)
         return distanze

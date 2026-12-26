@@ -38,7 +38,8 @@ from rivedi import detto_dal_mercante, dialogo, finale
 from scenario import crea_scenario
 from trattativa import MessaggioCliente, Trattativa
 from turno import TENTATIVI, fai_turno, il_cliente_accetta, il_cliente_se_ne_va
-from viste import EsemplareVisto, VistaCliente, vista_cliente
+from vista_cliente import che_cosa_sai, oggetti
+from viste import VistaCliente, vista_cliente
 
 # Quanto si aspetta che finiscano i turni degli altri, prima di rinunciare.
 ATTESA_MASSIMA = 60
@@ -140,31 +141,17 @@ def prepara(ambiente: Ambiente, interprete: str, massimo: float) -> InCorso:
     return in_corso
 
 
-def oggetti(titolo: str, esemplari: list[EsemplareVisto]) -> str:
-    """Una riga per oggetto: il codice da usare nelle offerte, il nome, lo stato e il prezzo stimato."""
-    righe = [titolo]
-    for visto in esemplari:
-        stato, prezzo = visto.manifattura, visto.stima
-        righe.append(
-            f"  {visto.tipo.id:<18} {visto.tipo.nome:<24} manifattura {stato[0]}-{stato[1]}"
-            f"{'':<{8 - len(f'{stato[0]}-{stato[1]}')}} secondo te vale {prezzo[0]}-{prezzo[1]} monete"
-        )
-    return "\n".join(righe)
-
-
 def presenta(ritratto: Ritratto, vista: VistaCliente, mercante: str) -> str:
     """Tutto ciò che sa il cliente prima di cominciare: chi è, che cosa vuole, che cosa vede."""
-    esperto = max(vista.competenze, key=vista.competenze.get)
     return "\n\n".join(
         [
             f"CHI SEI\n  {ritratto.carattere}",
             f"CHE COSA VUOI\n  Sei a {vista.citta}, al banco di {mercante}. Cerchi "
             f"{con_articolo(vista.obiettivo)} (codice {vista.obiettivo.id}).\n"
             f"  Hai {in_monete(vista.budget)} in tutto.",
-            "CHE COSA SAI\n  La manifattura va da 10 a 100 e dice in che stato è un oggetto. Vedi solo un "
-            f"intervallo, e il prezzo è una tua stima: può sbagliare.\n  Te ne intendi di più di: {esperto}.",
-            oggetti("SUL BANCO DEL MERCANTE", vista.banco),
-            oggetti("I TUOI OGGETTI", vista.inventario),
+            che_cosa_sai(vista),
+            oggetti("SUL BANCO DEL MERCANTE", vista.banco, con_codice=True),
+            oggetti("I TUOI OGGETTI", vista.inventario, con_codice=True),
         ]
     )
 

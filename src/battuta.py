@@ -23,6 +23,7 @@ TipoCorrezione = Literal[
     "variazione tagliata",
     "appunto mancante",
     "accordo corretto",
+    "offerta capita male",
 ]
 
 

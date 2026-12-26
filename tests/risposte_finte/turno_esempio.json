@@ -2,6 +2,7 @@
   {
     "scheda": {
       "detto_dal_cliente": "Mi chiede dei miei hobby e dice di amare i cavalli. Nessuna offerta nuova: resta 120 per la lanterna.",
+      "offerta_del_cliente": null,
       "affermazioni": [],
       "cosa_vuole_davvero": "Cerca un punto in comune per ammorbidirmi, o vuole capire cosa mi serve.",
       "valutazione": "120 per la lanterna è quanto la stimo: venderla così non mi fa guadagnare nulla.",

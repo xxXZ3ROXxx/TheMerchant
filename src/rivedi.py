@@ -16,6 +16,7 @@ from scheda import Scheda
 from stato import Statistiche
 from trattativa import MessaggioCliente
 
+CARTE_SCOPERTE = "A CARTE SCOPERTE: chi trattava leggeva i pensieri del mercante, il guadagno non conta."
 AVVISO = "ATTENZIONE: qui sotto ci sono anche i segreti delle due parti, che il cliente non ha visto."
 
 
@@ -43,11 +44,16 @@ def detto_dal_mercante(nome: str, riga: RigaTurno) -> list[str]:
 
 
 def dialogo(registrata: Registrata, catalogo: list[TipoOggetto]) -> list[str]:
-    """La trattativa come l'ha letta il cliente, un blocco per turno."""
+    """La trattativa come l'ha letta il cliente, un blocco per turno, con le note che ha scritto."""
     nome = registrata.partenza.scenario.mercante.nome
     return [
         "\n".join(
-            [f"{riga.numero}.", *detto_dal_cliente(riga.cliente, catalogo), *detto_dal_mercante(nome, riga)]
+            [
+                f"{riga.numero}.",
+                *detto_dal_cliente(riga.cliente, catalogo),
+                *detto_dal_mercante(nome, riga),
+                *[f"  NOTA   {nota.testo}" for nota in registrata.note if nota.turno == riga.numero],
+            ]
         )
         for riga in registrata.turni
     ]
@@ -74,23 +80,25 @@ def a_parole(statistiche: Statistiche) -> str:
     return ", ".join(f"{nome} {valore}" for nome, valore in statistiche)
 
 
-def ragionamento(riga: RigaTurno) -> list[str]:
+def ragionamento(riga: RigaTurno, catalogo: list[TipoOggetto]) -> list[str]:
     """La scheda del turno e come è cambiato l'umore del mercante."""
     righe = [f"  umore prima    {a_parole(riga.prima)}"]
     if riga.stallo:
         righe.append("  stallo         le offerte non si avvicinano più")
     if riga.scheda is None:
         return righe + ["  turno bloccato: nessuna delle tre schede andava bene"]
-    righe += campi(riga.scheda)
+    righe += campi(riga.scheda, catalogo)
     righe.append(f"  umore dopo     {a_parole(riga.dopo)}")
     for corretta in riga.controlli[-1].correzioni:
         righe.append(f"  dal codice     {corretta.tipo}: {corretta.testo}")
     return righe
 
 
-def campi(scheda: Scheda) -> list[str]:
+def campi(scheda: Scheda, catalogo: list[TipoOggetto]) -> list[str]:
     """I campi della scheda, uno per riga, senza quelli che il cliente ha già letto."""
     righe = [f"  ha capito      {scheda.detto_dal_cliente}"]
+    if scheda.offerta_del_cliente:
+        righe.append(f"  offerta capita {in_vista(scheda.offerta_del_cliente, catalogo)}")
     righe += [f"  affermazione   «{a.frase}»: {a.giudizio}, {a.motivo}" for a in scheda.affermazioni]
     righe += [
         f"  vuole davvero  {scheda.cosa_vuole_davvero}",
@@ -155,6 +163,10 @@ def racconta(
     """Una trattativa salvata, pronta da leggere."""
     registrata = leggi(file)
     pezzi = [f"=== {registrata.partenza.nome} · {file.parent.parent.name} ==="]
+    if registrata.partenza.situazione:
+        pezzi.append(f"Situazione da provare: {registrata.partenza.situazione}")
+    if registrata.partenza.carte_scoperte:
+        pezzi.append(CARTE_SCOPERTE)
     if con_ragionamento:
         pezzi.append("\n".join(segreti(registrata)))
     chiamate = {riga["numero"]: riga for riga in leggi_chiamate(file.parent.parent)} if con_scarti else {}
@@ -163,9 +175,10 @@ def racconta(
         if con_scarti:
             righe += scarti(riga, chiamate)
         if con_ragionamento:
-            righe += ragionamento(riga)
+            righe += ragionamento(riga, catalogo)
         pezzi.append("\n".join(righe))
     pezzi.append(finale(registrata.fine, catalogo))
+    pezzi += [f"GIUDIZIO {nota.testo}" for nota in registrata.note if nota.turno is None]
     if con_ragionamento and registrata.fine:
         pezzi.append("\n".join(conti(registrata.fine)))
     return "\n\n".join(pezzi)
@@ -178,13 +191,17 @@ def elenco(file_registri: list[Path]) -> str:
         f"{'Creduto dal mercante':<22} {'Costo $':>7}"
     ]
     for file in file_registri:
-        partenza, turni, fine = leggi(file)
+        partenza, turni, fine, note = leggi(file)
         cliente = leggi_contesto(file.parent.parent).scopo.cliente
         vero = f"{fine.guadagno_vero:+d}" if fine and fine.accordo else ""
+        esito = fine.esito if fine else "interrotta"
+        segni = ["carte scoperte"] if partenza.carte_scoperte else []
+        segni += [f"note {len(note)}"] if note else []
         righe.append(
             f"{file.parent.parent.name[:17]} {partenza.nome:<26} {cliente:<17} {len(turni):>5}  "
-            f"{fine.esito if fine else 'interrotta':<23} {vero:>8}  "
+            f"{esito:<23} {vero:>8}  "
             f"{con_segno(fine.guadagno_creduto) if fine else '':<22} {sum(t.costo for t in turni):>7.4f}"
+            f"{'  ' + ', '.join(segni) if segni else ''}"
         )
     return "\n".join(righe)
 

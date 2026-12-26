@@ -9,11 +9,12 @@ from pydantic import BaseModel
 
 from battuta import Correzione, ancora_valida, in_vista
 from cliente_regole import MossaNonValida, controlla_accettazione, controlla_offerta
-from controllore import Errore, Verifica, verifica, verifica_congedo
+from controllore import Errore, Verifica, conosciuti, lettura_sbagliata, verifica, verifica_congedo
 from economia import in_stallo
 from istruzioni import etichetta_cache
 from modelli import ClientModelli, ModelloNonDisponibile, RispostaModello
 from mondo import TipoOggetto
+from offerta import Offerta
 from richiesta import componi, componi_congedo
 from scheda import Scheda
 from trattativa import Esito, MessaggioCliente, Trattativa
@@ -135,7 +136,8 @@ def fai_turno(
 ) -> Turno:
     """Un turno intero: aggiorna la trattativa, la salva nel registro e restituisce ciò che legge il cliente.
 
-    Prima di spendere controlla l'offerta del cliente: se non è possibile solleva MossaNonValida.
+    Se l'offerta del cliente non è possibile solleva MossaNonValida: prima di spendere se è già compilata,
+    dopo la risposta se l'ha detta a voce. In tutti e due i casi il turno non conta.
     Se Mistral non risponde solleva ModelloNonDisponibile e la trattativa resta com'era: è un guasto,
     non un errore del mercante. correggi_accordi è spiegato in controllore.verifica.
     """
@@ -149,6 +151,17 @@ def fai_turno(
     if registro:
         registro.aggiungi_turno(trattativa, messaggio, turno, prima)
     return turno
+
+
+def offerta_a_voce(
+    scheda: Scheda | None, messaggio: MessaggioCliente, trattativa: Trattativa, catalogo: list[TipoOggetto]
+) -> Offerta | None:
+    """L'offerta che il mercante ha ricavato dalle parole del cliente, se può essere la sua."""
+    if scheda is None or messaggio.offerta or scheda.offerta_del_cliente is None:
+        return None
+    noti = conosciuti(trattativa, messaggio, catalogo)
+    capita = scheda.offerta_del_cliente
+    return None if lettura_sbagliata(capita, trattativa, noti) else capita
 
 
 def il_cliente_accetta(
@@ -197,6 +210,7 @@ def rispondi(
     etichette = {**etichette, "turno": numero}
     risposte: list[RispostaModello] = []
     controlli: list[Controllo] = []
+    capita: Offerta | None = None
     errore = None
     for tentativo in range(1, TENTATIVI + 1):
         richiesta = componi(trattativa, messaggio, catalogo, stallo=stallo, errore=errore)
@@ -213,13 +227,20 @@ def rispondi(
         client.segna_controllo(controllo)
         risposte.append(risposta)
         controlli.append(controllo)
+        capita = offerta_a_voce(risposta.scheda, messaggio, trattativa, catalogo) or capita
+        problemi = controlla_offerta(capita, trattativa.scenario, catalogo) if capita else []
+        if problemi:
+            # Monete che non ha, o un oggetto che non ha: a voce lo si scopre solo adesso.
+            raise MossaNonValida(problemi, capita, sum(una.costo for una in risposte))
         if not esito.errori:
             break
         errore = spiega(esito.errori)
     else:
         # Tre schede sbagliate: il codice rifiuta al posto del mercante e la trattativa finisce (RF-4.5).
         troppo_poco = any(sbaglio.regola == "soglia" for sbaglio in controlli[-1].errori)
-        battuta, congedo = scrivi_congedo(trattativa, messaggio, catalogo, client, etichette, troppo_poco)
+        # Il congedo può nominare gli oggetti dell'offerta, anche se il cliente l'ha detta solo a voce.
+        detto = messaggio.model_copy(update={"offerta": messaggio.offerta or capita})
+        battuta, congedo = scrivi_congedo(trattativa, detto, catalogo, client, etichette, troppo_poco)
         trattativa.chiudi("rifiuto imposto")
         return Turno(
             numero=numero,

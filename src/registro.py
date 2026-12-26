@@ -1,6 +1,7 @@
 # Il registro di una trattativa: un file con un dato JSON per riga (RF-6.1, RD-2). La prima riga è la
-# situazione di partenza, poi ce n'è una per turno, l'ultima dice come è finita. Serve a rileggere come
-# ragiona il mercante, a calcolare i risultati e a riprendere una trattativa interrotta.
+# situazione di partenza, poi ce n'è una per turno e una che dice come è finita; in mezzo o in fondo, le note
+# di chi ha trattato. Serve a rileggere come ragiona il mercante, a calcolare i risultati e a riprendere una
+# trattativa interrotta.
 # Il testo mandato al modello non si copia: ogni turno ha i numeri delle sue chiamate nell'archivio.
 
 import platform
@@ -10,7 +11,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Literal, NamedTuple, Self
 
-from pydantic import BaseModel
+from pydantic import BaseModel, model_validator
 
 from archivio import (
     ARCHIVIO,
@@ -54,6 +55,10 @@ class RigaScenario(BaseModel):
     istruzioni: str
     # Chi fa il cliente, se serve dirlo meglio di quanto faccia lo scopo della raccolta.
     interprete: str
+    # Che cosa si voleva provare, se il programma ha proposto una situazione.
+    situazione: str = ""
+    # Chi trattava leggeva anche i pensieri del mercante: i guadagni di questa trattativa non contano.
+    carte_scoperte: bool = False
     statistiche: Statistiche
     scenario: Scenario
 
@@ -84,6 +89,24 @@ class RigaTurno(BaseModel):
     # C'è se la trattativa è finita con questo turno.
     esito: Esito | None
 
+    @model_validator(mode="before")
+    @classmethod
+    def completa_le_vecchie(cls, riga: dict) -> dict:
+        """Nelle trattative più vecchie l'offerta del cliente era già compilata: la scheda non ce l'ha."""
+        if isinstance(riga, dict) and isinstance(riga.get("scheda"), dict):
+            riga = {**riga, "scheda": {"offerta_del_cliente": None, **riga["scheda"]}}
+        return riga
+
+
+class RigaNota(BaseModel):
+    """Un commento di chi ha trattato su una risposta del mercante, che non lo legge mai."""
+
+    tipo: Literal["nota"] = "nota"
+    quando: datetime
+    # Il turno di cui parla; manca nel giudizio finale, che riguarda tutta la trattativa.
+    turno: int | None
+    testo: str
+
 
 class RigaEsito(BaseModel):
     """L'ultima riga: come è finita e chi ci ha guadagnato (RF-6.3). Se manca, è una trattativa interrotta."""
@@ -109,6 +132,7 @@ class Registrata(NamedTuple):
     partenza: RigaScenario
     turni: list[RigaTurno]
     fine: RigaEsito | None
+    note: list[RigaNota] = []
 
 
 class RipresaImpossibile(ValueError):
@@ -124,7 +148,8 @@ def leggi(file: Path) -> Registrata:
     prima, *altre = leggi_righe(file)
     turni = [RigaTurno.model_validate(riga) for riga in altre if riga["tipo"] == "turno"]
     esiti = [RigaEsito.model_validate(riga) for riga in altre if riga["tipo"] == "esito"]
-    return Registrata(RigaScenario.model_validate(prima), turni, esiti[0] if esiti else None)
+    note = [RigaNota.model_validate(riga) for riga in altre if riga["tipo"] == "nota"]
+    return Registrata(RigaScenario.model_validate(prima), turni, esiti[0] if esiti else None, note)
 
 
 def ricostruisci(registrata: Registrata) -> Trattativa:
@@ -172,7 +197,14 @@ class Registro:
 
     @classmethod
     def comincia(
-        cls, raccolta: Raccolta, nome: str, trattativa: Trattativa, modello: str, interprete: str = ""
+        cls,
+        raccolta: Raccolta,
+        nome: str,
+        trattativa: Trattativa,
+        modello: str,
+        interprete: str = "",
+        situazione: str = "",
+        carte_scoperte: bool = False,
     ) -> Self:
         """Crea il file nella cartella della raccolta, accanto alle chiamate, e scrive la prima riga."""
         registro = cls(raccolta.cartella / "trattative" / f"{nome_cartella(nome)}.jsonl")
@@ -190,6 +222,8 @@ class Registro:
                 parametri={"reasoning_effort": RAGIONAMENTO, "max_tokens": TOKEN_MASSIMI},
                 istruzioni=etichetta_cache(trattativa.scenario.mercante),
                 interprete=interprete,
+                situazione=situazione,
+                carte_scoperte=carte_scoperte,
                 statistiche=trattativa.statistiche,
                 scenario=trattativa.scenario,
             )
@@ -259,6 +293,10 @@ class Registro:
         )
         if trattativa.esito:
             self.chiudi(trattativa)
+
+    def aggiungi_nota(self, testo: str, turno: int | None = None) -> None:
+        """Salva un commento su un turno o, senza turno, sull'intera trattativa."""
+        self._aggiungi(RigaNota(quando=adesso(), turno=turno, testo=testo))
 
     def chiudi(self, trattativa: Trattativa, saluto: str = "") -> None:
         """Scrive l'ultima riga, con i conti dell'accordo se c'è stato."""

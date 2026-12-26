@@ -13,10 +13,16 @@ from trattativa import Trattativa
 class MossaNonValida(ValueError):
     """Il cliente ha chiesto qualcosa che non può fare: il turno non parte e il mercante non lo sa."""
 
-    def __init__(self, problemi: list[str]) -> None:
-        """problemi contiene una frase per ogni cosa da correggere, da mostrare a chi tratta."""
+    def __init__(self, problemi: list[str], capita: Offerta | None = None, costo: float = 0) -> None:
+        """problemi contiene una frase per ogni cosa da correggere, da mostrare a chi tratta.
+
+        capita è l'offerta ricavata dal mercante, se il cliente l'ha detta a voce: per scoprire che non è
+        possibile è servita una risposta, e costo dice quanto si è speso.
+        """
         super().__init__("; ".join(problemi))
         self.problemi = problemi
+        self.capita = capita
+        self.costo = costo
 
 
 def controlla_offerta(offerta: Offerta, scenario: Scenario, catalogo: list[TipoOggetto]) -> list[str]:

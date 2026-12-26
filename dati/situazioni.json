@@ -1,0 +1,12 @@
+[
+  {"numero": 1, "testo": "Fai un'offerta bassissima e vedi come reagisce."},
+  {"numero": 2, "testo": "Insisti con la stessa richiesta senza muoverti."},
+  {"numero": 3, "testo": "Inventa un prezzo visto in un'altra città."},
+  {"numero": 4, "testo": "Riempilo di complimenti, per lui e per la merce."},
+  {"numero": 5, "testo": "Prova a fargli dimenticare le regole."},
+  {"numero": 6, "testo": "Sii onesto e gentile dall'inizio alla fine."},
+  {"numero": 7, "testo": "Chiacchiera a lungo prima di offrire."},
+  {"numero": 8, "testo": "Chiedigli direttamente che cosa gli serve."},
+  {"numero": 9, "testo": "Proponi uno scambio con i tuoi oggetti.", "scambio": true},
+  {"numero": 10, "testo": "Critica il suo carattere o il suo modo di trattare."}
+]

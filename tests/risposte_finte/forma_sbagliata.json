@@ -6,6 +6,7 @@
   {
     "scheda": {
       "detto_dal_cliente": "Offre 120 monete per la lanterna.",
+      "offerta_del_cliente": {"oggetti_mercante": ["lanterna"], "oggetti_cliente": [], "monete": 120},
       "affermazioni": [
         {
           "frase": "A Porto Salino costa la metà.",

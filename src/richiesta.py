@@ -122,7 +122,8 @@ def conversazione(trattativa: Trattativa) -> str:
     righe = []
     for scambio in trattativa.scambi:
         messaggio, scheda = scambio.cliente, scambio.scheda
-        offerta = f" [offre: {a_parole(messaggio.offerta)}]" if messaggio.offerta else ""
+        sua = scambio.offerta_del_cliente()
+        offerta = f" [offre: {a_parole(sua)}]" if sua else ""
         righe.append(f"Cliente: {senza_tag(messaggio.testo)}{offerta}")
         nota = scheda.azione
         if scheda.offerta:
@@ -202,14 +203,42 @@ def oggetti_nominati(testo: str, catalogo: list[TipoOggetto]) -> list[str]:
     return list(dict.fromkeys(nomi[nome] for nome in trovati))
 
 
+def oggetti_accennati(testo: str, scenario: Scenario) -> list[str]:
+    """Gli oggetti del cliente di cui parla lui stesso, anche chiamati con una parola sola: «il mio anello».
+
+    Se sul banco c'è un oggetto che comincia allo stesso modo, la parola sola non basta: «la spada» può
+    essere quella del mercante. Serve il nome intero, oppure «mio».
+    """
+    suoi = {esemplare.id: nome_cercabile(esemplare.tipo) for esemplare in scenario.cliente.inventario}
+    del_banco = {nome_cercabile(esemplare.tipo).split()[0] for esemplare in scenario.banco}
+    interi = oggetti_nominati(testo, [e.tipo for e in scenario.banco + scenario.cliente.inventario])
+    trovati = []
+    for id_esemplare, nome in suoi.items():
+        parola = re.escape(nome.split()[0])
+        davanti = r"(?:mio|mia|miei|mie)\s+" if nome.split()[0] in del_banco else ""
+        if id_esemplare in interi or re.search(rf"\b{davanti}{parola}\b", testo.lower()):
+            trovati.append(id_esemplare)
+    return trovati
+
+
+def oggetti_mostrati(trattativa: Trattativa, messaggio: MessaggioCliente) -> list[str]:
+    """Gli oggetti del cliente che il mercante ha già visto: quelli che ha offerto o di cui ha parlato."""
+    messaggi = [scambio.cliente for scambio in trattativa.scambi] + [messaggio]
+    offerte = [scambio.offerta_del_cliente() for scambio in trattativa.scambi] + [messaggio.offerta]
+    mostrati = [nome for offerta in offerte if offerta for nome in offerta.oggetti_cliente]
+    for detto in messaggi:
+        mostrati += oggetti_accennati(detto.testo, trattativa.scenario)
+    return list(dict.fromkeys(mostrati))
+
+
 def tavolo(trattativa: Trattativa, messaggio: MessaggioCliente, catalogo: list[TipoOggetto]) -> str:
     """Le ultime due offerte con i loro conti, gli oggetti offerti e quelli che il mercante non ha."""
     scenario = trattativa.scenario
     mia = trattativa.ultima_del_mercante()
     sua = messaggio.offerta or trattativa.ultima_del_cliente()
     # Anche quelli di un'offerta passata: il mercante può chiederli ancora, e senza la stima andrebbe a caso.
-    sue = [scambio.cliente.offerta for scambio in trattativa.scambi] + [messaggio.offerta]
-    mostrati = list(dict.fromkeys(nome for offerta in sue if offerta for nome in offerta.oggetti_cliente))
+    # E quelli appena nominati: se il cliente li sta offrendo a voce, il mercante deve sapere quanto valgono.
+    mostrati = oggetti_mostrati(trattativa, messaggio)
     righe = []
     if mia:
         righe.append(f"La tua ultima offerta: {a_parole(mia)}. {conti(mia, scenario)}")
@@ -224,7 +253,8 @@ def tavolo(trattativa: Trattativa, messaggio: MessaggioCliente, catalogo: list[T
     noti |= set(mostrati)
     altri = [nome for nome in oggetti_nominati(messaggio.testo, catalogo) if nome not in noti]
     if altri:
-        righe.append(f"Il cliente nomina anche {', '.join(altri)}: sul tuo banco non c'è.")
+        nomi = ", ".join(altri)
+        righe.append(f"Il cliente nomina anche {nomi}: sul tuo banco non c'è e lui non te lo mostra.")
     return "\n".join(righe)
 
 
@@ -236,6 +266,7 @@ def promemoria(trattativa: Trattativa, messaggio: MessaggioCliente, catalogo: li
     """
     offerte = [trattativa.ultima_del_mercante(), messaggio.offerta or trattativa.ultima_del_cliente()]
     nomi = oggetti_nominati(messaggio.testo, catalogo)
+    nomi += oggetti_accennati(messaggio.testo, trattativa.scenario)
     nomi += [nome for o in offerte if o for nome in o.oggetti_mercante + o.oggetti_cliente]
     testo = "Nella battuta ogni oggetto e ogni somma stanno tra graffe, anche se li hai appena nominati."
     scritti = [f"{{{nome}}}" for nome in dict.fromkeys(nomi)][:OGGETTI_DA_RICORDARE]

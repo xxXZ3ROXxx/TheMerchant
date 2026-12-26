@@ -1,4 +1,4 @@
-# La scheda del mercante: gli undici campi che il modello compila a ogni turno, dal capire al decidere
+# La scheda del mercante: i dodici campi che il modello compila a ogni turno, dal capire al decidere
 # al parlare (RF-3.3). Il codice prende azione e offerta da qui, mai dalla battuta (RF-3.5).
 # Lo schema che Mistral impone al modello si ricava da queste classi.
 
@@ -45,6 +45,9 @@ class Scheda(BaseModel):
     # L'ordine dei campi è quello in cui il modello li scrive: ognuno si appoggia su quelli prima,
     # quindi la battuta sta in fondo, quando la decisione è già presa.
     detto_dal_cliente: str
+    # Il cliente parla come gli viene: la sua offerta la ricava il mercante dalle parole. Manca se non ne fa
+    # una nuova o se il mercante ha un dubbio, e allora chiede.
+    offerta_del_cliente: Offerta | None
     affermazioni: list[Affermazione]
     cosa_vuole_davvero: str
     valutazione: str

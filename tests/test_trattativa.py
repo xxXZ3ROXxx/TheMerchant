@@ -75,3 +75,14 @@ def test_distanze_turno_per_turno(trattativa):
     # Un turno senza offerte ripete la distanza che c'era.
     trattativa.aggiungi(messaggio(), scheda())
     assert trattativa.distanze(messaggio(650)) == [None, 600, 500, 50]
+
+
+def test_un_offerta_a_voce_vale_come_una_compilata(trattativa):
+    capita = scheda(800).model_copy(update={"offerta_del_cliente": in_monete(100)})
+    trattativa.aggiungi(messaggio(), capita)
+    assert trattativa.ultima_del_cliente() == in_monete(100)
+    # Se il cliente l'aveva già compilata, vale la sua e non ciò che ha capito il mercante.
+    trattativa.aggiungi(messaggio(150), capita)
+    assert trattativa.ultima_del_cliente() == in_monete(150)
+    # Quella del turno che comincia ancora non si conosce: la distanza si ferma al turno prima.
+    assert trattativa.distanze(messaggio()) == [None, 650]
