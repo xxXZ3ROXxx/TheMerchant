@@ -41,7 +41,7 @@
     {"descrizione": "oggi se la prende comoda", "spostamenti": {"pazienza": 5, "fretta": -5}},
     {"descrizione": "ha nostalgia e parla volentieri dei tempi andati", "spostamenti": {"fiducia": 5}},
     {"descrizione": "ha l'umore di sempre, né bello né brutto", "spostamenti": {}},
-    {"descrizione": "ha la testa altrove e ogni tanto perde il filo", "spostamenti": {}},
+    {"descrizione": "ha la testa a casa, ma sugli affari non si distrae", "spostamenti": {}},
     {"descrizione": "ha dormito male e si vede", "spostamenti": {"pazienza": -8}},
     {"descrizione": "ha mal di schiena e non trova una posizione comoda", "spostamenti": {"pazienza": -10}},
     {"descrizione": "ha i nervi a fior di pelle e risponde a mezze frasi", "spostamenti": {"pazienza": -10}},

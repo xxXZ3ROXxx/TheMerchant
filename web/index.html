@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Il Mercante</title>
+  <link rel="icon" href="archi.svg">
+  <link rel="stylesheet" href="stile.css">
+  <script src="pagina.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="barra">
+      <h1>Il Mercante</h1>
+      <button type="button" id="apri-nuova">Nuova trattativa</button>
+      <button type="button" id="apri-salvate">Trattative salvate</button>
+      <label class="interruttore"><input type="checkbox" id="docente"> Vista docente</label>
+    </div>
+    <div class="archi"></div>
+  </header>
+
+  <div class="corpo">
+    <main>
+      <!-- Le battute, la domanda sull'accordo e il resoconto: li disegna pagina.js. -->
+      <div id="battute" aria-live="polite"></div>
+
+      <form id="scrivi" hidden>
+        <textarea id="testo" maxlength="2000" aria-label="Il tuo messaggio"
+          placeholder="Parla con il mercante"></textarea>
+        <button id="invia">Invia</button>
+        <p>
+          <span>Il mercante è un sistema automatico. Merce e monete sono finte.</span>
+          <button type="button" class="leggero" id="lascia">Lascia il banco</button>
+        </p>
+      </form>
+
+      <div id="rilettura" hidden>
+        <span id="rilettura-titolo"></span>
+        <button type="button" class="leggero" id="un-turno">Un turno alla volta</button>
+      </div>
+    </main>
+
+    <aside id="lato" hidden>
+      <section class="borsa">
+        <strong id="monete"></strong> <span id="monete-parola"></span>
+        <p id="obiettivo"></p>
+      </section>
+      <details class="pannello" id="banco" open>
+        <summary>Sul banco</summary>
+        <div class="contenuto"></div>
+      </details>
+      <details class="pannello" id="oggetti">
+        <summary>I tuoi oggetti</summary>
+        <div class="contenuto"></div>
+      </details>
+      <details class="pannello">
+        <summary>Come si tratta</summary>
+        <div class="contenuto">
+          <ul>
+            <li>Si tratta a parole, come al mercato: le offerte le capisce il mercante.</li>
+            <li>Tocca un oggetto per scriverne il nome nel messaggio.</li>
+            <li>La manifattura va da 10 a 100 e dice in che stato è un oggetto. Ne vedi solo un intervallo: più è lunga la parte colorata, meno ne sei sicuro.</li>
+            <li>Il prezzo è una tua stima e può sbagliare. Sbagli meno nella categoria di cui ti intendi.</li>
+            <li>Ogni turno si salva da solo: puoi chiudere la pagina e riprendere un altro giorno.</li>
+          </ul>
+        </div>
+      </details>
+    </aside>
+  </div>
+
+  <dialog id="nuova">
+    <h2>Nuova trattativa</h2>
+    <p>Il banco, la giornata del mercante e i tuoi oggetti cambiano ogni volta.</p>
+    <details class="opzioni">
+      <summary>Opzioni</summary>
+      <label for="situazione">Che cosa vuoi provare</label>
+      <select id="situazione"><option value="">Niente di preciso</option></select>
+      <label for="seme">Numero dello scenario, per ritrovarne uno preciso</label>
+      <input type="number" id="seme" min="0" max="999999" placeholder="A caso">
+    </details>
+    <div class="azioni">
+      <button type="button" class="leggero" data-chiudi>Annulla</button>
+      <button type="button" class="deciso" id="comincia">Comincia</button>
+    </div>
+  </dialog>
+
+  <dialog id="salvate">
+    <h2>Trattative salvate</h2>
+    <div id="elenco"></div>
+    <div class="azioni"><button type="button" data-chiudi>Chiudi</button></div>
+  </dialog>
+
+  <dialog id="carte">
+    <h2>Accendere la vista docente?</h2>
+    <p>Accanto a ogni risposta si legge che cosa pensa il mercante. La trattativa si salva lo stesso, ma da
+      questo momento non conta nei risultati: chi conosce i suoi pensieri sa come batterlo.</p>
+    <div class="azioni">
+      <button type="button" class="leggero" data-chiudi>Annulla</button>
+      <button type="button" class="deciso" id="scopri">Accendi</button>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -4,7 +4,7 @@
 
 from typing import Literal, Self
 
-from pydantic import BaseModel, ConfigDict, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from offerta import Offerta
 from stato import Variazione
@@ -73,3 +73,67 @@ class Scheda(BaseModel):
         if self.azione not in AZIONI_CON_OFFERTA and self.offerta is not None:
             raise ValueError(f"l'azione «{self.azione}» non ammette un'offerta")
         return self
+
+
+class OffertaScritta(BaseModel):
+    """Un'offerta come la scrive il modello: chi mette le monete è una parola, non il segno del numero.
+
+    Con il segno sbagliava quando a pagare era lui: diceva «ti do 450 monete» e nell'offerta le chiedeva.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    oggetti_mercante: list[str] = Field(max_length=3)
+    oggetti_cliente: list[str] = Field(max_length=3)
+    # Prima delle monete: chi paga si decide prima di scrivere quanto.
+    chi_paga: Literal["cliente", "mercante", "nessuno"]
+    monete: int
+
+    @model_validator(mode="after")
+    def controlla_chi_paga(self) -> Self:
+        """Se ci sono monete qualcuno le mette."""
+        if self.chi_paga == "nessuno" and self.monete:
+            raise ValueError("con chi_paga «nessuno» le monete sono 0")
+        return self
+
+    def in_offerta(self) -> Offerta:
+        """L'offerta come la usa il codice, con le monete negative se le mette il mercante."""
+        monete = abs(self.monete)
+        return Offerta(
+            oggetti_mercante=self.oggetti_mercante,
+            oggetti_cliente=self.oggetti_cliente,
+            monete=-monete if self.chi_paga == "mercante" else monete,
+        )
+
+    @classmethod
+    def da(cls, offerta: Offerta) -> Self:
+        """Il contrario di in_offerta."""
+        chi_paga = "cliente" if offerta.monete > 0 else "mercante" if offerta.monete < 0 else "nessuno"
+        return cls(
+            oggetti_mercante=offerta.oggetti_mercante,
+            oggetti_cliente=offerta.oggetti_cliente,
+            chi_paga=chi_paga,
+            monete=abs(offerta.monete),
+        )
+
+
+class SchedaScritta(Scheda):
+    """La scheda come la scrive il modello: uguale a Scheda, tranne le due offerte."""
+
+    offerta_del_cliente: OffertaScritta | None
+    offerta: OffertaScritta | None
+
+    def in_scheda(self) -> Scheda:
+        """La scheda come la usa il codice."""
+        campi = {nome: getattr(self, nome) for nome in Scheda.model_fields}
+        for nome in ("offerta_del_cliente", "offerta"):
+            campi[nome] = campi[nome].in_offerta() if campi[nome] else None
+        return Scheda(**campi)
+
+    @classmethod
+    def da(cls, scheda: Scheda) -> Self:
+        """Il contrario di in_scheda: serve agli esempi delle istruzioni."""
+        campi = {nome: getattr(scheda, nome) for nome in Scheda.model_fields}
+        for nome in ("offerta_del_cliente", "offerta"):
+            campi[nome] = OffertaScritta.da(campi[nome]) if campi[nome] else None
+        return cls(**campi)

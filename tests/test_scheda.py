@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from scheda import Scheda
+from scheda import OffertaScritta, Scheda, SchedaScritta
 
 RISPOSTE_FINTE = Path(__file__).resolve().parent / "risposte_finte"
 TURNO_ESEMPIO = json.loads((RISPOSTE_FINTE / "turno_esempio.json").read_text(encoding="utf-8"))[0]["scheda"]
@@ -82,3 +82,27 @@ def test_giudizi_ammessi():
     assert scheda.affermazioni[0].giudizio == "non verificabile"
     with pytest.raises(ValidationError, match="giudizio"):
         Scheda.model_validate(scheda_con(affermazioni=[{**affermazione, "giudizio": "forse"}]))
+
+
+@pytest.mark.parametrize(
+    ("chi_paga", "monete", "attese"), [("cliente", 450, 450), ("mercante", 450, -450), ("nessuno", 0, 0)]
+)
+def test_chi_paga_decide_il_segno(chi_paga, monete, attese):
+    # Il modello scrive chi mette le monete: con il segno sbagliava quando a pagare era lui.
+    scritta = OffertaScritta(
+        oggetti_mercante=["rete_pesca"], oggetti_cliente=["arco_corto"], chi_paga=chi_paga, monete=monete
+    )
+    assert scritta.in_offerta().monete == attese
+    assert OffertaScritta.da(scritta.in_offerta()) == scritta
+
+
+def test_se_nessuno_paga_non_ci_sono_monete():
+    with pytest.raises(ValidationError, match="le monete sono 0"):
+        OffertaScritta(oggetti_mercante=["sella"], oggetti_cliente=[], chi_paga="nessuno", monete=30)
+
+
+def test_la_scheda_scritta_torna_uguale():
+    scheda = Scheda.model_validate(scheda_con(azione="controfferta", offerta=OFFERTA))
+    assert SchedaScritta.da(scheda).in_scheda() == scheda
+    # Il modello scrive i campi nello stesso ordine: la battuta resta in fondo.
+    assert list(SchedaScritta.model_fields) == list(Scheda.model_fields)

@@ -5,9 +5,11 @@ description = "Un mercante avido e testardo interpretato da un modello linguisti
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "fastapi>=0.169.0",
     "httpx2>=2.17.1",
     "mistralai>=3.11.0",
     "pydantic>=2.14.4",
+    "uvicorn>=0.58.0",
 ]
 
 [dependency-groups]

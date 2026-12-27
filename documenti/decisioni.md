@@ -166,3 +166,22 @@ Le istruzioni sono state rilette per intero dopo il controllore e il registro, p
 - **I segnaposto restano.** Valutata l'idea di far scrivere i prezzi al modello e controllarli soltanto dopo. Oggi il prezzo che il cliente legge è sempre quello dell'offerta, e nelle ultime 567 schede solo 18 battute sono state rifatte. Cambiare metodo vorrebbe dire riscrivere le istruzioni e ripetere tutte le prove: se ne riparla dopo altre trattative giocate da persone.
 - **Un segnaposto chiamato come il campo.** `{oggetti_mercante}` è il nome del campo nella scheda, non nella battuta, e il cliente leggeva «oggetti mercante». Ora vale `{oggetti_miei}`.
 - **Gli elenchi si leggono meglio.** Nel terminale c'è una riga vuota tra un oggetto e l'altro, la categoria accanto al nome, perché chi tratta sa in che cosa è esperto ma doveva indovinare a quali oggetti si riferisse, e tra parentesi la distanza tra i due estremi della manifattura. Alla fine, sotto le carte scoperte, c'è tutto il banco del mercante con la sua stima e il prezzo di mercato.
+
+## 2026-12-27 — Pagina web
+
+- **La pagina usa le stesse funzioni del terminale.** Ciò che serve a entrambi sta in `partita.py`: preparare lo scenario, mandare un messaggio, accettare, fermarsi e riprendere, scoprire le carte. `chat.py` e `server.py` decidono solo come mostrarlo (RNF-6).
+- **FastAPI e uvicorn, e nessuna libreria nella pagina.** FastAPI collega ogni indirizzo a una funzione e controlla i dati che arrivano; uvicorn lo tiene acceso. La pagina è HTML, CSS e JavaScript senza passaggi intermedi, abbastanza piccola da studiarsi per intero.
+- **Il server manda ogni volta la trattativa intera.** La pagina non tiene un suo stato da allineare: la ridisegna da ciò che riceve, e ricaricandola si ritrova tutto.
+- **I segreti non partono.** Ciò che arriva al browser si legge con «Ispeziona», quindi non basta nasconderlo: `pagina.py` riempie le risposte campo per campo. I pensieri del mercante si mandano solo a carte scoperte o a trattativa chiusa, i valori veri solo a trattativa chiusa. Una prova automatica cerca i segreti nelle risposte.
+- **Solo da questo computer.** Il server ascolta su 127.0.0.1 (RNF-12) e rifiuta le richieste fatte con un altro nome, perché un sito aperto nel browser non possa spendere al posto di chi tratta.
+- **La vista per il docente si accende quando si vuole.** Nel terminale si sceglieva all'inizio. Qui si può accendere a metà: da quel turno il registro segna le carte come scoperte, e la trattativa si salva ma resta fuori dai risultati.
+- **La nota sta sotto ogni risposta, chiusa.** Nel terminale sette messaggi per il mercante erano finiti nel campo della nota, che veniva subito prima.
+- **Un modello solo.** La pagina non permette di scegliere: istruzioni e prove sono fatte su GLM-5.3, e con un altro modello il mercante sarebbe diverso.
+- **Di una trattativa vale la copia di questo computer.** L'elenco comprende anche quelle della cartella comune. Per riprenderne una si usa il file locale: la prima versione scriveva in quello comune, e l'ha scoperto una prova automatica.
+- **I caratteri stanno nel progetto.** Alegreya e Alegreya Sans, di Juan Pablo del Peral per Huerta Tipográfica, con licenza SIL Open Font License 1.1: la pagina è uguale su tutti i computer e non chiede niente ad altri siti.
+
+## 2026-12-27 — Errori nati dalla richiesta
+
+- **Chi paga è una parola, non un segno.** Il modello scriveva le monete positive se paga il cliente e negative se paga il mercante. Quando a pagare era il mercante sbagliava 3 volte su 10: diceva «ti do la rete e 450 monete» e nell'offerta le chiedeva al cliente. Ora scrive `chi_paga` (cliente, mercante o nessuno) e poi una somma senza segno; il codice la traduce nella forma di prima, che resta la stessa nei registri e nei calcoli (RF-3.6).
+- **Tolta la giornata in cui il mercante «perde il filo».** Era uno degli umori estratti a sorte. È uscita in una trattativa sola, e lì il mercante ha parlato di una tenda che nessuno aveva nominato. La sostituisce un'altra frase nella stessa posizione, così a ogni seme corrisponde ancora lo stesso scenario.
+- **Un modello solo per tutta la scheda.** Valutata l'idea di far scrivere la battuta a un secondo modello, più bravo in italiano. Scartata: l'esperimento confronta lo stesso modello con e senza il sistema, e con due modelli non si saprebbe a chi attribuire la differenza.

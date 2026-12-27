@@ -6,22 +6,21 @@ from argparse import Namespace
 
 import pytest
 
-import chat
+import partita as partita_modulo
 from archivio import leggi_chiamate, leggi_contesto
-from chat import (
-    PARTE,
+from chat import Schermo, gioca, scegli_partita
+from modelli import MODELLO_MERCANTE
+from modello_finto import come_la_scrive
+from osserva import osserva, si_conta
+from partita import (
+    TERMINALE,
     Partita,
-    Schermo,
     carica_situazioni,
-    gioca,
     interrotte,
     prepara_scenario,
     prossima,
     riprendi,
-    scegli_partita,
 )
-from modelli import MODELLO_MERCANTE
-from osserva import osserva, si_conta
 from registro import Registro, leggi, trattative
 from rivedi import elenco, racconta
 from test_archivio import archivio, client, comune  # noqa: F401
@@ -58,8 +57,7 @@ class Persona:
 def rete(*voci):
     """Mistral finto: ogni voce è una scheda, oppure una risposta già pronta."""
     pronte = [
-        risposta_ok(testo=json.dumps(una["scheda"], ensure_ascii=False)) if isinstance(una, dict) else una
-        for una in voci
+        risposta_ok(testo=come_la_scrive(una["scheda"])) if isinstance(una, dict) else una for una in voci
     ]
     return ReteFinta(*pronte)
 
@@ -155,7 +153,7 @@ def test_la_domanda_torna_alla_ripresa(nuova, archivio):  # noqa: F811
 
 
 def test_un_no_al_trentesimo_turno_chiude(nuova, monkeypatch):
-    monkeypatch.setattr(chat, "TURNI_MASSIMI", 1)
+    monkeypatch.setattr(partita_modulo, "TURNI_MASSIMI", 1)
     partita = nuova(FRAINTESO)
     gioca(partita, Persona("900?", "n", "").schermo())
     assert esito(partita) == "chiusura dopo 30 turni"
@@ -202,13 +200,13 @@ def test_pausa_e_ripresa(nuova, archivio, uscita):  # noqa: F811
 
 def test_ctrl_c_durante_una_risposta_non_la_butta_via(nuova, archivio, monkeypatch):  # noqa: F811
     partita = nuova(SALUTO)
-    vero = chat.fai_turno
+    vero = partita_modulo.fai_turno
 
     def premuto_a_meta(*argomenti, **opzioni):
         signal.raise_signal(signal.SIGINT)
         return vero(*argomenti, **opzioni)
 
-    monkeypatch.setattr(chat, "fai_turno", premuto_a_meta)
+    monkeypatch.setattr(partita_modulo, "fai_turno", premuto_a_meta)
     persona = Persona("Buongiorno!")
     gioca(partita, persona.schermo())
     assert "Buongiorno a te." in persona.testo()
@@ -339,7 +337,7 @@ def test_lo_scambio_ha_uno_scenario_adatto():
 def test_si_riprendono_solo_le_partite_del_terminale(nuova, archivio):  # noqa: F811
     partita = nuova(SALUTO)
     gioca(partita, Persona("Buongiorno!", "", "pausa").schermo())
-    assert leggi_contesto(partita.raccolta.cartella).scopo.parte == PARTE
+    assert leggi_contesto(partita.raccolta.cartella).scopo.parte == TERMINALE
     with pytest.raises(SystemExit, match="non ci sono"):
         vuoto = archivio._replace(cartella=archivio.cartella.parent / "vuota")
         scegli_partita(Namespace(riprendi=True), MONDO, vuoto)

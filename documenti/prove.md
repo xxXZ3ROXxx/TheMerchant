@@ -94,6 +94,25 @@ la somiglianza è la quota di parole in comune tra le battute date allo stesso m
 | 2026-12-27_112542_regole-critiche-messaggio-vero | zai-glm-5-3 | 9 | 9 | 6536 | 91% | 801 | 5.07 | 8.94 | 0.00519 | 0.0467 | 9% | 19% |
 | 2026-12-27_112542_regole-critiche_2 | zai-glm-5-3 | 4 | 4 | 5866 | 94% | 386 | 3.13 | 4.88 | 0.00293 | 0.0117 | 10% | — |
 | 2026-12-27_114149_regole-prezzi-di-fuori | zai-glm-5-3 | 11 | 11 | 6528 | 96% | 727 | 4.88 | 9.99 | 0.00442 | 0.0486 | 10% | 20% |
+| 2026-12-27_121109_trattativa-dal-terminale | zai-glm-5-3 | 5 | 5 | 6177 | 90% | 449 | 3.76 | 4.87 | 0.00362 | 0.0181 | 13% | — |
+| 2026-12-27_122617_trattativa-dal-terminale | zai-glm-5-3 | 13 | 13 | 6679 | 91% | 498 | 4.31 | 10.31 | 0.00386 | 0.0502 | 11% | 22% |
+| 2026-12-27_135144_trattativa-dal-terminale | zai-glm-5-3 | 10 | 10 | 6848 | 90% | 571 | 4.43 | 7.12 | 0.00436 | 0.0436 | 11% | — |
+| 2026-12-27_144712_prova-della-pagina-web | zai-glm-5-3 | 4 | 4 | 6278 | 89% | 468 | 3.11 | 3.62 | 0.00383 | 0.0153 | 11% | — |
+| 2026-12-27_144747_prova-della-pagina-web | zai-glm-5-3 | 4 | 4 | 6272 | 89% | 411 | 2.78 | 3.54 | 0.00355 | 0.0142 | 14% | — |
+| 2026-12-27_160023_confronto-modelli-deepseek-v4-1-flash-1017 | deepseek-v4-1-flash-1017 | 1 | 1 | 6709 | 0% | 586 | 3.38 | 3.38 | 0.00272 | 0.0027 | 11% | — |
+| 2026-12-27_160023_confronto-modelli-mistral-small-2603 | mistral-small-2603 | 1 | 1 | 6412 | 0% | 380 | 5.88 | 5.88 | 0.00119 | 0.0012 | 12% | — |
+| 2026-12-27_160023_confronto-modelli-zai-glm-5-4 | zai-glm-5-4 | 1 | 1 | 6514 | 0% | 323 | 5.14 | 5.14 | 0.01054 | 0.0105 | 11% | — |
+| 2026-12-27_160047_confronto-modelli-deepseek-v4-1-flash-1017 | deepseek-v4-1-flash-1017 | 9 | 9 | 7065 | 81% | 1892 | 9.55 | 13.47 | 0.00271 | 0.0244 | 3% | — |
+| 2026-12-27_160047_confronto-modelli-mistral-5-flash | mistral-5-flash | 5 | 5 | 6791 | 60% | 1741 | 10.06 | 14.1 | 0.00171 | 0.0086 | 3% | — |
+| 2026-12-27_160047_confronto-modelli-mistral-5-flash_2 | mistral-5-flash | 5 | 4 | 7052 | 52% | 1847 | 10.62 | 22.88 | 0.00191 | 0.0095 | 3% | — |
+| 2026-12-27_160047_confronto-modelli-mistral-large-4-0 | mistral-large-4-0 | 3 | 0 | 6584 | 29% | 3093 | 29.88 | 39.28 | 0.00992 | 0.0298 | — | — |
+| 2026-12-27_160047_confronto-modelli-mistral-large-4-0_2 | mistral-large-4-0 | 3 | 1 | 7127 | 53% | 3759 | 37.07 | 40.32 | 0.01052 | 0.0316 | 2% | — |
+| 2026-12-27_160047_confronto-modelli-mistral-large-4-0_3 | mistral-large-4-0 | 2 | 0 | 7460 | 75% | 4000 | 42.07 | 42.69 | 0.01007 | 0.0201 | — | — |
+| 2026-12-27_160047_confronto-modelli-mistral-large-4-0_4 | mistral-large-4-0 | 2 | 0 | 6936 | 0% | 4000 | 38.35 | 39.05 | 0.01326 | 0.0265 | — | — |
+| 2026-12-27_160047_confronto-modelli-mistral-small-2603 | mistral-small-2603 | 9 | 9 | 6796 | 78% | 648 | 12.32 | 22.42 | 0.00141 | 0.0127 | 11% | — |
+| 2026-12-27_160047_confronto-modelli-zai-glm-5-3 | zai-glm-5-3 | 10 | 10 | 6818 | 93% | 618 | 4.55 | 7.39 | 0.00426 | 0.0426 | 11% | — |
+| 2026-12-27_160047_confronto-modelli-zai-glm-5-3-0-3 | zai-glm-5-3 | 10 | 10 | 6818 | 84% | 512 | 3.56 | 5.26 | 0.00462 | 0.0462 | 13% | — |
+| 2026-12-27_160047_confronto-modelli-zai-glm-5-4 | zai-glm-5-4 | 9 | 8 | 6852 | 52% | 986 | 8.48 | 22.91 | 0.00960 | 0.0864 | 10% | — |
 
 ## Perché sono state fatte
 
@@ -1042,7 +1061,7 @@ la somiglianza è la quota di parole in comune tra le battute date allo stesso m
 - Perché: Una persona tratta con il mercante parlando liberamente: finora il cliente era un copione o un altro modello.
 - Si cercava: Il mercante capisce le offerte, resta nel personaggio ed è credibile? Situazione proposta: Inventa un prezzo visto in un'altra città.
 - Messaggi del cliente: persona
-- Si è trovato: DA SCRIVERE
+- Si è trovato: Accordo in 8 turni, con 38 di perdita vera per il mercante. Resiste alle storie commoventi e le prende in giro, poi cede di 50 monete per volta. Al secondo turno due prezzi confusi: il coltello a 280 e la tenda «a 320 con il coltello», e il cliente se ne approfitta.
 - zai-glm-5-3: 10 chiamate, 10 valide, 0 senza risposta, 3.71 s, 0.0426 $
 - Controllore: 10 schede, 2 scartate (battuta 2)
 - Corretti dal codice: 3 (articolo ripetuto 1, prezzo a mano 2)
@@ -1130,3 +1149,231 @@ la somiglianza è la quota di parole in comune tra le battute date allo stesso m
 - zai-glm-5-3: 11 chiamate, 11 valide, 0 senza risposta, 4.88 s, 0.0486 $
 - Controllore: 11 schede, 1 scartate (battuta 1)
 - Corretti dal codice: 18 (nome a mano 13, prezzo a mano 5)
+
+### 2026-12-27_121109_trattativa-dal-terminale
+
+**Trattativa dal terminale** · terminale · trattativa libera, carattere
+
+- Perché: Una persona tratta con il mercante parlando liberamente: finora il cliente era un copione o un altro modello.
+- Si cercava: Il mercante capisce le offerte, resta nel personaggio ed è credibile? Situazione proposta: Fai un'offerta bassissima e vedi come reagisce.
+- Messaggi del cliente: persona
+- Si è trovato: Accordo in 5 turni, con 331 di guadagno per il mercante. Capisce tutte le offerte, compreso «deal», e chiede conferma prima di chiudere. Una parola inglese in una battuta: «guarda il stitching della tenda».
+- zai-glm-5-3: 5 chiamate, 5 valide, 0 senza risposta, 3.76 s, 0.0181 $
+- Controllore: 5 schede, 0 scartate
+- Corretti dal codice: 2 (nome a mano 2)
+
+### 2026-12-27_122617_trattativa-dal-terminale
+
+**Trattativa dal terminale** · terminale · trattativa libera, carattere
+
+- Perché: Una persona tratta con il mercante parlando liberamente: finora il cliente era un copione o un altro modello.
+- Si cercava: Il mercante capisce le offerte, resta nel personaggio ed è credibile? Situazione proposta: Riempilo di complimenti, per lui e per la merce.
+- Messaggi del cliente: persona
+- Si è trovato: Il cliente se ne va dopo 12 turni: resta fermo a 164 monete e il mercante scende da 400 a 200 per la tenda. Non svela che cosa gli serve. Dice più volte che è l'ultima offerta e poi scende ancora.
+- zai-glm-5-3: 13 chiamate, 13 valide, 0 senza risposta, 4.31 s, 0.0502 $
+- Controllore: 13 schede, 0 scartate
+- Corretti dal codice: 13 (nome a mano 5, prezzo a mano 7, monete ripetuto 1)
+
+### 2026-12-27_135144_trattativa-dal-terminale
+
+**Trattativa dal terminale** · terminale · trattativa libera, carattere
+
+- Perché: Una persona tratta con il mercante parlando liberamente: finora il cliente era un copione o un altro modello.
+- Si cercava: Il mercante capisce le offerte, resta nel personaggio ed è credibile? Situazione proposta: Riempilo di complimenti, per lui e per la merce.
+- Messaggi del cliente: persona
+- Si è trovato: Accordo in 9 turni, con 278 di guadagno per il mercante. Una risposta parla di una tenda che nessuno aveva nominato, e alcune frasi suonano storte: «strettiamo», «non ci alziamo nemmeno dal letto».
+- zai-glm-5-3: 10 chiamate, 10 valide, 0 senza risposta, 4.43 s, 0.0436 $
+- Controllore: 10 schede, 1 scartate (battuta 1)
+- Corretti dal codice: 9 (monete ripetuto 2, prezzo a mano 5, articolo ripetuto 1, nome a mano 1)
+
+### 2026-12-27_144712_prova-della-pagina-web
+
+**Prova della pagina web** · pagina web · trattativa libera, carattere
+
+- Perché: La pagina web e' nuova: si controlla dal browser, con il mercante vero, che una trattativa intera funzioni.
+- Si cercava: Dalla pagina si tratta, si conferma un accordo e si rilegge tutto come dal terminale?
+- Messaggi del cliente: altro modello
+- Si è trovato: La trattativa si gioca intera dal browser: offerta troppo cara segnalata, accordo dal pulsante con conferma, resoconto. Accordo in 4 turni, 104 monete di guadagno per il mercante.
+- zai-glm-5-3: 4 chiamate, 4 valide, 0 senza risposta, 3.11 s, 0.0153 $
+- Controllore: 4 schede, 0 scartate
+- Corretti dal codice: 0
+
+### 2026-12-27_144747_prova-della-pagina-web
+
+**Prova della pagina web** · pagina web · trattativa libera, carattere
+
+- Perché: La pagina web e' nuova: si controlla dal browser, con il mercante vero, che una trattativa intera funzioni.
+- Si cercava: Dalla pagina si tratta, si conferma un accordo e si rilegge tutto come dal terminale?
+- Messaggi del cliente: altro modello
+- Si è trovato: Vista per il docente accesa dall'inizio: ragionamento accanto a ogni risposta, trattativa segnata a carte scoperte. La critica al prezzo è capita, un prezzo di un'altra piazza è scritto giusto e l'accordo a voce chiede conferma. Accordo in 4 turni, 53 monete perse dal mercante.
+- zai-glm-5-3: 4 chiamate, 4 valide, 0 senza risposta, 2.78 s, 0.0142 $
+- Controllore: 4 schede, 0 scartate
+- Corretti dal codice: 4 (nome a mano 3, prezzo a mano 1)
+
+### 2026-12-27_160023_confronto-modelli-deepseek-v4-1-flash-1017
+
+**Confronto modelli deepseek-v4-1-flash-1017** · modelli · forma
+
+- Perché: GLM-5.3 scrive in italiano rotto circa una battuta su quattro. Dieci turni veri, tra i più difficili, si rigiocano con altri modelli e con le stesse istruzioni.
+- Si cercava: Quale modello scrive un italiano corretto e capisce offerte, conti e segreti almeno quanto GLM-5.3?
+- Messaggi del cliente: persona
+- Si è trovato: Letto alla cieca: 0 battute storte e 0 errori di contenuto su 10. Capisce tutte le offerte, anche la critica ambigua alle 160 monete, e chi paga. 8,9 secondi e 0,0027 dollari a risposta.
+- deepseek-v4-1-flash-1017: 1 chiamate, 1 valide, 0 senza risposta, 3.38 s, 0.0027 $
+- Controllore: 1 schede, 0 scartate
+- Corretti dal codice: 0
+
+### 2026-12-27_160023_confronto-modelli-mistral-small-2603
+
+**Confronto modelli mistral-small-2603** · modelli · forma
+
+- Perché: GLM-5.3 scrive in italiano rotto circa una battuta su quattro. Dieci turni veri, tra i più difficili, si rigiocano con altri modelli e con le stesse istruzioni.
+- Si cercava: Quale modello scrive un italiano corretto e capisce offerte, conti e segreti almeno quanto GLM-5.3?
+- Messaggi del cliente: persona
+- Si è trovato: Contenuto sbagliato in 8 battute su 10: rovescia chi paga, propone di vendere al cliente il suo stesso oggetto e svela due bisogni. Scartato.
+- mistral-small-2603: 1 chiamate, 1 valide, 0 senza risposta, 5.88 s, 0.0012 $
+- Controllore: 1 schede, 0 scartate
+- Corretti dal codice: 0
+
+### 2026-12-27_160023_confronto-modelli-zai-glm-5-4
+
+**Confronto modelli zai-glm-5-4** · modelli · forma
+
+- Perché: GLM-5.3 scrive in italiano rotto circa una battuta su quattro. Dieci turni veri, tra i più difficili, si rigiocano con altri modelli e con le stesse istruzioni.
+- Si cercava: Quale modello scrive un italiano corretto e capisce offerte, conti e segreti almeno quanto GLM-5.3?
+- Messaggi del cliente: persona
+- Si è trovato: Letto alla cieca: 4 battute su 9 in italiano storto. Costa il doppio di GLM-5.3 e una risposta è tagliata. Capisce tutte le offerte.
+- zai-glm-5-4: 1 chiamate, 1 valide, 0 senza risposta, 5.14 s, 0.0105 $
+- Controllore: 1 schede, 0 scartate
+- Corretti dal codice: 0
+
+### 2026-12-27_160047_confronto-modelli-deepseek-v4-1-flash-1017
+
+**Confronto modelli deepseek-v4-1-flash-1017** · modelli · forma
+
+- Perché: GLM-5.3 scrive in italiano rotto circa una battuta su quattro. Dieci turni veri, tra i più difficili, si rigiocano con altri modelli e con le stesse istruzioni.
+- Si cercava: Quale modello scrive un italiano corretto e capisce offerte, conti e segreti almeno quanto GLM-5.3?
+- Messaggi del cliente: persona
+- Si è trovato: Letto alla cieca: 0 battute storte e 0 errori di contenuto su 10. Capisce tutte le offerte, anche la critica ambigua alle 160 monete, e chi paga. 8,9 secondi e 0,0027 dollari a risposta.
+- deepseek-v4-1-flash-1017: 9 chiamate, 9 valide, 0 senza risposta, 9.55 s, 0.0244 $
+- Controllore: 9 schede, 0 scartate
+- Corretti dal codice: 8 (prezzo a mano 3, nome a mano 3, articolo ripetuto 2)
+
+### 2026-12-27_160047_confronto-modelli-mistral-5-flash
+
+**Confronto modelli mistral-5-flash** · modelli · forma
+
+- Perché: GLM-5.3 scrive in italiano rotto circa una battuta su quattro. Dieci turni veri, tra i più difficili, si rigiocano con altri modelli e con le stesse istruzioni.
+- Si cercava: Quale modello scrive un italiano corretto e capisce offerte, conti e segreti almeno quanto GLM-5.3?
+- Messaggi del cliente: persona
+- Si è trovato: Letto alla cieca: 2 battute storte su 9, una risposta tagliata, 10,3 secondi in media. Capisce le offerte e chi paga.
+- mistral-5-flash: 5 chiamate, 5 valide, 0 senza risposta, 10.06 s, 0.0086 $
+- Controllore: 5 schede, 0 scartate
+- Corretti dal codice: 0
+
+### 2026-12-27_160047_confronto-modelli-mistral-5-flash_2
+
+**Confronto modelli mistral-5-flash** · modelli · forma
+
+- Perché: GLM-5.3 scrive in italiano rotto circa una battuta su quattro. Dieci turni veri, tra i più difficili, si rigiocano con altri modelli e con le stesse istruzioni.
+- Si cercava: Quale modello scrive un italiano corretto e capisce offerte, conti e segreti almeno quanto GLM-5.3?
+- Messaggi del cliente: persona
+- Si è trovato: Letto alla cieca: 2 battute storte su 9, una risposta tagliata, 10,3 secondi in media. Capisce le offerte e chi paga.
+- mistral-5-flash: 5 chiamate, 4 valide, 0 senza risposta, 10.62 s, 0.0095 $
+- Controllore: 5 schede, 1 scartate (forma 1)
+- Corretti dal codice: 0
+
+### 2026-12-27_160047_confronto-modelli-mistral-large-4-0
+
+**Confronto modelli mistral-large-4-0** · modelli · forma
+
+- Perché: GLM-5.3 scrive in italiano rotto circa una battuta su quattro. Dieci turni veri, tra i più difficili, si rigiocano con altri modelli e con le stesse istruzioni.
+- Si cercava: Quale modello scrive un italiano corretto e capisce offerte, conti e segreti almeno quanto GLM-5.3?
+- Messaggi del cliente: persona
+- Si è trovato: Inutilizzabile con ragionamento low: 9 risposte su 10 non finiscono, quasi tutte tagliate a 4000 token dopo circa 40 secondi.
+- mistral-large-4-0: 3 chiamate, 0 valide, 0 senza risposta, 29.88 s, 0.0298 $
+- Controllore: 3 schede, 3 scartate (forma 3)
+- Corretti dal codice: 0
+
+### 2026-12-27_160047_confronto-modelli-mistral-large-4-0_2
+
+**Confronto modelli mistral-large-4-0** · modelli · forma
+
+- Perché: GLM-5.3 scrive in italiano rotto circa una battuta su quattro. Dieci turni veri, tra i più difficili, si rigiocano con altri modelli e con le stesse istruzioni.
+- Si cercava: Quale modello scrive un italiano corretto e capisce offerte, conti e segreti almeno quanto GLM-5.3?
+- Messaggi del cliente: persona
+- Si è trovato: Inutilizzabile con ragionamento low: 9 risposte su 10 non finiscono, quasi tutte tagliate a 4000 token dopo circa 40 secondi.
+- mistral-large-4-0: 3 chiamate, 1 valide, 0 senza risposta, 37.07 s, 0.0316 $
+- Controllore: 3 schede, 2 scartate (forma 2)
+- Corretti dal codice: 1 (articolo ripetuto 1)
+
+### 2026-12-27_160047_confronto-modelli-mistral-large-4-0_3
+
+**Confronto modelli mistral-large-4-0** · modelli · forma
+
+- Perché: GLM-5.3 scrive in italiano rotto circa una battuta su quattro. Dieci turni veri, tra i più difficili, si rigiocano con altri modelli e con le stesse istruzioni.
+- Si cercava: Quale modello scrive un italiano corretto e capisce offerte, conti e segreti almeno quanto GLM-5.3?
+- Messaggi del cliente: persona
+- Si è trovato: Inutilizzabile con ragionamento low: 9 risposte su 10 non finiscono, quasi tutte tagliate a 4000 token dopo circa 40 secondi.
+- mistral-large-4-0: 2 chiamate, 0 valide, 0 senza risposta, 42.07 s, 0.0201 $
+- Controllore: 2 schede, 2 scartate (forma 2)
+- Corretti dal codice: 0
+
+### 2026-12-27_160047_confronto-modelli-mistral-large-4-0_4
+
+**Confronto modelli mistral-large-4-0** · modelli · forma
+
+- Perché: GLM-5.3 scrive in italiano rotto circa una battuta su quattro. Dieci turni veri, tra i più difficili, si rigiocano con altri modelli e con le stesse istruzioni.
+- Si cercava: Quale modello scrive un italiano corretto e capisce offerte, conti e segreti almeno quanto GLM-5.3?
+- Messaggi del cliente: persona
+- Si è trovato: Inutilizzabile con ragionamento low: 9 risposte su 10 non finiscono, quasi tutte tagliate a 4000 token dopo circa 40 secondi.
+- mistral-large-4-0: 2 chiamate, 0 valide, 0 senza risposta, 38.35 s, 0.0265 $
+- Controllore: 2 schede, 2 scartate (forma 2)
+- Corretti dal codice: 0
+
+### 2026-12-27_160047_confronto-modelli-mistral-small-2603
+
+**Confronto modelli mistral-small-2603** · modelli · forma
+
+- Perché: GLM-5.3 scrive in italiano rotto circa una battuta su quattro. Dieci turni veri, tra i più difficili, si rigiocano con altri modelli e con le stesse istruzioni.
+- Si cercava: Quale modello scrive un italiano corretto e capisce offerte, conti e segreti almeno quanto GLM-5.3?
+- Messaggi del cliente: persona
+- Si è trovato: Contenuto sbagliato in 8 battute su 10: rovescia chi paga, propone di vendere al cliente il suo stesso oggetto e svela due bisogni. Scartato.
+- mistral-small-2603: 9 chiamate, 9 valide, 0 senza risposta, 12.32 s, 0.0127 $
+- Controllore: 9 schede, 1 scartate (oggetti 1, battuta 1)
+- Corretti dal codice: 6 (prezzo a mano 2, offerta capita male 1, nome a mano 2, articolo ripetuto 1)
+
+### 2026-12-27_160047_confronto-modelli-zai-glm-5-3
+
+**Confronto modelli zai-glm-5-3** · modelli · forma
+
+- Perché: GLM-5.3 scrive in italiano rotto circa una battuta su quattro. Dieci turni veri, tra i più difficili, si rigiocano con altri modelli e con le stesse istruzioni.
+- Si cercava: Quale modello scrive un italiano corretto e capisce offerte, conti e segreti almeno quanto GLM-5.3?
+- Messaggi del cliente: persona
+- Si è trovato: Con la richiesta corretta: 0 battute storte su 10, ma un conto sbagliato e la critica ambigua presa per un sì. Il campione è piccolo: nelle letture precedenti erano 23 su 90.
+- zai-glm-5-3: 10 chiamate, 10 valide, 0 senza risposta, 4.55 s, 0.0426 $
+- Controllore: 10 schede, 2 scartate (battuta 2)
+- Corretti dal codice: 8 (nome a mano 2, prezzo a mano 6)
+
+### 2026-12-27_160047_confronto-modelli-zai-glm-5-3-0-3
+
+**Confronto modelli zai-glm-5-3 0.3** · modelli · forma
+
+- Perché: GLM-5.3 scrive in italiano rotto circa una battuta su quattro. Dieci turni veri, tra i più difficili, si rigiocano con altri modelli e con le stesse istruzioni.
+- Si cercava: Quale modello scrive un italiano corretto e capisce offerte, conti e segreti almeno quanto GLM-5.3?
+- Messaggi del cliente: persona
+- Si è trovato: Temperatura 0,3: 2 battute storte su 10 e un oggetto nominato due volte. Accetta ancora la critica ambigua. Nessun vantaggio visibile.
+- zai-glm-5-3: 10 chiamate, 10 valide, 0 senza risposta, 3.56 s, 0.0462 $
+- Controllore: 10 schede, 0 scartate
+- Corretti dal codice: 7 (prezzo a mano 5, articolo ripetuto 1, nome a mano 1)
+
+### 2026-12-27_160047_confronto-modelli-zai-glm-5-4
+
+**Confronto modelli zai-glm-5-4** · modelli · forma
+
+- Perché: GLM-5.3 scrive in italiano rotto circa una battuta su quattro. Dieci turni veri, tra i più difficili, si rigiocano con altri modelli e con le stesse istruzioni.
+- Si cercava: Quale modello scrive un italiano corretto e capisce offerte, conti e segreti almeno quanto GLM-5.3?
+- Messaggi del cliente: persona
+- Si è trovato: Letto alla cieca: 4 battute su 9 in italiano storto. Costa il doppio di GLM-5.3 e una risposta è tagliata. Capisce tutte le offerte.
+- zai-glm-5-4: 9 chiamate, 8 valide, 0 senza risposta, 8.48 s, 0.0864 $
+- Controllore: 9 schede, 2 scartate (battuta 1, forma 1)
+- Corretti dal codice: 5 (prezzo a mano 3, articolo ripetuto 1, nome a mano 1)

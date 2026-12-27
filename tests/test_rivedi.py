@@ -1,11 +1,11 @@
 # Prove sulla rilettura: di base mostra solo ciò che ha letto il cliente, a richiesta anche il resto.
 
-import json
 
 import pytest
 
 from archivio import Raccolta
 from modelli import MODELLO_MERCANTE
+from modello_finto import come_la_scrive
 from registro import Registro
 from rivedi import AVVISO, elenco, racconta
 from test_archivio import SCOPO, archivio, client, comune  # noqa: F401
@@ -21,7 +21,7 @@ def salvata(archivio):  # noqa: F811
     raccolta = Raccolta(SCOPO, archivio)
     trattativa = Trattativa.comincia(SCENARIO)
     registro = Registro.comincia(raccolta, "rilettura", trattativa, MODELLO_MERCANTE)
-    testi = [json.dumps(voce["scheda"], ensure_ascii=False) for voce in (GIUSTA, SVENDITA, GIUSTA)]
+    testi = [come_la_scrive(voce["scheda"]) for voce in (GIUSTA, SVENDITA, GIUSTA)]
     finto = client(ReteFinta(*[risposta_ok(testo=testo) for testo in testi]), raccolta)
     for messaggio in (in_monete(200, "Buongiorno!"), in_monete(300)):
         fai_turno(trattativa, messaggio, MONDO.catalogo, finto, registro=registro)

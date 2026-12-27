@@ -18,6 +18,7 @@ from archivio import (
 )
 from cliente_regole import MossaNonValida
 from modelli import MODELLO_MERCANTE, ModelloNonDisponibile
+from modello_finto import come_la_scrive
 from offerta import Offerta
 from registro import (
     Registro,
@@ -291,7 +292,7 @@ def test_dal_registro_si_risale_a_ogni_chiamata(raccolta, archivio):  # noqa: F8
     """Con il client vero e la rete finta: numeri giusti anche dopo un guasto e una ripresa."""
     trattativa = Trattativa.comincia(SCENARIO)
     registro = Registro.comincia(raccolta, "numeri", trattativa, MODELLO_MERCANTE)
-    svendita, giusta = (json.dumps(v["scheda"], ensure_ascii=False) for v in (SVENDITA, GIUSTA))
+    svendita, giusta = (come_la_scrive(v["scheda"]) for v in (SVENDITA, GIUSTA))
     rete = ReteFinta(risposta_ok(testo=giusta), risposta_ok(testo=svendita), risposta_errore(402))
     finto = client(rete, raccolta)
     fai_turno(trattativa, MESSAGGI[0], MONDO.catalogo, finto, registro=registro)

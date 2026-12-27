@@ -14,7 +14,7 @@ from mistralai.extra import response_format_from_pydantic_model
 from pydantic import BaseModel, Field, ValidationError
 
 from archivio import InvioFallito, Raccolta, adesso
-from scheda import Scheda
+from scheda import Scheda, SchedaScritta
 
 MODELLO_MERCANTE = "zai-glm-5-3"
 
@@ -152,18 +152,18 @@ def senza_descrizioni(schema: dict | list) -> dict | list:
 
 
 def formato_scheda() -> dict:
-    """La forma che Mistral impone alla risposta, ricavata dalla classe Scheda.
+    """La forma che Mistral impone alla risposta, ricavata dalla classe SchedaScritta.
 
     Pydantic ci copia le docstring delle classi: sono note per chi legge il codice, e il modello
     ne trarrebbe indicazioni che nessuno ha deciso, per esempio che le truffe si contano.
     """
-    return senza_descrizioni(response_format_from_pydantic_model(Scheda))
+    return senza_descrizioni(response_format_from_pydantic_model(SchedaScritta))
 
 
 def leggi_scheda(testo: str) -> tuple[Scheda | None, str | None]:
     """La scheda scritta dal modello, oppure l'elenco di ciò che non va nella sua forma."""
     try:
-        return Scheda.model_validate_json(testo), None
+        return SchedaScritta.model_validate_json(testo).in_scheda(), None
     except ValidationError as errore:
         problemi = []
         for problema in errore.errors():

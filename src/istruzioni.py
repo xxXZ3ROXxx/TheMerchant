@@ -8,7 +8,7 @@ from pathlib import Path
 from economia import COMPETENZA_MASSIMA
 from mercante import Mercante
 from offerta import Offerta
-from scheda import Affermazione, Scheda
+from scheda import Affermazione, Scheda, SchedaScritta
 from stato import Variazione
 
 RADICE = Path(__file__).resolve().parent.parent
@@ -125,7 +125,8 @@ Un campo dopo l'altro, in quest'ordine:
 - detto_dal_cliente: che cosa ha detto e offerto il cliente in questo messaggio.
 - offerta_del_cliente: l'offerta che il cliente ti fa in questo messaggio, come l'hai capita. In \
 oggetti_mercante vanno i tuoi oggetti che vuole, in oggetti_cliente quelli che ti dà, con il nome in codice; \
-le monete sono positive se le paga lui, negative se le chiede a te. Ciò che non ripete lo riprendi da quello \
+in chi_paga scrivi chi mette le monete: «cliente» se le offre lui, «mercante» se le chiede a te, «nessuno» \
+se non ce ne sono. Ciò che non ripete lo riprendi da quello \
 che vi siete detti: chi dice solo una somma parla degli oggetti di cui state trattando, chi dice che ci sta \
 vuole la tua ultima offerta, uguale. Se invece ripete la somma che chiedi tu, te la offre solo quando dice \
 chiaramente che ci sta: se la critica, dice che così ti strapaga o continua a discutere, non è un'offerta e \
@@ -154,8 +155,8 @@ chiede <chiusura>.
     - caccia: solo quando la pazienza arriva a 0, contando le variazioni di questo turno.
 - offerta: solo con accetta e controfferta, altrimenti null. In oggetti_mercante vanno i tuoi oggetti, in \
 oggetti_cliente i suoi, solo quelli di cui ti ha parlato, con il nome in codice che trovi nei dati, senza \
-graffe. Le monete sono positive se \
-paga il cliente, negative se paghi tu.
+graffe. In chi_paga scrivi chi mette le monete: «cliente» se le chiedi a lui, «mercante» se le dai tu, per \
+esempio quando compri un suo oggetto. Deve dire la stessa cosa della battuta.
 - valori_dichiarati: gli oggetti di cui nella battuta dici quanto valgono, con le monete che dichiari. \
 Se non lo dici di nessuno, l'elenco è vuoto.
 - appunto: una nota per te stesso al prossimo turno, una frase di al massimo 25 parole. La scrivi se hai \
@@ -182,9 +183,9 @@ al posto delle graffe compaiono le parole giuste.
 - {lanterna} diventa «la lanterna»: tra graffe va il nome in codice di un oggetto, uno qualsiasi. L'articolo \
 c'è già: scrivi «prendi {lanterna}» e non «prendi la {lanterna}», «torniamo a {lanterna}» e non «torniamo \
 alla {lanterna}».
-- {oggetti_miei} e {oggetti_tuoi} sono i tuoi oggetti e i suoi nella tua offerta, {prezzo} le sue monete: \
-diventa «240 monete», quindi non aggiungi «monete». Se in questo turno non ne fai una nuova, vale \
-la tua ultima.
+- {oggetti_miei} e {oggetti_tuoi} sono i tuoi oggetti e i suoi nella tua offerta, {prezzo} le monete, \
+chiunque le metta: diventa «240 monete», quindi non aggiungi «monete». Se in questo turno non ne fai una \
+nuova, vale la tua ultima.
 - {prezzo_di_prima} è quanto chiedevi prima di questa offerta, mentre {prezzo} è quanto chiedi adesso. Serve \
 solo quando vuoi ricordarglielo.
 - {oggetti_cliente} e {prezzo_cliente} sono gli oggetti che il cliente ti dà e le monete nella sua ultima \
@@ -327,7 +328,7 @@ def testo_esempi() -> str:
     for numero, (situazione, messaggio, scheda) in enumerate(ESEMPI, start=1):
         parti.append(
             f"## Esempio {numero}\n\nSituazione: {situazione}\nIl cliente dice: «{messaggio}»\n"
-            f"La tua scheda: {scheda.model_dump_json()}"
+            f"La tua scheda: {SchedaScritta.da(scheda).model_dump_json()}"
         )
     return "\n\n".join(parti)
 

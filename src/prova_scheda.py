@@ -52,7 +52,7 @@ il giudizio e il motivo; vuoto se non ce ne sono.
 - strategia: che cosa vuoi ottenere con questa mossa.
 - azione: accetta, controfferta, rifiuta, conversa, rimanda o caccia.
 - offerta: solo con «accetta» e «controfferta», altrimenti null. Gli oggetti si indicano con il loro id; \
-le monete sono positive se paga il cliente.
+in chi_paga c'è chi mette le monete: cliente, mercante o nessuno.
 - valori_dichiarati: gli oggetti di cui dici a voce il valore, con le monete; vuoto se non lo fai.
 - appunto: in una frase, che cosa vuoi ricordare al prossimo turno.
 - battuta: che cosa dici al cliente.

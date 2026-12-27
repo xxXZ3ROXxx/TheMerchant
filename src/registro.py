@@ -108,6 +108,15 @@ class RigaNota(BaseModel):
     testo: str
 
 
+class RigaCarte(BaseModel):
+    """Chi trattava ha cominciato a leggere i pensieri del mercante a trattativa già aperta."""
+
+    tipo: Literal["carte"] = "carte"
+    quando: datetime
+    # Quanti turni erano già giocati: fin lì trattava senza sapere.
+    turno: int
+
+
 class RigaEsito(BaseModel):
     """L'ultima riga: come è finita e chi ci ha guadagnato (RF-6.3). Se manca, è una trattativa interrotta."""
 
@@ -149,7 +158,10 @@ def leggi(file: Path) -> Registrata:
     turni = [RigaTurno.model_validate(riga) for riga in altre if riga["tipo"] == "turno"]
     esiti = [RigaEsito.model_validate(riga) for riga in altre if riga["tipo"] == "esito"]
     note = [RigaNota.model_validate(riga) for riga in altre if riga["tipo"] == "nota"]
-    return Registrata(RigaScenario.model_validate(prima), turni, esiti[0] if esiti else None, note)
+    partenza = RigaScenario.model_validate(prima)
+    if any(riga["tipo"] == "carte" for riga in altre):
+        partenza.carte_scoperte = True
+    return Registrata(partenza, turni, esiti[0] if esiti else None, note)
 
 
 def ricostruisci(registrata: Registrata) -> Trattativa:
@@ -297,6 +309,10 @@ class Registro:
     def aggiungi_nota(self, testo: str, turno: int | None = None) -> None:
         """Salva un commento su un turno o, senza turno, sull'intera trattativa."""
         self._aggiungi(RigaNota(quando=adesso(), turno=turno, testo=testo))
+
+    def scopri_carte(self, turno: int) -> None:
+        """Da questo turno chi tratta legge anche i pensieri del mercante."""
+        self._aggiungi(RigaCarte(quando=adesso(), turno=turno))
 
     def chiudi(self, trattativa: Trattativa, saluto: str = "") -> None:
         """Scrive l'ultima riga, con i conti dell'accordo se c'è stato."""

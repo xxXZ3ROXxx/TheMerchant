@@ -2,14 +2,13 @@
 # e le prove con un altro modello come cliente. Riceve solo la vista del cliente: non può svelare niente.
 
 from battuta import con_articolo
-from mondo import TipoOggetto
 from richiesta import in_monete, intervallo
 from viste import EsemplareVisto, VistaCliente
 
 
-def nome_e_categoria(tipo: TipoOggetto) -> str:
+def nome_e_categoria(nome: str, categoria: str) -> str:
     """L'inizio di ogni riga, in colonna: la categoria dice in che cosa bisogna intendersene."""
-    return f"{tipo.nome:<24} {tipo.categoria:<16}"
+    return f"{nome:<24} {categoria:<16}"
 
 
 def oggetti(titolo: str, esemplari: list[EsemplareVisto], con_codice: bool = False) -> str:
@@ -21,10 +20,11 @@ def oggetti(titolo: str, esemplari: list[EsemplareVisto], con_codice: bool = Fal
     righe = []
     for visto in esemplari:
         codice = f"{visto.tipo.id:<18} " if con_codice else ""
+        inizio = nome_e_categoria(visto.tipo.nome, visto.tipo.categoria)
         basso, alto = visto.manifattura
         manifattura = f"{intervallo(visto.manifattura)} ({alto - basso})"
         righe.append(
-            f"  {codice}{nome_e_categoria(visto.tipo)} manifattura {manifattura:<12} "
+            f"  {codice}{inizio} manifattura {manifattura:<12} "
             f"secondo te vale {intervallo(visto.stima)} monete"
         )
     return f"{titolo}\n" + "\n\n".join(righe)
