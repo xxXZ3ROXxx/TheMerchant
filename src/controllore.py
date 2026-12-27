@@ -8,12 +8,13 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from battuta import NUMERI, Correzione, riempi, sistema, somme_dette, valori_segnaposto
+from battuta import Correzione, riempi, sistema, valori_segnaposto
 from economia import soglia_rispettata
 from mondo import TipoOggetto
 from offerta import Offerta
 from richiesta import oggetti_mostrati, oggetti_nominati
 from scheda import Scheda
+from somme import NUMERI, somme_dette
 from stato import VARIAZIONE_MASSIMA
 from trattativa import MessaggioCliente, Trattativa
 from viste import aumenti_del_mercante, stime_del_mercante

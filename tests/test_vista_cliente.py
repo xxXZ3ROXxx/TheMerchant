@@ -20,6 +20,16 @@ def test_c_e_tutto_per_giocare():
         assert esemplare.tipo.nome in testo
 
 
+def test_ogni_oggetto_ha_la_categoria_e_lo_scarto():
+    for visto in VISTA.banco:
+        basso, alto = visto.manifattura
+        riga = oggetti("BANCO", [visto]).splitlines()[1]
+        assert visto.tipo.categoria in riga
+        assert f"({alto - basso})" in riga
+    # Una riga vuota tra un oggetto e l'altro.
+    assert oggetti("BANCO", VISTA.banco).count("\n\n") == len(VISTA.banco) - 1
+
+
 def test_nessun_segreto():
     testo = tutto()
     for bisogno in SCENARIO.bisogni:

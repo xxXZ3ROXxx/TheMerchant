@@ -44,8 +44,12 @@ class Scambio(BaseModel):
     scheda: Scheda
 
     def offerta_del_cliente(self) -> Offerta | None:
-        """L'offerta fatta dal cliente in questo turno: quella compilata, se c'è, o quella capita."""
-        return self.cliente.offerta or self.scheda.offerta_del_cliente
+        """L'offerta fatta dal cliente in questo turno: quella compilata, se c'è, o quella capita.
+
+        Se il mercante l'ha accettata e la trattativa va avanti, il cliente non ha confermato: non era sua.
+        """
+        capita = None if self.scheda.azione == "accetta" else self.scheda.offerta_del_cliente
+        return self.cliente.offerta or capita
 
 
 class Trattativa(BaseModel):
@@ -74,6 +78,10 @@ class Trattativa(BaseModel):
     def chiudi(self, esito: Esito) -> None:
         """Segna come è finita la trattativa: dopo non ci sono altri turni."""
         self.esito = esito
+
+    def da_confermare(self) -> bool:
+        """Vero se il mercante ha appena accettato a voce e il cliente deve ancora dire se era un sì."""
+        return not self.esito and bool(self.scambi) and self.scambi[-1].scheda.azione == "accetta"
 
     def appunti(self) -> list[str]:
         """Le note che il mercante si è lasciato, dalla prima all'ultima."""

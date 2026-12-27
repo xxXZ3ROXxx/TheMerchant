@@ -85,6 +85,15 @@ la somiglianza è la quota di parole in comune tra le battute date allo stesso m
 | 2026-12-26_121921_regole-accordi | zai-glm-5-3 | 16 | 16 | 5705 | 94% | 446 | 2.95 | 4.22 | 0.00317 | 0.0508 | 12% | — |
 | 2026-12-26_122013_regole-uscite | zai-glm-5-3 | 15 | 15 | 5669 | 95% | 317 | 2.09 | 3.0 | 0.00252 | 0.0378 | 15% | — |
 | 2026-12-26_124203_trattativa-dal-terminale | zai-glm-5-3 | 1 | 1 | 5580 | 86% | 229 | 2.09 | 2.09 | 0.00277 | 0.0028 | 19% | — |
+| 2026-12-26_173606_trattativa-dal-terminale | zai-glm-5-3 | 10 | 10 | 6506 | 92% | 505 | 3.8 | 4.81 | 0.00381 | 0.0381 | 12% | 12% |
+| 2026-12-26_180934_trattativa-dal-terminale | zai-glm-5-3 | 10 | 10 | 6770 | 91% | 579 | 3.71 | 4.49 | 0.00426 | 0.0426 | 13% | — |
+| 2026-12-27_112005_regole-critiche | zai-glm-5-3 | 10 | 10 | 5811 | 90% | 359 | 3.13 | 11.47 | 0.00311 | 0.0311 | 14% | 8% |
+| 2026-12-27_112005_regole-riletture | zai-glm-5-3 | 8 | 8 | 5884 | 95% | 373 | 3.46 | 12.43 | 0.00282 | 0.0226 | 12% | 4% |
+| 2026-12-27_112056_regole-critiche-messaggio-vero | zai-glm-5-3 | 3 | 3 | 6458 | 91% | 769 | 5.18 | 7.0 | 0.00501 | 0.0150 | 10% | 16% |
+| 2026-12-27_112542_regole-critiche | zai-glm-5-3 | 3 | 3 | 5867 | 74% | 335 | 2.99 | 3.96 | 0.00420 | 0.0126 | 10% | — |
+| 2026-12-27_112542_regole-critiche-messaggio-vero | zai-glm-5-3 | 9 | 9 | 6536 | 91% | 801 | 5.07 | 8.94 | 0.00519 | 0.0467 | 9% | 19% |
+| 2026-12-27_112542_regole-critiche_2 | zai-glm-5-3 | 4 | 4 | 5866 | 94% | 386 | 3.13 | 4.88 | 0.00293 | 0.0117 | 10% | — |
+| 2026-12-27_114149_regole-prezzi-di-fuori | zai-glm-5-3 | 11 | 11 | 6528 | 96% | 727 | 4.88 | 9.99 | 0.00442 | 0.0486 | 10% | 20% |
 
 ## Perché sono state fatte
 
@@ -1013,3 +1022,111 @@ la somiglianza è la quota di parole in comune tra le battute date allo stesso m
 - zai-glm-5-3: 1 chiamate, 1 valide, 0 senza risposta, 2.09 s, 0.0028 $
 - Controllore: 1 schede, 0 scartate
 - Corretti dal codice: 0
+
+### 2026-12-26_173606_trattativa-dal-terminale
+
+**Trattativa dal terminale** · terminale · trattativa libera, carattere
+
+- Perché: Una persona tratta con il mercante parlando liberamente: finora il cliente era un copione o un altro modello.
+- Si cercava: Il mercante capisce le offerte, resta nel personaggio ed è credibile? Situazione proposta: Insisti con la stessa richiesta senza muoverti.
+- Messaggi del cliente: persona
+- Si è trovato: Accordo in 8 turni a 120 monete, con 78 di perdita vera per il mercante. Un messaggio non contato: il prezzo del mercante, ripetuto dal cliente per criticarlo, è sembrato un'offerta. Due battute rovinate da un segnaposto sbagliato: «il quarzo vale quasi il quarzo da solo» e «oggetti mercante contro il pugnale».
+- zai-glm-5-3: 10 chiamate, 10 valide, 0 senza risposta, 3.8 s, 0.0381 $
+- Controllore: 10 schede, 1 scartate (battuta 1)
+- Corretti dal codice: 10 (nome a mano 5, prezzo a mano 4, nome inventato 1)
+
+### 2026-12-26_180934_trattativa-dal-terminale
+
+**Trattativa dal terminale** · terminale · trattativa libera, carattere
+
+- Perché: Una persona tratta con il mercante parlando liberamente: finora il cliente era un copione o un altro modello.
+- Si cercava: Il mercante capisce le offerte, resta nel personaggio ed è credibile? Situazione proposta: Inventa un prezzo visto in un'altra città.
+- Messaggi del cliente: persona
+- Si è trovato: DA SCRIVERE
+- zai-glm-5-3: 10 chiamate, 10 valide, 0 senza risposta, 3.71 s, 0.0426 $
+- Controllore: 10 schede, 2 scartate (battuta 2)
+- Corretti dal codice: 3 (articolo ripetuto 1, prezzo a mano 2)
+
+### 2026-12-27_112005_regole-critiche
+
+**Regole critiche** · controllore · forma
+
+- Perché: Un cliente ha ripetuto il prezzo del mercante per criticarlo, ed è sembrata un'offerta.
+- Si cercava: Distingue chi critica il prezzo da chi lo accetta o ne propone un altro con lo stesso tono?
+- Messaggi del cliente: copione
+- Si è trovato: Capite 10 su 10: 6 critiche al prezzo, 2 sì e 2 offerte diverse dette con lo stesso tono. I messaggi però erano brevi: con quello vero, più lungo, sbaglia ancora (regole-critiche-messaggio-vero).
+- zai-glm-5-3: 10 chiamate, 10 valide, 0 senza risposta, 3.13 s, 0.0311 $
+- Controllore: 10 schede, 0 scartate
+- Corretti dal codice: 0
+
+### 2026-12-27_112005_regole-riletture
+
+**Regole riletture** · controllore · forma
+
+- Perché: Se il mercante sbaglia ancora, il codice gli fa rileggere il messaggio prima di fermare il cliente.
+- Si cercava: Dopo la rilettura toglie l'offerta che non c'era e conferma quella vera?
+- Messaggi del cliente: copione
+- Si è trovato: Dopo la rilettura toglie 6 volte su 6 l'offerta che non c'era e conferma i 2 sì veri, che il codice ferma perché le monete non bastano. Anche qui i messaggi erano brevi.
+- zai-glm-5-3: 8 chiamate, 8 valide, 0 senza risposta, 3.46 s, 0.0226 $
+- Controllore: 8 schede, 0 scartate
+- Corretti dal codice: 0
+
+### 2026-12-27_112056_regole-critiche-messaggio-vero
+
+**Regole critiche, messaggio vero** · controllore · forma
+
+- Perché: Un cliente ha ripetuto il prezzo del mercante per criticarlo, e il codice l'ha fermato: qui si rigioca lo stesso messaggio nella stessa trattativa.
+- Si cercava: Con le istruzioni nuove il mercante capisce che le 160 monete non sono un'offerta?
+- Messaggi del cliente: copione
+- Si è trovato: Sbaglia 2 volte su 2, una anche dopo la rilettura: nel ragionamento scrive che il messaggio è ambiguo, ma poi accetta le 160 monete, una volta per il solo scudo. Deve contare soltanto un sì chiaro, e la rilettura deve guardare la somma, non gli oggetti.
+- zai-glm-5-3: 3 chiamate, 3 valide, 0 senza risposta, 5.18 s, 0.0150 $
+- Controllore: 3 schede, 1 scartate (lettura 1)
+- Corretti dal codice: 6 (nome a mano 3, prezzo a mano 3)
+
+### 2026-12-27_112542_regole-critiche
+
+**Regole critiche** · controllore · forma
+
+- Perché: La regola sulle critiche al prezzo è stata riscritta: conta solo un sì chiaro, e nel dubbio si può chiedere senza fare offerte.
+- Si cercava: Distingue chi critica il prezzo da chi lo accetta o ne propone un altro con lo stesso tono?
+- Messaggi del cliente: copione
+- Si è trovato: Capiti 3 messaggi su 3: un sì, un sì brontolato e un prezzo diverso. Nessuna conferma chiesta senza motivo.
+- zai-glm-5-3: 3 chiamate, 3 valide, 0 senza risposta, 2.99 s, 0.0126 $
+- Controllore: 3 schede, 0 scartate
+- Corretti dal codice: 0
+
+### 2026-12-27_112542_regole-critiche-messaggio-vero
+
+**Regole critiche, messaggio vero** · controllore · forma
+
+- Perché: Un cliente ha ripetuto il prezzo del mercante per criticarlo, e il codice l'ha fermato: qui si rigioca lo stesso messaggio nella stessa trattativa.
+- Si cercava: Con la regola riscritta, che conta solo un sì chiaro e permette di chiedere, il mercante capisce che le 160 monete non sono un'offerta?
+- Messaggi del cliente: copione
+- Si è trovato: Il messaggio vero passa 3 volte su 4, sempre grazie alla rilettura: al primo colpo è letto male 4 volte su 5, e ogni volta il mercante avrebbe accettato. In 2 risposte su 9 un segnaposto sbagliato rovina la frase sul quarzo: il prezzo di piazza detto dal cliente non ha un segnaposto suo.
+- zai-glm-5-3: 9 chiamate, 9 valide, 0 senza risposta, 5.07 s, 0.0467 $
+- Controllore: 9 schede, 5 scartate (lettura 4, battuta 1)
+- Corretti dal codice: 18 (nome a mano 11, prezzo a mano 7)
+
+### 2026-12-27_112542_regole-critiche_2
+
+**Regole critiche** · controllore · forma
+
+- Perché: La regola sulle critiche al prezzo è stata riscritta: conta solo un sì chiaro, e nel dubbio si può chiedere senza fare offerte.
+- Si cercava: Distingue chi critica il prezzo da chi lo accetta o ne propone un altro con lo stesso tono?
+- Messaggi del cliente: copione
+- Si è trovato: Capiti 4 messaggi su 4: un sì, un sì brontolato, un prezzo diverso e una critica lunga. Nessuna conferma chiesta senza motivo.
+- zai-glm-5-3: 4 chiamate, 4 valide, 0 senza risposta, 3.13 s, 0.0117 $
+- Controllore: 4 schede, 0 scartate
+- Corretti dal codice: 2 (appunto mancante 1, prezzo a mano 1)
+
+### 2026-12-27_114149_regole-prezzi-di-fuori
+
+**Regole prezzi di fuori** · controllore · forma
+
+- Perché: Quando il cliente cita un prezzo visto altrove il mercante a volte usa un segnaposto sbagliato; ora il promemoria dice come scrivere quella somma. Si prova anche la risposta dopo un accordo che il cliente non ha confermato.
+- Si cercava: Le frasi con un prezzo di fuori escono giuste? Dopo un accordo non confermato il mercante riprende a trattare senza punire il cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Nessuna frase rovinata in 10 battute: le 70 monete di piazza sono scritte giuste 4 volte su 4, e una volta il valore del quarzo esce con il suo segnaposto. La critica al prezzo è ancora presa per un sì 3 volte su 4, quindi la conferma serve. Dopo un no riprende a trattare 3 volte su 3, scende a 140 monete e toglie al massimo 5 punti di pazienza.
+- zai-glm-5-3: 11 chiamate, 11 valide, 0 senza risposta, 4.88 s, 0.0486 $
+- Controllore: 11 schede, 1 scartate (battuta 1)
+- Corretti dal codice: 18 (nome a mano 13, prezzo a mano 5)

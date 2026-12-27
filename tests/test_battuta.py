@@ -3,11 +3,12 @@
 
 import pytest
 
-from battuta import NUMERI, ancora_valida, con_articolo, in_vista, riempi, sistema, valori_segnaposto
+from battuta import ancora_valida, con_articolo, in_vista, riempi, sistema, valori_segnaposto
 from mondo import carica_mondo
 from offerta import Offerta
 from richiesta import nome_cercabile
 from scheda import ValoreDichiarato
+from somme import NUMERI
 
 CATALOGO = carica_mondo().catalogo
 TIPI = {tipo.id: tipo for tipo in CATALOGO}
@@ -305,6 +306,8 @@ def test_monete_dette_due_volte(scritta, attesa):
         ("Da {prezzo_di_prima} a {preizzo} scendo.", "Da 400 a 320 monete scendo."),
         ("Da {prezzo_di_preregoristrata} a {prezzo}.", "Da 400 a 320 monete."),
         ("Da {prezzo_di_primo} scendo.", "Da 400 monete scendo."),
+        # Il nome del campo nella scheda al posto di quello nella battuta.
+        ("{oggetti_mercante} per {prezzo}.", letta("{oggetti_miei} per {prezzo}.")),
         # Un oggetto che non esiste resta com'era scritto: non somiglia a nessun prezzo.
         ("Ti do anche {corda_nuova}.", "Ti do anche corda nuova."),
     ],

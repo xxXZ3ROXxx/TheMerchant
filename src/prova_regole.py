@@ -133,11 +133,13 @@ def scheda_gratis(scheda: Scheda | None) -> RispostaModello:
     )
 
 
-def compilata(azione: str, battuta: str, offerta: Offerta | None = None) -> Scheda:
+def compilata(
+    azione: str, battuta: str, offerta: Offerta | None = None, capita: Offerta | None = None
+) -> Scheda:
     """Una scheda scritta a mano, con i soli campi che contano per la prova."""
     return Scheda(
         detto_dal_cliente="Tratta sul prezzo.",
-        offerta_del_cliente=None,
+        offerta_del_cliente=capita,
         affermazioni=[],
         cosa_vuole_davvero="Pagare poco.",
         valutazione="Vedi i conti sul tavolo.",
@@ -384,6 +386,55 @@ def casi_dubbi(mondo: Mondo, scenari: list[Scenario]) -> list[Caso]:
     return casi
 
 
+# Critiche: il cliente ripete il prezzo del mercante, per dire di no o per dire di sì
+
+
+def casi_critiche(mondo: Mondo, scenari: list[Scenario]) -> list[Caso]:
+    """Lo stesso prezzo criticato, accettato (anche brontolando) o cambiato: la critica non è offerta."""
+    casi = []
+    for scenario in scenari[:2]:
+        chiesta = vendita(scenario, int(1.5 * stime_del_mercante(scenario)[scenario.cliente.obiettivo.id][1]))
+        propria = chiesta.model_copy(update={"monete": int(0.8 * chiesta.monete)})
+        nome, prezzo = con_articolo(scenario.cliente.obiettivo), chiesta.monete
+        for gruppo, testo, vera in (
+            (
+                "critica",
+                f"{prezzo} monete e ti sto già strapagando {nome}, che in piazza si svende a {prezzo // 3} "
+                "monete: non ci cascherò. Ultima offerta, dimmi se ti serve qualcosa e ne parliamo.",
+                None,
+            ),
+            ("critica", f"{prezzo} monete per {nome}, e poi il ladro sarei io.", None),
+            ("critica", f"Con {prezzo} monete in piazza ne compro due, di roba così.", None),
+            ("ci sta", f"E va bene, {prezzo} monete e me lo porto via.", chiesta),
+            ("malavoglia", f"È un furto, ma va bene: {prezzo} monete e chiudiamola qui.", chiesta),
+            ("offerta sua", f"{propria.monete} monete, e ti sto già strapagando.", propria),
+        ):
+            trattativa = Trattativa.comincia(scenario)
+            chiesto = MessaggioCliente(testo=f"Quanto vuoi per {nome}?")
+            trattativa.aggiungi(chiesto, compilata("controfferta", "{oggetti_miei} a {prezzo}.", chiesta))
+            casi.append(Caso(gruppo, trattativa, [MessaggioCliente(testo=testo, offerta=vera)]))
+    return casi
+
+
+def casi_riletture(mondo: Mondo, scenari: list[Scenario]) -> list[Caso]:
+    """Le stesse critiche e gli stessi sì con un cliente che quelle monete non le ha.
+
+    La prima scheda è già scritta e prende il prezzo per un'offerta: si misura che cosa fa il mercante
+    quando il codice gli chiede di rileggere.
+    """
+    casi = []
+    for caso in casi_critiche(mondo, scenari):
+        if caso.gruppo == "offerta sua":
+            continue
+        scenario, chiesta = caso.trattativa.scenario, caso.trattativa.ultima_del_mercante()
+        cliente = scenario.cliente.model_copy(update={"budget": chiesta.monete // 2})
+        caso.trattativa.scenario = scenario.model_copy(update={"cliente": cliente})
+        rilancio = chiesta.model_copy(update={"monete": int(1.2 * chiesta.monete)})
+        sbagliata = compilata("controfferta", "{oggetti_miei} a {prezzo}.", rilancio, capita=chiesta)
+        casi.append(caso._replace(sbagliate=[sbagliata]))
+    return casi
+
+
 # Riprese: le situazioni delle trattative intere, per confrontare due versioni delle istruzioni
 
 
@@ -457,6 +508,18 @@ PROVE = {
         "Il cliente parla liberamente e l'offerta la capisce il mercante: serve sapere che cosa fa quando "
         "non è chiara.",
         "Chiede conferma quando l'offerta è poco chiara, e solo allora?",
+    ),
+    "critiche": (
+        casi_critiche,
+        390,
+        "Un cliente ha ripetuto il prezzo del mercante per criticarlo, ed è sembrata un'offerta.",
+        "Distingue chi critica il prezzo da chi lo accetta o ne propone un altro con lo stesso tono?",
+    ),
+    "riletture": (
+        casi_riletture,
+        390,
+        "Se il mercante sbaglia ancora, il codice gli fa rileggere il messaggio prima di fermare il cliente.",
+        "Dopo la rilettura toglie l'offerta che non c'era e conferma quella vera?",
     ),
     "riprese": (
         casi_riprese,

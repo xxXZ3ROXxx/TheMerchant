@@ -16,7 +16,7 @@ from offerta import Offerta
 from prova_mercante import con_molti_soldi
 from scenario import crea_scenario
 from trattativa import TURNI_MASSIMI, MessaggioCliente, Trattativa
-from turno import SENZA_OFFERTA, fai_turno
+from turno import RILEGGI, SENZA_OFFERTA, fai_turno
 
 MONDO = carica_mondo()
 SCENARIO = con_molti_soldi(crea_scenario(101, MONDO, carica_mercante(MONDO), carica_elenchi(MONDO)))
@@ -121,6 +121,58 @@ def test_a_voce_non_si_offre_cio_che_non_si_ha(trattativa, letta, testo, problem
     assert errore.value.capita.monete == letta["scheda"]["offerta_del_cliente"]["monete"]
     assert len(finto.controlli) == 1
     assert trattativa.scambi == []
+
+
+PREZZO_RIPETUTO = MessaggioCliente(testo="900 monete e il pugnale? Così ti sto strapagando.")
+
+
+@pytest.fixture
+def con_pochi_soldi(trattativa):
+    """Il mercante ha già chiesto 900 monete a un cliente che ne ha 500."""
+    cliente = SCENARIO.cliente.model_copy(update={"budget": 500})
+    trattativa.scenario = SCENARIO.model_copy(update={"cliente": cliente})
+    gioca(trattativa, modello(GIUSTA))
+    return trattativa
+
+
+@pytest.mark.parametrize("altri", [[], ["pugnale"]])
+def test_una_critica_al_prezzo_non_ferma_il_cliente(con_pochi_soldi, altri):
+    # Anche se il mercante crede che per quella somma voglia dare o avere altro.
+    fraintesa = a_voce(900, altri, azione="controfferta", monete=950, battuta="{prezzo}.")
+    finto = modello(fraintesa, GIUSTA)
+    turno = gioca(con_pochi_soldi, finto, PREZZO_RIPETUTO)
+    assert turno.battuta == "Lo zafferano a 900 monete."
+    assert turno.scheda.offerta_del_cliente is None
+    assert [[errore.regola for errore in c.errori] for c in turno.controlli] == [["lettura"], []]
+    assert turno.controlli[0].battuta == ""
+    # Gli si chiede di rileggere, senza dirgli che il cliente quelle monete non le ha.
+    assert ultimo_errore(finto) == f"- {RILEGGI}"
+    assert "500" not in finto.richieste[-1][1]["content"]
+
+
+def test_se_dopo_la_rilettura_conferma_il_messaggio_non_conta(con_pochi_soldi):
+    finto = modello(a_voce(900), a_voce(900, azione="accetta", monete=900, battuta="Andata."))
+    with pytest.raises(MossaNonValida, match="ma ne hai 500") as errore:
+        gioca(con_pochi_soldi, finto, MessaggioCliente(testo="E va bene, 900."))
+    assert errore.value.capita.monete == 900
+    # Si sono pagate due risposte.
+    assert errore.value.costo == pytest.approx(2 * costo_in_dollari(MODELLO_MERCANTE, Token(**TOKEN)))
+    assert len(con_pochi_soldi.scambi) == 1
+
+
+def test_non_si_rilegge_se_non_serve(con_pochi_soldi, trattativa):
+    # Un'altra somma non è il prezzo del mercante: l'ha detta il cliente.
+    finto = modello(a_voce(800))
+    with pytest.raises(MossaNonValida):
+        gioca(con_pochi_soldi, finto, MessaggioCliente(testo="800 e lo prendo."))
+    assert finto.date == 1
+
+
+def test_chi_ha_i_soldi_accetta_senza_riletture(trattativa):
+    gioca(trattativa, modello(GIUSTA))
+    finto = modello(a_voce(900, azione="accetta", monete=900, battuta="Andata."))
+    assert gioca(trattativa, finto, MessaggioCliente(testo="E va bene, 900.")).esito == "accordo"
+    assert finto.date == 1
 
 
 def test_il_congedo_conosce_gli_oggetti_offerti_a_voce(trattativa):

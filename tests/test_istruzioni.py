@@ -119,6 +119,10 @@ def test_l_offerta_a_voce_e_il_dubbio():
     # Chiede conferma nel dubbio, ma solo allora; e senza una frase pronta, che finirebbe ripetuta.
     assert "hai un dubbio vero" in istruzioni
     assert "mai per sicurezza" in istruzioni
+    # Chi ripete il suo prezzo per criticarlo non lo sta offrendo.
+    assert "te la offre solo quando dice chiaramente che ci sta" in istruzioni
+    # Davanti a un messaggio ambiguo può anche non mettere niente sul tavolo.
+    assert "Puoi anche non fare nessuna offerta" in istruzioni
     assert "affare fatto?" not in istruzioni
 
 

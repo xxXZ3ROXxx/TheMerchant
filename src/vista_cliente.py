@@ -2,20 +2,32 @@
 # e le prove con un altro modello come cliente. Riceve solo la vista del cliente: non può svelare niente.
 
 from battuta import con_articolo
+from mondo import TipoOggetto
 from richiesta import in_monete, intervallo
 from viste import EsemplareVisto, VistaCliente
 
 
+def nome_e_categoria(tipo: TipoOggetto) -> str:
+    """L'inizio di ogni riga, in colonna: la categoria dice in che cosa bisogna intendersene."""
+    return f"{tipo.nome:<24} {tipo.categoria:<16}"
+
+
 def oggetti(titolo: str, esemplari: list[EsemplareVisto], con_codice: bool = False) -> str:
-    """Una riga per oggetto: nome, stato e prezzo stimato; con_codice aggiunge il nome per i comandi."""
-    righe = [titolo]
+    """Ogni oggetto con categoria, stato e prezzo stimato, separato dagli altri da una riga vuota.
+
+    Tra parentesi c'è la distanza tra i due estremi della manifattura: più è grande, meno se ne sa.
+    con_codice aggiunge il nome per i comandi.
+    """
+    righe = []
     for visto in esemplari:
         codice = f"{visto.tipo.id:<18} " if con_codice else ""
+        basso, alto = visto.manifattura
+        manifattura = f"{intervallo(visto.manifattura)} ({alto - basso})"
         righe.append(
-            f"  {codice}{visto.tipo.nome:<24} manifattura {intervallo(visto.manifattura):<8}"
+            f"  {codice}{nome_e_categoria(visto.tipo)} manifattura {manifattura:<12} "
             f"secondo te vale {intervallo(visto.stima)} monete"
         )
-    return "\n".join(righe)
+    return f"{titolo}\n" + "\n\n".join(righe)
 
 
 def che_cosa_sai(vista: VistaCliente) -> str:
@@ -23,7 +35,8 @@ def che_cosa_sai(vista: VistaCliente) -> str:
     esperto = max(vista.competenze, key=vista.competenze.get)
     return (
         "CHE COSA SAI\n  La manifattura va da 10 a 100 e dice in che stato è un oggetto. Vedi solo un "
-        f"intervallo, e il prezzo è una tua stima: può sbagliare.\n  Te ne intendi di più di: {esperto}."
+        "intervallo, con tra parentesi\n  la distanza tra i due estremi; il prezzo è una tua stima e può "
+        f"sbagliare.\n  Te ne intendi di più di: {esperto}. La categoria è scritta accanto a ogni oggetto."
     )
 
 

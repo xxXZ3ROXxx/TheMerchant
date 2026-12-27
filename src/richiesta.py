@@ -9,6 +9,7 @@ from istruzioni import componi_istruzioni
 from mondo import TipoOggetto
 from offerta import Offerta
 from scenario import Scenario
+from somme import somme_dette
 from stato import VARIAZIONE_MASSIMA, Statistiche
 from trattativa import MessaggioCliente, Trattativa
 from viste import (
@@ -128,6 +129,9 @@ def conversazione(trattativa: Trattativa) -> str:
         nota = scheda.azione
         if scheda.offerta:
             nota += f": {a_parole(scheda.offerta)}"
+        if scheda.azione == "accetta":
+            # Se la trattativa va avanti, l'accordo non c'è stato: il mercante deve saperlo.
+            nota += "; il cliente non ha confermato, forse avevi capito male: nessun accordo"
         for valore in scheda.valori_dichiarati:
             nota += f"; dichiari che {valore.oggetto} vale {valore.monete} monete"
         righe.append(f"Tu: {senza_tag(scheda.battuta)} [{nota}]")
@@ -263,6 +267,8 @@ def promemoria(trattativa: Trattativa, messaggio: MessaggioCliente, catalogo: li
 
     È scritta già nelle istruzioni, ma il modello se ne dimentica proprio per gli oggetti in trattativa:
     ripeterla in fondo, con il nome giusto, costa pochi token.
+    Se il cliente dice una somma che non è sul tavolo si aggiunge come scriverla: un prezzo visto in piazza
+    non ha un segnaposto, e il modello ne usava uno a caso («il quarzo che si svende a {quarzo}»).
     """
     offerte = [trattativa.ultima_del_mercante(), messaggio.offerta or trattativa.ultima_del_cliente()]
     nomi = oggetti_nominati(messaggio.testo, catalogo)
@@ -270,7 +276,19 @@ def promemoria(trattativa: Trattativa, messaggio: MessaggioCliente, catalogo: li
     nomi += [nome for o in offerte if o for nome in o.oggetti_mercante + o.oggetti_cliente]
     testo = "Nella battuta ogni oggetto e ogni somma stanno tra graffe, anche se li hai appena nominati."
     scritti = [f"{{{nome}}}" for nome in dict.fromkeys(nomi)][:OGGETTI_DA_RICORDARE]
-    return f"{testo} Qui: {', '.join(scritti)}, {{prezzo}}." if scritti else testo
+    if scritti:
+        testo += f" Qui: {', '.join(scritti)}, {{prezzo}}."
+    altre = sorted(somme_dette(messaggio.testo) - {abs(o.monete) for o in offerte if o})
+    if altre:
+        testo += (
+            f"\nIl cliente ha detto {' e '.join(str(somma) for somma in altre)}. La sua offerta si scrive "
+            "{prezzo_cliente}; una somma detta per altro, come un prezzo visto in giro, si scrive in cifre, "
+            "senza graffe."
+        )
+    if altre and scritti:
+        valori = ", ".join(f"{{valore_{nome}}}" for nome in dict.fromkeys(nomi))
+        testo += f" Se dici quanto vale un oggetto usi {valori}, con la cifra in valori_dichiarati."
+    return testo
 
 
 def componi(

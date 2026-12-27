@@ -12,6 +12,7 @@ from mondo import TipoOggetto
 from offerta import Offerta
 from richiesta import in_monete, nome_cercabile
 from scheda import ValoreDichiarato
+from somme import SOMMA, leggi_somma
 
 TipoCorrezione = Literal[
     "nome a mano",
@@ -78,58 +79,6 @@ AL_POSTO_DELL_ARTICOLO = (
     "un'|quell'|quest'|bell'|un|uno|una|quel|quello|quella|quei|quegli|quelle|questo|questa|questi|queste|"
     "mio|mia|miei|mie|tuo|tua|tuoi|tue|suo|sua|suoi|sue|bel|bella|buon|buona"
 )
-
-UNITA = ["", "uno", "due", "tre", "quattro", "cinque", "sei", "sette", "otto", "nove"]
-DA_DIECI = [
-    "dieci",
-    "undici",
-    "dodici",
-    "tredici",
-    "quattordici",
-    "quindici",
-    "sedici",
-    "diciassette",
-    "diciotto",
-    "diciannove",
-]
-DECINE = ["venti", "trenta", "quaranta", "cinquanta", "sessanta", "settanta", "ottanta", "novanta"]
-# Dopo una di queste parole un numero conta altro, non monete: «trentadue anni», «mille grazie».
-NON_SONO_PREZZI = (
-    "anni|giorni|notti|settimane|mesi|inverni|estati|ore|minuti|volte|passi|miglia|persone|clienti|"
-    "grazie|scuse|storie|parole|chiacchiere|cose|motivi|strade|mani|occhi"
-)
-# Sotto questa soglia un numero in lettere senza «monete» non è un prezzo: «facciamo due passi».
-PREZZO_IN_LETTERE = 20
-
-
-# Un numero in cifre o in lettere, fuori dalle graffe: con che parola continua dice se è un prezzo.
-SOMMA = re.compile(
-    r"\{[^{}]*\}|(?<!\w)(?:(?P<cifre>\d{1,3}(?:\.\d{3})+|\d+)|(?P<parola>[a-zé]{3,}))\b"
-    r"(?P<monete>\s+monet[ae]\b)?(?=\s*(?P<dopo>\w*))",
-    flags=re.I,
-)
-
-
-def in_lettere(numero: int) -> str:
-    """Un numero da 1 a 9999 scritto in lettere, senza accenti: 328 è «trecentoventotto»."""
-    if numero >= 1000:
-        migliaia, resto = divmod(numero, 1000)
-        return ("mille" if migliaia == 1 else f"{in_lettere(migliaia)}mila") + (
-            in_lettere(resto) if resto else ""
-        )
-    if numero >= 100:
-        centinaia, resto = divmod(numero, 100)
-        return ("" if centinaia == 1 else UNITA[centinaia]) + "cento" + (in_lettere(resto) if resto else "")
-    if numero >= 20:
-        decina, unita = divmod(numero, 10)
-        parola = DECINE[decina - 2]
-        # «ventuno» e «ventotto» perdono la vocale della decina.
-        return (parola[:-1] if unita in (1, 8) else parola) + UNITA[unita]
-    return DA_DIECI[numero - 10] if numero >= 10 else UNITA[numero]
-
-
-# Tutti i numeri che possono essere un prezzo: per leggerne uno basta cercarlo qui.
-NUMERI = {in_lettere(numero): numero for numero in range(2, 10_000)}
 
 
 def con_articolo(tipo: TipoOggetto, preposizione: str = "") -> str:
@@ -204,10 +153,14 @@ def _parole(voci: list[str]) -> str:
 def _segnaposto_vicino(nome: str) -> str | None:
     """Il segnaposto che il modello voleva scrivere: «preizzo» è prezzo, «prezzo_di_primo» quello di prima.
 
+    «oggetti_mercante» è il nome del campo nella scheda: nella battuta si chiama «oggetti_miei».
+
     Sciolti in parole arriverebbero al cliente così come sono; gli oggetti inventati invece restano fuori.
     """
     if nome.startswith("prezzo_di"):
         return "prezzo_di_prima"
+    if nome == "oggetti_mercante":
+        return "oggetti_miei"
     vicini = get_close_matches(nome, SEGNAPOSTO, n=1, cutoff=0.8)
     return vicini[0] if vicini else None
 
@@ -333,23 +286,6 @@ def _sistema_nomi(
     return re.sub(cerca, correggi, testo, flags=re.I), correzioni, estranei
 
 
-def _somma(trovato: re.Match) -> int | None:
-    """Quante monete dice un numero trovato da SOMMA; None se non è un prezzo."""
-    if trovato["cifre"]:
-        return int(trovato["cifre"].replace(".", ""))
-    if not trovato["parola"]:
-        return None
-    somma = NUMERI.get(trovato["parola"].lower().replace("é", "e"))
-    dopo = (trovato["dopo"] or "").lower()
-    da_solo = (somma or 0) >= PREZZO_IN_LETTERE and not re.fullmatch(NON_SONO_PREZZI, dopo)
-    return somma if trovato["monete"] or da_solo else None
-
-
-def somme_dette(testo: str) -> set[int]:
-    """Tutte le somme scritte in un messaggio, in cifre o in lettere."""
-    return {somma for trovato in SOMMA.finditer(testo) if (somma := _somma(trovato)) is not None}
-
-
 def _sistema_somme(
     testo: str, valori: dict[str, Valore], somme: set[int]
 ) -> tuple[str, list[Correzione], list[int]]:
@@ -358,7 +294,7 @@ def _sistema_somme(
     diverse: list[int] = []
 
     def correggi(trovato: re.Match) -> str:
-        somma = _somma(trovato)
+        somma = leggi_somma(trovato)
         if somma is None:
             return trovato[0]
         correzioni.append(Correzione(tipo="prezzo a mano", testo=trovato[0].strip()))

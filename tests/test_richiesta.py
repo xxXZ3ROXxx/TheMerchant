@@ -273,6 +273,17 @@ def test_promemoria_con_gli_oggetti_di_cui_si_parla(avviata):
     )
 
 
+def test_promemoria_su_una_somma_che_non_e_sul_tavolo(avviata):
+    chiesto = avviata.ultima_del_mercante().monete
+    detto = MessaggioCliente(testo=f"{chiesto} monete? La corda in piazza si svende a settanta!")
+    testo = parte(richiesta(avviata, detto), "promemoria")
+    # Il prezzo del mercante ha già il suo segnaposto: si parla solo dell'altra somma.
+    assert "Il cliente ha detto 70." in testo
+    assert "{valore_corda}" in testo
+    solo_il_prezzo = MessaggioCliente(testo=f"{chiesto} monete sono troppe.")
+    assert "Il cliente ha detto" not in parte(richiesta(avviata, solo_il_prezzo), "promemoria")
+
+
 def test_ordine_di_chiudere_solo_all_ultimo_turno(trattativa):
     for _ in range(TURNI_MASSIMI - 1):
         assert "<chiusura>" not in richiesta(trattativa)

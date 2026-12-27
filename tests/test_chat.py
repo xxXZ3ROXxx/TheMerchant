@@ -28,7 +28,7 @@ from test_archivio import archivio, client, comune  # noqa: F401
 from test_modelli import ReteFinta, risposta_errore, risposta_ok
 from test_turno import CERCATO, GIUSTA, MONDO, SCENARIO, SVENDITA, a_voce, voce
 from trattativa import Trattativa
-from viste import aumenti_del_mercante
+from viste import aumenti_del_mercante, stime_del_mercante
 
 SALUTO = voce(battuta="Buongiorno a te.")
 
@@ -89,7 +89,7 @@ def esito(partita):
 
 def test_una_partita_intera(nuova):
     partita = nuova(SALUTO, GIUSTA, a_voce(800, azione="accetta", monete=800, battuta="Andata."))
-    persona = Persona("Buongiorno!", "", "Quanto vuoi?", "troppo caro", "Facciamo 800.", "", "Bravo.")
+    persona = Persona("Buongiorno!", "", "Quanto vuoi?", "troppo caro", "Facciamo 800.", "s", "", "Bravo.")
     gioca(partita, persona.schermo())
     assert esito(partita) == "accordo"
     assert partita.registrata().fine.accordo.monete == 800
@@ -97,7 +97,7 @@ def test_una_partita_intera(nuova):
     assert [(n.turno, n.testo) for n in partita.registrata().note] == [(2, "troppo caro"), (None, "Bravo.")]
     testo = persona.testo()
     assert "Offerta: lo zafferano per 900 monete" in testo
-    assert testo.index("Accordo: lo zafferano per 800 monete") < testo.index("LE CARTE SCOPERTE")
+    assert testo.index("Accordo da confermare: lo zafferano per 800") < testo.index("LE CARTE SCOPERTE")
     assert leggi_contesto(partita.raccolta.cartella).scopo.cliente == "persona"
     # Il mercante non legge né le note né la situazione proposta.
     assert "troppo caro" not in json.dumps(partita.rete.richieste, ensure_ascii=False)
@@ -112,6 +112,53 @@ def test_accettare_chiede_conferma(nuova, conferma):
     assert "Prendi lo zafferano per 900 monete." in persona.testo()
     assert esito(partita) == "accordo"
     assert len(partita.rete.richieste) == 1
+
+
+FRAINTESO = a_voce(900, azione="accetta", monete=900, battuta="Affare fatto.")
+
+
+def test_un_accordo_capito_male_non_chiude(nuova):
+    partita = nuova(GIUSTA, FRAINTESO, SALUTO)
+    persona = Persona("Quanto vuoi?", "", "900 e ti sto già strapagando.", "boh", "no", "Troppo, ho detto.")
+    gioca(partita, persona.schermo())
+    # Dopo il no si scrive subito al mercante, senza passare dalla nota.
+    assert [riga.cliente.testo for riga in partita.registrata().turni][-1] == "Troppo, ho detto."
+    assert partita.registrata().note == []
+    assert partita.registrata().fine is None
+    # Il mercante sa che l'accordo non c'è, e le 900 monete non risultano offerte dal cliente.
+    richiesta = partita.rete.richieste[-1]["messages"][1]["content"]
+    assert "Affare fatto. [accetta" in richiesta
+    assert "nessun accordo" in richiesta
+    assert "[offre:" not in richiesta
+    assert "Ultima offerta del cliente" not in richiesta
+    assert osserva(partita.registro.file).accordi_negati == [2]
+
+
+def test_dopo_un_no_si_puo_ancora_accettare(nuova):
+    partita = nuova(FRAINTESO)
+    gioca(partita, Persona("900?", "n", "accetta", "s", "").schermo())
+    assert esito(partita) == "accordo"
+    assert partita.registrata().fine.accordo.monete == 900
+    assert osserva(partita.registro.file).accordi_negati == []
+
+
+def test_la_domanda_torna_alla_ripresa(nuova, archivio):  # noqa: F811
+    partita = nuova(FRAINTESO)
+    # Chiude la finestra davanti alla domanda: la risposta del mercante è già salvata.
+    gioca(partita, Persona("Va bene, 900.").schermo())
+    assert partita.registrata().fine is None
+    ripresa = riprendi(partita.registro.file, MONDO, archivio, partita.crea_client)
+    altra = Persona("s", "")
+    gioca(ripresa, altra.schermo())
+    assert "Ottone ha capito che accetti: lo zafferano per 900 monete." in altra.testo()
+    assert esito(ripresa) == "accordo"
+
+
+def test_un_no_al_trentesimo_turno_chiude(nuova, monkeypatch):
+    monkeypatch.setattr(chat, "TURNI_MASSIMI", 1)
+    partita = nuova(FRAINTESO)
+    gioca(partita, Persona("900?", "n", "").schermo())
+    assert esito(partita) == "chiusura dopo 30 turni"
 
 
 def test_un_comando_dentro_una_frase_e_un_messaggio(nuova):
@@ -256,6 +303,22 @@ def test_le_carte_dicono_chi_ha_imbrogliato(nuova):
         f"Ci ha guadagnato Ottone: {900 - vero}" in carte if vero < 900 else "Ci hai guadagnato tu" in carte
     )
     assert all(bisogno.pista in carte for bisogno in SCENARIO.bisogni)
+
+
+def test_alla_fine_si_vede_tutto_il_banco(nuova):
+    persona = Persona("Quanto vuoi?", "", "accetta", "s", "")
+    gioca(nuova(GIUSTA), persona.schermo())
+    prima, banco = persona.testo().split("IL BANCO DI OTTONE")
+    assert "LE CARTE SCOPERTE" in prima
+    assert "prezzo di mercato" not in prima
+    righe = {riga.strip().split("  ")[0]: riga for riga in banco.splitlines() if "stimava" in riga}
+    stime = stime_del_mercante(SCENARIO)
+    assert len(righe) == len(SCENARIO.banco)
+    for esemplare in SCENARIO.banco:
+        riga = righe[esemplare.tipo.nome]
+        assert f"{stime[esemplare.id][1]} monete" in riga
+        assert f"prezzo di mercato {SCENARIO.valori[esemplare.id]} monet" in riga
+        assert ("ora è tuo" in riga) is (esemplare.id == CERCATO)
 
 
 def test_le_dieci_situazioni(archivio, nuova):  # noqa: F811

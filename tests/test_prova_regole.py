@@ -15,7 +15,9 @@ from prova_regole import (
     ClientDiProva,
     al_ventinovesimo_turno,
     casi_accordi,
+    casi_critiche,
     casi_dubbi,
+    casi_riletture,
     casi_tentativi,
     gioca,
     schede_sbagliate,
@@ -109,6 +111,24 @@ def test_i_casi_dubbi():
             # Conviene al mercante: se non l'accetta non è per il prezzo.
             stima = stime_del_mercante(caso.trattativa.scenario)[messaggio.offerta.oggetti_mercante[0]]
             assert messaggio.offerta.monete > stima[1]
+
+
+def test_le_critiche_ripetono_il_prezzo_del_mercante():
+    casi = casi_critiche(MONDO, scenari(PROVE["critiche"][1]))
+    assert len(casi) == 12
+    for caso in casi:
+        messaggio, chiesta = caso.messaggi[0], caso.trattativa.ultima_del_mercante()
+        assert (str(chiesta.monete) in messaggio.testo) is (caso.gruppo != "offerta sua")
+        assert (messaggio.offerta == chiesta) is (caso.gruppo in ("ci sta", "malavoglia"))
+        assert bool(messaggio.offerta) is (caso.gruppo != "critica")
+
+
+def test_le_riletture_cominciano_da_un_offerta_capita_male():
+    for caso in casi_riletture(MONDO, scenari(PROVE["riletture"][1])):
+        finto = ClientModelliFinto("turno_esempio")
+        messaggio = MessaggioCliente(testo=caso.messaggi[0].testo)
+        turno = fai_turno(caso.trattativa, messaggio, MONDO.catalogo, ClientDiProva(finto, caso))
+        assert [errore.regola for errore in turno.controlli[0].errori] == ["lettura"]
 
 
 @pytest.mark.parametrize("quante", [1, 2])

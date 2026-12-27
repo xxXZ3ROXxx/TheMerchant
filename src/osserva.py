@@ -46,6 +46,8 @@ class Osservato(BaseModel):
     scartate: Counter[str] = Counter()
     # Offerte dette a voce che il mercante ha capito in un modo impossibile, corrette dal codice o rifatte.
     capite_male: int = 0
+    # Ha capito un sì che non c'era: il cliente non ha confermato e la trattativa è andata avanti.
+    accordi_negati: list[int] = []
     # Quante note ha lasciato chi trattava: ogni nota è qualcosa che non lo convinceva.
     note: int = 0
 
@@ -88,6 +90,12 @@ def osserva(file: Path) -> Osservato:
     # Un turno bloccato non ha una battuta sua: quella del congedo non è una mossa della trattativa.
     mosse = [riga for riga in registrata.turni if riga.scheda]
     osserva_prezzi(mosse, visto)
+    chiusa = registrata.fine and registrata.fine.esito == "accordo"
+    visto.accordi_negati = [
+        riga.numero
+        for riga in mosse
+        if riga.scheda.azione == "accetta" and not (chiusa and riga.numero == mosse[-1].numero)
+    ]
     gia_usate: set[str] = set()
     for riga in mosse:
         sue = sequenze_di(riga.scheda.battuta)
@@ -147,7 +155,11 @@ def riassunto(osservati: list[Osservato]) -> str:
     regole = ", ".join(f"{regola} {quante}" for regola, quante in scartate.most_common()) or "nessuno"
     righe.append(f"schede {schede}; errori trovati dal controllore: {regole}")
     capite_male, note = sum(v.capite_male for v in osservati), sum(v.note for v in osservati)
-    righe.append(f"offerte a voce capite male: {capite_male}; note di chi trattava: {note}")
+    negati = sum(len(v.accordi_negati) for v in osservati)
+    righe.append(
+        f"offerte a voce capite male: {capite_male}; accordi non confermati: {negati}; "
+        f"note di chi trattava: {note}"
+    )
     comuni = sum((v.sequenze for v in osservati), Counter()).most_common(5)
     if comuni:
         righe.append("più ripetute: " + "; ".join(f"«{testo}» {quante}" for testo, quante in comuni))

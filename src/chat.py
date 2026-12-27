@@ -40,9 +40,9 @@ from registro import (
 from richiesta import componi, in_monete, intervallo
 from rivedi import con_segno, detto_dal_mercante, dialogo, finale, ragionamento, scarti
 from scenario import Scenario, crea_scenario
-from trattativa import MessaggioCliente, Trattativa
+from trattativa import TURNI_MASSIMI, MessaggioCliente, Trattativa
 from turno import TENTATIVI, fai_turno, il_cliente_accetta, il_cliente_se_ne_va
-from vista_cliente import che_cosa_sai, dove_sei, elenchi
+from vista_cliente import che_cosa_sai, dove_sei, elenchi, nome_e_categoria
 from viste import aumenti_del_mercante, stime_del_mercante, vista_cliente
 
 FILE_SITUAZIONI = Path(__file__).resolve().parent.parent / "dati" / "situazioni.json"
@@ -237,6 +237,7 @@ def manda(partita: Partita, testo: str, schermo: Schermo) -> bool:
             client,
             etichette,
             registro=partita.registro,
+            accordi_da_confermare=True,
         )
     riga = partita.registrata().turni[-1]
     righe = detto_dal_mercante(nome, riga)
@@ -257,6 +258,26 @@ def accetta(partita: Partita, schermo: Schermo) -> None:
     schermo.scrivi(f"Prendi {in_vista(trattativa.ultima_del_mercante(), catalogo)}.")
     if schermo.chiedi("Confermi? (s/n) ").strip().lower() in ("s", "sì", "si"):
         il_cliente_accetta(trattativa, catalogo, partita.registro)
+
+
+def conferma(partita: Partita, schermo: Schermo) -> None:
+    """Il mercante ha capito un sì: chi tratta dice se lo era. Altrimenti gli risponde e si va avanti.
+
+    Senza questa domanda una critica al prezzo presa per un sì chiuderebbe la trattativa.
+    """
+    trattativa, catalogo = partita.trattativa, partita.mondo.catalogo
+    nome = trattativa.scenario.mercante.nome
+    schermo.scrivi(f"{nome} ha capito che accetti: {in_vista(trattativa.ultima_del_mercante(), catalogo)}.")
+    risposta = ""
+    while risposta not in ("s", "sì", "si", "n", "no"):
+        risposta = schermo.chiedi("Confermi l'accordo? (s/n) ").strip().lower()
+    if risposta not in ("n", "no"):
+        il_cliente_accetta(trattativa, catalogo, partita.registro)
+    elif len(trattativa.scambi) >= TURNI_MASSIMI:
+        trattativa.chiudi("chiusura dopo 30 turni")
+        partita.registro.chiudi(trattativa)
+    else:
+        schermo.scrivi(f"Nessun accordo, la trattativa continua: rispondi a {nome}.")
 
 
 def scopri_le_carte(registrata: Registrata) -> str:
@@ -291,6 +312,21 @@ def scopri_le_carte(registrata: Registrata) -> str:
     return "\n".join(righe)
 
 
+def scopri_il_banco(registrata: Registrata) -> str:
+    """A trattativa chiusa: tutto il banco del mercante, con la sua stima accanto al prezzo di mercato."""
+    scenario, accordo = registrata.partenza.scenario, registrata.fine.accordo
+    nome, stime = scenario.mercante.nome, stime_del_mercante(scenario)
+    righe = []
+    for esemplare in scenario.banco:
+        stima = f"{intervallo(stime[esemplare.id])} monete"
+        preso = "  (ora è tuo)" if accordo and esemplare.id in accordo.oggetti_mercante else ""
+        righe.append(
+            f"  {nome_e_categoria(esemplare.tipo)} {nome} lo stimava {stima:<17} "
+            f"prezzo di mercato {in_monete(scenario.valori[esemplare.id])}{preso}"
+        )
+    return f"IL BANCO DI {nome.upper()}\n" + "\n\n".join(righe)
+
+
 def gioca(partita: Partita, schermo: Schermo) -> None:
     """La partita, fino alla fine o alla pausa. Ciò che è successo è già salvato a ogni passo."""
     schermo.scrivi(presenta(partita))
@@ -315,6 +351,9 @@ def gioca_i_turni(partita: Partita, schermo: Schermo) -> None:
     da_rimandare = ""
     # Un comando scritto per sbaglio al posto della nota.
     anticipato = ""
+    if trattativa.da_confermare():
+        # La partita si era fermata proprio davanti alla domanda.
+        conferma(partita, schermo)
     while not trattativa.esito:
         scritto = anticipato or schermo.chiedi("\nTU       ").strip() or da_rimandare
         anticipato = ""
@@ -346,6 +385,11 @@ def gioca_i_turni(partita: Partita, schermo: Schermo) -> None:
             da_rimandare = ""
             if fermati:
                 return
+            if trattativa.da_confermare():
+                conferma(partita, schermo)
+                if not trattativa.esito:
+                    # Dopo un no si scrive subito al mercante: la risposta finirebbe nel campo della nota.
+                    continue
             anticipato = chiedi_nota(partita, schermo)
 
 
@@ -371,10 +415,11 @@ def chiedi_nota(partita: Partita, schermo: Schermo) -> str:
 
 
 def chiudi(partita: Partita, schermo: Schermo) -> None:
-    """Come è finita, le carte scoperte e un giudizio, se chi ha giocato vuole darlo."""
+    """Come è finita, le carte scoperte, il banco e un giudizio, se chi ha giocato vuole darlo."""
     registrata = partita.registrata()
     schermo.scrivi("\n" + finale(registrata.fine, partita.mondo.catalogo))
     schermo.scrivi("\n" + scopri_le_carte(registrata))
+    schermo.scrivi("\n" + scopri_il_banco(registrata))
     giudizio = schermo.chiedi("\nUn giudizio in una riga (Invio per saltarlo): ").strip()
     if giudizio:
         partita.registro.aggiungi_nota(giudizio)

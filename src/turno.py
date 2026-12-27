@@ -26,6 +26,15 @@ if TYPE_CHECKING:
 # La prima scheda e due nuovi tentativi (RF-4.4).
 TENTATIVI = 3
 
+# Il cliente che ripete il prezzo del mercante può volerlo pagare oppure criticarlo. Qui non si dice che le
+# monete non gli bastano: quello il mercante non lo deve sapere.
+RILEGGI = (
+    "in offerta_del_cliente hai scritto la somma che chiedi tu. Rileggi il messaggio: il cliente te la offre "
+    "solo se dice chiaramente che ci sta. Se la critica, continua a discutere o il messaggio è ambiguo, il "
+    "campo è null e non accetti: gli rispondi a tono, e puoi anche non fare offerte e chiedergli che cosa "
+    "intende."
+)
+
 # Il cliente la legge quando la scheda non contiene un'offerta: a voce il mercante può averne accennata una.
 # Se ce n'era una di prima, che vale ancora, si aggiunge qual è.
 SENZA_OFFERTA = "Nessuna offerta nuova"
@@ -133,6 +142,7 @@ def fai_turno(
     etichette: dict[str, str | int] | None = None,
     correggi_accordi: bool = False,
     registro: "Registro | None" = None,
+    accordi_da_confermare: bool = False,
 ) -> Turno:
     """Un turno intero: aggiorna la trattativa, la salva nel registro e restituisce ciò che legge il cliente.
 
@@ -140,6 +150,8 @@ def fai_turno(
     dopo la risposta se l'ha detta a voce. In tutti e due i casi il turno non conta.
     Se Mistral non risponde solleva ModelloNonDisponibile e la trattativa resta com'era: è un guasto,
     non un errore del mercante. correggi_accordi è spiegato in controllore.verifica.
+    Con accordi_da_confermare un «accetta» del mercante non chiude: il cliente potrebbe non aver detto di sì,
+    e la trattativa resta aperta finché non lo conferma con il_cliente_accetta o va avanti a parlare.
     """
     controlla_aperta(trattativa)
     if messaggio.offerta:
@@ -147,7 +159,9 @@ def fai_turno(
         if problemi:
             raise MossaNonValida(problemi)
     prima = trattativa.statistiche
-    turno = rispondi(trattativa, messaggio, catalogo, client, etichette or {}, correggi_accordi)
+    turno = rispondi(
+        trattativa, messaggio, catalogo, client, etichette or {}, correggi_accordi, accordi_da_confermare
+    )
     if registro:
         registro.aggiungi_turno(trattativa, messaggio, turno, prima)
     return turno
@@ -162,6 +176,15 @@ def offerta_a_voce(
     noti = conosciuti(trattativa, messaggio, catalogo)
     capita = scheda.offerta_del_cliente
     return None if lettura_sbagliata(capita, trattativa, noti) else capita
+
+
+def ripete_il_mercante(capita: Offerta, trattativa: Trattativa) -> bool:
+    """Vero se la somma attribuita al cliente è quella che chiede il mercante: un sì o una critica al prezzo.
+
+    Gli oggetti non contano: «160 e ti strapago lo scudo» può sembrare un'offerta per lo scudo solo.
+    """
+    ultima = trattativa.ultima_del_mercante()
+    return ultima is not None and capita.monete == ultima.monete
 
 
 def il_cliente_accetta(
@@ -201,6 +224,7 @@ def rispondi(
     client: ClientModelli,
     etichette: dict[str, str | int],
     correggi_accordi: bool,
+    accordi_da_confermare: bool,
 ) -> Turno:
     """La risposta del mercante a un messaggio già controllato, con i nuovi tentativi se servono."""
     numero = len(trattativa.scambi) + 1
@@ -211,24 +235,29 @@ def rispondi(
     risposte: list[RispostaModello] = []
     controlli: list[Controllo] = []
     capita: Offerta | None = None
+    riletto = False
     errore = None
     for tentativo in range(1, TENTATIVI + 1):
         richiesta = componi(trattativa, messaggio, catalogo, stallo=stallo, errore=errore)
         risposta = client.compila_scheda(richiesta, etichetta, {**etichette, "tentativo": tentativo})
         esito = controlla(risposta, trattativa, messaggio, catalogo, correggi_accordi)
+        capita = offerta_a_voce(risposta.scheda, messaggio, trattativa, catalogo) or capita
+        problemi = controlla_offerta(capita, trattativa.scenario, catalogo) if capita else []
+        if problemi and not riletto and tentativo < TENTATIVI and ripete_il_mercante(capita, trattativa):
+            # Prima di fermare il cliente per un'offerta che forse non ha fatto, il mercante rilegge.
+            esito.errori.append(Errore(regola="lettura", messaggio=RILEGGI))
+            riletto, capita, problemi = True, None, []
         controllo = Controllo(
             turno=numero,
             tentativo=tentativo,
             azione=risposta.scheda.azione if risposta.scheda else None,
             errori=esito.errori,
             correzioni=esito.correzioni,
-            battuta=esito.battuta,
+            battuta="" if esito.errori else esito.battuta,
         )
         client.segna_controllo(controllo)
         risposte.append(risposta)
         controlli.append(controllo)
-        capita = offerta_a_voce(risposta.scheda, messaggio, trattativa, catalogo) or capita
-        problemi = controlla_offerta(capita, trattativa.scenario, catalogo) if capita else []
         if problemi:
             # Monete che non ha, o un oggetto che non ha: a voce lo si scopre solo adesso.
             raise MossaNonValida(problemi, capita, sum(una.costo for una in risposte))
@@ -256,7 +285,7 @@ def rispondi(
 
     scheda = esito.scheda
     trattativa.aggiungi(messaggio, scheda)
-    if scheda.azione in ESITI:
+    if scheda.azione in ESITI and not (accordi_da_confermare and scheda.azione == "accetta"):
         # Rimandata perché erano finiti i turni, non perché il mercante aveva fretta.
         per_durata = ultimo and scheda.azione == "rimanda" and not trattativa.statistiche.uscita_obbligata()
         trattativa.chiudi("chiusura dopo 30 turni" if per_durata else ESITI[scheda.azione])
@@ -267,6 +296,8 @@ def rispondi(
         offerta = f"{SENZA_OFFERTA}: {ancora_valida(ultima, catalogo)}"
     if scheda.offerta:
         inizio = "Accordo" if scheda.azione == "accetta" else "Offerta"
+        if trattativa.da_confermare():
+            inizio = "Accordo da confermare"
         offerta = f"{inizio}: {in_vista(scheda.offerta, catalogo)}"
     return Turno(
         numero=numero,
