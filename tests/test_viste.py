@@ -6,7 +6,7 @@ import pytest
 from giornata import carica_elenchi
 from mercante import carica_mercante
 from mondo import carica_mondo
-from scenario import crea_scenario
+from scenario import Scenario, crea_scenario
 from viste import (
     EsemplareVisto,
     VistaCliente,
@@ -108,3 +108,13 @@ def test_stime_e_aumenti_per_i_conti():
         assert aumenti_del_mercante(scenario) == {
             nome: aumento for nome, aumento in bisogni.items() if nome in inventario
         }
+
+
+def test_una_trattativa_vecchia_si_rilegge_con_le_stime_di_allora():
+    scenario = SCENARI[0]
+    # Le prime trattative non salvavano la quota fissa: tutto il prezzo dipendeva dalla manifattura.
+    salvato = scenario.model_dump(exclude={"quota_fissa"})
+    visto = vista_mercante(Scenario.model_validate(salvato)).banco[0]
+    assert visto.stima[0] < stime_del_mercante(scenario)[visto.id][0]
+    if OTTONE.competenze[visto.tipo.categoria] < 30:
+        assert visto.stima[0] == int(visto.tipo.prezzo_base * visto.manifattura[0] / 100)

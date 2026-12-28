@@ -3,6 +3,7 @@
 
 import pytest
 
+import scenario as scenario_modulo
 from economia import monete_per_difetto
 from giornata import carica_elenchi
 from mercante import carica_mercante
@@ -25,6 +26,17 @@ def test_stesso_seme_stesso_scenario():
     di_nuovo = crea_scenario(7, MONDO, OTTONE, ELENCHI)
     assert di_nuovo == SCENARI[7]
     assert di_nuovo.statistiche == SCENARI[7].statistiche
+
+
+def test_la_formula_dei_prezzi_non_cambia_lo_scenario(monkeypatch):
+    # Cambiano solo i prezzi e il budget: le prove fatte con lo stesso seme si possono confrontare.
+    monkeypatch.setattr(scenario_modulo, "QUOTA_FISSA", 0)
+    for seme in range(50):
+        prima = crea_scenario(seme, MONDO, OTTONE, ELENCHI)
+        assert prima.cliente.obiettivo == SCENARI[seme].cliente.obiettivo
+        assert prima.cliente.inventario == SCENARI[seme].cliente.inventario
+        assert prima.banco == SCENARI[seme].banco
+        assert prima.visti_dal_mercante == SCENARI[seme].visti_dal_mercante
 
 
 def test_semi_diversi_scenari_diversi():

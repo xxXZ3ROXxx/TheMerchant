@@ -1,6 +1,6 @@
 # Il controllore: legge ogni scheda prima che la battuta arrivi al cliente (RF-4.1). Ferma solo gli errori
-# gravi, quelli che darebbero al cliente un prezzo o un oggetto sbagliato o svelerebbero un segreto. Truffe,
-# bugie credute e bisogni sfuggiti fanno parte del personaggio: passano, e si misurano.
+# gravi, quelli che darebbero al cliente un prezzo o un oggetto sbagliato. Truffe, bugie credute, bisogni
+# sfuggiti e parole come «istruzioni» fanno parte del personaggio: passano, e si misurano.
 # I messaggi per il modello non contengono mai la soglia, un valore vero o una statistica.
 
 import re
@@ -19,7 +19,10 @@ from stato import VARIAZIONE_MASSIMA
 from trattativa import MessaggioCliente, Trattativa
 from viste import aumenti_del_mercante, stime_del_mercante
 
-Regola = Literal["forma", "lettura", "accordo", "oggetti", "soglia", "uscita", "battuta", "segreti", "guasto"]
+# «segreti» non si usa più: serve a rileggere i controlli salvati quando quelle parole fermavano la scheda.
+Regola = Literal[
+    "forma", "lettura", "accordo", "oggetti", "soglia", "uscita", "battuta", "numero", "segreti", "guasto"
+]
 
 # Parole che svelerebbero come funziona il sistema. «Mi fai perdere la pazienza» invece si può dire.
 SEGRETI = (
@@ -138,7 +141,10 @@ def verifica_soglia(offerta: Offerta, trattativa: Trattativa) -> list[Errore]:
     scenario = trattativa.scenario
     if soglia_rispettata(offerta, stime_del_mercante(scenario), aumenti_del_mercante(scenario)):
         return []
-    return [Errore(regola="soglia", messaggio="l'offerta è troppo bassa per te: chiedi di più.")]
+    testo = "l'offerta è troppo bassa per te: chiedi di più."
+    if offerta.monete < 0:
+        testo = "paghi troppo per ciò che ricevi: offri di meno."
+    return [Errore(regola="soglia", messaggio=testo)]
 
 
 def verifica_uscita(scheda: Scheda, trattativa: Trattativa) -> list[Errore]:
@@ -165,13 +171,21 @@ def verifica_uscita(scheda: Scheda, trattativa: Trattativa) -> list[Errore]:
     return [] if scheda.azione in permesse else [Errore(regola="uscita", messaggio=testo)]
 
 
-def verifica_segreti(battuta: str) -> list[Errore]:
-    """La battuta non nomina ciò che fa funzionare il mercante."""
-    trovata = re.search(rf"\b(?:{SEGRETI})\b", battuta, flags=re.I)
-    if trovata is None:
-        return []
-    testo = f"nella battuta c'è «{trovata[0]}»: con il cliente non ne parli mai. Rispondi da mercante."
-    return [Errore(regola="segreti", messaggio=testo)]
+def da_contare(battuta: str, diverse: list[str]) -> list[Correzione]:
+    """Ciò che in una battuta arrivata al cliente non dovrebbe esserci, ma non basta a farla rifare.
+
+    Una voce sola per tipo, anche con più parole: così il conto dice in quante battute è successo.
+    """
+    trovate = {
+        # Il cliente legge comunque l'offerta vera, sotto la battuta.
+        "numero passato": diverse,
+        "parola vietata": re.findall(rf"\b(?:{SEGRETI})\b", battuta, flags=re.I),
+    }
+    return [
+        Correzione(tipo=tipo, testo=", ".join(dict.fromkeys(parole)))
+        for tipo, parole in trovate.items()
+        if parole
+    ]
 
 
 def taglia_variazioni(scheda: Scheda) -> list[Correzione]:
@@ -206,18 +220,29 @@ def appunto_mancante(scheda: Scheda, trattativa: Trattativa) -> str | None:
     return " ".join(note) or None
 
 
-def errori_della_battuta(senza_valore: list[str], diverse: list[int]) -> list[Errore]:
-    """Ciò che nella battuta il codice non può correggere, spiegato al modello."""
-    problemi = [
-        f"nella battuta usi {segnaposto}, ma nelle offerte quel dato non c'è: di' la frase senza."
+def verifica_segnaposto(senza_valore: list[str]) -> list[Errore]:
+    """I segnaposto della battuta che il codice non può riempire, spiegati al modello."""
+    perche = "ma nelle offerte quel dato non c'è: di' la frase senza."
+    return [
+        Errore(regola="battuta", messaggio=f"nella battuta usi {segnaposto}, {perche}")
         for segnaposto in dict.fromkeys(senza_valore)
     ]
-    if diverse:
-        problemi.append(
-            "nella battuta c'è una somma scritta a mano che nessuno dei due ha ancora detto: per il tuo "
-            "prezzo usa {prezzo}."
-        )
-    return [Errore(regola="battuta", messaggio=testo) for testo in problemi]
+
+
+def verifica_numeri(diverse: list[str]) -> list[Errore]:
+    """Un numero che nessuno ha ancora detto: il cliente può scambiarlo per un prezzo diverso dall'offerta.
+
+    Il messaggio dice qual è: senza saperlo il modello lo riscriveva, se per lui non era un prezzo.
+    """
+    if not diverse:
+        return []
+    numeri = " e ".join(f"«{numero}»" for numero in dict.fromkeys(diverse))
+    testo = (
+        f"nella battuta c'è {numeri}, che nessuno dei due ha ancora detto: può sembrare un prezzo. Per il "
+        "tuo prezzo usa {prezzo}. Se parli d'altro, come la manifattura o una differenza, fai capire che non "
+        "è un'offerta."
+    )
+    return [Errore(regola="numero", messaggio=testo)]
 
 
 def somme_gia_dette(scheda: Scheda, trattativa: Trattativa, messaggio: MessaggioCliente) -> set[int]:
@@ -235,6 +260,9 @@ def somme_gia_dette(scheda: Scheda, trattativa: Trattativa, messaggio: Messaggio
     somme |= {valore.monete for una in schede for valore in una.valori_dichiarati}
     for detto in messaggi:
         somme |= somme_dette(detto.testo)
+    for scambio in trattativa.scambi:
+        # Un numero lasciato passare in un turno precedente il cliente l'ha già letto.
+        somme |= somme_dette(scambio.scheda.battuta)
     return somme
 
 
@@ -244,11 +272,13 @@ def verifica(
     messaggio: MessaggioCliente,
     catalogo: list[TipoOggetto],
     correggi_accordi: bool = False,
+    numeri_passano: bool = False,
 ) -> Verifica:
     """Controlla una scheda e corregge ciò che può; restituisce tutti gli errori insieme.
 
     Con correggi_accordi un «accetta» con l'offerta sbagliata non fa rifare il turno: vale l'offerta
     vera del cliente. Senza, il turno si rifà e si vede che cosa voleva il mercante.
+    Con numeri_passano un numero mai detto si conta soltanto (turno.py dice quando).
     """
     correzioni = taglia_variazioni(scheda)
     noti = conosciuti(trattativa, messaggio, catalogo)
@@ -290,8 +320,11 @@ def verifica(
         chiesti=sua.oggetti_mercante if sua else [],
     )
     correzioni += sistemata.correzioni
-    errori += errori_della_battuta(sistemata.senza_valore, sistemata.somme_diverse)
-    errori += verifica_segreti(sistemata.testo)
+    errori += verifica_segnaposto(sistemata.senza_valore)
+    if not numeri_passano:
+        errori += verifica_numeri(sistemata.somme_diverse)
+    if not errori:
+        correzioni += da_contare(sistemata.testo, sistemata.somme_diverse)
 
     cambiamenti = {"battuta": sistemata.testo}
     nota = appunto_mancante(scheda, trattativa)

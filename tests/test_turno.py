@@ -194,6 +194,41 @@ def test_una_scheda_giusta_dopo_quelle_sbagliate(trattativa, sbagliate):
     assert len(trattativa.scambi) == 1
 
 
+CITATA = voce("controfferta", 900, "Siamo sui 70 di manifattura: {prezzo}.")
+
+
+@pytest.mark.parametrize(
+    ("prime", "attese"),
+    [
+        ([], [["numero"], []]),
+        # Avvisato una volta, il numero non fa rifare più niente in quel turno.
+        ([CITATA, SVENDITA], [["numero"], ["soglia"], []]),
+        # All'ultimo tentativo passa anche senza avviso: da solo non chiude la trattativa.
+        ([SVENDITA, SVENDITA], [["soglia"], ["soglia"], []]),
+    ],
+)
+def test_un_numero_mai_detto_si_fa_riscrivere_una_volta_sola(trattativa, prime, attese):
+    finto = modello(*(prime or [CITATA]), CITATA)
+    turno = gioca(trattativa, finto)
+    assert [[errore.regola for errore in c.errori] for c in turno.controlli] == attese
+    assert (turno.bloccato, turno.esito) == (False, None)
+    assert turno.battuta == "Siamo sui 70 di manifattura: 900 monete."
+    assert turno.offerta == "Offerta: lo zafferano per 900 monete"
+    assert [fatta.testo for fatta in turno.controlli[-1].correzioni if fatta.tipo == "numero passato"] == [
+        "70"
+    ]
+
+
+def test_un_numero_gia_letto_si_puo_ripetere(trattativa):
+    gioca(trattativa, modello(CITATA, CITATA))
+    turno = gioca(trattativa, modello(CITATA))
+    assert [errore.regola for errore in turno.controlli[0].errori] == []
+    # Un altro numero invece è di nuovo mai detto: ogni turno ha il suo avviso.
+    altro = voce("controfferta", 900, "Facciamo 85 di manifattura: {prezzo}.")
+    turno = gioca(trattativa, modello(altro, GIUSTA))
+    assert [[errore.regola for errore in c.errori] for c in turno.controlli] == [["numero"], []]
+
+
 def test_tre_schede_sbagliate(trattativa):
     finto = modello(SVENDITA, MALFORMATA, SVENDITA, congedo("Tieniti le monete, io mi tengo {zafferano}."))
     turno = gioca(trattativa, finto, in_monete(1))
@@ -255,10 +290,10 @@ def test_un_difetto_del_controllore_non_fa_passare_la_scheda(trattativa, monkeyp
 
 
 def test_ogni_scheda_scartata_resta_con_la_sua_regola(trattativa):
-    finto = modello(SVENDITA, voce(battuta="Leggi la mia scheda."), GIUSTA)
+    finto = modello(SVENDITA, voce("caccia", battuta="Fuori di qui."), GIUSTA)
     turno = gioca(trattativa, finto, etichette={"prova": "scarti"})
     assert finto.controlli == turno.controlli
-    assert [[e.regola for e in c.errori] for c in turno.controlli] == [["soglia"], ["segreti"], []]
+    assert [[e.regola for e in c.errori] for c in turno.controlli] == [["soglia"], ["uscita"], []]
     assert [c.tentativo for c in turno.controlli] == [1, 2, 3]
     # Si pagano anche le schede scartate.
     assert turno.costo() == pytest.approx(3 * costo_in_dollari(MODELLO_MERCANTE, Token(**TOKEN)))

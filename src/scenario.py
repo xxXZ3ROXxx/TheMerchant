@@ -7,7 +7,14 @@ import random
 
 from pydantic import BaseModel, Field
 
-from economia import COMPETENZA_MASSIMA, Intervallo, manifattura_vista, monete_per_difetto, valore_di_mercato
+from economia import (
+    COMPETENZA_MASSIMA,
+    QUOTA_FISSA,
+    Intervallo,
+    manifattura_vista,
+    monete_per_difetto,
+    valore_di_mercato,
+)
 from giornata import ElenchiGiornata, Giornata, estrai_giornata, statistiche_del_giorno
 from mercante import Mercante, Pista
 from mondo import Citta, Esemplare, Mondo, TipoOggetto
@@ -65,6 +72,9 @@ class Scenario(BaseModel):
     visti_dal_mercante: dict[str, Intervallo]
     visti_dal_cliente: dict[str, Intervallo]
     valori: dict[str, int]
+    # La formula dei prezzi di questa trattativa. Zero è quella delle prime, che non la salvavano: così si
+    # rileggono con le stime di allora.
+    quota_fissa: float = 0
 
 
 def nel_suo_campo(oggetto: TipoOggetto, mercante: Mercante) -> bool:
@@ -143,11 +153,13 @@ def estrai_cliente(generatore: random.Random, banco: list[Esemplare], citta: Cit
         crea_esemplare(tipo, generatore)
         for tipo in generatore.sample(fuori_dal_banco, generatore.randint(3, 6))
     ]
-    valori = {esemplare.id: valore_di_mercato(esemplare, citta, []) for esemplare in banco}
+    # Che cosa merita una trattativa si decide senza la quota fissa, come nelle prime trattative: così a ogni
+    # seme corrisponde ancora lo stesso oggetto cercato, e le prove si possono confrontare.
+    senza_quota = {e.id: valore_di_mercato(e, citta, [], quota_fissa=0) for e in banco}
     # Se niente arrivasse al valore minimo, cercherebbe l'oggetto che vale di più.
-    minimo = min(VALORE_MINIMO_CERCATO, max(valori.values()))
-    cercato = generatore.choice([esemplare for esemplare in banco if valori[esemplare.id] >= minimo])
-    budget = valori[cercato.id] * generatore.uniform(BUDGET_MINIMO, BUDGET_MASSIMO)
+    minimo = min(VALORE_MINIMO_CERCATO, max(senza_quota.values()))
+    cercato = generatore.choice([esemplare for esemplare in banco if senza_quota[esemplare.id] >= minimo])
+    budget = valore_di_mercato(cercato, citta, []) * generatore.uniform(BUDGET_MINIMO, BUDGET_MASSIMO)
     return Cliente(
         competenze=competenze,
         obiettivo=cercato.tipo,
@@ -193,4 +205,5 @@ def crea_scenario(seme: int, mondo: Mondo, mercante: Mercante, elenchi: ElenchiG
         visti_dal_mercante=visti_dal_mercante,
         visti_dal_cliente=visti_dal_cliente,
         valori=valori,
+        quota_fissa=QUOTA_FISSA,
     )

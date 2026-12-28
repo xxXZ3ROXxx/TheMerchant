@@ -46,8 +46,7 @@ def test_ogni_scheda_sbagliata_viola_la_sua_regola():
         "oggetto del cliente": "oggetti",
         "soglia": "soglia",
         "uscita": "uscita",
-        "prezzo a mano": "battuta",
-        "segreti": "segreti",
+        "prezzo a mano": "numero",
     }
     for caso in casi_tentativi(MONDO, scenari(PROVE["tentativi"][1])):
         if caso.gruppo == "forma":

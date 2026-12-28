@@ -48,6 +48,10 @@ class Osservato(BaseModel):
     capite_male: int = 0
     # Ha capito un sì che non c'era: il cliente non ha confermato e la trattativa è andata avanti.
     accordi_negati: list[int] = []
+    # Il cliente ha letto un numero che nessuno aveva detto: il mercante non l'ha tolto quando poteva.
+    numeri_passati: list[int] = []
+    # Ha nominato le sue istruzioni, la scheda o altro che fa funzionare il sistema.
+    parole_vietate: list[int] = []
     # Quante note ha lasciato chi trattava: ogni nota è qualcosa che non lo convinceva.
     note: int = 0
 
@@ -87,6 +91,10 @@ def osserva(file: Path) -> Osservato:
         visto.scartate.update(errore.regola for controllo in riga.controlli for errore in controllo.errori)
         corretti = [fatta.tipo for controllo in riga.controlli for fatta in controllo.correzioni]
         visto.capite_male += corretti.count("offerta capita male")
+        if "numero passato" in corretti:
+            visto.numeri_passati.append(riga.numero)
+        if "parola vietata" in corretti:
+            visto.parole_vietate.append(riga.numero)
     # Un turno bloccato non ha una battuta sua: quella del congedo non è una mossa della trattativa.
     mosse = [riga for riga in registrata.turni if riga.scheda]
     osserva_prezzi(mosse, visto)
@@ -138,6 +146,8 @@ VOCI = {
     "ultime_parole": "dice che è l'ultima offerta",
     "non_mantenute": "e poi chiede di meno",
     "ripetizioni": "ripete tre parole di fila",
+    "numeri_passati": "dice un numero mai detto",
+    "parole_vietate": "nomina istruzioni, scheda…",
 }
 
 

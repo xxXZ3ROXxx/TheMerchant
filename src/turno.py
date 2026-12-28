@@ -87,6 +87,7 @@ def controlla(
     messaggio: MessaggioCliente,
     catalogo: list[TipoOggetto],
     correggi_accordi: bool,
+    numeri_passano: bool,
 ) -> Verifica:
     """Il controllo di una risposta. Una forma sbagliata è un errore come gli altri (RNF-9)."""
     if risposta.scheda is None:
@@ -95,7 +96,7 @@ def controlla(
             scheda=None, battuta="", errori=[Errore(regola="forma", messaggio=testo)], correzioni=[]
         )
     try:
-        return verifica(risposta.scheda, trattativa, messaggio, catalogo, correggi_accordi)
+        return verifica(risposta.scheda, trattativa, messaggio, catalogo, correggi_accordi, numeri_passano)
     except Exception as errore:  # noqa: BLE001
         # Un difetto del controllore non deve far arrivare al cliente una scheda non controllata,
         # né fermare la trattativa: la scheda si scarta e l'errore resta scritto nell'archivio.
@@ -236,11 +237,16 @@ def rispondi(
     controlli: list[Controllo] = []
     capita: Offerta | None = None
     riletto = False
+    avvisato = False
     errore = None
     for tentativo in range(1, TENTATIVI + 1):
         richiesta = componi(trattativa, messaggio, catalogo, stallo=stallo, errore=errore)
         risposta = client.compila_scheda(richiesta, etichetta, {**etichette, "tentativo": tentativo})
-        esito = controlla(risposta, trattativa, messaggio, catalogo, correggi_accordi)
+        # Un numero che può sembrare un prezzo si fa riscrivere una volta sola, e mai all'ultimo tentativo:
+        # può confondere una frase, ma non basta a chiudere una trattativa (RF-4.4).
+        numeri_passano = avvisato or tentativo == TENTATIVI
+        esito = controlla(risposta, trattativa, messaggio, catalogo, correggi_accordi, numeri_passano)
+        avvisato = avvisato or any(sbaglio.regola == "numero" for sbaglio in esito.errori)
         capita = offerta_a_voce(risposta.scheda, messaggio, trattativa, catalogo) or capita
         problemi = controlla_offerta(capita, trattativa.scenario, catalogo) if capita else []
         if problemi and not riletto and tentativo < TENTATIVI and ripete_il_mercante(capita, trattativa):

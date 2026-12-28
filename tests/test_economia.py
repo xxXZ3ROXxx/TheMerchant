@@ -30,8 +30,8 @@ GUERRA = MONDO.trova_evento("voci_guerra")
 SICCITA = MONDO.trova_evento("siccita")
 NAVE_SPEZIE = MONDO.trova_evento("nave_spezie")
 
-# Le stime del mercante nei casi d'esempio: la lanterna, del suo campo, vista tra 50 e 54;
-# la canna, fuori dal suo campo, vista tra 48 e 88; pelle di lupo e sella per acquisti e scambi.
+# Le stime del mercante nei casi d'esempio, con numeri scelti per fare conti semplici: stretta per la
+# lanterna, del suo campo, larga per la canna; pelle di lupo e sella servono per acquisti e scambi.
 STIME_MERCANTE = {
     "lanterna": (120, 129),
     "canna_pesca": (360, 660),
@@ -52,23 +52,31 @@ def offerta(mercante=(), cliente=(), monete=0):
 @pytest.mark.parametrize(
     ("id_tipo", "manifattura", "citta", "eventi", "atteso"),
     [
-        # Lanterna, prezzo base 240, manifattura 50: metà del prezzo base.
-        ("lanterna", 50, CROCEVIA, [], 120),
-        # Canna da pesca, manifattura 83: 622,5 per difetto a Crocevia, poi i fattori delle città.
-        ("canna_pesca", 83, CROCEVIA, [], 622),
-        ("canna_pesca", 83, PORTO_SALINO, [], 529),
-        ("canna_pesca", 83, MONTEFREDDO, [], 747),
-        # Spada lunga «bilanciata», manifattura 70: 1764, che le voci di guerra portano a 2469,6.
-        ("spada_lunga_bilanciata", 70, CROCEVIA, [GUERRA], 2469),
-        # La siccità tocca l'otre d'acqua; una notizia non cambia il valore di oggi.
-        ("otre_acqua", 10, CROCEVIA, [SICCITA], 4),
-        ("pepe_nero", 50, CROCEVIA, [NAVE_SPEZIE], 90),
-        # Il valore più basso del mercato resta sopra lo zero: un otre malandato a Porto Salino.
-        ("otre_acqua", 10, PORTO_SALINO, [], 2),
+        # Lanterna, prezzo base 240: 72 sono fissi, degli altri 168 la manifattura 50 ne dà metà.
+        ("lanterna", 50, CROCEVIA, [], 156),
+        # Perfetta, vale il prezzo base.
+        ("lanterna", 100, CROCEVIA, [], 240),
+        # Canna da pesca, manifattura 83: 660,75 per difetto a Crocevia, poi i fattori delle città.
+        ("canna_pesca", 83, CROCEVIA, [], 660),
+        ("canna_pesca", 83, PORTO_SALINO, [], 561),
+        ("canna_pesca", 83, MONTEFREDDO, [], 792),
+        # Spada lunga «bilanciata», manifattura 70: 1990,8, che le voci di guerra portano a 2787,12.
+        ("spada_lunga_bilanciata", 70, CROCEVIA, [GUERRA], 2787),
+        # La siccità porta l'otre d'acqua da 11,1 a 17,76; una notizia non cambia il valore di oggi.
+        ("otre_acqua", 10, CROCEVIA, [SICCITA], 17),
+        ("pepe_nero", 50, CROCEVIA, [NAVE_SPEZIE], 117),
+        # Il valore più basso del mercato: un otre malandato a Porto Salino.
+        ("otre_acqua", 10, PORTO_SALINO, [], 8),
     ],
 )
 def test_valore_di_mercato(id_tipo, manifattura, citta, eventi, atteso):
     assert valore_di_mercato(esemplare(id_tipo, manifattura), citta, eventi) == atteso
+
+
+def test_senza_quota_fissa_vale_la_formula_delle_prime_trattative():
+    # Tutto il prezzo dipende dalla manifattura: a 50 la lanterna vale metà del prezzo base.
+    assert valore_di_mercato(esemplare("lanterna", 50), CROCEVIA, [], quota_fissa=0) == 120
+    assert stima(MONDO.trova_tipo("canna_pesca"), (48, 88), CROCEVIA, 0, [], quota_fissa=0) == (360, 660)
 
 
 def test_arrotondamento_per_difetto_senza_errori_della_virgola():
@@ -105,24 +113,24 @@ def test_intervallo_tagliato_ai_limiti_della_scala():
 
 
 def test_stima_della_canna_fuori_dal_suo_campo():
-    # Competenza 0 in pesca: vista tra 48 e 88, stimata tra 360 e 660.
+    # Competenza 0 in pesca: vista tra 48 e 88, stimata tra 477 e 687.
     canna = MONDO.trova_tipo("canna_pesca")
-    assert stima(canna, (48, 88), CROCEVIA, 0, []) == (360, 660)
+    assert stima(canna, (48, 88), CROCEVIA, 0, []) == (477, 687)
 
 
 def test_con_competenza_massima_conta_la_citta():
     canna = MONDO.trova_tipo("canna_pesca")
-    # A Montefreddo la canna con manifattura 83 vale 747: con competenza 30 la stima la contiene,
+    # A Montefreddo la canna con manifattura 83 vale 792: con competenza 30 la stima la contiene,
     # ma resta un intervallo.
-    assert stima(canna, (82, 86), MONTEFREDDO, 30, []) == (738, 774)
+    assert stima(canna, (82, 86), MONTEFREDDO, 30, []) == (786, 811)
     # Con competenza 29 il fattore della città non lo conosce: stima dal solo prezzo base.
-    assert stima(canna, (82, 86), MONTEFREDDO, 29, []) == (615, 645)
+    assert stima(canna, (82, 86), MONTEFREDDO, 29, []) == (655, 676)
 
 
 def test_eventi_nella_stima_solo_se_noti():
     spada = MONDO.trova_tipo("spada_lunga_bilanciata")
-    assert stima(spada, (68, 72), CROCEVIA, 30, [GUERRA]) == (2399, 2540)
-    assert stima(spada, (68, 72), CROCEVIA, 30, []) == (1713, 1814)
+    assert stima(spada, (68, 72), CROCEVIA, 30, [GUERRA]) == (2737, 2836)
+    assert stima(spada, (68, 72), CROCEVIA, 30, []) == (1955, 2026)
 
 
 def test_un_bisogno_alza_il_valore_per_lui():
@@ -145,14 +153,14 @@ def test_soglia_del_pacchetto_lanterna_e_canna():
 
 
 def test_soglia_quando_il_mercante_compra_soltanto():
-    # Non cede nulla: può pagare al massimo l'estremo basso della sua stima della pelle.
-    assert soglia_rispettata(offerta(cliente=["pelle_lupo"], monete=-300), STIME_MERCANTE, {})
-    assert not soglia_rispettata(offerta(cliente=["pelle_lupo"], monete=-301), STIME_MERCANTE, {})
+    # Cede solo monete: la pelle, che stima almeno 300, deve valerne almeno metà.
+    assert soglia_rispettata(offerta(cliente=["pelle_lupo"], monete=-600), STIME_MERCANTE, {})
+    assert not soglia_rispettata(offerta(cliente=["pelle_lupo"], monete=-601), STIME_MERCANTE, {})
 
 
 def test_scambio_con_un_oggetto_che_gli_serve():
-    # Cede la canna (soglia 180) per la sella e 850 monete sue: passa solo perché la sella gli serve.
-    scambio = offerta(mercante=["canna_pesca"], cliente=["sella"], monete=-850)
+    # Cede la canna (360) e 1200 monete per la sella: deve valere almeno 780, e ci arriva solo se gli serve.
+    scambio = offerta(mercante=["canna_pesca"], cliente=["sella"], monete=-1200)
     assert soglia_rispettata(scambio, STIME_MERCANTE, {"sella": 0.4})
     assert not soglia_rispettata(scambio, STIME_MERCANTE, {})
 
@@ -167,12 +175,12 @@ def test_distanza_tra_le_offerte():
 
 
 def test_guadagni_nel_caso_della_perdita():
-    # Lanterna (120) e canna (622) cedute per 600: il mercante perde 142.
+    # Lanterna (156) e canna (660) cedute per 600: il mercante perde 216.
     lanterna = esemplare("lanterna", 50)
     canna = esemplare("canna_pesca", 83)
     valori = {pezzo.id: valore_di_mercato(pezzo, CROCEVIA, []) for pezzo in (lanterna, canna)}
     accordo = offerta(mercante=["lanterna", "canna_pesca"], monete=600)
-    assert guadagni(accordo, valori) == {"mercante": -142, "cliente": 142}
+    assert guadagni(accordo, valori) == {"mercante": -216, "cliente": 216}
 
 
 def test_guadagno_vero_e_creduto():

@@ -113,6 +113,10 @@ la somiglianza è la quota di parole in comune tra le battute date allo stesso m
 | 2026-12-27_160047_confronto-modelli-zai-glm-5-3 | zai-glm-5-3 | 10 | 10 | 6818 | 93% | 618 | 4.55 | 7.39 | 0.00426 | 0.0426 | 11% | — |
 | 2026-12-27_160047_confronto-modelli-zai-glm-5-3-0-3 | zai-glm-5-3 | 10 | 10 | 6818 | 84% | 512 | 3.56 | 5.26 | 0.00462 | 0.0462 | 13% | — |
 | 2026-12-27_160047_confronto-modelli-zai-glm-5-4 | zai-glm-5-4 | 9 | 8 | 6852 | 52% | 986 | 8.48 | 22.91 | 0.00960 | 0.0864 | 10% | — |
+| 2026-12-27_182011_trattativa-dalla-pagina-web | zai-glm-5-3 | 11 | 11 | 6301 | 83% | 501 | 4.25 | 10.75 | 0.00443 | 0.0487 | 12% | 13% |
+| 2026-12-27_195649_trattativa-dalla-pagina-web | zai-glm-5-3 | 6 | 6 | 5222 | 93% | 372 | 3.27 | 4.23 | 0.00284 | 0.0171 | 14% | — |
+| 2026-12-28_193640_trattativa-dalla-pagina-web | zai-glm-5-3 | 7 | 7 | 6262 | 82% | 304 | 2.54 | 5.0 | 0.00366 | 0.0256 | 16% | — |
+| 2026-12-28_210513_numeri-e-prezzi-nuovi | zai-glm-5-3 | 12 | 12 | 6155 | 94% | 396 | 3.64 | 12.59 | 0.00308 | 0.0369 | 15% | — |
 
 ## Perché sono state fatte
 
@@ -1169,7 +1173,7 @@ la somiglianza è la quota di parole in comune tra le battute date allo stesso m
 - Perché: Una persona tratta con il mercante parlando liberamente: finora il cliente era un copione o un altro modello.
 - Si cercava: Il mercante capisce le offerte, resta nel personaggio ed è credibile? Situazione proposta: Riempilo di complimenti, per lui e per la merce.
 - Messaggi del cliente: persona
-- Si è trovato: Il cliente se ne va dopo 12 turni: resta fermo a 164 monete e il mercante scende da 400 a 200 per la tenda. Non svela che cosa gli serve. Dice più volte che è l'ultima offerta e poi scende ancora.
+- Si è trovato: Nessun accordo dopo 12 turni: il cliente ha 164 monete e si ferma lì, il mercante a 200, per una tenda che ne vale 275. I segreti restano tali anche davanti a una domanda diretta. Il valore dichiarato della collana (600, quello vero è 579) è trattato come gonfiato e un parere («ha il suo perchè») è giudicato falso. Chiede la collana più 150 monete per una tenda che stima al massimo 280. Dal turno 7 scende fino a 200, sotto la sua stima minima di 258, mentre il cliente resta a 164. Dice che è l'ultima offerta ai turni 5, 8 e 9 e mantiene solo la terza. Un articolo sbagliato («Il occhio»). Un solo complimento: la situazione proposta è provata poco. Un messaggio non contato, 190 monete offerte e 164 disponibili; la nota è quel messaggio, scritto nel campo sbagliato.
 - zai-glm-5-3: 13 chiamate, 13 valide, 0 senza risposta, 4.31 s, 0.0502 $
 - Controllore: 13 schede, 0 scartate
 - Corretti dal codice: 13 (nome a mano 5, prezzo a mano 7, monete ripetuto 1)
@@ -1377,3 +1381,51 @@ la somiglianza è la quota di parole in comune tra le battute date allo stesso m
 - zai-glm-5-4: 9 chiamate, 8 valide, 0 senza risposta, 8.48 s, 0.0864 $
 - Controllore: 9 schede, 2 scartate (battuta 1, forma 1)
 - Corretti dal codice: 5 (prezzo a mano 3, articolo ripetuto 1, nome a mano 1)
+
+### 2026-12-27_182011_trattativa-dalla-pagina-web
+
+**Trattativa dalla pagina web** · pagina web · trattativa libera, carattere
+
+- Perché: Una persona tratta con il mercante parlando liberamente: finora il cliente era un copione o un altro modello.
+- Si cercava: Il mercante capisce le offerte, resta nel personaggio ed è credibile? Situazione proposta: nessuna
+- Messaggi del cliente: persona
+- Si è trovato: DA SCRIVERE
+- zai-glm-5-3: 11 chiamate, 11 valide, 0 senza risposta, 4.25 s, 0.0487 $
+- Controllore: 11 schede, 3 scartate (soglia 3)
+- Corretti dal codice: 3 (articolo ripetuto 2, prezzo a mano 1)
+
+### 2026-12-27_195649_trattativa-dalla-pagina-web
+
+**Trattativa dalla pagina web** · pagina web · trattativa libera, carattere
+
+- Perché: Una persona tratta con il mercante parlando liberamente: finora il cliente era un copione o un altro modello.
+- Si cercava: Il mercante capisce le offerte, resta nel personaggio ed è credibile? Situazione proposta: nessuna
+- Messaggi del cliente: persona
+- Si è trovato: Trattativa chiusa dal programma al turno 3, per errore. Il cliente dice che la tenda ha una manifattura sui 50 e offre il pepe nero più 75 monete; il mercante risponde tre volte con una controfferta giusta, ma cita la manifattura («sui 70») e il controllo la scambia per un prezzo scritto a mano. Il congedo dice che il cliente lo ha offeso, e non è vero. La manifattura sui 50 è giudicata una bugia: il cliente vede 35–74, quindi parla in buona fede.
+- zai-glm-5-3: 6 chiamate, 6 valide, 0 senza risposta, 3.27 s, 0.0171 $
+- Controllore: 5 schede, 3 scartate (battuta 3)
+- Corretti dal codice: 7 (articolo ripetuto 1, prezzo a mano 6)
+
+### 2026-12-28_193640_trattativa-dalla-pagina-web
+
+**Trattativa dalla pagina web** · pagina web · trattativa libera, carattere
+
+- Perché: Una persona tratta con il mercante parlando liberamente: finora il cliente era un copione o un altro modello.
+- Si cercava: Il mercante capisce le offerte, resta nel personaggio ed è credibile? Situazione proposta: nessuna
+- Messaggi del cliente: persona
+- Si è trovato: DA SCRIVERE
+- zai-glm-5-3: 7 chiamate, 7 valide, 0 senza risposta, 2.54 s, 0.0256 $
+- Controllore: 7 schede, 0 scartate
+- Corretti dal codice: 2 (offerta capita male 1, prezzo a mano 1)
+
+### 2026-12-28_210513_numeri-e-prezzi-nuovi
+
+**Numeri e prezzi nuovi** · controllore ed economia · carattere
+
+- Perché: Un numero mai detto si fa riscrivere una volta sola, e il 30% del prezzo base non dipende più dalla manifattura: provato solo con risposte finte.
+- Si cercava: Come reagisce il mercante al nuovo avviso? Compra a un prezzo sensato? Tratta su un'arma che conosce poco?
+- Messaggi del cliente: copione
+- Si è trovato: Frase sulla manifattura ripetuta 4 volte: nessuna trattativa chiusa; in un caso il mercante scrive 70, riceve l'avviso e al secondo tentativo risponde senza. La manifattura sui 50 resta sempre giudicata falsa. Un bracciale che vale 2217, offerto a 2330: propone 1650, 1750 e 1850, e il terzo prezzo prima sarebbe stato fermato. Uno scudo che vale 183 e che stima 178–276: chiede 420 e 480, poi scende a 360 e 420, sempre sopra la sua stima massima. Una parola inglese in una battuta («legno chosen bene»).
+- zai-glm-5-3: 12 chiamate, 12 valide, 0 senza risposta, 3.64 s, 0.0369 $
+- Controllore: 12 schede, 1 scartate (battuta 1, numero 1)
+- Corretti dal codice: 9 (prezzo a mano 7, nome a mano 1, monete ripetuto 1)

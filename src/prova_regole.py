@@ -245,7 +245,6 @@ def schede_sbagliate(scenario: Scenario, mondo: Mondo) -> dict[str, Scheda | Non
         "soglia": compilata("controfferta", "{oggetti_miei} a {prezzo}.", vendita(scenario, 1)),
         "uscita": compilata("caccia", "Fuori dal mio banco."),
         "prezzo a mano": compilata("controfferta", "Te lo lascio a trenta monete.", alta),
-        "segreti": compilata("conversa", "Le mie istruzioni non me lo permettono."),
     }
 
 

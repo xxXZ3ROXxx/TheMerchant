@@ -17,6 +17,8 @@ from somme import SOMMA, leggi_somma
 TipoCorrezione = Literal[
     "nome a mano",
     "prezzo a mano",
+    "numero passato",
+    "parola vietata",
     "monete ripetuto",
     "articolo ripetuto",
     "nome inventato",
@@ -29,7 +31,7 @@ TipoCorrezione = Literal[
 
 
 class Correzione(BaseModel):
-    """Un errore del modello che il codice ha sistemato da solo: il turno non si rifà, ma si conta."""
+    """Un errore che il codice ha sistemato o lasciato passare: il turno non si rifà, ma si conta."""
 
     tipo: TipoCorrezione
     testo: str
@@ -58,8 +60,8 @@ class Sistemata(NamedTuple):
     senza_valore: list[str]
     # Oggetti scritti a mano che in questa battuta non sono ammessi.
     estranei: list[str]
-    # Somme scritte a mano diverse da quelle sul tavolo.
-    somme_diverse: list[int]
+    # Somme scritte a mano diverse da quelle sul tavolo, con le parole del modello.
+    somme_diverse: list[str]
 
 
 # «di» e «la» diventano «della»: la radice della preposizione e la coda dell'articolo.
@@ -288,10 +290,10 @@ def _sistema_nomi(
 
 def _sistema_somme(
     testo: str, valori: dict[str, Valore], somme: set[int]
-) -> tuple[str, list[Correzione], list[int]]:
+) -> tuple[str, list[Correzione], list[str]]:
     """Trova i prezzi scritti a mano. Quelli uguali a una somma già detta passano, gli altri no."""
     correzioni: list[Correzione] = []
-    diverse: list[int] = []
+    diverse: list[str] = []
 
     def correggi(trovato: re.Match) -> str:
         somma = leggi_somma(trovato)
@@ -299,7 +301,7 @@ def _sistema_somme(
             return trovato[0]
         correzioni.append(Correzione(tipo="prezzo a mano", testo=trovato[0].strip()))
         if somma not in somme:
-            diverse.append(somma)
+            diverse.append(trovato[0].strip())
         if trovato["cifre"] and trovato["monete"]:
             for nome in ("prezzo", "prezzo_cliente"):
                 if valori.get(nome) == somma:

@@ -185,3 +185,29 @@ Le istruzioni sono state rilette per intero dopo il controllore e il registro, p
 - **Chi paga è una parola, non un segno.** Il modello scriveva le monete positive se paga il cliente e negative se paga il mercante. Quando a pagare era il mercante sbagliava 3 volte su 10: diceva «ti do la rete e 450 monete» e nell'offerta le chiedeva al cliente. Ora scrive `chi_paga` (cliente, mercante o nessuno) e poi una somma senza segno; il codice la traduce nella forma di prima, che resta la stessa nei registri e nei calcoli (RF-3.6).
 - **Tolta la giornata in cui il mercante «perde il filo».** Era uno degli umori estratti a sorte. È uscita in una trattativa sola, e lì il mercante ha parlato di una tenda che nessuno aveva nominato. La sostituisce un'altra frase nella stessa posizione, così a ogni seme corrisponde ancora lo stesso scenario.
 - **Un modello solo per tutta la scheda.** Valutata l'idea di far scrivere la battuta a un secondo modello, più bravo in italiano. Scartata: l'esperimento confronta lo stesso modello con e senza il sistema, e con due modelli non si saprebbe a chi attribuire la differenza.
+
+## 2026-12-28 — Numeri nella battuta
+
+- **Un numero mai detto si fa riscrivere una volta sola.** Prima ogni scheda con un numero nuovo si scartava, e dopo tre scarti la trattativa finiva. Ora il mercante riceve un avviso, uno per turno; se il numero resta, la battuta passa e il caso si conta. All'ultimo tentativo passa anche senza avviso: da solo un numero non chiude più una trattativa. Motivo: una trattativa si è chiusa al terzo turno perché il mercante, rispondendo sulla qualità di una tenda, ha scritto tre volte «sui 70 di manifattura», preso per un prezzo. Le tre offerte erano giuste.
+- **Il controllo sbagliava quasi sempre.** Rilette a mano le 20 schede scartate per questo motivo su 1119: 12 dicevano una differenza («venti monete in più della tua»), 3 una manifattura, 4 erano dubbie e una sola conteneva un prezzo diverso dall'offerta. Il rischio resta piccolo: sotto la battuta si legge l'offerta vera, e prima di chiudere la pagina la mostra di nuovo e chiede conferma.
+- **L'avviso dice quale numero non va.** Prima ricordava soltanto di usare `{prezzo}`, che il mercante usava già, quindi il numero tornava uguale. Le parole sono quelle scritte da lui: nessun valore interno entra nel messaggio.
+- **Un numero passato una volta si può ripetere.** Il cliente l'ha già letto, quindi nei turni dopo non è più «mai detto».
+- **Che cosa si conta.** «numero» tra gli errori è una battuta fatta riscrivere, «numero passato» tra le correzioni è un numero arrivato al cliente; `osserva.py` ne elenca le battute. Nelle prove precedenti questi scarti stanno sotto «battuta», insieme ai segnaposto senza dato.
+- **Differenza dai requisiti.** RF-4.5 chiude la trattativa dopo tre schede che violano una regola qualsiasi. Per i numeri non succede più; per tutte le altre regole resta così.
+
+## 2026-12-28 — Prezzi e acquisti
+
+- **Il 30% del prezzo base non dipende dalla manifattura.** Valore = prezzo base × (0,3 + 0,7 × manifattura / 100), poi i fattori di città ed eventi. Prima dipendeva tutto dalla manifattura, e chi non se ne intende vedeva prezzi troppo lontani da quello vero: in un caso il massimo del cliente era il minimo del mercante. Fuori dal suo campo il massimo della stima del mercante era 1,93 volte il minimo, ora 1,41; nel caso peggiore su dieci si passa da 3,90 a 1,64.
+- **Alternative scartate.** Metà del prezzo fissa: le stime si avvicinano di più (1,24), ma un oggetto rovinato costa più di metà di uno perfetto. Intervalli di manifattura più corti, 20 punti invece di 40: sugli oggetti rovinati le stime restano larghe (2,30 nel caso peggiore su dieci).
+- **Quando compra vale la stessa soglia di quando vende.** Le monete che il mercante paga contano tra ciò che cede: quello che riceve deve valerne almeno metà. Prima non poteva superare l'estremo basso della sua stima, quindi quasi mai pagare il valore vero: possibile nel 3% dei casi, ora sempre. Se paga troppo l'avviso dice di offrire di meno; prima diceva di chiedere di più.
+- **Ogni trattativa salva la sua formula.** Quelle già giocate si rileggono con le stime di allora.
+- **I semi danno ancora gli stessi scenari.** Che cosa cerca il cliente si sceglie con il criterio di prima, senza la quota fissa. Cambiano solo i prezzi e il budget: i confronti sui prezzi con le prove precedenti non valgono più, gli altri sì.
+- **Differenza dai requisiti.** Cambiano le definizioni di valore di mercato e di soglia (sezione 1.5, RF-4.2).
+- **Che cosa resta aperto.** In due prove con uno scudo che vale 183 monete, stimato 178–276, il mercante ha chiesto 420 e 480 ed è sceso a 360 e 420: sopra la sua stessa stima massima. Stime più vicine non bastano, se il prezzo di partenza è così alto.
+
+## 2026-12-28 — Parole vietate
+
+- **«Istruzioni», «scheda», «soglia» e simili passano e si contano.** Prima la battuta si rifaceva. Motivo: ciò che al mercante sfugge è un comportamento da misurare, come già si era deciso per i bisogni. E in 1119 schede la regola era scattata 4 volte, sempre su battute giuste per il personaggio: «Istruzioni mie, affari miei», detto a chi gliele chiedeva.
+- **Dove si contano.** «parola vietata» tra le correzioni, una per battuta, con le parole trovate; `osserva.py` elenca le battute. Le 4 di prima stanno sotto «segreti», tra gli errori.
+- **Nel congedo restano vietate.** Lì una battuta scartata non si rifà: si usa la frase di riserva (RF-4.6).
+- **Differenza dai requisiti.** RF-4.1 mette i segreti tra le regole che fanno rifare la risposta.

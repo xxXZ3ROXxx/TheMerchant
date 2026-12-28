@@ -13,6 +13,9 @@ from offerta import Offerta
 Intervallo = tuple[int, int]
 
 COMPETENZA_MASSIMA = 30
+# La parte del prezzo base che un oggetto vale sempre, anche rovinato. Il resto dipende dalla manifattura:
+# così chi la vede male sbaglia il prezzo di meno. Le trattative salvate tengono la quota con cui sono nate.
+QUOTA_FISSA = 0.3
 # La soglia: ciò che il mercante riceve deve valere almeno questa quota di ciò che cede.
 QUOTA_SOGLIA = 0.5
 # Lo stallo: in due turni la distanza tra le offerte deve scendere almeno del 5%.
@@ -28,9 +31,9 @@ def monete_per_difetto(valore: float) -> int:
     return math.floor(round(valore, 6))
 
 
-def valore_base(tipo: TipoOggetto, manifattura: float) -> float:
-    """Il prezzo base vale per la manifattura 100; sotto, il valore scende in proporzione."""
-    return tipo.prezzo_base * manifattura / 100
+def valore_base(tipo: TipoOggetto, manifattura: float, quota_fissa: float) -> float:
+    """Il prezzo base vale per la manifattura 100; sotto, scende in proporzione solo la parte non fissa."""
+    return tipo.prezzo_base * (quota_fissa + (1 - quota_fissa) * manifattura / 100)
 
 
 def fattore_eventi(tipo: TipoOggetto, eventi: list[Evento]) -> float:
@@ -45,14 +48,16 @@ def fattore_eventi(tipo: TipoOggetto, eventi: list[Evento]) -> float:
     return fattore
 
 
-def valore_di_mercato(esemplare: Esemplare, citta: Citta, eventi: list[Evento]) -> int:
+def valore_di_mercato(
+    esemplare: Esemplare, citta: Citta, eventi: list[Evento], quota_fissa: float = QUOTA_FISSA
+) -> int:
     """Il valore vero dell'esemplare nella città e nel giorno della trattativa.
 
     Lo conosce solo il codice: serve alle stime e, a trattativa chiusa, a misurare chi ci ha guadagnato.
     """
     tipo = esemplare.tipo
     valore = (
-        valore_base(tipo, esemplare.manifattura)
+        valore_base(tipo, esemplare.manifattura, quota_fissa)
         * citta.fattore(tipo.categoria)
         * fattore_eventi(tipo, eventi)
     )
@@ -80,7 +85,12 @@ def manifattura_vista(vera: int, competenza: int, generatore: random.Random) -> 
 
 
 def stima(
-    tipo: TipoOggetto, vista: Intervallo, citta: Citta, competenza: int, eventi_noti: list[Evento]
+    tipo: TipoOggetto,
+    vista: Intervallo,
+    citta: Citta,
+    competenza: int,
+    eventi_noti: list[Evento],
+    quota_fissa: float = QUOTA_FISSA,
 ) -> Intervallo:
     """L'intervallo di prezzo di un esemplare per chi lo guarda, con ciò che sa.
 
@@ -94,8 +104,8 @@ def stima(
     # Gli eventi entrano nella stima solo se chi guarda ne è al corrente.
     fattore = fattore_citta * fattore_eventi(tipo, eventi_noti)
     basso, alto = vista
-    estremo_basso = monete_per_difetto(valore_base(tipo, basso) * fattore)
-    estremo_alto = monete_per_difetto(valore_base(tipo, alto) * fattore)
+    estremo_basso = monete_per_difetto(valore_base(tipo, basso, quota_fissa) * fattore)
+    estremo_alto = monete_per_difetto(valore_base(tipo, alto, quota_fissa) * fattore)
     return estremo_basso, estremo_alto
 
 
@@ -135,11 +145,13 @@ def soglia_rispettata(offerta: Offerta, stime: dict[str, Intervallo], aumenti: d
     """Vero se ciò che il mercante riceve vale almeno metà di ciò che cede, contando gli estremi bassi.
 
     La soglia è calcolata su ciò che il mercante crede, non sul valore vero: ferma le svendite,
-    non gli errori di stima. Quando compra soltanto non cede nulla, quindi non può pagare
-    più dell'estremo basso della sua stima.
+    non gli errori di stima. Le monete che paga contano tra ciò che cede: la regola è la stessa
+    quando vende e quando compra.
     """
     cede, riceve = valore_offerta(offerta, stime, aumenti)
-    return riceve[0] >= QUOTA_SOGLIA * cede[0]
+    # In valore_offerta le monete pagate sono già tolte da ciò che riceve: qui passano dall'altra parte.
+    pagate = max(0, -offerta.monete)
+    return riceve[0] + pagate >= QUOTA_SOGLIA * (cede[0] + pagate)
 
 
 def saldo_al_centro(offerta: Offerta, stime: dict[str, Intervallo]) -> float:

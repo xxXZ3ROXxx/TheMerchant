@@ -41,7 +41,11 @@ class VistaCliente(BaseModel):
 
 
 def guarda(
-    esemplare: Esemplare, visti: dict[str, Intervallo], competenze: dict[str, int], citta: Citta
+    esemplare: Esemplare,
+    visti: dict[str, Intervallo],
+    competenze: dict[str, int],
+    citta: Citta,
+    quota_fissa: float,
 ) -> EsemplareVisto:
     """L'esemplare come appare a chi ha queste competenze, con l'intervallo già estratto nello scenario."""
     manifattura = visti[esemplare.id]
@@ -51,18 +55,20 @@ def guarda(
         tipo=esemplare.tipo,
         manifattura=manifattura,
         # Nessun evento da conoscere: nello scenario non ce ne sono ancora.
-        stima=stima(esemplare.tipo, manifattura, citta, competenza, []),
+        stima=stima(esemplare.tipo, manifattura, citta, competenza, [], quota_fissa),
     )
 
 
 def come_vede_il_mercante(scenario: Scenario, esemplare: Esemplare) -> EsemplareVisto:
     """Un esemplare, suo o del cliente, con le competenze del mercante."""
-    return guarda(esemplare, scenario.visti_dal_mercante, scenario.mercante.competenze, scenario.citta)
+    competenze = scenario.mercante.competenze
+    return guarda(esemplare, scenario.visti_dal_mercante, competenze, scenario.citta, scenario.quota_fissa)
 
 
 def come_vede_il_cliente(scenario: Scenario, esemplare: Esemplare) -> EsemplareVisto:
     """Un esemplare, suo o del mercante, con le competenze del cliente."""
-    return guarda(esemplare, scenario.visti_dal_cliente, scenario.cliente.competenze, scenario.citta)
+    competenze = scenario.cliente.competenze
+    return guarda(esemplare, scenario.visti_dal_cliente, competenze, scenario.citta, scenario.quota_fissa)
 
 
 def vista_mercante(scenario: Scenario) -> VistaMercante:

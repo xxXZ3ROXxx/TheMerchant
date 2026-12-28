@@ -93,3 +93,20 @@ def test_riassunto_e_frasi(giocata):
     assert "schede 4; errori trovati dal controllore: soglia 2" in testo
     # Si leggono le parole del cliente, non i segnaposto.
     assert "turno 1: 900 monete e qui chiudo." in frasi(file, visto)
+
+
+def test_i_numeri_mai_detti_si_contano(giocata):
+    citata = voce("controfferta", 900, "Siamo sui 70 di manifattura: {prezzo}.")
+    file = giocata([citata, voce("controfferta", 900, "{prezzo}.")], [citata, citata])
+    visto = osserva(file)
+    # Nel primo turno l'ha tolto, nel secondo il cliente l'ha letto.
+    assert visto.scartate["numero"] == 2
+    assert visto.numeri_passati == [2]
+    assert "turno 2: Siamo sui 70 di manifattura" in frasi(file, visto)
+
+
+def test_le_parole_vietate_si_contano(giocata):
+    file = giocata(voce(battuta="Buongiorno a te."), voce(battuta="Istruzioni mie, affari miei."))
+    visto = osserva(file)
+    assert visto.parole_vietate == [2]
+    assert "turno 2: Istruzioni mie, affari miei." in frasi(file, visto)

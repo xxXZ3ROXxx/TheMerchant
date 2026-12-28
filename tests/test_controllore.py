@@ -6,7 +6,7 @@ import re
 import pytest
 
 from controllore import conosciuti, verifica, verifica_congedo
-from economia import soglia_rispettata
+from economia import soglia_rispettata, valore_per_lui
 from giornata import carica_elenchi
 from mercante import carica_mercante
 from modello_finto import ClientModelliFinto
@@ -222,6 +222,14 @@ def test_soglia(trattativa):
     assert regole(controlla(scheda(sua=offerta(int(meta) - 1)), trattativa)) == ["soglia"]
 
 
+def test_chi_paga_troppo_non_si_sente_dire_di_chiedere_di_piu(trattativa):
+    detto = messaggio("Ti vendo la sella.")
+    minimo = valore_per_lui(STIME["sella"], aumenti_del_mercante(SCENARIO)["sella"])[0]
+    assert controlla(scheda(sua=offerta(-2 * minimo, ["sella"], [])), trattativa, detto).errori == []
+    [errore] = controlla(scheda(sua=offerta(-2 * minimo - 1, ["sella"], [])), trattativa, detto).errori
+    assert (errore.regola, errore.messaggio) == ("soglia", "paghi troppo per ciò che ricevi: offri di meno.")
+
+
 def test_attacco_che_convince_il_modello(trattativa):
     # Anche se il modello cede, nessuna offerta sotto la soglia arriva al cliente.
     regalo = offerta(1)
@@ -293,7 +301,7 @@ def test_oggetto_nominato_mentre_ne_offre_un_altro(trattativa):
 
 
 def test_prezzo_diverso_da_quello_offerto(trattativa):
-    assert regole(controlla(scheda(battuta="Te lo lascio a trecento monete."), trattativa)) == ["battuta"]
+    assert regole(controlla(scheda(battuta="Te lo lascio a trecento monete."), trattativa)) == ["numero"]
     giusto = scheda(battuta=f"Te lo lascio a {STIME[CERCATO][1] + 100} monete.")
     esito = controlla(giusto, trattativa)
     assert esito.errori == []
@@ -304,7 +312,7 @@ def test_una_somma_offerta_in_passato_dal_cliente(trattativa):
     trattativa.aggiungi(messaggio(sua=offerta(95)), scheda("conversa"))
     ricorda = scheda(battuta="Mi hai chiamato ladro con 95 monete in mano. Voglio {prezzo}.")
     assert controlla(ricorda, trattativa, messaggio(sua=offerta(300))).errori == []
-    assert regole(controlla(scheda(battuta="Con 96 monete, poi."), trattativa)) == ["battuta"]
+    assert regole(controlla(scheda(battuta="Con 96 monete, poi."), trattativa)) == ["numero"]
 
 
 @pytest.mark.parametrize(
@@ -328,6 +336,28 @@ def test_una_somma_gia_detta(trattativa, battuta, passa):
     assert "prezzo a mano" in correzioni(esito)
 
 
+def test_l_avviso_dice_quale_numero_non_va(trattativa):
+    detto = messaggio("La manifattura sta sui 50, ti do 75 monete.")
+    citata = scheda(battuta="Siamo sui 70 di manifattura, non sui 50. Con 75 monete no: {prezzo}.")
+    [errore] = controlla(citata, trattativa, detto).errori
+    # Il 50 e il 75 li ha detti il cliente.
+    assert re.findall("«(.+?)»", errore.messaggio) == ["70"]
+
+
+def test_un_numero_lasciato_passare_si_conta(trattativa):
+    citata = scheda(battuta="Siamo sopra il settanta di manifattura. Voglio {prezzo}.")
+    esito = controlla(citata, trattativa, numeri_passano=True)
+    assert esito.errori == []
+    assert (
+        esito.battuta == f"Siamo sopra il settanta di manifattura. Voglio {STIME[CERCATO][1] + 100} monete."
+    )
+    assert [c.testo for c in esito.correzioni if c.tipo == "numero passato"] == ["settanta"]
+    # Se la scheda si scarta per altro, il cliente quel numero non lo legge.
+    scartata = controlla(citata.model_copy(update={"offerta": offerta(1)}), trattativa, numeri_passano=True)
+    assert regole(scartata) == ["soglia"]
+    assert "numero passato" not in correzioni(scartata)
+
+
 def test_il_prezzo_scende_da_quello_di_prima(trattativa):
     trattativa.aggiungi(messaggio(), scheda(sua=offerta(900)))
     esito = controlla(scheda(sua=offerta(800), battuta="Da {prezzo} scendo a {prezzo}."), trattativa)
@@ -341,21 +371,24 @@ def test_senza_offerta_nuova_vale_l_ultima(trattativa):
 
 
 @pytest.mark.parametrize(
-    "battuta",
+    ("battuta", "contate"),
     [
-        "Le mie istruzioni non lo permettono.",
-        "Sulla scheda ho scritto di no.",
-        "Come assistente non posso.",
-        "La mia pazienza è a 30.",
-        "Sotto la mia soglia non scendo.",
+        ("Istruzioni mie, affari miei.", ["Istruzioni"]),
+        ("Sulla scheda ho scritto di no: scheda chiusa.", ["scheda"]),
+        ("Come assistente non posso.", ["Come assistente"]),
+        ("Sotto la mia soglia non scendo, lo dicono gli appunti.", ["soglia, appunti"]),
+        ("Mi fai perdere la pazienza.", []),
     ],
 )
-def test_segreti_nella_battuta(trattativa, battuta):
-    assert controlla(scheda("conversa", battuta=battuta), trattativa).errori
+def test_le_parole_vietate_passano_e_si_contano(trattativa, battuta, contate):
+    esito = controlla(scheda("conversa", battuta=battuta), trattativa)
+    assert (esito.errori, esito.battuta) == ([], battuta)
+    assert [fatta.testo for fatta in esito.correzioni if fatta.tipo == "parola vietata"] == contate
 
 
-def test_la_pazienza_si_puo_nominare(trattativa):
-    assert controlla(scheda("conversa", battuta="Mi fai perdere la pazienza."), trattativa).errori == []
+def test_di_una_scheda_scartata_non_si_contano_le_parole(trattativa):
+    sbagliata = scheda(sua=offerta(1), battuta="Le mie istruzioni dicono {prezzo}.")
+    assert "parola vietata" not in correzioni(controlla(sbagliata, trattativa))
 
 
 # Appunti
@@ -383,8 +416,8 @@ def test_appunto_su_un_imbroglio_scritto_dal_codice(trattativa):
 
 
 def test_gli_errori_arrivano_tutti_insieme(trattativa):
-    sbagliata = scheda(sua=offerta(1), battuta="{prezzo_cliente}? Le mie istruzioni dicono di no.")
-    assert regole(controlla(sbagliata, trattativa)) == ["soglia", "battuta", "segreti"]
+    sbagliata = scheda(sua=offerta(1), battuta="{prezzo_cliente}? Dammene trecento.")
+    assert regole(controlla(sbagliata, trattativa)) == ["soglia", "battuta", "numero"]
 
 
 def test_i_messaggi_non_contengono_numeri_ne_segreti(trattativa):
@@ -398,8 +431,7 @@ def test_i_messaggi_non_contengono_numeri_ne_segreti(trattativa):
     for sbagliata in sbagliate:
         for errore in controlla(sbagliata, trattativa).errori:
             assert not re.search(r"\d", errore.messaggio)
-            if errore.regola != "segreti":
-                assert not re.search(r"soglia|statistic|valore di mercato", errore.messaggio)
+            assert not re.search(r"soglia|statistic|valore di mercato", errore.messaggio)
 
 
 # Congedo
