@@ -1,6 +1,6 @@
 # Prove con i modelli
 
-Scritta da `src/archivio.py` alla fine di ogni prova: non si modifica a mano. Medie per chiamata;
+Scritta da `src/mostra_prove.py --tabella`: non si modifica a mano. Medie per chiamata;
 la somiglianza è la quota di parole in comune tra le battute date allo stesso messaggio.
 
 | Raccolta | Modello | Chiamate | Valide | Entrata | Dalla cache | Uscita | Secondi | Massimo | Costo medio $ | Costo totale $ | Battuta | Somiglianza |

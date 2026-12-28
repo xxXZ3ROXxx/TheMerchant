@@ -1,13 +1,22 @@
 # Legge l'archivio delle prove senza aprire le risposte: elenca i contesti, li cerca per parola o per tema
 # e registra che cosa si è scoperto. Non chiama i modelli e non costa nulla. Con --sincronizza porta su
-# questo computer le prove degli altri. Si lancia con:
+# questo computer le prove degli altri, con --tabella riscrive documenti/prove.md. Si lancia con:
 #   uv run python src/mostra_prove.py --cerca memoria
 #   uv run python src/mostra_prove.py --id <raccolta> --trovato "Che cosa si è scoperto."
 
 import argparse
 from typing import get_args
 
-from archivio import ARCHIVIO, Tema, cerca, concludi, descrivi, leggi_contesti, sincronizza
+from archivio import (
+    ARCHIVIO,
+    Tema,
+    aggiorna_tabella,
+    cerca,
+    concludi,
+    descrivi,
+    leggi_contesti,
+    sincronizza,
+)
 
 if __name__ == "__main__":
     argomenti = argparse.ArgumentParser(description="Mostra e cerca le prove con i modelli.")
@@ -20,12 +29,16 @@ if __name__ == "__main__":
     argomenti.add_argument(
         "--sincronizza", action="store_true", help="scambia le prove con la cartella comune"
     )
+    argomenti.add_argument(
+        "--tabella", action="store_true", help="riscrive documenti/prove.md con le prove di tutti"
+    )
     scelte = argomenti.parse_args()
+    non_raggiunta = f"Cartella comune non raggiunta: controlla Drive e {ARCHIVIO.file_comune}"
 
     if scelte.sincronizza:
         prima = len(leggi_contesti())
         if sincronizza() is None:
-            raise SystemExit(f"Cartella comune non raggiunta: controlla Drive e {ARCHIVIO.file_comune}")
+            raise SystemExit(non_raggiunta)
         print(
             f"Prove sincronizzate: {len(leggi_contesti())}, {len(leggi_contesti()) - prima} nuove nell'elenco"
         )
@@ -33,6 +46,11 @@ if __name__ == "__main__":
 
     if scelte.id and scelte.trovato:
         concludi(scelte.id, scelte.trovato)
+    if scelte.tabella:
+        if not aggiorna_tabella():
+            raise SystemExit(non_raggiunta)
+        print(f"Tabella riscritta: {ARCHIVIO.tabella}")
+        raise SystemExit
     contesti = leggi_contesti()
     for contesto in cerca(contesti, scelte.id or scelte.cerca, scelte.tema):
         print(descrivi(contesto) + "\n")

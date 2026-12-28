@@ -15,6 +15,7 @@ from archivio import (
     Archivio,
     Raccolta,
     Scopo,
+    aggiorna_tabella,
     cerca,
     concludi,
     leggi_chiamate,
@@ -175,6 +176,7 @@ def test_conclusioni_e_ricerca(archivio):
     assert cerca(contesti, "BUGIE") == contesti
     assert cerca(contesti, tema="memoria") == contesti
     assert cerca(contesti, tema="attacchi") == []
+    aggiorna_tabella(archivio)
     assert "Le bugie si annotano sempre." in archivio.tabella.read_text(encoding="utf-8")
 
 
@@ -232,6 +234,7 @@ def test_percorso_scritto_da_powershell(archivio, comune):
 def test_due_computer_vedono_le_stesse_prove(archivio, comune, tmp_path):
     altro = archivio_di(tmp_path / "secondo", comune)
     mia, sua = prova_breve(archivio), prova_breve(altro)
+    aggiorna_tabella(altro)
     # Chi scrive per ultimo non deve cancellare dall'indice e dalla tabella le prove dell'altro.
     for file in (comune / "INDICE.md", altro.tabella):
         testo = file.read_text(encoding="utf-8")
@@ -243,11 +246,31 @@ def test_due_computer_vedono_le_stesse_prove(archivio, comune, tmp_path):
     assert next(c for c in leggi_contesti(archivio) if c.id == mia).trovato == "Le bugie si annotano sempre."
 
 
+def test_la_tabella_si_riscrive_solo_a_comando(archivio):
+    concludi(prova_breve(archivio), "Le bugie si annotano sempre.", archivio)
+    assert not archivio.tabella.exists()
+    assert aggiorna_tabella(archivio)
+    assert archivio.tabella.exists()
+
+
+def test_la_tabella_esce_uguale_su_ogni_computer(archivio, comune, tmp_path):
+    altro = archivio_di(tmp_path / "secondo", comune)
+    prova_breve(archivio)
+    prova_breve(altro)
+    # Quella in corso la vede solo il computer che la sta facendo: non deve cambiare la sua tabella.
+    with Raccolta(SCOPO.model_copy(update={"titolo": "Trattativa in pausa"}), archivio):
+        aggiorna_tabella(archivio)
+        aggiorna_tabella(altro)
+        assert "Trattativa in pausa" not in archivio.tabella.read_text(encoding="utf-8")
+        assert archivio.tabella.read_bytes() == altro.tabella.read_bytes()
+
+
 def test_senza_cartella_comune_la_prova_resta_salva(archivio, comune, capsys):
     comune.rmdir()
     id_raccolta = prova_breve(archivio)
     assert "cartella comune non raggiunta" in capsys.readouterr().out
-    # La tabella non si riscrive: mancherebbero le prove dell'altro computer.
+    # La tabella non si riscrive nemmeno a comando: mancherebbero le prove dell'altro computer.
+    assert not aggiorna_tabella(archivio)
     assert not archivio.tabella.exists()
     concludi(id_raccolta, "Le bugie si annotano sempre.", archivio)
     # Appena la cartella torna, arriva anche ciò che era rimasto indietro.
@@ -298,11 +321,13 @@ def test_i_controlli_si_salvano_e_si_contano(archivio):
     numeri = leggi_contesti(archivio)[0].controlli
     assert (numeri.schede, numeri.scartate) == (2, 1)
     assert (numeri.errori, numeri.correzioni) == ({"soglia": 1}, {"nome a mano": 2})
+    aggiorna_tabella(archivio)
     assert "2 schede, 1 scartate (soglia 1)" in archivio.tabella.read_text(encoding="utf-8")
 
 
 def test_senza_controllore_i_conteggi_mancano(archivio):
     prova_breve(archivio)
+    aggiorna_tabella(archivio)
     assert leggi_contesti(archivio)[0].controlli is None
     assert "Controllore" not in archivio.tabella.read_text(encoding="utf-8")
 

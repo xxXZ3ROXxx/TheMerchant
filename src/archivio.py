@@ -380,7 +380,7 @@ def scrivi_tabella(contesti: list[Contesto], file: Path) -> None:
     righe = [
         "# Prove con i modelli",
         "",
-        "Scritta da `src/archivio.py` alla fine di ogni prova: non si modifica a mano. Medie per chiamata;",
+        "Scritta da `src/mostra_prove.py --tabella`: non si modifica a mano. Medie per chiamata;",
         "la somiglianza è la quota di parole in comune tra le battute date allo stesso messaggio.",
         "",
         "| Raccolta | Modello | Chiamate | Valide | Entrata | Dalla cache | Uscita | Secondi | Massimo | "
@@ -502,12 +502,24 @@ def sincronizza(archivio: Archivio = ARCHIVIO) -> Path | None:
 
 
 def aggiorna(archivio: Archivio = ARCHIVIO) -> None:
-    """Dopo una prova o una conclusione: sincronizza le raccolte e riscrive la tabella dei numeri."""
-    if sincronizza(archivio):
-        scrivi_tabella(leggi_contesti(archivio), archivio.tabella)
-    else:
+    """Dopo una prova o una conclusione: sincronizza le raccolte e avvisa se restano solo qui."""
+    if sincronizza(archivio) is None:
+        print(f"ATTENZIONE: cartella comune non raggiunta ({archivio.file_comune}): prove salvate solo qui")
+
+
+def aggiorna_tabella(archivio: Archivio = ARCHIVIO) -> bool:
+    """Riscrive la tabella dei numeri con le prove di tutti. Falso se la cartella comune non si raggiunge.
+
+    Si lancia a comando e non alla fine di ogni prova: la tabella è in Git, e due computer che la
+    riscrivono da soli finiscono in conflitto.
+    """
+    if sincronizza(archivio) is None:
         # Senza le raccolte dell'altro computer la tabella perderebbe delle righe.
-        print(f"ATTENZIONE: cartella comune non raggiunta ({archivio.file_comune}): tabella non aggiornata")
+        return False
+    # Una prova in corso esiste su un computer solo: senza, la tabella esce uguale su tutti.
+    finite = [contesto for contesto in leggi_contesti(archivio) if contesto.fine]
+    scrivi_tabella(finite, archivio.tabella)
+    return True
 
 
 def concludi(id_raccolta: str, trovato: str, archivio: Archivio = ARCHIVIO) -> None:
@@ -610,7 +622,7 @@ class Raccolta:
             file.write(json.dumps(riga, ensure_ascii=False) + "\n")
 
     def chiudi(self) -> None:
-        """Fa i conti e porta la raccolta nella cartella comune, con indice e tabella aggiornati."""
+        """Fa i conti e porta la raccolta nella cartella comune, con l'indice aggiornato."""
         self.contesto.fine = adesso()
         self.contesto.riepilogo = riassumi(leggi_chiamate(self.cartella))
         self.contesto.controlli = conta_controlli(leggi_controlli(self.cartella))

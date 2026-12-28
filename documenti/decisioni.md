@@ -211,3 +211,8 @@ Le istruzioni sono state rilette per intero dopo il controllore e il registro, p
 - **Dove si contano.** «parola vietata» tra le correzioni, una per battuta, con le parole trovate; `osserva.py` elenca le battute. Le 4 di prima stanno sotto «segreti», tra gli errori.
 - **Nel congedo restano vietate.** Lì una battuta scartata non si rifà: si usa la frase di riserva (RF-4.6).
 - **Differenza dai requisiti.** RF-4.1 mette i segreti tra le regole che fanno rifare la risposta.
+
+## 2026-12-28 — Tabella delle prove
+
+- **`prove.md` si riscrive a comando.** Lo fa `mostra_prove.py --tabella`, quando si vogliono pubblicare i numeri nuovi. Prima si riscriveva alla fine di ogni prova, su ogni computer: bastava una trattativa a testa perché Git trovasse due versioni diverse dello stesso file. Raccolte e indice si aggiornano ancora da soli, perché stanno fuori da Git.
+- **Solo le prove finite.** Una trattativa in pausa esiste su un computer solo. Senza, la tabella esce uguale chiunque la scriva.
