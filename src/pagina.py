@@ -8,7 +8,7 @@ from pathlib import Path
 from pydantic import BaseModel
 
 from archivio import leggi_contesto
-from battuta import con_articolo
+from battuta import con_articolo, detta_dal_cliente
 from economia import Intervallo
 from modelli import MERCANTI
 from mondo import Mondo, TipoOggetto
@@ -16,13 +16,15 @@ from offerta import Offerta
 from partita import Resoconto, resoconto, si_riprende
 from registro import Registrata, RigaTurno, leggi
 from richiesta import in_monete
-from trattativa import Esito, Trattativa
+from trattativa import Esito, MessaggioCliente, Trattativa
 from viste import EsemplareVisto, vista_cliente
 
 
 class OggettoInVista(BaseModel):
     """Un oggetto come lo vede chi tratta."""
 
+    # Il nome in codice: serve a chi compila l'offerta.
+    id: str
     nome: str
     # «l'anello d'argento»: è ciò che finisce nel messaggio quando si tocca l'oggetto.
     con_articolo: str
@@ -67,7 +69,7 @@ class TurnoInVista(BaseModel):
 
     numero: int
     cliente: str
-    # Solo nelle trattative da copione, dove era già compilata: una persona la dice a parole.
+    # Solo se l'ha compilata e il messaggio non la dice già.
     offerta_cliente: OffertaInVista | None
     battuta: str
     offerta: OffertaInVista | None
@@ -87,11 +89,17 @@ class TrattativaInVista(BaseModel):
     cercato: str
     esperto: str
     situazione: str
+    # Vero se chi tratta compila le sue offerte, falso se le dice a parole.
+    compilate: bool
     banco: list[OggettoInVista]
     oggetti: list[OggettoInVista]
     turni: list[TurnoInVista]
     # Il turno dell'ultima offerta del mercante, l'unica che si può accettare; manca se non ce ne sono.
     ultima_offerta: int | None
+    # Le due ultime offerte con i nomi in codice, da cui ripartire per compilarne un'altra. Mancano se si
+    # tratta a parole: quella del cliente sarebbe ciò che ha capito il mercante, che qui non si dice.
+    del_mercante: Offerta | None
+    del_cliente: Offerta | None
     # Quante monete mancano a chi tratta per poterla accettare.
     mancano: int
     # Il mercante ha capito un sì, e chi tratta deve ancora dire se lo era.
@@ -111,6 +119,7 @@ class VoceStorico(BaseModel):
     cliente: str
     situazione: str
     modello: str
+    compilate: bool
     turni: int
     # Manca se è stata interrotta.
     esito: Esito | None
@@ -168,6 +177,7 @@ def oggetti_in_vista(visti: list[EsemplareVisto]) -> list[OggettoInVista]:
     """Gli oggetti come li vede chi tratta, con gli intervalli al posto dei valori veri."""
     return [
         OggettoInVista(
+            id=visto.id,
             nome=visto.tipo.nome,
             con_articolo=con_articolo(visto.tipo),
             categoria=visto.tipo.categoria,
@@ -176,6 +186,14 @@ def oggetti_in_vista(visti: list[EsemplareVisto]) -> list[OggettoInVista]:
         )
         for visto in visti
     ]
+
+
+def offerta_compilata(messaggio: MessaggioCliente, mondo: Mondo) -> OffertaInVista | None:
+    """L'offerta compilata dal cliente; se il messaggio l'ha scritto il programma, la dice già lui."""
+    offerta = messaggio.offerta
+    if offerta is None or messaggio.testo == detta_dal_cliente(offerta, mondo.catalogo):
+        return None
+    return offerta_in_vista(offerta, {tipo.id: tipo for tipo in mondo.catalogo})
 
 
 def mostra(
@@ -200,13 +218,14 @@ def mostra(
         cercato=con_articolo(vista.obiettivo),
         esperto=max(vista.competenze, key=vista.competenze.get),
         situazione=situazione,
+        compilate=trattativa.compilate,
         banco=oggetti_in_vista(vista.banco),
         oggetti=oggetti_in_vista(vista.inventario),
         turni=[
             TurnoInVista(
                 numero=riga.numero,
                 cliente=riga.cliente.testo,
-                offerta_cliente=offerta_in_vista(riga.cliente.offerta, tipi),
+                offerta_cliente=offerta_compilata(riga.cliente, mondo),
                 battuta=riga.battuta,
                 offerta=offerta_in_vista(riga.scheda.offerta if riga.scheda else None, tipi),
                 note=[nota.testo for nota in note if nota.turno == riga.numero],
@@ -215,6 +234,8 @@ def mostra(
             for riga in righe
         ],
         ultima_offerta=con_offerta[-1] if con_offerta else None,
+        del_mercante=ultima if trattativa.compilate else None,
+        del_cliente=trattativa.ultima_del_cliente() if trattativa.compilate else None,
         mancano=max(0, ultima.monete - vista.budget) if ultima else 0,
         da_confermare=trattativa.da_confermare(),
         carte_scoperte=scoperte,
@@ -235,6 +256,7 @@ def voce_storico(file: Path) -> VoceStorico:
         cliente=leggi_contesto(file.parent.parent).scopo.cliente,
         situazione=partenza.situazione,
         modello=nome_modello(partenza.modello),
+        compilate=partenza.compilate,
         turni=len(registrata.turni),
         esito=fine.esito if fine else None,
         guadagno_vero=fine.guadagno_vero if fine else None,

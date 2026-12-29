@@ -105,12 +105,23 @@ def in_vista(offerta: Offerta, catalogo: list[TipoOggetto]) -> str:
     cede = [con_articolo(tipi[nome]) for nome in offerta.oggetti_mercante]
     if offerta.monete < 0:
         cede.append(in_monete(-offerta.monete))
-    if not offerta.oggetti_cliente:
+    if not offerta.oggetti_cliente and offerta.monete >= 0:
         return f"{in_fila(cede)} per {in_monete(offerta.monete)}"
     chiede = [con_articolo(tipi[nome], "di") for nome in offerta.oggetti_cliente]
     if offerta.monete > 0:
         chiede.append(f"di {in_monete(offerta.monete)}")
-    return f"{in_fila(cede) or 'niente'} in cambio {in_fila(chiede)}"
+    return f"{in_fila(cede) or 'niente'} in cambio {in_fila(chiede) or 'di niente'}"
+
+
+def detta_dal_cliente(offerta: Offerta, catalogo: list[TipoOggetto]) -> str:
+    """«Vorrei la tenda per 850 monete.»: il messaggio di chi compila l'offerta e non aggiunge parole."""
+    if offerta.oggetti_mercante or offerta.monete < 0:
+        return f"Vorrei {in_vista(offerta, catalogo)}."
+    # Dà qualcosa senza chiedere niente: «vorrei niente» non lo direbbe nessuno.
+    da = [con_articolo(tipo) for tipo in catalogo if tipo.id in offerta.oggetti_cliente]
+    if offerta.monete:
+        da.append(in_monete(offerta.monete))
+    return f"Ti do {in_fila(da)}, senza niente in cambio."
 
 
 def ancora_valida(offerta: Offerta, catalogo: list[TipoOggetto]) -> str:

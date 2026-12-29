@@ -29,10 +29,10 @@ from partita import (
     resoconto,
     riprendi,
 )
-from registro import RipresaImpossibile, TrattativaOccupata
+from registro import RipresaImpossibile, TrattativaOccupata, leggi
 from richiesta import in_monete, intervallo
 from rivedi import con_segno, detto_dal_mercante, dialogo, finale, ragionamento, scarti
-from trattativa import Trattativa
+from trattativa import MessaggioCliente, Trattativa
 from vista_cliente import che_cosa_sai, dove_sei, elenchi, nome_e_categoria
 from viste import vista_cliente
 
@@ -79,12 +79,12 @@ def senza_interrompere() -> Iterator[list[bool]]:
         signal.signal(signal.SIGINT, prima)
 
 
-def manda(partita: Partita, testo: str, schermo: Schermo) -> bool:
+def manda(partita: Partita, messaggio: MessaggioCliente, schermo: Schermo) -> bool:
     """Un messaggio e la risposta del mercante. Restituisce vero se intanto è stato premuto Ctrl+C."""
     nome, catalogo = partita.trattativa.scenario.mercante.nome, partita.mondo.catalogo
     schermo.scrivi(f"         {nome} ci pensa…")
     with senza_interrompere() as premuto:
-        riga = partita.manda(testo)
+        riga = partita.manda(messaggio)
     righe = detto_dal_mercante(nome, riga)
     if partita.carte_scoperte:
         chiamate = {chiamata["numero"]: chiamata for chiamata in leggi_chiamate(partita.raccolta.cartella)}
@@ -200,13 +200,14 @@ def gioca_i_turni(partita: Partita, schermo: Schermo) -> None:
             partita.lascia()
         elif scritto:
             partita.apri()
-            if not partita.bastano_i_soldi(scritto):
+            messaggio = partita.messaggio(scritto)
+            if not partita.bastano_i_soldi(messaggio):
                 schermo.scrivi(
                     f"Spesa massima raggiunta ({partita.massimo:.2f} $): la trattativa si ferma qui."
                 )
                 return
             try:
-                fermati = manda(partita, scritto, schermo)
+                fermati = manda(partita, messaggio, schermo)
             except MossaNonValida as errore:
                 spiega(errore, partita, schermo)
                 continue
@@ -265,9 +266,10 @@ def scegli_partita(scelte: argparse.Namespace, mondo: Mondo, archivio: Archivio)
         return ClientModelli(modello, raccolta)
 
     if scelte.riprendi:
-        in_pausa = interrotte(archivio)
+        # Per compilare un'offerta servono i campi della pagina: qui si riprende solo ciò che si fa a parole.
+        in_pausa = [file for file in interrotte(archivio) if not leggi(file).partenza.compilate]
         if not in_pausa:
-            raise SystemExit("Su questo computer non ci sono trattative in pausa.")
+            raise SystemExit("Su questo computer non ci sono trattative a parole da riprendere.")
         partita = riprendi(in_pausa[-1], mondo, archivio, crea_client, scelte.massimo)
         if scelte.professore and not partita.carte_scoperte:
             raise SystemExit("Questa trattativa è cominciata a carte coperte: riprendila senza --professore.")

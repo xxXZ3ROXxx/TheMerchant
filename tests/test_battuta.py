@@ -3,7 +3,15 @@
 
 import pytest
 
-from battuta import ancora_valida, con_articolo, in_vista, riempi, sistema, valori_segnaposto
+from battuta import (
+    ancora_valida,
+    con_articolo,
+    detta_dal_cliente,
+    in_vista,
+    riempi,
+    sistema,
+    valori_segnaposto,
+)
 from mondo import carica_mondo
 from offerta import Offerta
 from richiesta import nome_cercabile
@@ -230,10 +238,32 @@ def test_numeri_in_lettere():
             Offerta(oggetti_mercante=["tenda", "corda", "ami"], oggetti_cliente=[], monete=1),
             "la tenda, la corda e gli ami per 1 moneta",
         ),
+        (
+            Offerta(oggetti_mercante=["tenda"], oggetti_cliente=[], monete=-50),
+            "la tenda e 50 monete in cambio di niente",
+        ),
     ],
 )
 def test_offerta_scritta_dal_codice(offerta, attesa):
     assert in_vista(offerta, CATALOGO) == attesa
+
+
+@pytest.mark.parametrize(
+    ("offerta", "attesa"),
+    [
+        (VENDITA, "Vorrei la tenda per 320 monete."),
+        (
+            Offerta(oggetti_mercante=[], oggetti_cliente=["sella"], monete=-700),
+            "Vorrei 700 monete in cambio della sella.",
+        ),
+        (
+            Offerta(oggetti_mercante=[], oggetti_cliente=["sella"], monete=50),
+            "Ti do la sella e 50 monete, senza niente in cambio.",
+        ),
+    ],
+)
+def test_il_messaggio_di_chi_compila_e_non_scrive(offerta, attesa):
+    assert detta_dal_cliente(offerta, CATALOGO) == attesa
 
 
 OFFERTA_DEL_CLIENTE = Offerta(oggetti_mercante=["tenda"], oggetti_cliente=[], monete=95)

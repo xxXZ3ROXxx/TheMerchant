@@ -25,10 +25,29 @@
       <div id="battute" aria-live="polite"></div>
 
       <form id="scrivi" hidden>
-        <textarea id="testo" maxlength="2000" aria-label="Il tuo messaggio"
-          placeholder="Parla con il mercante"></textarea>
+        <!-- Solo se le offerte si compilano: gli oggetti si toccano a lato oppure si trascinano qui. -->
+        <div id="proposta" hidden>
+          <fieldset class="campo">
+            <legend>Tu metti</legend>
+            <div class="messi" id="messi-tuoi"></div>
+            <label><input type="number" id="monete-tue" min="0" step="1" placeholder="0"> monete</label>
+          </fieldset>
+          <fieldset class="campo">
+            <legend id="nome-suo"></legend>
+            <div class="messi" id="messi-suoi"></div>
+            <label><input type="number" id="monete-sue" min="0" step="1" placeholder="0"> monete</label>
+          </fieldset>
+          <div class="sotto">
+            <p id="riepilogo" aria-live="polite"></p>
+            <button type="button" class="leggero" id="dalla-sua"></button>
+            <button type="button" class="leggero" id="dalla-tua">Riparti dalla tua</button>
+            <button type="button" class="leggero" id="svuota">Svuota</button>
+          </div>
+        </div>
+        <textarea id="testo" maxlength="2000" aria-label="Il tuo messaggio"></textarea>
         <button id="invia">Invia</button>
-        <p>
+        <p class="piede">
+          <button type="button" id="apri-lato" aria-expanded="false" aria-controls="lato">Banco e oggetti</button>
           <span>Il mercante è un sistema automatico. Merce e monete sono finte.</span>
           <button type="button" class="leggero" id="lascia">Lascia il banco</button>
         </p>
@@ -40,10 +59,12 @@
       </div>
     </main>
 
-    <aside id="lato" hidden>
+    <aside id="lato" aria-label="Banco e oggetti" hidden>
+      <button type="button" id="chiudi-lato">Torna alla trattativa</button>
       <section class="borsa">
         <strong id="monete"></strong> <span id="monete-parola"></span>
         <p id="obiettivo"></p>
+        <p id="partita"></p>
       </section>
       <details class="pannello" id="banco" open>
         <summary>Sul banco</summary>
@@ -57,8 +78,12 @@
         <summary>Come si tratta</summary>
         <div class="contenuto">
           <ul>
-            <li>Si tratta a parole, come al mercato: le offerte le capisce il mercante.</li>
-            <li>Tocca un oggetto per scriverne il nome nel messaggio.</li>
+            <li class="se-a-parole">Si tratta a parole, come al mercato: le offerte le capisce il mercante.</li>
+            <li class="se-a-parole">Tocca un oggetto per scriverne il nome nel messaggio.</li>
+            <li class="se-compilate">Per fare un'offerta tocca gli oggetti, o trascinali nei due campi, e scrivi
+              le monete dalla parte di chi le dà.</li>
+            <li class="se-compilate">Vale ciò che c'è nei campi: le parole sono in più, e senza campi sono solo
+              una chiacchiera.</li>
             <li>Un'offerta può contenere fino a 6 oggetti tuoi, fino a 6 del mercante e una somma in monete.</li>
             <li>La manifattura va da 10 a 100 e dice in che stato è un oggetto. Ne vedi solo un intervallo: più è lunga la parte colorata, meno ne sei sicuro.</li>
             <li>Il prezzo è una tua stima e può sbagliare. Sbagli meno nella categoria di cui ti intendi.</li>
@@ -72,6 +97,17 @@
   <dialog id="nuova">
     <h2>Nuova trattativa</h2>
     <p>Il banco, la giornata del mercante e i tuoi oggetti cambiano ogni volta.</p>
+    <fieldset class="modi">
+      <legend>Come vuoi fare le offerte</legend>
+      <label>
+        <input type="radio" name="modo" value="parole" checked>
+        <span><b>A parole</b> Parli come al mercato, e il mercante capisce l'offerta da ciò che dici.</span>
+      </label>
+      <label>
+        <input type="radio" name="modo" value="compilate">
+        <span><b>Compilandole</b> Metti oggetti e monete in due campi: l'offerta è quella, senza malintesi.</span>
+      </label>
+    </fieldset>
     <label for="modello">Chi interpreta il mercante</label>
     <select id="modello"></select>
     <details class="opzioni">
@@ -89,6 +125,7 @@
 
   <dialog id="salvate">
     <h2>Trattative salvate</h2>
+    <label class="spunta"><input type="checkbox" id="automatiche"> Anche quelle automatiche, giocate dalle prove</label>
     <div id="elenco"></div>
     <div class="azioni"><button type="button" data-chiudi>Chiudi</button></div>
   </dialog>

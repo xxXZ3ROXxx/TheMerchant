@@ -13,9 +13,11 @@ from pathlib import Path
 from pydantic import BaseModel
 
 from archivio import Archivio, Raccolta, RaccoltaRipresa, Scopo, leggi_chiamate, leggi_contesto
-from battuta import con_articolo
+from battuta import con_articolo, detta_dal_cliente
+from cliente_regole import MossaNonValida, controlla_offerta
 from economia import Intervallo
 from giornata import carica_elenchi
+from istruzioni import etichetta_cache
 from mercante import carica_mercante
 from modelli import MODELLO_MERCANTE, ClientModelli, token_massimi
 from mondo import Esemplare, Mondo
@@ -101,24 +103,37 @@ class Partita:
         risposte = [chiamata["risposta"] for chiamata in leggi_chiamate(self.raccolta.cartella)]
         return sum(risposta["costo"] for risposta in risposte if risposta)
 
-    def bastano_i_soldi(self, testo: str) -> bool:
+    def messaggio(self, testo: str, offerta: Offerta | None = None) -> MessaggioCliente:
+        """Ciò che arriva al mercante. offerta c'è solo se si compila: allora si può anche non scrivere altro.
+
+        Solleva MossaNonValida se l'offerta non è possibile: così non si salva e non si spende niente.
+        """
+        catalogo = self.mondo.catalogo
+        if offerta:
+            problemi = controlla_offerta(offerta, self.trattativa.scenario, catalogo)
+            if problemi:
+                raise MossaNonValida(problemi)
+            testo = testo or detta_dal_cliente(offerta, catalogo)
+        return MessaggioCliente(testo=testo, offerta=offerta)
+
+    def bastano_i_soldi(self, messaggio: MessaggioCliente) -> bool:
         """Vero se il turno sta nella spesa massima anche con tutti i tentativi, ognuno lungo al massimo."""
-        richiesta = componi(self.trattativa, MessaggioCliente(testo=testo), self.mondo.catalogo)
+        richiesta = componi(self.trattativa, messaggio, self.mondo.catalogo)
         peggiore = (TENTATIVI + 1) * costo_previsto(self.modello, [richiesta], token_massimi(self.modello))
         return self.speso() + peggiore <= self.massimo
 
-    def manda(self, testo: str) -> RigaTurno:
+    def manda(self, messaggio: MessaggioCliente) -> RigaTurno:
         """Un messaggio e la risposta del mercante, già salvata. Si paga.
 
-        Gli errori sono quelli di fai_turno. Se il mercante capisce un sì la trattativa resta aperta: chi
-        tratta lo conferma con accetta, oppure con rifiuta_accordo va avanti.
+        Gli errori sono quelli di fai_turno. Se il mercante capisce un sì dalle parole la trattativa resta
+        aperta: chi tratta lo conferma con accetta, oppure con rifiuta_accordo va avanti.
         """
         self.apri()
         etichette = {"prova": self.parte, "seme": self.trattativa.scenario.seme}
         with occupa(self.registro.file):
             fai_turno(
                 self.trattativa,
-                MessaggioCliente(testo=testo),
+                messaggio,
                 self.mondo.catalogo,
                 self.crea_client(self.raccolta, self.modello),
                 etichette,
@@ -175,10 +190,15 @@ def prepara_scenario(mondo: Mondo, situazione: Situazione | None, seme: int | No
 
 
 def si_riprende(file: Path, registrata: Registrata) -> bool:
-    """Vero se è la partita di una persona, in pausa, cominciata su questo computer."""
+    """Vero se è la partita di una persona, in pausa, cominciata su questo computer con il mercante di oggi.
+
+    Se nel frattempo le istruzioni sono cambiate non si può continuare: Registro.riprendi si rifiuterebbe.
+    """
+    partenza = registrata.partenza
     return (
         registrata.fine is None
-        and registrata.partenza.computer == platform.node()
+        and partenza.computer == platform.node()
+        and partenza.istruzioni == etichetta_cache(partenza.scenario.mercante, partenza.compilate)
         and leggi_contesto(file.parent.parent).scopo.cliente == "persona"
     )
 

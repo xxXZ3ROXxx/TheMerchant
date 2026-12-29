@@ -265,5 +265,15 @@ Le istruzioni sono state rilette per intero dopo il controllore e il registro, p
 - **Due modi, scelti all'inizio.** A parole il mercante ricava l'offerta da ciò che il cliente dice; compilata, la trova sul tavolo con chi mette che cosa. Il modo sta nella prima riga del registro e non cambia: una trattativa in pausa riprende nello stesso. Motivo: confrontando i due modi si misura quanto pesa capire il cliente.
 - **Istruzioni e scheda più leggere se è compilata.** Mancano il campo `offerta_del_cliente` e tutto ciò che spiega come ricavarla: 17.300 caratteri invece di 19.480. Un «accetta» chiude subito, perché non c'è niente da confermare.
 - **I due modi non si toccano.** Le istruzioni sono un testo solo con sei posti da riempire, uno per ogni pezzo che cambia. Mercato, conti, controlli e carattere sono in comune. `tests/test_compilate.py` controlla che ognuno abbia la sua scheda e la sua etichetta per la cache e che giocare in un modo non cambi l'altro. Con l'aggiunta del secondo modo le richieste a parole di 73 turni veri sono rimaste identiche.
-- **Differenza dai requisiti.** RI-3 prevedeva un'offerta da compilare nella pagina. Ora ci sono tutti e due i modi nel codice e nei copioni (`prova_modelli.py trattative --compilate`); nella pagina ancora no.
+- **Differenza dai requisiti.** RI-3 prevedeva un'offerta da compilare nella pagina. Ora ci sono tutti e due i modi, nella pagina e nei copioni (`prova_modelli.py trattative --compilate`). Nel terminale si tratta solo a parole: per compilare servirebbe scrivere i nomi in codice.
 - **Che cosa cambia.** Sulle stesse dodici trattative, poco: i particolari sono nella voce 13 di `studio-mercante.md`.
+
+## 2026-12-29 — Offerte compilate nella pagina
+
+- **Due campi, «Tu metti» e «Ottone mette».** Sono le stesse parole del tavolo che legge il mercante. Un oggetto si tocca o si trascina e va da solo dalla sua parte; toccandolo ancora si toglie. Le monete hanno una casella per lato e scriverle da una parte svuota l'altra, perché le mette uno solo dei due.
+- **Vale ciò che c'è nei campi.** Le parole sono in più. Se mancano, il messaggio lo scrive il programma dall'offerta: «Vorrei lo zafferano per 100 monete.». Con i campi vuoti si parla e basta. In una trattativa a parole il server rifiuta un'offerta compilata.
+- **Si riparte da un'offerta già fatta.** Due pulsanti copiano nei campi l'ultima del mercante o la propria, da ritoccare. Se resta uguale a quella del mercante la pagina chiede di confermare l'accordo, come con «Accetta»: non serve una risposta del modello.
+- **Un'offerta impossibile non costa niente.** Monete che non si hanno o un oggetto che non c'è si scoprono prima di chiamare il modello e prima di creare i file. A parole si scoprono solo dopo la risposta.
+- **«Riprendi» solo dove si può.** Se le istruzioni sono cambiate una trattativa in pausa non può continuare, e l'elenco la dà come interrotta invece di proporla e poi rifiutarla. Dal terminale si riprendono solo quelle a parole.
+- **Sul telefono il banco sta accanto a dove si scrive.** Prima era in cima alla pagina, e dopo qualche turno bisognava risalire tutta la chat. Ora si apre da un pulsante, sopra la chat.
+- **L'elenco delle salvate mostra le partite di persone.** Quelle giocate dalle prove, molte di più, compaiono con una spunta.

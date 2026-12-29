@@ -176,6 +176,9 @@ main { display: flex; flex-direction: column; min-height: 0; }
 }
 .mercante h2 { font-size: 18px; color: var(--mattone); }
 .attesa { color: var(--tenue); font-style: italic; }
+/* Tre puntini che si accendono uno dopo l'altro: la risposta può arrivare anche dopo venti secondi. */
+.pensa::after { content: "…"; display: inline-block; overflow: hidden; vertical-align: bottom; width: 0; animation: puntini 1.6s steps(4) infinite; }
+@keyframes puntini { to { width: 1.2em; } }
 
 /* Il cartellino con l'offerta, con il foro per lo spago */
 
@@ -257,7 +260,7 @@ main { display: flex; flex-direction: column; min-height: 0; }
 #scrivi { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; }
 #testo { height: 52px; min-height: 52px; }
 #invia { height: 52px; }
-#scrivi p {
+#scrivi .piede {
   grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
@@ -268,6 +271,30 @@ main { display: flex; flex-direction: column; min-height: 0; }
   color: var(--tenue);
 }
 #rilettura { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; }
+
+/* L'offerta da compilare: due campi affiancati, ognuno con gli oggetti e le monete di una parte */
+
+#proposta { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; }
+.campo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 2px 12px 10px;
+  border: 1px dashed #b89864;
+  border-radius: 8px;
+}
+.accoglie .campo { border-color: var(--turchese); background: #fffaf0; }
+.campo legend { padding: 0 6px; font: 700 18px/1.2 var(--titoli); color: var(--mattone); }
+.campo label { display: flex; align-items: center; gap: 8px; }
+.campo input[type=number] { width: 96px; }
+/* Gli oggetti e la casella delle monete stanno in fila, e vanno a capo insieme. */
+.messi { display: contents; }
+.messo { padding: 0 12px; font-weight: 500; }
+.messo::after { content: "×"; margin-left: 8px; font-weight: 700; }
+.sotto { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; min-height: 44px; }
+#riepilogo { flex: 1 1 260px; }
 
 /* A lato: monete, banco, oggetti */
 
@@ -282,6 +309,10 @@ aside {
 }
 .borsa strong { font: 800 40px/1 var(--titoli); font-variant-numeric: lining-nums; }
 .borsa p { color: var(--tenue); }
+#partita { font-size: 15px; }
+/* Servono solo sugli schermi stretti, dove il banco si apre sopra la chat. */
+#apri-lato, #chiudi-lato { display: none; }
+.compilate .se-a-parole, body:not(.compilate) .se-compilate { display: none; }
 .pannello { flex: none; border-radius: 12px; background: var(--calce); }
 .pannello > summary { padding: 12px 16px; font: 700 22px/1.2 var(--titoli); }
 .contenuto { padding: 0 12px 12px; }
@@ -316,6 +347,7 @@ aside {
   text-align: left;
 }
 .oggetto:hover { background: var(--calce-scura); }
+.oggetto[aria-pressed=true] { background: #fffaf0; box-shadow: inset 0 0 0 2px var(--turchese); }
 .oggetto + .oggetto { margin-top: 4px; }
 .oggetto b { font-weight: 700; }
 .oggetto small { font-size: 14px; color: var(--tenue); }
@@ -357,13 +389,22 @@ dialog {
   background: var(--calce);
   color: var(--inchiostro);
 }
+dialog, .scorri { scrollbar-color: var(--turchese) transparent; }
 dialog::backdrop { background: #0c3940b0; }
 dialog h2 { margin-bottom: 10px; font-size: 28px; }
 dialog label { display: block; margin: 12px 0 4px; }
+.modi { margin: 14px 0 0; padding: 0; border: 0; }
+.modi legend { padding: 0; font-weight: 700; }
+.modi label { display: flex; align-items: flex-start; gap: 10px; margin: 6px 0 0; padding: 8px 12px; border: 1px solid var(--riga); border-radius: 8px; cursor: pointer; }
+.modi label:has(:checked) { border-color: var(--turchese); background: #fffaf0; box-shadow: inset 0 0 0 1px var(--turchese); }
+.modi input { flex: none; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--turchese); }
+.modi b { display: block; }
 .opzioni { margin-top: 12px; }
 .opzioni summary { font-weight: 700; }
 .azioni { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 18px; }
 
+.spunta { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; }
+.spunta input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--turchese); }
 .salvata {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -381,6 +422,8 @@ dialog label { display: block; margin: 12px 0 4px; }
 .salvata small { color: var(--tenue); font-size: 15px; }
 .salvata small:last-child { text-align: right; }
 
+/* Uno schermo basso: gli archi lasciano posto alla chat. */
+@media (max-height: 800px) { .archi { height: 40px; } }
 @media (max-width: 900px) {
   html, body { height: auto; }
   body { min-height: 100vh; }
@@ -389,15 +432,28 @@ dialog label { display: block; margin: 12px 0 4px; }
   main { flex: 1; }
   aside { order: -1; padding: 0; overflow: visible; }
   #battute { padding-inline: 0; overflow: visible; }
-  /* La casella per scrivere resta in basso: scorrendo, l'ultima battuta si ferma sopra. */
-  #battute > * { scroll-margin-bottom: 190px; }
   .cliente, .mercante { max-width: 92%; }
-  #scrivi, #rilettura { position: sticky; bottom: 0; box-shadow: 0 -6px 18px #2c201733; }
+  .cominciata #scrivi, #rilettura { position: sticky; bottom: 0; box-shadow: 0 -6px 18px #2c201733; }
+  /* Finché non si è detto niente il banco sta in cima; poi si apre da un pulsante accanto a dove si scrive. */
+  .cominciata aside { display: none; }
+  .cominciata #apri-lato { display: block; padding: 0 12px; }
+  .piede span { order: 1; flex-basis: 100%; font-size: 13px; }
+  .sotto { min-height: 0; }
+  #riepilogo { flex-basis: 100%; }
+  .lato-aperto { overflow: hidden; }
+  .lato-aperto aside { display: flex; position: fixed; inset: 0; z-index: 1; padding: 16px; overflow-y: auto; background: var(--tufo); }
+  .lato-aperto #chiudi-lato { display: block; position: sticky; bottom: 0; order: 1; flex: none; margin-top: auto; }
 }
 @media (max-width: 640px) {
-  .barra h1 { flex-basis: 100%; font-size: 28px; }
-  .barra button { padding: 0 8px; }
+  .barra h1 { font-size: 28px; }
+  .barra button { order: 1; padding: 0 8px; }
+  .barra button:first-of-type { margin-left: -8px; }
+  .campo { gap: 6px; padding-inline: 8px; }
+  .campo input[type=number] { width: 74px; }
   .docente .mercante { display: block; }
   .pensiero { margin-top: 12px; padding: 10px 0 0; border-left: 0; border-top: 1px solid var(--riga); }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  .pensa::after { width: 1.2em; animation: none; }
+}

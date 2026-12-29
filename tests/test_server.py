@@ -2,6 +2,7 @@
 # l'archivio temporaneo. La regola che conta di più: durante la trattativa non parte nessun segreto.
 
 import json
+from argparse import Namespace
 from pathlib import Path
 
 import pytest
@@ -9,7 +10,9 @@ from fastapi.testclient import TestClient
 
 import partita as partita_modulo
 from archivio import leggi_contesto
+from chat import scegli_partita
 from modelli import MERCANTI, MODELLO_MERCANTE
+from mondo import carica_mondo
 from osserva import si_conta
 from pagina import id_salvata
 from partita import PAGINA
@@ -18,7 +21,7 @@ from server import INDIRIZZO, WEB, crea_app
 from test_archivio import archivio, client, comune  # noqa: F401
 from test_chat import FRAINTESO, SALUTO, rete
 from test_modelli import risposta_errore
-from test_turno import GIUSTA, SVENDITA, a_voce
+from test_turno import CERCATO, GIUSTA, SVENDITA, a_voce, voce
 from viste import stime_del_mercante
 
 # Con questo seme il cliente cerca lo zafferano, come nelle prove sul turno, ma ha un budget normale.
@@ -171,7 +174,7 @@ def test_se_mistral_non_risponde_la_trattativa_resta(pagina):
 
 
 def test_la_spesa_massima(pagina, monkeypatch):
-    monkeypatch.setattr(partita_modulo.Partita, "bastano_i_soldi", lambda partita, testo: False)
+    monkeypatch.setattr(partita_modulo.Partita, "bastano_i_soldi", lambda partita, messaggio: False)
     browser = pagina(SALUTO)
     fermata = di(browser, comincia(browser), "Buongiorno!")
     assert fermata.status_code == 409
@@ -263,3 +266,91 @@ def test_si_sceglie_chi_interpreta_il_mercante(pagina, archivio):  # noqa: F811
         assert leggi(trattative(archivio)[-1]).partenza.modello == usato
     assert {voce["modello"] for voce in browser.get("/registri").json()} == set(MERCANTI.values())
     assert browser.post("/trattative", json={"modello": "un-altro"}).status_code == 422
+
+
+def senza_lettura(voce):
+    """La scheda come la scrive il mercante quando l'offerta è già compilata: con un campo in meno."""
+    return {
+        "scheda": {nome: valore for nome, valore in voce["scheda"].items() if nome != "offerta_del_cliente"}
+    }
+
+
+def proponi(browser, trattativa, testo="", **offerta):
+    """Un'offerta compilata: solo monete per l'oggetto cercato, se non si dice altro."""
+    intera = {"oggetti_mercante": [CERCATO], "oggetti_cliente": [], "monete": 0, **offerta}
+    return browser.post(f"/trattative/{trattativa['id']}/turni", json={"testo": testo, "offerta": intera})
+
+
+def test_una_trattativa_con_le_offerte_compilate(pagina, archivio, monkeypatch):  # noqa: F811
+    ricco(monkeypatch)
+    andata = voce("accetta", 600, "Affare fatto.")
+    browser = pagina(*[senza_lettura(una) for una in (SALUTO, GIUSTA, GIUSTA, andata)])
+    nuova = comincia(browser, compilate=True)
+    assert (nuova["compilate"], nuova["del_mercante"], nuova["del_cliente"]) == (True, None, None)
+    assert CERCATO in [oggetto["id"] for oggetto in nuova["banco"]]
+    # Si può anche solo parlare.
+    assert di(browser, nuova, "Buongiorno!").json()["turni"][0]["offerta_cliente"] is None
+    # Senza parole il messaggio lo scrive il programma, e l'offerta non si ripete due volte.
+    dopo = proponi(browser, nuova, monete=100).json()
+    assert dopo["turni"][1]["cliente"] == "Vorrei lo zafferano per 100 monete."
+    assert dopo["turni"][1]["offerta_cliente"] is None
+    assert (dopo["del_mercante"]["monete"], dopo["del_cliente"]["monete"]) == (900, 100)
+    dopo = proponi(browser, nuova, "Questa è l'ultima.", monete=500).json()
+    assert dopo["turni"][2]["cliente"] == "Questa è l'ultima."
+    assert dopo["turni"][2]["offerta_cliente"] == {"prende": ["lo zafferano"], "da": ["500 monete"]}
+    # Il mercante trova sul tavolo l'offerta, e un suo sì chiude senza altre domande.
+    assert "Offerta del cliente, fatta ora" in browser.rete.richieste[-1]["messages"][1]["content"]
+    fine = proponi(browser, nuova, monete=600).json()
+    assert (fine["esito"], fine["da_confermare"]) == ("accordo", False)
+    assert leggi(trattative(archivio)[0]).partenza.compilate
+    assert browser.get("/registri").json()[0]["compilate"]
+
+
+def test_i_due_modi_di_offrire_non_si_mescolano(pagina, archivio):  # noqa: F811
+    browser = pagina(GIUSTA)
+    a_parole = comincia(browser)
+    assert not a_parole["compilate"]
+    assert proponi(browser, a_parole, "Cento.", monete=100).status_code == 422
+    # A parole la pagina non riceve le offerte in codice: quella del cliente è ciò che ha capito il mercante.
+    dopo = di(browser, a_parole, "Cento.").json()
+    assert (dopo["del_mercante"], dopo["del_cliente"]) == (None, None)
+    assert len(browser.rete.richieste) == 1
+
+
+@pytest.mark.parametrize(
+    ("offerta", "problema"),
+    [
+        ({"monete": 200_000}, "ma ne hai"),
+        ({"oggetti_mercante": ["inventato"], "monete": 10}, "non c'è sul banco"),
+        ({"oggetti_mercante": [CERCATO, CERCATO], "monete": 10}, "più volte"),
+        ({"oggetti_mercante": [], "monete": 10}, "almeno un oggetto"),
+    ],
+)
+def test_un_offerta_compilata_impossibile_non_costa_niente(pagina, archivio, offerta, problema):  # noqa: F811
+    browser = pagina()
+    risposta = proponi(browser, comincia(browser, compilate=True), **offerta)
+    assert risposta.status_code == 422
+    assert problema in risposta.json()["problemi"][0]
+    assert risposta.json()["capita"] is None
+    # Non è partita nessuna richiesta, e non resta un file vuoto.
+    assert browser.rete.richieste == []
+    assert trattative(archivio) == []
+
+
+def test_una_compilata_si_riprende_dalla_pagina(pagina, archivio):  # noqa: F811
+    with pagina(senza_lettura(SALUTO)) as browser:
+        proponi(browser, comincia(browser, compilate=True), monete=10)
+    browser = pagina()
+    voce_salvata = browser.get("/registri").json()[0]
+    ripresa = browser.post(f"/registri/{voce_salvata['id']}/ripresa").json()
+    assert ripresa["compilate"] and ripresa["del_cliente"]["monete"] == 10
+    # Il terminale non ha i campi per compilare, quindi non la propone.
+    with pytest.raises(SystemExit, match="non ci sono"):
+        scegli_partita(Namespace(riprendi=True), carica_mondo(), archivio)
+
+
+def test_se_il_mercante_cambia_non_si_propone_di_riprendere(pagina, archivio, monkeypatch):  # noqa: F811
+    with pagina(SALUTO) as browser:
+        di(browser, comincia(browser), "Buongiorno!")
+    monkeypatch.setattr(partita_modulo, "etichetta_cache", lambda mercante, compilate: "ottone-diverso")
+    assert not pagina().get("/registri").json()[0]["si_riprende"]

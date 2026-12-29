@@ -22,6 +22,7 @@ from archivio import ARCHIVIO, Archivio, Raccolta
 from cliente_regole import MossaNonValida
 from modelli import MERCANTI, MODELLO_MERCANTE, ClientModelli, ModelloNonDisponibile
 from mondo import carica_mondo
+from offerta import Offerta
 from pagina import (
     TrattativaInVista,
     VoceStorico,
@@ -48,6 +49,8 @@ class NuovaTrattativa(BaseModel):
     seme: int | None = Field(default=None, ge=0, lt=SEME_MASSIMO)
     situazione: int | None = None
     modello: str = MODELLO_MERCANTE
+    # Come si fanno le offerte: a parole, oppure compilandole. Resta così fino alla fine.
+    compilate: bool = False
 
     @field_validator("modello")
     @classmethod
@@ -59,9 +62,10 @@ class NuovaTrattativa(BaseModel):
 
 
 class Messaggio(BaseModel):
-    """Ciò che chi tratta dice al mercante, offerta compresa: la capisce lui dalle parole."""
+    """Ciò che chi tratta dice al mercante. L'offerta c'è solo se si compila: a parole la capisce lui."""
 
-    testo: str = Field(min_length=1, max_length=MESSAGGIO_MASSIMO)
+    testo: str = Field(default="", max_length=MESSAGGIO_MASSIMO)
+    offerta: Offerta | None = None
 
 
 class Nota(BaseModel):
@@ -190,7 +194,7 @@ def crea_app(
         situazione = next((una for una in carica_situazioni() if una.numero == scelte.situazione), None)
         scenario = prepara_scenario(mondo, situazione, scelte.seme)
         testo = situazione.testo if situazione else ""
-        trattativa = Trattativa.comincia(scenario)
+        trattativa = Trattativa.comincia(scenario, scelte.compilate)
         return apri(
             Partita(
                 mondo,
@@ -211,11 +215,13 @@ def crea_app(
     @app.post("/trattative/{id_trattativa}/turni")
     def turno(id_trattativa: str, messaggio: Messaggio, dopo: BackgroundTasks) -> TrattativaInVista:
         """Un messaggio e la risposta del mercante (RI-3)."""
-        testo = messaggio.testo.strip()
-        if not testo:
+        testo, offerta = messaggio.testo.strip(), messaggio.offerta
+        if not testo and not offerta:
             raise HTTPException(422, "Il messaggio è vuoto.")
         aperta = trova(id_trattativa)
         with aperta.mossa() as partita:
+            if offerta and not partita.trattativa.compilate:
+                raise HTTPException(422, "In questa trattativa le offerte si fanno a parole.")
             if partita.trattativa.da_confermare():
                 # Chi scrive invece di confermare ha detto di no.
                 partita.rifiuta_accordo()
@@ -225,10 +231,11 @@ def crea_app(
                     return vista(id_trattativa, partita)
             if partita.trattativa.esito:
                 raise HTTPException(409, "La trattativa è già finita.")
+            detto = partita.messaggio(testo, offerta)
             partita.apri()
-            if not partita.bastano_i_soldi(testo):
+            if not partita.bastano_i_soldi(detto):
                 raise HTTPException(409, f"Spesa massima raggiunta: {partita.massimo:.2f} $ per trattativa.")
-            partita.manda(testo)
+            partita.manda(detto)
             if partita.trattativa.esito:
                 dopo.add_task(aperta.salva)
             return vista(id_trattativa, partita)

@@ -29,7 +29,7 @@ uv run --env-file .env python src/server.py
 
 Il browser si apre su http://127.0.0.1:8000. La pagina funziona solo dal computer su cui è acceso il server; per spegnerlo si preme Ctrl+C.
 
-- **Nuova trattativa** prepara un banco a caso, oppure lo scenario con il numero indicato nelle opzioni. Si sceglie anche il modello che interpreta il mercante: DeepSeek V4.1 Flash, quello proposto, o GLM-5.3.
+- **Nuova trattativa** prepara un banco a caso, oppure lo scenario con il numero indicato nelle opzioni. Si sceglie come fare le offerte, a parole oppure compilandole, e il modello che interpreta il mercante: DeepSeek V4.1 Flash, quello proposto, o GLM-5.3.
 - **Trattative salvate** riprende quelle in pausa e rilegge le altre turno per turno, senza chiamare il modello.
 - **Vista docente** mostra il ragionamento del mercante accanto a ogni risposta. Una trattativa giocata così si salva, ma non entra nei risultati.
 

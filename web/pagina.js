@@ -12,6 +12,14 @@ let rilettura = false;
 let finoA = null;
 // L'ultimo turno in cui si è risposto «no» a un accordo capito male: la domanda non si ripete.
 let negato = null;
+// Gli oggetti messi nei due campi dell'offerta, con i nomi in codice; le monete stanno nelle caselle.
+let messi = { tuoi: [], suoi: [] };
+// L'oggetto che si sta trascinando verso i campi, con il lato a cui appartiene.
+let trascinato = null;
+
+// Gli stessi limiti del server, che li controlla di nuovo.
+const OGGETTI_MASSIMI = 6;
+const TURNI_MASSIMI = 30;
 
 // ---------- Attrezzi ----------
 
@@ -65,27 +73,54 @@ const daConfermare = () => trattativa.da_confermare && !rilettura && negato !== 
 
 // ---------- A lato: monete, banco e oggetti ----------
 
-function disegnaOggetto(oggetto) {
+// lato: «tuoi» se l'oggetto è di chi tratta, «suoi» se è del mercante.
+function disegnaOggetto(oggetto, lato) {
   const [basso, alto] = oggetto.manifattura;
   // La manifattura va da 10 a 100: qui diventa una percentuale della barra.
   const scala = crea("span", { className: "scala" });
   scala.style.setProperty("--sinistra", `${(basso - 10) / 0.9}%`);
   scala.style.setProperty("--destra", `${(100 - alto) / 0.9}%`);
-  return crea(
+  const pulsante = crea(
     "button",
-    { type: "button", className: "oggetto", title: "Scrivi il nome nel messaggio", onclick: () => nomina(oggetto) },
+    {
+      type: "button",
+      className: "oggetto",
+      title: trattativa.compilate ? "Metti nell'offerta o togli" : "Scrivi il nome nel messaggio",
+      onclick: () => tocca(oggetto, lato),
+    },
     crea("b", {}, oggetto.nome),
     crea("span", {}, `${intervallo(oggetto.stima)} monete`),
     scala,
     crea("small", {}, `manifattura ${intervallo(oggetto.manifattura)}`),
     crea("small", {}, `scarto ${alto - basso}`),
   );
+  pulsante.dataset.oggetto = oggetto.id;
+  if (trattativa.compilate) {
+    pulsante.draggable = true;
+    pulsante.ondragstart = (evento) => {
+      trascinato = { oggetto, lato };
+      evento.dataTransfer.setData("text/plain", oggetto.con_articolo);
+    };
+    pulsante.ondragend = () => {
+      trascinato = null;
+      cerca("proposta").classList.remove("accoglie");
+    };
+  }
+  return pulsante;
+}
+
+// Un tocco su un oggetto: finisce nell'offerta oppure nel messaggio, secondo come si tratta.
+function tocca(oggetto, lato) {
+  if (cerca("scrivi").hidden || cerca("invia").disabled) return;
+  if (!trattativa.compilate) nomina(oggetto);
+  else if (messi[lato].includes(oggetto.id)) togli(oggetto.id, lato);
+  else metti(oggetto.id, lato);
 }
 
 // Mette il nome dell'oggetto dove si sta scrivendo.
 function nomina(oggetto) {
   const casella = cerca("testo");
-  if (casella.disabled || cerca("scrivi").hidden) return;
+  apriLato(false);
   const prima = casella.value.slice(0, casella.selectionStart);
   const spazio = prima && !/\s$/.test(prima) ? " " : "";
   casella.setRangeText(`${spazio}${oggetto.con_articolo} `, casella.selectionStart, casella.selectionEnd, "end");
@@ -97,8 +132,9 @@ function disegnaLato() {
   const spese = resoconto?.accordo?.monete ?? 0;
   cerca("monete").textContent = budget - spese;
   cerca("monete-parola").textContent = budget - spese === 1 ? "moneta in tasca" : "monete in tasca";
+  cerca("apri-lato").textContent = `Banco e oggetti, ${inMonete(budget - spese)}`;
   cerca("obiettivo").textContent =
-    `Sei venuto per ${cercato}, ma puoi trattare su tutto. Lo interpreta ${trattativa.modello}.` + (situazione ? ` Da provare, se vuoi: ${situazione}` : "");
+    `Sei venuto per ${cercato}, ma puoi trattare su tutto.` + (situazione ? ` Da provare, se vuoi: ${situazione}` : "");
 
   const categorie = [...new Set(banco.map((oggetto) => oggetto.categoria))];
   cerca("banco").querySelector(".contenuto").replaceChildren(
@@ -110,13 +146,102 @@ function disegnaLato() {
         crea("small", { className: "quanti" }, suoi.length),
       ];
       const parte = crea("details", { className: "categoria" }, crea("summary", {}, titolo));
-      parte.append(crea("div", {}, suoi.map(disegnaOggetto)));
+      parte.append(crea("div", {}, suoi.map((oggetto) => disegnaOggetto(oggetto, "suoi"))));
       // Aperta all'inizio solo quella dell'oggetto cercato, così si vede come funziona.
       parte.open = suoi.some((oggetto) => oggetto.con_articolo === cercato);
       return parte;
     }),
   );
-  cerca("oggetti").querySelector(".contenuto").replaceChildren(...oggetti.map(disegnaOggetto));
+  cerca("oggetti").querySelector(".contenuto").replaceChildren(...oggetti.map((oggetto) => disegnaOggetto(oggetto, "tuoi")));
+}
+
+// A che punto è e come si gioca: cambia a ogni turno.
+function disegnaPartita() {
+  const giocati = trattativa.turni.length;
+  const punto = trattativa.esito || rilettura ? `${giocati} ${giocati === 1 ? "turno" : "turni"}` : `Turno ${giocati + 1} di ${TURNI_MASSIMI}`;
+  const modo = trattativa.compilate ? "offerte compilate" : "offerte a parole";
+  cerca("partita").textContent = `${punto}, ${modo}. ${trattativa.mercante} è interpretato da ${trattativa.modello}.`;
+}
+
+// Sugli schermi stretti, a trattativa cominciata, il banco sta in un foglio che si apre sopra la chat.
+function apriLato(aperto) {
+  if (document.body.classList.contains("lato-aperto") === aperto) return;
+  document.body.classList.toggle("lato-aperto", aperto);
+  // Sotto il foglio non si tocca niente, nemmeno con la tastiera.
+  document.querySelector("main").inert = document.querySelector("header").inert = aperto;
+  cerca("apri-lato").ariaExpanded = aperto;
+  if (aperto) cerca("banco").open = cerca("oggetti").open = true;
+  cerca(aperto ? "chiudi-lato" : "apri-lato").focus();
+}
+
+// ---------- L'offerta compilata ----------
+
+function metti(id, lato) {
+  if (messi[lato].includes(id)) return;
+  if (messi[lato].length === OGGETTI_MASSIMI) {
+    cerca("riepilogo").textContent = `Al massimo ${OGGETTI_MASSIMI} oggetti per parte: prima togline uno.`;
+    return;
+  }
+  messi[lato].push(id);
+  disegnaProposta();
+}
+
+function togli(id, lato) {
+  messi[lato] = messi[lato].filter((messo) => messo !== id);
+  disegnaProposta();
+}
+
+// Riempie i campi con un'offerta già fatta, da cui ripartire; senza, li svuota.
+function riparti(offerta) {
+  messi = { tuoi: [...(offerta?.oggetti_cliente ?? [])], suoi: [...(offerta?.oggetti_mercante ?? [])] };
+  const monete = offerta?.monete ?? 0;
+  cerca("monete-tue").value = monete > 0 ? monete : "";
+  cerca("monete-sue").value = monete < 0 ? -monete : "";
+  disegnaProposta();
+}
+
+// Ciò che c'è nei campi, come lo vuole il server; null se sono vuoti.
+function offertaCompilata() {
+  const monete = Number(cerca("monete-tue").value) - Number(cerca("monete-sue").value);
+  if (!messi.tuoi.length && !messi.suoi.length && !monete) return null;
+  return { oggetti_mercante: messi.suoi, oggetti_cliente: messi.tuoi, monete };
+}
+
+// Un'offerta con i nomi degli oggetti: che cosa prende e che cosa dà chi tratta.
+function conINomi({ oggetti_mercante: suoi, oggetti_cliente: tuoi, monete }) {
+  const nome = (id) => [...trattativa.banco, ...trattativa.oggetti].find((oggetto) => oggetto.id === id).con_articolo;
+  const prende = suoi.map(nome);
+  const da = tuoi.map(nome);
+  if (monete) (monete > 0 ? da : prende).push(inMonete(Math.abs(monete)));
+  return { prende, da };
+}
+
+const stessaOfferta = (una, altra) =>
+  una.monete === altra.monete &&
+  ["oggetti_mercante", "oggetti_cliente"].every((parte) => `${una[parte].toSorted()}` === `${altra[parte].toSorted()}`);
+
+function disegnaProposta() {
+  cerca("invia").textContent = "Invia";
+  if (!trattativa.compilate) return;
+  for (const [lato, oggetti] of [["tuoi", trattativa.oggetti], ["suoi", trattativa.banco]]) {
+    const scelti = messi[lato].map((id) => oggetti.find((oggetto) => oggetto.id === id));
+    cerca(`messi-${lato}`).replaceChildren(
+      ...scelti.map(({ id, nome }) =>
+        crea("button", { type: "button", className: "messo", ariaLabel: `Togli ${nome}`, onclick: () => togli(id, lato) }, nome)),
+    );
+  }
+  for (const pulsante of document.querySelectorAll("[data-oggetto]")) {
+    pulsante.ariaPressed = [...messi.tuoi, ...messi.suoi].includes(pulsante.dataset.oggetto);
+  }
+  const offerta = offertaCompilata();
+  const { prende, da } = offerta ? conINomi(offerta) : {};
+  cerca("riepilogo").textContent = offerta
+    ? `Prendi ${elenca(prende)}. Dai ${elenca(da)}.`
+    : "Tocca gli oggetti per comporre l'offerta, oppure parla e basta.";
+  cerca("dalla-sua").hidden = !trattativa.del_mercante;
+  cerca("dalla-tua").hidden = !trattativa.del_cliente;
+  cerca("svuota").hidden = !offerta;
+  if (offerta) cerca("invia").textContent = "Fai l'offerta";
 }
 
 // ---------- La chat ----------
@@ -192,15 +317,21 @@ function disegnaPensiero({ pensiero }) {
   );
 }
 
+// Il messaggio di chi tratta e, se l'ha compilata, la sua offerta.
+function disegnaMessaggio(testo, offerta) {
+  const lato = (chi, voci) => crea("small", {}, crea("b", {}, `${chi} `), elenca(voci));
+  return crea(
+    "div",
+    { className: "cliente" },
+    testo,
+    offerta && lato(rilettura ? "Il cliente mette" : "Tu metti", offerta.da),
+    offerta && lato(`${trattativa.mercante} mette`, offerta.prende),
+  );
+}
+
 function disegnaTurno(turno) {
-  const offerta = turno.offerta_cliente;
   return [
-    crea(
-      "div",
-      { className: "cliente" },
-      turno.cliente,
-      offerta ? crea("small", {}, `Offerta: prende ${elenca(offerta.prende)} e dà ${elenca(offerta.da)}`) : null,
-    ),
+    disegnaMessaggio(turno.cliente, turno.offerta_cliente),
     crea(
       "article",
       { className: "mercante" },
@@ -219,7 +350,7 @@ function disegnaTurno(turno) {
 
 // Una domanda in fondo alla chat, prima di una mossa che non si può annullare.
 function domanda(testo, si, alSi, no, alNo) {
-  document.querySelector(".domanda")?.remove();
+  document.querySelectorAll(".domanda, .avviso").forEach((elemento) => elemento.remove());
   const riquadro = crea(
     "div",
     { className: "domanda" },
@@ -323,8 +454,8 @@ function disegnaResoconto() {
 const inFondo = () => {
   const battute = cerca("battute");
   battute.scrollTop = battute.scrollHeight;
-  // Sugli schermi stretti scorre la pagina intera.
-  if (innerWidth <= 900) battute.lastElementChild?.scrollIntoView({ block: "end" });
+  // Sugli schermi stretti scorre la pagina intera, e in fondo c'è la casella per scrivere.
+  if (innerWidth <= 900) scrollTo(0, document.body.scrollHeight);
 };
 
 function disegna() {
@@ -348,9 +479,18 @@ function disegna() {
     );
   }
 
+  const siTratta = !rilettura && !trattativa.esito;
   document.body.classList.remove("senza-lato");
+  document.body.classList.toggle("compilate", trattativa.compilate);
+  document.body.classList.toggle("cominciata", siTratta && turni.length > 0);
   cerca("lato").hidden = false;
-  cerca("scrivi").hidden = rilettura || Boolean(trattativa.esito);
+  cerca("scrivi").hidden = !siTratta;
+  cerca("proposta").hidden = !trattativa.compilate;
+  cerca("nome-suo").textContent = `${trattativa.mercante} mette`;
+  cerca("dalla-sua").textContent = "Parti dalla sua";
+  cerca("testo").placeholder = trattativa.compilate ? "Due parole, se vuoi" : "Parla con il mercante";
+  disegnaPartita();
+  disegnaProposta();
   cerca("rilettura").hidden = !rilettura;
   cerca("un-turno").textContent = finoA === null || finiti ? "Un turno alla volta" : `Avanti (${finoA} di ${trattativa.turni.length})`;
   disegnaVistaDocente();
@@ -378,7 +518,10 @@ function mostra(nuova, daRileggere = false) {
   trattativa = nuova;
   rilettura = daRileggere;
   if (cambiata) finoA = negato = null;
-  if (cambiata || finita) disegnaLato();
+  if (cambiata || finita) {
+    disegnaLato();
+    riparti(null);
+  }
   // L'indirizzo ricorda la trattativa aperta: ricaricando la pagina si ritrova.
   history.replaceState(null, "", daRileggere ? location.pathname : `#${nuova.id}`);
   disegna();
@@ -386,6 +529,8 @@ function mostra(nuova, daRileggere = false) {
 
 function benvenuto() {
   trattativa = null;
+  apriLato(false);
+  document.body.classList.remove("cominciata");
   history.replaceState(null, "", location.pathname);
   document.body.classList.add("senza-lato");
   document.body.classList.remove("docente");
@@ -418,8 +563,8 @@ function avvisa(contenuto, riprova) {
 }
 
 const occupato = (si) => {
-  for (const id of ["testo", "invia", "lascia", "docente"]) cerca(id).disabled = si;
-  for (const pulsante of document.querySelectorAll("#battute button")) pulsante.disabled = si;
+  const comandi = document.querySelectorAll("#scrivi button, #scrivi input, #scrivi textarea, #battute button, #docente");
+  for (const comando of comandi) comando.disabled = si;
 };
 
 // Accordo, uscita o «continuo»: il server risponde con la trattativa aggiornata.
@@ -440,32 +585,45 @@ async function nega() {
   cerca("testo").focus();
 }
 
-async function manda(testo) {
+// Il messaggio va al server con l'offerta, se si compila. L'offerta uguale a quella del mercante è un sì:
+// si chiede conferma come quando si tocca «Accetta», e non serve una risposta.
+function parti() {
+  const testo = cerca("testo").value.trim();
+  const offerta = trattativa.compilate ? offertaCompilata() : null;
+  if (offerta && trattativa.del_mercante && stessaOfferta(offerta, trattativa.del_mercante) && !trattativa.mancano) {
+    chiediAccordo(conINomi(offerta), false);
+  } else if (testo || offerta) {
+    manda(testo, offerta);
+  }
+}
+
+async function manda(testo, offerta) {
   const casella = cerca("testo");
   occupato(true);
   casella.value = "";
   document.querySelectorAll(".domanda, .avviso, #battute > .attesa").forEach((elemento) => elemento.remove());
   const attesa = [
-    crea("div", { className: "cliente" }, testo),
-    crea("p", { className: "attesa" }, `${trattativa.mercante} ci pensa…`),
+    disegnaMessaggio(testo, offerta && conINomi(offerta)),
+    crea("p", { className: "attesa pensa" }, `${trattativa.mercante} ci pensa`),
   ];
   cerca("battute").append(...attesa);
   inFondo();
   try {
-    mostra(await chiedi(`trattative/${trattativa.id}/turni`, { testo }));
+    mostra(await chiedi(`trattative/${trattativa.id}/turni`, { testo, offerta }));
+    riparti(null);
   } catch (errore) {
     // Il messaggio non conta: torna nella casella, da correggere o da rimandare.
     attesa.forEach((elemento) => elemento.remove());
     casella.value = testo;
     if (errore.problemi) {
-      const { prende = [], da = [] } = errore.capita ?? {};
+      const { capita } = errore;
       avvisa([
         crea("b", {}, `Questo messaggio non conta e ${trattativa.mercante} non se ne ricorda.`),
-        crea("p", {}, `Aveva capito: prendi ${elenca(prende)} e dai ${elenca(da)}. Ma:`),
+        crea("p", {}, capita ? `Aveva capito: prendi ${elenca(capita.prende)} e dai ${elenca(capita.da)}. Ma:` : "L'offerta non si può fare:"),
         crea("ul", {}, errore.problemi.map((problema) => crea("li", {}, problema))),
       ]);
     } else {
-      avvisa(errore.spiegazione, errore.stato === 409 ? null : () => manda(casella.value.trim() || testo));
+      avvisa(errore.spiegazione, errore.stato === 409 ? null : parti);
     }
   }
   occupato(false);
@@ -497,6 +655,7 @@ async function comincia() {
     mostra(await chiedi("trattative", {
       seme: seme === "" ? null : Number(seme),
       situazione: situazione === "" ? null : Number(situazione),
+      compilate: document.querySelector("[name=modo]:checked").value === "compilate",
       ...(cerca("modello").value ? { modello: cerca("modello").value } : {}),
     }));
     // Se la vista docente era già accesa vale da subito.
@@ -521,6 +680,7 @@ function disegnaSalvata(voce) {
   const segni = [
     `${voce.modello}.`,
     CHI[voce.cliente] + voce.situazione,
+    voce.compilate ? "Offerte compilate." : "",
     voce.carte_scoperte ? "Carte scoperte." : "",
   ].filter(Boolean);
   return crea(
@@ -533,12 +693,20 @@ function disegnaSalvata(voce) {
   );
 }
 
+// Le trattative arrivate con l'ultima richiesta: cambiando la spunta non serve chiederle di nuovo.
+let salvate = [];
+
+function disegnaElenco() {
+  const voci = salvate.filter((voce) => voce.cliente === "persona" || cerca("automatiche").checked);
+  cerca("elenco").replaceChildren(...(voci.length ? voci.map(disegnaSalvata) : [crea("p", {}, "Ancora nessuna.")]));
+}
+
 async function apriSalvate() {
   cerca("elenco").replaceChildren(crea("p", { className: "attesa" }, "Cerco le trattative…"));
   cerca("salvate").showModal();
   try {
-    const voci = await chiedi("registri");
-    cerca("elenco").replaceChildren(...(voci.length ? voci.map(disegnaSalvata) : [crea("p", {}, "Ancora nessuna.")]));
+    salvate = await chiedi("registri");
+    disegnaElenco();
   } catch (errore) {
     cerca("elenco").replaceChildren(crea("p", {}, errore.spiegazione));
   }
@@ -566,8 +734,7 @@ async function apriSalvata(voce) {
 
 cerca("scrivi").onsubmit = (evento) => {
   evento.preventDefault();
-  const testo = cerca("testo").value.trim();
-  if (testo && !cerca("invia").disabled) manda(testo);
+  if (!cerca("invia").disabled) parti();
 };
 // Invio manda, Maiuscole+Invio va a capo.
 cerca("testo").onkeydown = (evento) => {
@@ -576,10 +743,37 @@ cerca("testo").onkeydown = (evento) => {
     cerca("scrivi").requestSubmit();
   }
 };
+// Le monete le mette uno solo dei due: scriverle da una parte svuota l'altra.
+for (const [scritta, altra] of [["monete-tue", "monete-sue"], ["monete-sue", "monete-tue"]]) {
+  cerca(scritta).oninput = () => {
+    if (cerca(scritta).value) cerca(altra).value = "";
+    disegnaProposta();
+  };
+}
+cerca("dalla-sua").onclick = () => riparti(trattativa.del_mercante);
+cerca("dalla-tua").onclick = () => riparti(trattativa.del_cliente);
+cerca("svuota").onclick = () => riparti(null);
+// Un oggetto si può lasciare ovunque nei due campi: va da solo dalla parte giusta.
+cerca("proposta").ondragover = (evento) => {
+  if (!trascinato || cerca("invia").disabled) return;
+  evento.preventDefault();
+  cerca("proposta").classList.add("accoglie");
+};
+cerca("proposta").ondragleave = () => cerca("proposta").classList.remove("accoglie");
+cerca("proposta").ondrop = (evento) => {
+  evento.preventDefault();
+  if (trascinato) metti(trascinato.oggetto.id, trascinato.lato);
+};
+cerca("apri-lato").onclick = () => apriLato(true);
+cerca("chiudi-lato").onclick = () => apriLato(false);
+document.addEventListener("keydown", (evento) => {
+  if (evento.key === "Escape") apriLato(false);
+});
 cerca("lascia").onclick = () =>
   domanda("Lasci il banco senza un accordo?", "Sì, me ne vado", () => mossa("uscita"), "No, resto");
 cerca("apri-nuova").onclick = () => cerca("nuova").showModal();
 cerca("apri-salvate").onclick = apriSalvate;
+cerca("automatiche").onchange = disegnaElenco;
 cerca("comincia").onclick = comincia;
 cerca("un-turno").onclick = () => {
   const tutti = trattativa.turni.length;
