@@ -39,7 +39,7 @@ Il browser si apre su http://127.0.0.1:8000. La pagina funziona solo dal compute
 uv run --env-file .env python src/chat.py
 ```
 
-Con `--modello zai-glm-5-3` il mercante è interpretato da GLM-5.3 invece che da DeepSeek V4.1 Flash. Con `--riprendi` continua l'ultima trattativa in pausa, con `--help` elenca le altre opzioni. Per rileggere le trattative salvate:
+Qui le offerte si fanno solo a parole. Con `--modello zai-glm-5-3` il mercante è interpretato da GLM-5.3 invece che da DeepSeek V4.1 Flash. Con `--riprendi` continua l'ultima trattativa in pausa, con `--help` elenca le altre opzioni. Per rileggere le trattative salvate:
 
 ```powershell
 uv run python src/rivedi.py

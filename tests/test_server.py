@@ -13,6 +13,7 @@ from archivio import leggi_contesto
 from chat import scegli_partita
 from modelli import MERCANTI, MODELLO_MERCANTE
 from mondo import carica_mondo
+from offerta import OGGETTI_MASSIMI
 from osserva import si_conta
 from pagina import id_salvata
 from partita import PAGINA
@@ -22,6 +23,7 @@ from test_archivio import archivio, client, comune  # noqa: F401
 from test_chat import FRAINTESO, SALUTO, rete
 from test_modelli import risposta_errore
 from test_turno import CERCATO, GIUSTA, SVENDITA, a_voce, voce
+from trattativa import TURNI_MASSIMI
 from viste import stime_del_mercante
 
 # Con questo seme il cliente cerca lo zafferano, come nelle prove sul turno, ma ha un budget normale.
@@ -247,10 +249,16 @@ def test_la_pagina_non_contiene_la_chiave_e_non_carica_niente_da_fuori(pagina):
     for file in Path(WEB).rglob("*.*"):
         if file.suffix in (".html", ".css", ".js"):
             testo = file.read_text(encoding="utf-8")
-            assert "MISTRAL" not in testo.upper().replace("MISTRAL NON RISPONDE", "")
+            assert "API_KEY" not in testo.upper()
             assert "https://" not in testo
             # I testi entrano come testo: con innerHTML un messaggio potrebbe contenere codice.
             assert "innerHTML" not in testo
+
+
+def test_la_pagina_conosce_gli_stessi_limiti():
+    testo = (WEB / "pagina.js").read_text(encoding="utf-8")
+    assert f"const OGGETTI_MASSIMI = {OGGETTI_MASSIMI};" in testo
+    assert f"const TURNI_MASSIMI = {TURNI_MASSIMI};" in testo
 
 
 def test_si_sceglie_chi_interpreta_il_mercante(pagina, archivio):  # noqa: F811

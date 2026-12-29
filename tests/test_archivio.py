@@ -17,6 +17,7 @@ from archivio import (
     Scopo,
     aggiorna_tabella,
     cerca,
+    comando_git,
     concludi,
     leggi_chiamate,
     leggi_contesti,
@@ -338,6 +339,10 @@ def test_i_controlli_si_salvano_e_si_contano(archivio):
     assert (numeri.errori, numeri.correzioni) == ({"soglia": 1}, {"nome a mano": 2})
     aggiorna_tabella(archivio)
     assert "2 schede, 1 scartate (soglia 1)" in archivio.tabella.read_text(encoding="utf-8")
+
+
+def test_un_comando_git_che_non_riesce_non_ferma_niente():
+    assert comando_git("comando-inventato") is None
 
 
 def test_senza_controllore_i_conteggi_mancano(archivio):

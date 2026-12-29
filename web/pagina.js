@@ -161,7 +161,7 @@ function disegnaLato() {
 // A che punto è e come si gioca: cambia a ogni turno.
 function disegnaPartita() {
   const giocati = trattativa.turni.length;
-  const punto = trattativa.esito || rilettura ? `${giocati} ${giocati === 1 ? "turno" : "turni"}` : `Turno ${giocati + 1} di ${TURNI_MASSIMI}`;
+  const punto = trattativa.esito || rilettura ? `${giocati} ${giocati === 1 ? "turno" : "turni"}` : `Turno ${Math.min(giocati + 1, TURNI_MASSIMI)} di ${TURNI_MASSIMI}`;
   const modo = trattativa.compilate ? "offerte compilate" : "offerte a parole";
   cerca("partita").textContent = `${punto}, ${modo}. ${trattativa.mercante} è interpretato da ${trattativa.modello}.`;
 }
@@ -256,7 +256,7 @@ function disegnaCartellino(turno) {
   const cartellino = crea(
     "div",
     { className: ultimo ? "cartellino" : "cartellino superato" },
-    crea("div", {}, crea("span", {}, "Ti dà"), elenca(prende)),
+    crea("div", {}, crea("span", {}, rilettura ? "Dà" : "Ti dà"), elenca(prende)),
     crea("div", {}, crea("span", {}, "In cambio di"), elenca(da)),
   );
   if (ultimo && trattativa.mancano) {
@@ -577,8 +577,10 @@ function avvisa(contenuto, riprova) {
   inFondo();
 }
 
+// Mentre il mercante risponde non si tocca niente, nemmeno in alto: aprendo un'altra trattativa la risposta
+// di questa ci finirebbe sopra.
 const occupato = (si) => {
-  const comandi = document.querySelectorAll("#scrivi button, #scrivi input, #scrivi textarea, #battute button, #docente");
+  const comandi = document.querySelectorAll("#scrivi :is(button, input, textarea), #battute button, header :is(button, input)");
   for (const comando of comandi) comando.disabled = si;
 };
 
@@ -790,6 +792,8 @@ cerca("chiudi-lato").onclick = () => apriLato(false);
 document.addEventListener("keydown", (evento) => {
   if (evento.key === "Escape") apriLato(false);
 });
+// Girando un tablet lo schermo diventa largo: il foglio non c'è più, e la chat deve tornare a rispondere.
+matchMedia("(min-width: 901px)").onchange = () => apriLato(false);
 cerca("lascia").onclick = () =>
   domanda("Lasci il banco senza un accordo?", "Sì, me ne vado", () => mossa("uscita"), "No, resto");
 cerca("apri-nuova").onclick = () => cerca("nuova").showModal();

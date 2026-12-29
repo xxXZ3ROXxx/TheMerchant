@@ -334,7 +334,7 @@ def test_lo_scambio_ha_uno_scenario_adatto():
     assert prepara_scenario(MONDO, scambio, 7).seme == 7
 
 
-def test_si_riprendono_solo_le_partite_del_terminale(nuova, archivio):  # noqa: F811
+def test_senza_partite_in_pausa_non_si_riprende(nuova, archivio):  # noqa: F811
     partita = nuova(SALUTO)
     gioca(partita, Persona("Buongiorno!", "", "pausa").schermo())
     assert leggi_contesto(partita.raccolta.cartella).scopo.parte == TERMINALE

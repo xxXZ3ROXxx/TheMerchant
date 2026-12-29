@@ -404,6 +404,7 @@ dialog label { display: block; margin: 12px 0 4px; }
 .modi b { display: block; }
 .opzioni { margin-top: 12px; }
 .opzioni summary { font-weight: 700; }
+.avvertenza { margin-top: 14px; font-size: 15px; color: var(--tenue); }
 .azioni { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 18px; }
 
 .spunta { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; }
