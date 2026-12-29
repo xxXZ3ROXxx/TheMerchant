@@ -247,6 +247,8 @@ la somiglianza è la quota di parole in comune tra le battute date allo stesso m
 | 2026-12-29_054022_stesse-situazioni-trattative-deepseek-v4-1-flash-1_8 | deepseek-v4-1-flash-1017 | 10 | 10 | 6715 | 71% | 1019 | 5.4 | 7.29 | 0.00183 | 0.0183 | 5% | — |
 | 2026-12-29_054022_stesse-situazioni-trattative-deepseek-v4-1-flash-1_9 | deepseek-v4-1-flash-1017 | 10 | 10 | 7308 | 21% | 759 | 3.75 | 6.83 | 0.00266 | 0.0266 | 7% | — |
 | 2026-12-29_054023_stesse-situazioni-trattative-deepseek-v4-1-flash-1 | deepseek-v4-1-flash-1017 | 10 | 10 | 6695 | 77% | 795 | 4.42 | 5.74 | 0.00145 | 0.0145 | 7% | — |
+| 2026-12-29_062946_prova-della-pagina-con-le-offerte-compilate | deepseek-v4-1-flash-1017 | 6 | 6 | 6787 | 60% | 975 | 4.98 | 6.2 | 0.00201 | 0.0121 | 6% | — |
+| 2026-12-29_063034_prova-della-pagina-con-le-offerte-compilate | deepseek-v4-1-flash-1017 | 4 | 4 | 7340 | 69% | 996 | 5.21 | 6.97 | 0.00191 | 0.0076 | 6% | — |
 
 ## Perché sono state fatte
 
@@ -3061,3 +3063,27 @@ la somiglianza è la quota di parole in comune tra le battute date allo stesso m
 - deepseek-v4-1-flash-1017: 10 chiamate, 10 valide, 0 senza risposta, 4.42 s, 0.0145 $
 - Controllore: 10 schede, 0 scartate
 - Corretti dal codice: 3 (prezzo a mano 2, articolo ripetuto 1)
+
+### 2026-12-29_062946_prova-della-pagina-con-le-offerte-compilate
+
+**Prova della pagina con le offerte compilate** · pagina web · trattativa libera, carattere
+
+- Perché: Verificare che la pagina nuova funzioni con il modello vero, nei due modi di fare le offerte.
+- Si cercava: Le offerte arrivano come sono state compilate, e i due modi restano separati?
+- Messaggi del cliente: altro modello
+- Si è trovato: Offerte arrivate come compilate, 6 turni su 6, accordo a 170 monete senza schede rifatte. Una battuta dice «ti tolgo 35 monete dalle 45» per uno sconto di dieci: segnaposto della somma intera al posto della differenza.
+- deepseek-v4-1-flash-1017: 6 chiamate, 6 valide, 0 senza risposta, 4.98 s, 0.0121 $
+- Controllore: 6 schede, 0 scartate
+- Corretti dal codice: 5 (prezzo a mano 4, numero passato 1)
+
+### 2026-12-29_063034_prova-della-pagina-con-le-offerte-compilate
+
+**Prova della pagina con le offerte compilate** · pagina web · trattativa libera, carattere
+
+- Perché: Verificare che la pagina nuova funzioni con il modello vero, nei due modi di fare le offerte.
+- Si cercava: Le offerte arrivano come sono state compilate, e i due modi restano separati?
+- Messaggi del cliente: altro modello
+- Si è trovato: A parole capisce le tre offerte e il sì, che resta da confermare. Una battuta gira l'oggetto: «il coltello da caccia è tuo» quando lo prende lui, con l'offerta giusta.
+- deepseek-v4-1-flash-1017: 4 chiamate, 4 valide, 0 senza risposta, 5.21 s, 0.0076 $
+- Controllore: 4 schede, 0 scartate
+- Corretti dal codice: 5 (prezzo a mano 3, numero passato 2)

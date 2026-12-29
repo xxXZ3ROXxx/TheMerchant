@@ -133,6 +133,13 @@ Ogni voce ha quattro parti: la domanda, che cosa si è visto, che cosa se ne ric
 - **Se ne ricava:** la somma intera al posto della differenza è rara: cercata nelle 1734 schede con un'offerta dell'archivio, è l'unica. Le istruzioni permettono già di scrivere in cifre di quanto cambia l'offerta, quindi restano come sono.
 - **Quanto è solido:** le due partite dicono che la pagina funziona, non quanto spesso il mercante sbaglia. La ricerca nell'archivio trova solo le frasi con «ti tolgo», «sconto di», «scendo di» e simili.
 
+## 15. Accordi ricopiati male
+
+- **Domanda:** quando accetta con un'offerta diversa da quella del cliente, il mercante voleva davvero accettare? Il programma può correggere da solo, ma per ora fa rifare il turno per scoprirlo.
+- **Visto:** in 296 accettazioni salvate è successo 2 volte, sempre con GLM-5.3. In una le monete del mercante erano sparite dalla copia, 0 invece di 550. Rifatto il turno, tutte e due le volte ha accettato di nuovo, con l'offerta giusta. DeepSeek V4.1 Flash: 0 su 119.
+- **Se ne ricava:** sono errori di copiatura, non ripensamenti. La correzione automatica resta spenta: un caso ogni 150 non la giustifica, e il secondo tentativo è bastato.
+- **Quanto è solido:** poco sul perché, con due casi. Il conteggio invece è di tutto l'archivio.
+
 ## Domande aperte
 
 - Con persone vere, che scrivono frasi incomplete, quanto si allarga la differenza tra a parole e compilata?
