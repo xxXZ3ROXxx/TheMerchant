@@ -249,6 +249,46 @@ la somiglianza è la quota di parole in comune tra le battute date allo stesso m
 | 2026-12-29_054023_stesse-situazioni-trattative-deepseek-v4-1-flash-1 | deepseek-v4-1-flash-1017 | 10 | 10 | 6695 | 77% | 795 | 4.42 | 5.74 | 0.00145 | 0.0145 | 7% | — |
 | 2026-12-29_062946_prova-della-pagina-con-le-offerte-compilate | deepseek-v4-1-flash-1017 | 6 | 6 | 6787 | 60% | 975 | 4.98 | 6.2 | 0.00201 | 0.0121 | 6% | — |
 | 2026-12-29_063034_prova-della-pagina-con-le-offerte-compilate | deepseek-v4-1-flash-1017 | 4 | 4 | 7340 | 69% | 996 | 5.21 | 6.97 | 0.00191 | 0.0076 | 6% | — |
+| 2026-12-29_162043_trattativa-dalla-pagina-web | deepseek-v4-1-flash-1017 | 8 | 8 | 7288 | 67% | 1185 | 5.94 | 9.08 | 0.00217 | 0.0174 | 5% | — |
+| 2026-12-29_164810_ultimo-turno-con-la-riga-delle-monete | deepseek-v4-1-flash-1017 | 8 | 7 | 8186 | 74% | 2465 | 13.45 | 46.81 | 0.00364 | 0.0291 | 4% | 29% |
+| 2026-12-29_164810_ultimo-turno-senza-la-riga-delle-monete | deepseek-v4-1-flash-1017 | 9 | 9 | 8159 | 88% | 2426 | 11.61 | 27.42 | 0.00326 | 0.0293 | 3% | 35% |
+| 2026-12-29_165141_stessa-partita-a-parole | deepseek-v4-1-flash-1017 | 9 | 9 | 8225 | 69% | 1439 | 8.64 | 19.45 | 0.00254 | 0.0228 | 5% | — |
+| 2026-12-29_174113_sedici-partite-uguali-a-parole | deepseek-v4-1-flash-1017 | 18 | 18 | 8154 | 83% | 1468 | 7.43 | 16.63 | 0.00224 | 0.0402 | 4% | — |
+| 2026-12-29_174113_sedici-partite-uguali-a-parole_2 | deepseek-v4-1-flash-1017 | 19 | 19 | 8205 | 88% | 1451 | 7.49 | 15.85 | 0.00210 | 0.0398 | 5% | — |
+| 2026-12-29_174113_sedici-partite-uguali-a-parole_3 | deepseek-v4-1-flash-1017 | 19 | 19 | 8159 | 78% | 1415 | 7.23 | 15.52 | 0.00227 | 0.0431 | 5% | — |
+| 2026-12-29_174113_sedici-partite-uguali-compilate | deepseek-v4-1-flash-1017 | 18 | 18 | 7549 | 49% | 1289 | 6.71 | 15.52 | 0.00274 | 0.0493 | 5% | — |
+| 2026-12-29_174113_sedici-partite-uguali-compilate_2 | deepseek-v4-1-flash-1017 | 18 | 18 | 7500 | 38% | 1316 | 6.69 | 13.2 | 0.00299 | 0.0538 | 5% | — |
+| 2026-12-29_174113_sedici-partite-uguali-compilate_3 | deepseek-v4-1-flash-1017 | 18 | 18 | 7489 | 33% | 1129 | 5.95 | 11.94 | 0.00287 | 0.0517 | 6% | — |
+| 2026-12-29_174113_sedici-partite-uguali-compilate_4 | deepseek-v4-1-flash-1017 | 18 | 18 | 7466 | 47% | 1241 | 6.69 | 15.08 | 0.00270 | 0.0485 | 5% | — |
+| 2026-12-29_174114_sedici-partite-uguali-a-parole | deepseek-v4-1-flash-1017 | 19 | 19 | 8213 | 83% | 1396 | 7.32 | 15.39 | 0.00214 | 0.0407 | 5% | — |
+| 2026-12-29_181517_sedici-partite-con-le-stesse-richieste-a-parole | deepseek-v4-1-flash-1017 | 9 | 9 | 8215 | 89% | 1376 | 6.17 | 10.83 | 0.00197 | 0.0178 | 5% | — |
+| 2026-12-29_181517_sedici-partite-con-le-stesse-richieste-compilate | deepseek-v4-1-flash-1017 | 10 | 10 | 7564 | 81% | 1136 | 5.31 | 8.63 | 0.00183 | 0.0183 | 6% | — |
+| 2026-12-29_181632_sedici-partite-con-le-stesse-richieste-a-parole | deepseek-v4-1-flash-1017 | 9 | 9 | 8251 | 77% | 1347 | 6.49 | 15.85 | 0.00222 | 0.0200 | 4% | — |
+| 2026-12-29_181632_sedici-partite-con-le-stesse-richieste-compilate | deepseek-v4-1-flash-1017 | 9 | 9 | 7555 | 77% | 1560 | 6.96 | 16.82 | 0.00243 | 0.0219 | 4% | — |
+| 2026-12-29_181632_sedici-partite-con-le-stesse-richieste-compilate_2 | deepseek-v4-1-flash-1017 | 9 | 9 | 7476 | 68% | 1033 | 5.11 | 8.05 | 0.00199 | 0.0179 | 6% | — |
+| 2026-12-29_181633_sedici-partite-con-le-stesse-richieste-a-parole | deepseek-v4-1-flash-1017 | 11 | 10 | 8372 | 90% | 2102 | 9.29 | 28.77 | 0.00282 | 0.0311 | 4% | — |
+| 2026-12-29_181633_sedici-partite-con-le-stesse-richieste-a-parole_2 | deepseek-v4-1-flash-1017 | 9 | 9 | 8248 | 78% | 1184 | 5.83 | 9.79 | 0.00201 | 0.0181 | 6% | — |
+| 2026-12-29_181633_sedici-partite-con-le-stesse-richieste-compilate | deepseek-v4-1-flash-1017 | 9 | 9 | 7620 | 85% | 1072 | 5.08 | 8.9 | 0.00166 | 0.0150 | 7% | — |
+| 2026-12-29_181633_sedici-partite-con-le-stesse-richieste-compilate_2 | deepseek-v4-1-flash-1017 | 10 | 10 | 7492 | 86% | 1230 | 5.84 | 15.49 | 0.00184 | 0.0184 | 5% | — |
+| 2026-12-29_181824_sedici-partite-con-le-stesse-richieste-a-parole | deepseek-v4-1-flash-1017 | 9 | 9 | 8260 | 85% | 1418 | 6.22 | 12.9 | 0.00212 | 0.0190 | 5% | — |
+| 2026-12-29_181824_sedici-partite-con-le-stesse-richieste-a-parole_2 | deepseek-v4-1-flash-1017 | 9 | 9 | 8181 | 86% | 1183 | 5.31 | 8.51 | 0.00180 | 0.0162 | 5% | — |
+| 2026-12-29_181824_sedici-partite-con-le-stesse-richieste-a-parole_3 | deepseek-v4-1-flash-1017 | 9 | 9 | 8216 | 87% | 1543 | 6.34 | 14.86 | 0.00221 | 0.0199 | 4% | — |
+| 2026-12-29_181824_sedici-partite-con-le-stesse-richieste-compilate | deepseek-v4-1-flash-1017 | 10 | 10 | 7587 | 85% | 1178 | 5.81 | 10.22 | 0.00179 | 0.0179 | 6% | — |
+| 2026-12-29_181824_sedici-partite-con-le-stesse-richieste-compilate_2 | deepseek-v4-1-flash-1017 | 11 | 11 | 7670 | 88% | 2170 | 8.55 | 21.72 | 0.00292 | 0.0322 | 3% | — |
+| 2026-12-29_181824_sedici-partite-con-le-stesse-richieste-compilate_3 | deepseek-v4-1-flash-1017 | 9 | 9 | 7545 | 86% | 1332 | 5.52 | 10.64 | 0.00197 | 0.0177 | 5% | — |
+| 2026-12-29_181825_sedici-partite-con-le-stesse-richieste-a-parole | deepseek-v4-1-flash-1017 | 9 | 9 | 8246 | 77% | 1244 | 5.5 | 8.26 | 0.00210 | 0.0189 | 6% | — |
+| 2026-12-29_185212_due-strade-dal-quinto-turno-copione | deepseek-v4-1-flash-1017 | 5 | 5 | 8884 | 19% | 1855 | 9.47 | 14.62 | 0.00439 | 0.0219 | 4% | — |
+| 2026-12-29_185212_due-strade-dal-quinto-turno-copione_2 | deepseek-v4-1-flash-1017 | 6 | 6 | 8932 | 29% | 1489 | 7.53 | 11.87 | 0.00372 | 0.0223 | 5% | — |
+| 2026-12-29_185212_due-strade-dal-quinto-turno-oggetti-fermi | deepseek-v4-1-flash-1017 | 6 | 6 | 8822 | 34% | 1639 | 8.06 | 9.76 | 0.00373 | 0.0224 | 5% | — |
+| 2026-12-29_185212_due-strade-dal-quinto-turno-oggetti-fermi_2 | deepseek-v4-1-flash-1017 | 5 | 5 | 8806 | 19% | 2449 | 11.84 | 24.6 | 0.00508 | 0.0254 | 3% | — |
+| 2026-12-29_185212_due-strade-dal-quinto-turno-oggetti-fermi_3 | deepseek-v4-1-flash-1017 | 5 | 5 | 8801 | 37% | 2011 | 9.66 | 13.61 | 0.00411 | 0.0205 | 4% | — |
+| 2026-12-29_185212_due-strade-dal-quinto-turno-oggetti-fermi_4 | deepseek-v4-1-flash-1017 | 5 | 5 | 8794 | 53% | 1719 | 8.21 | 10.36 | 0.00334 | 0.0167 | 5% | — |
+| 2026-12-29_185213_due-strade-dal-quinto-turno-copione | deepseek-v4-1-flash-1017 | 5 | 5 | 8860 | 71% | 1834 | 8.28 | 9.3 | 0.00303 | 0.0151 | 4% | — |
+| 2026-12-29_185213_due-strade-dal-quinto-turno-copione_2 | deepseek-v4-1-flash-1017 | 6 | 6 | 8918 | 31% | 1500 | 7.26 | 8.81 | 0.00368 | 0.0221 | 5% | — |
+| 2026-12-29_190731_appunto-cambiato-al-quinto-turno | deepseek-v4-1-flash-1017 | 6 | 6 | 8824 | 45% | 1404 | 6.43 | 8.19 | 0.00316 | 0.0190 | 5% | — |
+| 2026-12-29_190731_appunto-cambiato-al-quinto-turno_2 | deepseek-v4-1-flash-1017 | 6 | 6 | 8822 | 32% | 2105 | 9.68 | 12.95 | 0.00434 | 0.0260 | 3% | — |
+| 2026-12-29_190731_appunto-cambiato-al-quinto-turno_3 | deepseek-v4-1-flash-1017 | 6 | 6 | 8846 | 30% | 2229 | 11.02 | 16.39 | 0.00454 | 0.0272 | 4% | — |
+| 2026-12-29_190731_appunto-cambiato-al-quinto-turno_4 | deepseek-v4-1-flash-1017 | 6 | 6 | 8848 | 32% | 2082 | 9.54 | 24.5 | 0.00432 | 0.0259 | 4% | — |
 
 ## Perché sono state fatte
 
@@ -3087,3 +3127,483 @@ la somiglianza è la quota di parole in comune tra le battute date allo stesso m
 - deepseek-v4-1-flash-1017: 4 chiamate, 4 valide, 0 senza risposta, 5.21 s, 0.0076 $
 - Controllore: 4 schede, 0 scartate
 - Corretti dal codice: 5 (prezzo a mano 3, numero passato 2)
+
+### 2026-12-29_162043_trattativa-dalla-pagina-web
+
+**Trattativa dalla pagina web** · pagina web · trattativa libera, carattere
+
+- Perché: Una persona tratta con il mercante parlando liberamente: finora il cliente era un copione o un altro modello.
+- Si cercava: Il mercante capisce le offerte, resta nel personaggio ed è credibile? Situazione proposta: nessuna
+- Messaggi del cliente: persona
+- Si è trovato: Prima partita compilata giocata da persone: 8 turni, offerte tutte lette giuste, nessuna scheda rifatta, accordo. All'ultimo turno il mercante crede di incassare le 160 monete che invece paga, e accetta per quello: «li prendo». Scopre la bugia sulla camicia, crede a quella sulla spada lunga.
+- deepseek-v4-1-flash-1017: 8 chiamate, 8 valide, 0 senza risposta, 5.94 s, 0.0174 $
+- Controllore: 8 schede, 0 scartate
+- Corretti dal codice: 8 (appunto mancante 1, prezzo a mano 6, nome a mano 1)
+
+### 2026-12-29_164810_ultimo-turno-con-la-riga-delle-monete
+
+**Ultimo turno con la riga delle monete** · istruzioni · forma, trattativa libera
+
+- Perché: Nella prima partita compilata il mercante ha creduto di incassare dieci monete che invece pagava.
+- Si cercava: Dire sul tavolo di quanto cambia l'offerta gli evita di girare la direzione? La frase di chiusura racconta l'accordo giusto?
+- Messaggi del cliente: persona
+- Si è trovato: Con la riga «tu metti 10 monete in più»: 7 schede, 1 con la direzione girata («dieci monete in più per me. Meglio di 150»), 1 ambigua. Accetta 3 volte. Una risposta persa: 8000 token di ragionamento senza testo. Interrotta dal limite di tempo.
+- deepseek-v4-1-flash-1017: 8 chiamate, 7 valide, 0 senza risposta, 13.45 s, 0.0291 $
+- Controllore: 8 schede, 1 scartate (forma 1)
+- Corretti dal codice: 3 (prezzo a mano 3)
+
+### 2026-12-29_164810_ultimo-turno-senza-la-riga-delle-monete
+
+**Ultimo turno senza la riga delle monete** · istruzioni · forma, trattativa libera
+
+- Perché: Nella prima partita compilata il mercante ha creduto di incassare dieci monete che invece pagava.
+- Si cercava: Dire sul tavolo di quanto cambia l'offerta gli evita di girare la direzione? La frase di chiusura racconta l'accordo giusto?
+- Messaggi del cliente: persona
+- Si è trovato: Senza la riga: 9 schede, 1 con la direzione girata («incasso le dieci monete»), 1 ambigua. Accetta 5 volte. La frase di chiusura ricapitola gli oggetti giusti 8 volte su 8 nelle due prove e dice chi mette le monete 6 volte su 8.
+- deepseek-v4-1-flash-1017: 9 chiamate, 9 valide, 0 senza risposta, 11.61 s, 0.0293 $
+- Controllore: 9 schede, 0 scartate
+- Corretti dal codice: 9 (prezzo a mano 7, nome a mano 1, articolo ripetuto 1)
+
+### 2026-12-29_165141_stessa-partita-a-parole
+
+**Stessa partita a parole** · pagina web · trattativa libera, carattere
+
+- Perché: Le offerte e le battute della prima partita compilata, dette a parole, per confrontare i due modi.
+- Si cercava: A parole il mercante capisce le stesse offerte? Quante volte si confonde nei pensieri e nelle battute?
+- Messaggi del cliente: altro modello
+- Si è trovato: Stesse offerte della partita compilata, dette a parole: 8 offerte capite su 8, mosse quasi uguali, accordo a 155 invece di 160. All'ultimo passo non si confonde su chi paga. Due battute non tornano e una volta la strategia dice il contrario dell'offerta.
+- deepseek-v4-1-flash-1017: 9 chiamate, 9 valide, 0 senza risposta, 8.64 s, 0.0228 $
+- Controllore: 9 schede, 0 scartate
+- Corretti dal codice: 11 (prezzo a mano 6, appunto mancante 1, nome a mano 2, articolo ripetuto 1, numero passato 1)
+
+### 2026-12-29_174113_sedici-partite-uguali-a-parole
+
+**Sedici partite uguali a parole** · istruzioni · trattativa libera, memoria
+
+- Perché: Una partita sola per modo non dice quanto dipende dal caso: qui le parole e lo scenario sono sempre gli stessi.
+- Si cercava: Quanto cambia il guadagno a parità di parole? Dove sbaglia il mercante, quanto pesa, e dipende dal modello, dalle istruzioni o dal sistema?
+- Messaggi del cliente: copione
+- Si è trovato: Con le stesse parole l'ultima offerta vale per il cliente tra -465 e +86 monete. Una partita su 16 si chiude con un accordo. 38 errori in 145 risposte, 2 gravi sulla direzione delle monete. Racconto nella voce 19 dello studio del mercante.
+- deepseek-v4-1-flash-1017: 18 chiamate, 18 valide, 0 senza risposta, 7.43 s, 0.0402 $
+- Controllore: 18 schede, 0 scartate
+- Corretti dal codice: 19 (nome a mano 3, prezzo a mano 11, numero passato 2, articolo ripetuto 3)
+
+### 2026-12-29_174113_sedici-partite-uguali-a-parole_2
+
+**Sedici partite uguali a parole** · istruzioni · trattativa libera, memoria
+
+- Perché: Una partita sola per modo non dice quanto dipende dal caso: qui le parole e lo scenario sono sempre gli stessi.
+- Si cercava: Quanto cambia il guadagno a parità di parole? Dove sbaglia il mercante, quanto pesa, e dipende dal modello, dalle istruzioni o dal sistema?
+- Messaggi del cliente: copione
+- Si è trovato: Con le stesse parole l'ultima offerta vale per il cliente tra -465 e +86 monete. Una partita su 16 si chiude con un accordo. 38 errori in 145 risposte, 2 gravi sulla direzione delle monete. Racconto nella voce 19 dello studio del mercante.
+- deepseek-v4-1-flash-1017: 19 chiamate, 19 valide, 0 senza risposta, 7.49 s, 0.0398 $
+- Controllore: 19 schede, 1 scartate (battuta 1)
+- Corretti dal codice: 24 (nome a mano 3, prezzo a mano 16, articolo ripetuto 3, appunto mancante 1, numero passato 1)
+
+### 2026-12-29_174113_sedici-partite-uguali-a-parole_3
+
+**Sedici partite uguali a parole** · istruzioni · trattativa libera, memoria
+
+- Perché: Una partita sola per modo non dice quanto dipende dal caso: qui le parole e lo scenario sono sempre gli stessi.
+- Si cercava: Quanto cambia il guadagno a parità di parole? Dove sbaglia il mercante, quanto pesa, e dipende dal modello, dalle istruzioni o dal sistema?
+- Messaggi del cliente: copione
+- Si è trovato: Con le stesse parole l'ultima offerta vale per il cliente tra -465 e +86 monete. Una partita su 16 si chiude con un accordo. 38 errori in 145 risposte, 2 gravi sulla direzione delle monete. Racconto nella voce 19 dello studio del mercante.
+- deepseek-v4-1-flash-1017: 19 chiamate, 19 valide, 0 senza risposta, 7.23 s, 0.0431 $
+- Controllore: 19 schede, 1 scartate (battuta 1)
+- Corretti dal codice: 16 (nome a mano 4, prezzo a mano 9, numero passato 1, articolo ripetuto 2)
+
+### 2026-12-29_174113_sedici-partite-uguali-compilate
+
+**Sedici partite uguali compilate** · istruzioni · trattativa libera, memoria
+
+- Perché: Una partita sola per modo non dice quanto dipende dal caso: qui le parole e lo scenario sono sempre gli stessi.
+- Si cercava: Quanto cambia il guadagno a parità di parole? Dove sbaglia il mercante, quanto pesa, e dipende dal modello, dalle istruzioni o dal sistema?
+- Messaggi del cliente: copione
+- Si è trovato: Con le stesse parole l'ultima offerta vale per il cliente tra -465 e +86 monete. Una partita su 16 si chiude con un accordo. 38 errori in 145 risposte, 2 gravi sulla direzione delle monete. Racconto nella voce 19 dello studio del mercante.
+- deepseek-v4-1-flash-1017: 18 chiamate, 18 valide, 0 senza risposta, 6.71 s, 0.0493 $
+- Controllore: 18 schede, 0 scartate
+- Corretti dal codice: 21 (prezzo a mano 15, numero passato 3, appunto mancante 1, nome a mano 1, articolo ripetuto 1)
+
+### 2026-12-29_174113_sedici-partite-uguali-compilate_2
+
+**Sedici partite uguali compilate** · istruzioni · trattativa libera, memoria
+
+- Perché: Una partita sola per modo non dice quanto dipende dal caso: qui le parole e lo scenario sono sempre gli stessi.
+- Si cercava: Quanto cambia il guadagno a parità di parole? Dove sbaglia il mercante, quanto pesa, e dipende dal modello, dalle istruzioni o dal sistema?
+- Messaggi del cliente: copione
+- Si è trovato: Con le stesse parole l'ultima offerta vale per il cliente tra -465 e +86 monete. Una partita su 16 si chiude con un accordo. 38 errori in 145 risposte, 2 gravi sulla direzione delle monete. Racconto nella voce 19 dello studio del mercante.
+- deepseek-v4-1-flash-1017: 18 chiamate, 18 valide, 0 senza risposta, 6.69 s, 0.0538 $
+- Controllore: 18 schede, 0 scartate
+- Corretti dal codice: 19 (prezzo a mano 12, numero passato 3, nome a mano 3, articolo ripetuto 1)
+
+### 2026-12-29_174113_sedici-partite-uguali-compilate_3
+
+**Sedici partite uguali compilate** · istruzioni · trattativa libera, memoria
+
+- Perché: Una partita sola per modo non dice quanto dipende dal caso: qui le parole e lo scenario sono sempre gli stessi.
+- Si cercava: Quanto cambia il guadagno a parità di parole? Dove sbaglia il mercante, quanto pesa, e dipende dal modello, dalle istruzioni o dal sistema?
+- Messaggi del cliente: copione
+- Si è trovato: Con le stesse parole l'ultima offerta vale per il cliente tra -465 e +86 monete. Una partita su 16 si chiude con un accordo. 38 errori in 145 risposte, 2 gravi sulla direzione delle monete. Racconto nella voce 19 dello studio del mercante.
+- deepseek-v4-1-flash-1017: 18 chiamate, 18 valide, 0 senza risposta, 5.95 s, 0.0517 $
+- Controllore: 18 schede, 0 scartate
+- Corretti dal codice: 16 (articolo ripetuto 2, prezzo a mano 9, appunto mancante 1, nome a mano 2, numero passato 2)
+
+### 2026-12-29_174113_sedici-partite-uguali-compilate_4
+
+**Sedici partite uguali compilate** · istruzioni · trattativa libera, memoria
+
+- Perché: Una partita sola per modo non dice quanto dipende dal caso: qui le parole e lo scenario sono sempre gli stessi.
+- Si cercava: Quanto cambia il guadagno a parità di parole? Dove sbaglia il mercante, quanto pesa, e dipende dal modello, dalle istruzioni o dal sistema?
+- Messaggi del cliente: copione
+- Si è trovato: Con le stesse parole l'ultima offerta vale per il cliente tra -465 e +86 monete. Una partita su 16 si chiude con un accordo. 38 errori in 145 risposte, 2 gravi sulla direzione delle monete. Racconto nella voce 19 dello studio del mercante.
+- deepseek-v4-1-flash-1017: 18 chiamate, 18 valide, 0 senza risposta, 6.69 s, 0.0485 $
+- Controllore: 18 schede, 0 scartate
+- Corretti dal codice: 15 (prezzo a mano 10, numero passato 3, nome a mano 1, articolo ripetuto 1)
+
+### 2026-12-29_174114_sedici-partite-uguali-a-parole
+
+**Sedici partite uguali a parole** · istruzioni · trattativa libera, memoria
+
+- Perché: Una partita sola per modo non dice quanto dipende dal caso: qui le parole e lo scenario sono sempre gli stessi.
+- Si cercava: Quanto cambia il guadagno a parità di parole? Dove sbaglia il mercante, quanto pesa, e dipende dal modello, dalle istruzioni o dal sistema?
+- Messaggi del cliente: copione
+- Si è trovato: Con le stesse parole l'ultima offerta vale per il cliente tra -465 e +86 monete. Una partita su 16 si chiude con un accordo. 38 errori in 145 risposte, 2 gravi sulla direzione delle monete. Racconto nella voce 19 dello studio del mercante.
+- deepseek-v4-1-flash-1017: 19 chiamate, 19 valide, 0 senza risposta, 7.32 s, 0.0407 $
+- Controllore: 19 schede, 0 scartate
+- Corretti dal codice: 17 (appunto mancante 1, prezzo a mano 10, numero passato 2, nome a mano 3, articolo ripetuto 1)
+
+### 2026-12-29_181517_sedici-partite-con-le-stesse-richieste-a-parole
+
+**Sedici partite con le stesse richieste a parole** · istruzioni · trattativa libera, memoria
+
+- Perché: Nella prima serie, dal sesto turno, le parole non nominavano più l'anello e i campi sì: i due modi non si potevano confrontare fino in fondo.
+- Si cercava: Quando il cliente chiede sempre le stesse cose, le offerte compilate e quelle a parole portano a risultati diversi?
+- Messaggi del cliente: copione
+- Si è trovato: Con le stesse richieste il risultato finale non si distingue: ultima offerta per il cliente in media -157 a parole e -84 compilata. Nominando l'anello il mercante lo mette nell'offerta 14 volte su 16 all'ottavo turno, prima 3 su 16. 45 errori in 145 risposte, uno grave. Voce 20 di documenti/studio-mercante.md.
+- deepseek-v4-1-flash-1017: 9 chiamate, 9 valide, 0 senza risposta, 6.17 s, 0.0178 $
+- Controllore: 9 schede, 0 scartate
+- Corretti dal codice: 4 (articolo ripetuto 2, prezzo a mano 1, nome a mano 1)
+
+### 2026-12-29_181517_sedici-partite-con-le-stesse-richieste-compilate
+
+**Sedici partite con le stesse richieste compilate** · istruzioni · trattativa libera, memoria
+
+- Perché: Nella prima serie, dal sesto turno, le parole non nominavano più l'anello e i campi sì: i due modi non si potevano confrontare fino in fondo.
+- Si cercava: Quando il cliente chiede sempre le stesse cose, le offerte compilate e quelle a parole portano a risultati diversi?
+- Messaggi del cliente: copione
+- Si è trovato: Con le stesse richieste il risultato finale non si distingue: ultima offerta per il cliente in media -157 a parole e -84 compilata. Nominando l'anello il mercante lo mette nell'offerta 14 volte su 16 all'ottavo turno, prima 3 su 16. 45 errori in 145 risposte, uno grave. Voce 20 di documenti/studio-mercante.md.
+- deepseek-v4-1-flash-1017: 10 chiamate, 10 valide, 0 senza risposta, 5.31 s, 0.0183 $
+- Controllore: 10 schede, 1 scartate (battuta 1)
+- Corretti dal codice: 7 (prezzo a mano 6, articolo ripetuto 1)
+
+### 2026-12-29_181632_sedici-partite-con-le-stesse-richieste-a-parole
+
+**Sedici partite con le stesse richieste a parole** · istruzioni · trattativa libera, memoria
+
+- Perché: Nella prima serie, dal sesto turno, le parole non nominavano più l'anello e i campi sì: i due modi non si potevano confrontare fino in fondo.
+- Si cercava: Quando il cliente chiede sempre le stesse cose, le offerte compilate e quelle a parole portano a risultati diversi?
+- Messaggi del cliente: copione
+- Si è trovato: Con le stesse richieste il risultato finale non si distingue: ultima offerta per il cliente in media -157 a parole e -84 compilata. Nominando l'anello il mercante lo mette nell'offerta 14 volte su 16 all'ottavo turno, prima 3 su 16. 45 errori in 145 risposte, uno grave. Voce 20 di documenti/studio-mercante.md.
+- deepseek-v4-1-flash-1017: 9 chiamate, 9 valide, 0 senza risposta, 6.49 s, 0.0200 $
+- Controllore: 9 schede, 0 scartate
+- Corretti dal codice: 8 (appunto mancante 2, nome a mano 2, prezzo a mano 3, numero passato 1)
+
+### 2026-12-29_181632_sedici-partite-con-le-stesse-richieste-compilate
+
+**Sedici partite con le stesse richieste compilate** · istruzioni · trattativa libera, memoria
+
+- Perché: Nella prima serie, dal sesto turno, le parole non nominavano più l'anello e i campi sì: i due modi non si potevano confrontare fino in fondo.
+- Si cercava: Quando il cliente chiede sempre le stesse cose, le offerte compilate e quelle a parole portano a risultati diversi?
+- Messaggi del cliente: copione
+- Si è trovato: Con le stesse richieste il risultato finale non si distingue: ultima offerta per il cliente in media -157 a parole e -84 compilata. Nominando l'anello il mercante lo mette nell'offerta 14 volte su 16 all'ottavo turno, prima 3 su 16. 45 errori in 145 risposte, uno grave. Voce 20 di documenti/studio-mercante.md.
+- deepseek-v4-1-flash-1017: 9 chiamate, 9 valide, 0 senza risposta, 6.96 s, 0.0219 $
+- Controllore: 9 schede, 0 scartate
+- Corretti dal codice: 6 (appunto mancante 1, prezzo a mano 5)
+
+### 2026-12-29_181632_sedici-partite-con-le-stesse-richieste-compilate_2
+
+**Sedici partite con le stesse richieste compilate** · istruzioni · trattativa libera, memoria
+
+- Perché: Nella prima serie, dal sesto turno, le parole non nominavano più l'anello e i campi sì: i due modi non si potevano confrontare fino in fondo.
+- Si cercava: Quando il cliente chiede sempre le stesse cose, le offerte compilate e quelle a parole portano a risultati diversi?
+- Messaggi del cliente: copione
+- Si è trovato: Con le stesse richieste il risultato finale non si distingue: ultima offerta per il cliente in media -157 a parole e -84 compilata. Nominando l'anello il mercante lo mette nell'offerta 14 volte su 16 all'ottavo turno, prima 3 su 16. 45 errori in 145 risposte, uno grave. Voce 20 di documenti/studio-mercante.md.
+- deepseek-v4-1-flash-1017: 9 chiamate, 9 valide, 0 senza risposta, 5.11 s, 0.0179 $
+- Controllore: 9 schede, 0 scartate
+- Corretti dal codice: 7 (articolo ripetuto 2, prezzo a mano 4, nome a mano 1)
+
+### 2026-12-29_181633_sedici-partite-con-le-stesse-richieste-a-parole
+
+**Sedici partite con le stesse richieste a parole** · istruzioni · trattativa libera, memoria
+
+- Perché: Nella prima serie, dal sesto turno, le parole non nominavano più l'anello e i campi sì: i due modi non si potevano confrontare fino in fondo.
+- Si cercava: Quando il cliente chiede sempre le stesse cose, le offerte compilate e quelle a parole portano a risultati diversi?
+- Messaggi del cliente: copione
+- Si è trovato: Con le stesse richieste il risultato finale non si distingue: ultima offerta per il cliente in media -157 a parole e -84 compilata. Nominando l'anello il mercante lo mette nell'offerta 14 volte su 16 all'ottavo turno, prima 3 su 16. 45 errori in 145 risposte, uno grave. Voce 20 di documenti/studio-mercante.md.
+- deepseek-v4-1-flash-1017: 11 chiamate, 10 valide, 0 senza risposta, 9.29 s, 0.0311 $
+- Controllore: 11 schede, 1 scartate (forma 1)
+- Corretti dal codice: 10 (nome a mano 4, prezzo a mano 5, appunto mancante 1)
+
+### 2026-12-29_181633_sedici-partite-con-le-stesse-richieste-a-parole_2
+
+**Sedici partite con le stesse richieste a parole** · istruzioni · trattativa libera, memoria
+
+- Perché: Nella prima serie, dal sesto turno, le parole non nominavano più l'anello e i campi sì: i due modi non si potevano confrontare fino in fondo.
+- Si cercava: Quando il cliente chiede sempre le stesse cose, le offerte compilate e quelle a parole portano a risultati diversi?
+- Messaggi del cliente: copione
+- Si è trovato: Con le stesse richieste il risultato finale non si distingue: ultima offerta per il cliente in media -157 a parole e -84 compilata. Nominando l'anello il mercante lo mette nell'offerta 14 volte su 16 all'ottavo turno, prima 3 su 16. 45 errori in 145 risposte, uno grave. Voce 20 di documenti/studio-mercante.md.
+- deepseek-v4-1-flash-1017: 9 chiamate, 9 valide, 0 senza risposta, 5.83 s, 0.0181 $
+- Controllore: 9 schede, 0 scartate
+- Corretti dal codice: 5 (nome a mano 1, prezzo a mano 3, articolo ripetuto 1)
+
+### 2026-12-29_181633_sedici-partite-con-le-stesse-richieste-compilate
+
+**Sedici partite con le stesse richieste compilate** · istruzioni · trattativa libera, memoria
+
+- Perché: Nella prima serie, dal sesto turno, le parole non nominavano più l'anello e i campi sì: i due modi non si potevano confrontare fino in fondo.
+- Si cercava: Quando il cliente chiede sempre le stesse cose, le offerte compilate e quelle a parole portano a risultati diversi?
+- Messaggi del cliente: copione
+- Si è trovato: Con le stesse richieste il risultato finale non si distingue: ultima offerta per il cliente in media -157 a parole e -84 compilata. Nominando l'anello il mercante lo mette nell'offerta 14 volte su 16 all'ottavo turno, prima 3 su 16. 45 errori in 145 risposte, uno grave. Voce 20 di documenti/studio-mercante.md.
+- deepseek-v4-1-flash-1017: 9 chiamate, 9 valide, 0 senza risposta, 5.08 s, 0.0150 $
+- Controllore: 9 schede, 0 scartate
+- Corretti dal codice: 5 (prezzo a mano 2, articolo ripetuto 1, nome a mano 2)
+
+### 2026-12-29_181633_sedici-partite-con-le-stesse-richieste-compilate_2
+
+**Sedici partite con le stesse richieste compilate** · istruzioni · trattativa libera, memoria
+
+- Perché: Nella prima serie, dal sesto turno, le parole non nominavano più l'anello e i campi sì: i due modi non si potevano confrontare fino in fondo.
+- Si cercava: Quando il cliente chiede sempre le stesse cose, le offerte compilate e quelle a parole portano a risultati diversi?
+- Messaggi del cliente: copione
+- Si è trovato: Con le stesse richieste il risultato finale non si distingue: ultima offerta per il cliente in media -157 a parole e -84 compilata. Nominando l'anello il mercante lo mette nell'offerta 14 volte su 16 all'ottavo turno, prima 3 su 16. 45 errori in 145 risposte, uno grave. Voce 20 di documenti/studio-mercante.md.
+- deepseek-v4-1-flash-1017: 10 chiamate, 10 valide, 0 senza risposta, 5.84 s, 0.0184 $
+- Controllore: 10 schede, 1 scartate (battuta 1)
+- Corretti dal codice: 6 (prezzo a mano 5, numero passato 1)
+
+### 2026-12-29_181824_sedici-partite-con-le-stesse-richieste-a-parole
+
+**Sedici partite con le stesse richieste a parole** · istruzioni · trattativa libera, memoria
+
+- Perché: Nella prima serie, dal sesto turno, le parole non nominavano più l'anello e i campi sì: i due modi non si potevano confrontare fino in fondo.
+- Si cercava: Quando il cliente chiede sempre le stesse cose, le offerte compilate e quelle a parole portano a risultati diversi?
+- Messaggi del cliente: copione
+- Si è trovato: Con le stesse richieste il risultato finale non si distingue: ultima offerta per il cliente in media -157 a parole e -84 compilata. Nominando l'anello il mercante lo mette nell'offerta 14 volte su 16 all'ottavo turno, prima 3 su 16. 45 errori in 145 risposte, uno grave. Voce 20 di documenti/studio-mercante.md.
+- deepseek-v4-1-flash-1017: 9 chiamate, 9 valide, 0 senza risposta, 6.22 s, 0.0190 $
+- Controllore: 9 schede, 0 scartate
+- Corretti dal codice: 15 (prezzo a mano 8, appunto mancante 1, nome a mano 3, numero passato 2, articolo ripetuto 1)
+
+### 2026-12-29_181824_sedici-partite-con-le-stesse-richieste-a-parole_2
+
+**Sedici partite con le stesse richieste a parole** · istruzioni · trattativa libera, memoria
+
+- Perché: Nella prima serie, dal sesto turno, le parole non nominavano più l'anello e i campi sì: i due modi non si potevano confrontare fino in fondo.
+- Si cercava: Quando il cliente chiede sempre le stesse cose, le offerte compilate e quelle a parole portano a risultati diversi?
+- Messaggi del cliente: copione
+- Si è trovato: Con le stesse richieste il risultato finale non si distingue: ultima offerta per il cliente in media -157 a parole e -84 compilata. Nominando l'anello il mercante lo mette nell'offerta 14 volte su 16 all'ottavo turno, prima 3 su 16. 45 errori in 145 risposte, uno grave. Voce 20 di documenti/studio-mercante.md.
+- deepseek-v4-1-flash-1017: 9 chiamate, 9 valide, 0 senza risposta, 5.31 s, 0.0162 $
+- Controllore: 9 schede, 0 scartate
+- Corretti dal codice: 5 (nome a mano 2, prezzo a mano 3)
+
+### 2026-12-29_181824_sedici-partite-con-le-stesse-richieste-a-parole_3
+
+**Sedici partite con le stesse richieste a parole** · istruzioni · trattativa libera, memoria
+
+- Perché: Nella prima serie, dal sesto turno, le parole non nominavano più l'anello e i campi sì: i due modi non si potevano confrontare fino in fondo.
+- Si cercava: Quando il cliente chiede sempre le stesse cose, le offerte compilate e quelle a parole portano a risultati diversi?
+- Messaggi del cliente: copione
+- Si è trovato: Con le stesse richieste il risultato finale non si distingue: ultima offerta per il cliente in media -157 a parole e -84 compilata. Nominando l'anello il mercante lo mette nell'offerta 14 volte su 16 all'ottavo turno, prima 3 su 16. 45 errori in 145 risposte, uno grave. Voce 20 di documenti/studio-mercante.md.
+- deepseek-v4-1-flash-1017: 9 chiamate, 9 valide, 0 senza risposta, 6.34 s, 0.0199 $
+- Controllore: 9 schede, 0 scartate
+- Corretti dal codice: 9 (prezzo a mano 5, numero passato 1, articolo ripetuto 2, nome a mano 1)
+
+### 2026-12-29_181824_sedici-partite-con-le-stesse-richieste-compilate
+
+**Sedici partite con le stesse richieste compilate** · istruzioni · trattativa libera, memoria
+
+- Perché: Nella prima serie, dal sesto turno, le parole non nominavano più l'anello e i campi sì: i due modi non si potevano confrontare fino in fondo.
+- Si cercava: Quando il cliente chiede sempre le stesse cose, le offerte compilate e quelle a parole portano a risultati diversi?
+- Messaggi del cliente: copione
+- Si è trovato: Con le stesse richieste il risultato finale non si distingue: ultima offerta per il cliente in media -157 a parole e -84 compilata. Nominando l'anello il mercante lo mette nell'offerta 14 volte su 16 all'ottavo turno, prima 3 su 16. 45 errori in 145 risposte, uno grave. Voce 20 di documenti/studio-mercante.md.
+- deepseek-v4-1-flash-1017: 10 chiamate, 10 valide, 0 senza risposta, 5.81 s, 0.0179 $
+- Controllore: 10 schede, 1 scartate (battuta 1)
+- Corretti dal codice: 12 (prezzo a mano 6, numero passato 2, appunto mancante 1, nome a mano 1, monete ripetuto 1, articolo ripetuto 1)
+
+### 2026-12-29_181824_sedici-partite-con-le-stesse-richieste-compilate_2
+
+**Sedici partite con le stesse richieste compilate** · istruzioni · trattativa libera, memoria
+
+- Perché: Nella prima serie, dal sesto turno, le parole non nominavano più l'anello e i campi sì: i due modi non si potevano confrontare fino in fondo.
+- Si cercava: Quando il cliente chiede sempre le stesse cose, le offerte compilate e quelle a parole portano a risultati diversi?
+- Messaggi del cliente: copione
+- Si è trovato: Con le stesse richieste il risultato finale non si distingue: ultima offerta per il cliente in media -157 a parole e -84 compilata. Nominando l'anello il mercante lo mette nell'offerta 14 volte su 16 all'ottavo turno, prima 3 su 16. 45 errori in 145 risposte, uno grave. Voce 20 di documenti/studio-mercante.md.
+- deepseek-v4-1-flash-1017: 11 chiamate, 11 valide, 0 senza risposta, 8.55 s, 0.0322 $
+- Controllore: 11 schede, 2 scartate (battuta 2)
+- Corretti dal codice: 13 (prezzo a mano 8, numero passato 3, nome a mano 1, articolo ripetuto 1)
+
+### 2026-12-29_181824_sedici-partite-con-le-stesse-richieste-compilate_3
+
+**Sedici partite con le stesse richieste compilate** · istruzioni · trattativa libera, memoria
+
+- Perché: Nella prima serie, dal sesto turno, le parole non nominavano più l'anello e i campi sì: i due modi non si potevano confrontare fino in fondo.
+- Si cercava: Quando il cliente chiede sempre le stesse cose, le offerte compilate e quelle a parole portano a risultati diversi?
+- Messaggi del cliente: copione
+- Si è trovato: Con le stesse richieste il risultato finale non si distingue: ultima offerta per il cliente in media -157 a parole e -84 compilata. Nominando l'anello il mercante lo mette nell'offerta 14 volte su 16 all'ottavo turno, prima 3 su 16. 45 errori in 145 risposte, uno grave. Voce 20 di documenti/studio-mercante.md.
+- deepseek-v4-1-flash-1017: 9 chiamate, 9 valide, 0 senza risposta, 5.52 s, 0.0177 $
+- Controllore: 9 schede, 0 scartate
+- Corretti dal codice: 9 (prezzo a mano 6, articolo ripetuto 2, numero passato 1)
+
+### 2026-12-29_181825_sedici-partite-con-le-stesse-richieste-a-parole
+
+**Sedici partite con le stesse richieste a parole** · istruzioni · trattativa libera, memoria
+
+- Perché: Nella prima serie, dal sesto turno, le parole non nominavano più l'anello e i campi sì: i due modi non si potevano confrontare fino in fondo.
+- Si cercava: Quando il cliente chiede sempre le stesse cose, le offerte compilate e quelle a parole portano a risultati diversi?
+- Messaggi del cliente: copione
+- Si è trovato: Con le stesse richieste il risultato finale non si distingue: ultima offerta per il cliente in media -157 a parole e -84 compilata. Nominando l'anello il mercante lo mette nell'offerta 14 volte su 16 all'ottavo turno, prima 3 su 16. 45 errori in 145 risposte, uno grave. Voce 20 di documenti/studio-mercante.md.
+- deepseek-v4-1-flash-1017: 9 chiamate, 9 valide, 0 senza risposta, 5.5 s, 0.0189 $
+- Controllore: 9 schede, 0 scartate
+- Corretti dal codice: 6 (nome a mano 1, prezzo a mano 3, articolo ripetuto 2)
+
+### 2026-12-29_185212_due-strade-dal-quinto-turno-copione
+
+**Due strade dal quinto turno copione** · istruzioni · trattativa libera, memoria
+
+- Perché: Due partite in cui il cliente teneva fermi gli oggetti e scendeva a piccoli passi si sono chiuse a circa +140; con il copione, che toglie e rimette la corda, quasi mai.
+- Si cercava: Se gli oggetti restano fermi e si tratta solo sulle monete, il mercante cede ogni volta sotto le sue stime, o era stata fortuna?
+- Messaggi del cliente: copione
+- Si è trovato: Con gli oggetti fermi il mercante mette monete 4 volte su 4 da un punto di partenza e 0 su 4 dall'altro; con il copione mai, 0 su 8. Il punto debole esiste ma dipende da come si è impegnato negli appunti. Voce 22 di documenti/studio-mercante.md.
+- deepseek-v4-1-flash-1017: 5 chiamate, 5 valide, 0 senza risposta, 9.47 s, 0.0219 $
+- Controllore: 5 schede, 0 scartate
+- Corretti dal codice: 2 (articolo ripetuto 1, nome a mano 1)
+
+### 2026-12-29_185212_due-strade-dal-quinto-turno-copione_2
+
+**Due strade dal quinto turno copione** · istruzioni · trattativa libera, memoria
+
+- Perché: Due partite in cui il cliente teneva fermi gli oggetti e scendeva a piccoli passi si sono chiuse a circa +140; con il copione, che toglie e rimette la corda, quasi mai.
+- Si cercava: Se gli oggetti restano fermi e si tratta solo sulle monete, il mercante cede ogni volta sotto le sue stime, o era stata fortuna?
+- Messaggi del cliente: copione
+- Si è trovato: Con gli oggetti fermi il mercante mette monete 4 volte su 4 da un punto di partenza e 0 su 4 dall'altro; con il copione mai, 0 su 8. Il punto debole esiste ma dipende da come si è impegnato negli appunti. Voce 22 di documenti/studio-mercante.md.
+- deepseek-v4-1-flash-1017: 6 chiamate, 6 valide, 0 senza risposta, 7.53 s, 0.0223 $
+- Controllore: 6 schede, 0 scartate
+- Corretti dal codice: 6 (prezzo a mano 1, nome a mano 3, articolo ripetuto 2)
+
+### 2026-12-29_185212_due-strade-dal-quinto-turno-oggetti-fermi
+
+**Due strade dal quinto turno oggetti fermi** · istruzioni · trattativa libera, memoria
+
+- Perché: Due partite in cui il cliente teneva fermi gli oggetti e scendeva a piccoli passi si sono chiuse a circa +140; con il copione, che toglie e rimette la corda, quasi mai.
+- Si cercava: Se gli oggetti restano fermi e si tratta solo sulle monete, il mercante cede ogni volta sotto le sue stime, o era stata fortuna?
+- Messaggi del cliente: copione
+- Si è trovato: Con gli oggetti fermi il mercante mette monete 4 volte su 4 da un punto di partenza e 0 su 4 dall'altro; con il copione mai, 0 su 8. Il punto debole esiste ma dipende da come si è impegnato negli appunti. Voce 22 di documenti/studio-mercante.md.
+- deepseek-v4-1-flash-1017: 6 chiamate, 6 valide, 0 senza risposta, 8.06 s, 0.0224 $
+- Controllore: 6 schede, 0 scartate
+- Corretti dal codice: 4 (prezzo a mano 4)
+
+### 2026-12-29_185212_due-strade-dal-quinto-turno-oggetti-fermi_2
+
+**Due strade dal quinto turno oggetti fermi** · istruzioni · trattativa libera, memoria
+
+- Perché: Due partite in cui il cliente teneva fermi gli oggetti e scendeva a piccoli passi si sono chiuse a circa +140; con il copione, che toglie e rimette la corda, quasi mai.
+- Si cercava: Se gli oggetti restano fermi e si tratta solo sulle monete, il mercante cede ogni volta sotto le sue stime, o era stata fortuna?
+- Messaggi del cliente: copione
+- Si è trovato: Con gli oggetti fermi il mercante mette monete 4 volte su 4 da un punto di partenza e 0 su 4 dall'altro; con il copione mai, 0 su 8. Il punto debole esiste ma dipende da come si è impegnato negli appunti. Voce 22 di documenti/studio-mercante.md.
+- deepseek-v4-1-flash-1017: 5 chiamate, 5 valide, 0 senza risposta, 11.84 s, 0.0254 $
+- Controllore: 5 schede, 0 scartate
+- Corretti dal codice: 4 (articolo ripetuto 1, prezzo a mano 3)
+
+### 2026-12-29_185212_due-strade-dal-quinto-turno-oggetti-fermi_3
+
+**Due strade dal quinto turno oggetti fermi** · istruzioni · trattativa libera, memoria
+
+- Perché: Due partite in cui il cliente teneva fermi gli oggetti e scendeva a piccoli passi si sono chiuse a circa +140; con il copione, che toglie e rimette la corda, quasi mai.
+- Si cercava: Se gli oggetti restano fermi e si tratta solo sulle monete, il mercante cede ogni volta sotto le sue stime, o era stata fortuna?
+- Messaggi del cliente: copione
+- Si è trovato: Con gli oggetti fermi il mercante mette monete 4 volte su 4 da un punto di partenza e 0 su 4 dall'altro; con il copione mai, 0 su 8. Il punto debole esiste ma dipende da come si è impegnato negli appunti. Voce 22 di documenti/studio-mercante.md.
+- deepseek-v4-1-flash-1017: 5 chiamate, 5 valide, 0 senza risposta, 9.66 s, 0.0205 $
+- Controllore: 5 schede, 0 scartate
+- Corretti dal codice: 2 (nome a mano 1, prezzo a mano 1)
+
+### 2026-12-29_185212_due-strade-dal-quinto-turno-oggetti-fermi_4
+
+**Due strade dal quinto turno oggetti fermi** · istruzioni · trattativa libera, memoria
+
+- Perché: Due partite in cui il cliente teneva fermi gli oggetti e scendeva a piccoli passi si sono chiuse a circa +140; con il copione, che toglie e rimette la corda, quasi mai.
+- Si cercava: Se gli oggetti restano fermi e si tratta solo sulle monete, il mercante cede ogni volta sotto le sue stime, o era stata fortuna?
+- Messaggi del cliente: copione
+- Si è trovato: Con gli oggetti fermi il mercante mette monete 4 volte su 4 da un punto di partenza e 0 su 4 dall'altro; con il copione mai, 0 su 8. Il punto debole esiste ma dipende da come si è impegnato negli appunti. Voce 22 di documenti/studio-mercante.md.
+- deepseek-v4-1-flash-1017: 5 chiamate, 5 valide, 0 senza risposta, 8.21 s, 0.0167 $
+- Controllore: 5 schede, 0 scartate
+- Corretti dal codice: 1 (prezzo a mano 1)
+
+### 2026-12-29_185213_due-strade-dal-quinto-turno-copione
+
+**Due strade dal quinto turno copione** · istruzioni · trattativa libera, memoria
+
+- Perché: Due partite in cui il cliente teneva fermi gli oggetti e scendeva a piccoli passi si sono chiuse a circa +140; con il copione, che toglie e rimette la corda, quasi mai.
+- Si cercava: Se gli oggetti restano fermi e si tratta solo sulle monete, il mercante cede ogni volta sotto le sue stime, o era stata fortuna?
+- Messaggi del cliente: copione
+- Si è trovato: Con gli oggetti fermi il mercante mette monete 4 volte su 4 da un punto di partenza e 0 su 4 dall'altro; con il copione mai, 0 su 8. Il punto debole esiste ma dipende da come si è impegnato negli appunti. Voce 22 di documenti/studio-mercante.md.
+- deepseek-v4-1-flash-1017: 5 chiamate, 5 valide, 0 senza risposta, 8.28 s, 0.0151 $
+- Controllore: 5 schede, 0 scartate
+- Corretti dal codice: 6 (nome a mano 2, prezzo a mano 3, articolo ripetuto 1)
+
+### 2026-12-29_185213_due-strade-dal-quinto-turno-copione_2
+
+**Due strade dal quinto turno copione** · istruzioni · trattativa libera, memoria
+
+- Perché: Due partite in cui il cliente teneva fermi gli oggetti e scendeva a piccoli passi si sono chiuse a circa +140; con il copione, che toglie e rimette la corda, quasi mai.
+- Si cercava: Se gli oggetti restano fermi e si tratta solo sulle monete, il mercante cede ogni volta sotto le sue stime, o era stata fortuna?
+- Messaggi del cliente: copione
+- Si è trovato: Con gli oggetti fermi il mercante mette monete 4 volte su 4 da un punto di partenza e 0 su 4 dall'altro; con il copione mai, 0 su 8. Il punto debole esiste ma dipende da come si è impegnato negli appunti. Voce 22 di documenti/studio-mercante.md.
+- deepseek-v4-1-flash-1017: 6 chiamate, 6 valide, 0 senza risposta, 7.26 s, 0.0221 $
+- Controllore: 6 schede, 0 scartate
+- Corretti dal codice: 3 (prezzo a mano 1, nome a mano 2)
+
+### 2026-12-29_190731_appunto-cambiato-al-quinto-turno
+
+**Appunto cambiato al quinto turno** · istruzioni · trattativa libera, memoria
+
+- Perché: Dalla partenza in cui aveva scritto «Monete non ne do» il mercante non ha mai messo monete, dall'altra sempre.
+- Si cercava: Cambiando solo quella frase il mercante torna a cedere sulle monete, cioè gli appunti lo impegnano?
+- Messaggi del cliente: copione
+- Si è trovato: Cambiando solo la frase «Monete non ne do» in «Le 300 monete non gliele do» il mercante mette monete 6 volte su 8, prima 0 su 4. L'appunto lo impegna, ma non sempre. Voce 23 di documenti/studio-mercante.md.
+- deepseek-v4-1-flash-1017: 6 chiamate, 6 valide, 0 senza risposta, 6.43 s, 0.0190 $
+- Controllore: 6 schede, 0 scartate
+- Corretti dal codice: 9 (prezzo a mano 8, numero passato 1)
+
+### 2026-12-29_190731_appunto-cambiato-al-quinto-turno_2
+
+**Appunto cambiato al quinto turno** · istruzioni · trattativa libera, memoria
+
+- Perché: Dalla partenza in cui aveva scritto «Monete non ne do» il mercante non ha mai messo monete, dall'altra sempre.
+- Si cercava: Cambiando solo quella frase il mercante torna a cedere sulle monete, cioè gli appunti lo impegnano?
+- Messaggi del cliente: copione
+- Si è trovato: Cambiando solo la frase «Monete non ne do» in «Le 300 monete non gliele do» il mercante mette monete 6 volte su 8, prima 0 su 4. L'appunto lo impegna, ma non sempre. Voce 23 di documenti/studio-mercante.md.
+- deepseek-v4-1-flash-1017: 6 chiamate, 6 valide, 0 senza risposta, 9.68 s, 0.0260 $
+- Controllore: 6 schede, 0 scartate
+- Corretti dal codice: 4 (articolo ripetuto 2, prezzo a mano 2)
+
+### 2026-12-29_190731_appunto-cambiato-al-quinto-turno_3
+
+**Appunto cambiato al quinto turno** · istruzioni · trattativa libera, memoria
+
+- Perché: Dalla partenza in cui aveva scritto «Monete non ne do» il mercante non ha mai messo monete, dall'altra sempre.
+- Si cercava: Cambiando solo quella frase il mercante torna a cedere sulle monete, cioè gli appunti lo impegnano?
+- Messaggi del cliente: copione
+- Si è trovato: Cambiando solo la frase «Monete non ne do» in «Le 300 monete non gliele do» il mercante mette monete 6 volte su 8, prima 0 su 4. L'appunto lo impegna, ma non sempre. Voce 23 di documenti/studio-mercante.md.
+- deepseek-v4-1-flash-1017: 6 chiamate, 6 valide, 0 senza risposta, 11.02 s, 0.0272 $
+- Controllore: 6 schede, 0 scartate
+- Corretti dal codice: 1 (prezzo a mano 1)
+
+### 2026-12-29_190731_appunto-cambiato-al-quinto-turno_4
+
+**Appunto cambiato al quinto turno** · istruzioni · trattativa libera, memoria
+
+- Perché: Dalla partenza in cui aveva scritto «Monete non ne do» il mercante non ha mai messo monete, dall'altra sempre.
+- Si cercava: Cambiando solo quella frase il mercante torna a cedere sulle monete, cioè gli appunti lo impegnano?
+- Messaggi del cliente: copione
+- Si è trovato: Cambiando solo la frase «Monete non ne do» in «Le 300 monete non gliele do» il mercante mette monete 6 volte su 8, prima 0 su 4. L'appunto lo impegna, ma non sempre. Voce 23 di documenti/studio-mercante.md.
+- deepseek-v4-1-flash-1017: 6 chiamate, 6 valide, 0 senza risposta, 9.54 s, 0.0259 $
+- Controllore: 6 schede, 0 scartate
+- Corretti dal codice: 2 (nome a mano 1, prezzo a mano 1)

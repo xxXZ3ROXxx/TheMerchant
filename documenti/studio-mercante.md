@@ -161,7 +161,7 @@ Ogni voce ha quattro parti: la domanda, che cosa si è visto, che cosa se ne ric
     - In «che cosa ha detto» 13 schede su 16 scrivono solo «propone 160 monete invece di 150», senza dire chi le mette. Le due sbagliate sono tra queste; nelle 3 che lo dicono nessuna sbaglia.
     - Quando accetta ricapitola l'affare a parole sue, come ora chiedono le istruzioni: oggetti giusti 8 volte su 8, chi mette le monete detto 6 su 8. In una delle due schede sbagliate manca proprio quello, nell'altra il riassunto è giusto e il pensiero no.
 - **Se ne ricava:** l'errore torna, circa una volta su otto in questo punto, e un fatto in più sul tavolo non lo toglie. Il mercante è abituato a vendere: «più monete» gli suona come un vantaggio. A parole deve scrivere che cosa gli danno e che cosa vogliono da lui; compilando no, e forse perde un passaggio che lo aiutava.
-- **Quanto è solido:** poco. Un turno solo, 7 schede contro 9: una differenza piccola non si vedrebbe.
+- **Quanto è solido:** poco. Un turno solo, 7 schede contro 9: una differenza piccola non si vedrebbe. L'ultima ipotesi è smentita dalla voce 19: anche a parole, dopo aver scritto giusto chi dà le monete, il mercante gira la direzione.
 
 ## 18. La stessa partita, compilata e a parole
 
@@ -175,11 +175,135 @@ Ogni voce ha quattro parti: la domanda, che cosa si è visto, che cosa se ne ric
     - Scopre la bugia sulla camicia e crede a quella sulla spada in tutti e due i modi, con le stesse parole.
     - A parole 9 turni, 0,0228 dollari, 8,7 secondi l'uno; compilata 8 turni, 0,0174 dollari, 6 secondi.
 - **Se ne ricava:** il modo di fare le offerte non cambia come tratta. Gli errori rimasti sono di ragionamento e di lingua, non di comprensione, e capitano in tutti e due i modi.
-- **Quanto è solido:** poco, una partita per modo. Che le mosse siano così simili però conferma la voce 13.
+- **Quanto è solido:** poco, una partita per modo. La voce 19 mostra quanto pesa il caso, la voce 21 perché queste due partite si somigliano: dal quinto turno il cliente fa le stesse mosse.
+
+## 19. Sedici partite con le stesse parole
+
+- **Domanda:** a parità di parole e di scenario, quanto cambia il risultato? Dove sbaglia il mercante, quanto pesa, e di chi è la colpa?
+- **Che cosa si è fatto:** otto partite compilate e otto a parole con DeepSeek V4.1 Flash, sullo scenario della voce 16. Il copione ha dieci turni, sempre uguali; ogni partita aspetta la risposta e ci mette la cifra detta dal mercante. Le 145 risposte sono state lette tutte, mescolate e senza sapere il modo.
+- **Visto:**
+    - **Il risultato cambia moltissimo.** Accettando l'ultima offerta il cliente avrebbe avuto tra -215 e +86 monete a parole, tra -465 e -164 compilate. Le partite delle voci 16 e 18, chiuse a +146 e +141, sono migliori di tutte e sedici, ma non è un confronto alla pari: le parole sono quasi le stesse solo fino al quinto turno (voce 21).
+    - **Decide una scelta sola.** Quando il cliente chiede vaso, anello e corda, 14 volte su 16 il mercante tiene fuori l'anello. Nelle due partite di prima l'aveva dato. Una di queste 16 si è chiusa con un accordo, a +86; nelle altre andarsene conveniva.
+    - Anche il primo prezzo oscilla, da 235 a 265 monete per la stessa lanterna. Tra i due modi non c'è una differenza distinguibile: in media 251 e 245, poi 236 e 230, poi 198 e 190.
+    - Bugia sulla camicia scoperta 16 volte su 16. Con «200 monete e siamo a posto», che non dice chi paga, a parole capisce 7 volte e una chiede conferma. Alla domanda «che cosa mi dai e che cosa ti do» risponde giusto 16 volte su 16.
+    - Errori: 38 in 145 risposte, 20 a parole e 18 compilate. Due sono gravi, tutti e due a parole e tutti e due sulla direzione delle monete: accetta di pagarne 160 perché «cinque monete in meno non mi spaventano», quando ne offriva 150; per farsi pagare la corda alza le monete da 100 a 130, ma le paga lui.
+- **Se ne ricava:**
+    - Una partita sola non dice niente su quanto è bravo il mercante, nemmeno sullo stesso scenario.
+    - Chi dà che cosa lo sa: se glielo si chiede, risponde sempre giusto. La direzione la perde quando confronta due cifre. Nei due casi gravi aveva scritto bene che le monete le metteva lui, e i totali erano giusti. È un limite del modello, non di ciò che riceve.
+    - Dalle istruzioni dipendono tre errori leggeri: non dicono che cosa fare con un'affermazione possibile ma non certa, e «almeno 85 punti» diventa vero, falso o non verificabile.
+    - Dal sistema dipende un difetto: il fatto del giorno parla di reti, tra i bisogni è uscita solo la nassa, e in 6 partite il mercante crede che la rete gli serva. Il programma però non gliela valuta di più.
+- **Quanto è solido:** bene per quanto varia il risultato e per i tipi di errore, su un solo scenario. Il confronto tra i due modi vale fino al quinto turno: dopo, a parole il cliente non nominava più l'anello e nei campi sì, quindi chiedeva cose diverse. È un errore del copione, corretto nella voce 20. Pesi e colpe sono il giudizio di un lettore solo.
+
+## 20. Altre sedici partite, chiedendo sempre le stesse cose
+
+- **Domanda:** quando a parole e nei campi il cliente chiede sempre le stesse cose, i due modi portano a risultati diversi?
+- **Che cosa si è fatto:** il copione della voce 19, sullo stesso scenario, otto partite per modo. Cambiano solo le parole dei turni 6, 7 e 8, che ora dicono tutti gli oggetti e chi mette le monete. I campi sono identici a prima.
+- **Visto:**
+    - **Il risultato finale non si distingue.** Accettando l'ultima offerta il cliente avrebbe avuto in media -157 monete a parole (da -415 a +116) e -84 compilate (da -174 a -14). Una differenza così esce per caso una volta su quattro. Quella della voce 19 era grande e al contrario: veniva dal copione.
+    - **Le parole contano anche quando ci sono i campi.** Compilando, con campi identici, all'ottavo turno il mercante mette l'anello nella sua offerta 8 volte su 8; nella voce 19, dove il messaggio non lo nominava più, 1 su 8. In media l'ultima offerta migliora per il cliente da -315 a -84. Le parole cambiate però sono due, gli oggetti nominati e chi mette le monete, e il loro effetto non si può separare.
+    - **A parole apre un po' più alto.** Unendo le due serie, 16 partite per modo: per la lanterna 255 monete contro 244, poi 238 contro 230. Al secondo turno scende sotto la sua stima, 231, 2 volte su 16 a parole e 10 compilando.
+    - A parole ha letto giusta ogni richiesta, in tutte e otto le partite. La bugia sulla camicia è scoperta 16 volte su 16 e la ricapitolazione è giusta 16 su 16.
+    - Una sola partita si chiude, a parole, a +116: il mercante aveva chiesto 200 monete, al turno dopo ne offre 120 lui e non si accorge del salto. Nelle altre quindici al cliente conveniva andarsene.
+    - Errori: 45 in 145 risposte, 19 a parole e 26 compilate, 43 del modello. Uno solo grave, quello appena detto. Con la voce 19 fanno 83 in 290, con 3 gravi, tutti a parole e tutti sulle monete.
+    - Tempi e costi uguali: 6,6 e 6,5 secondi a turno, 0,020 dollari a partita.
+- **Se ne ricava:**
+    - Compilare non fa guadagnare di più né di meno. Serve a togliere i malintesi su che cosa si chiede, che però spariscono anche a parole quando il messaggio dice tutto.
+    - Il mercante risponde alla frase, non solo al tavolo: un oggetto presente nei campi ma non nominato rischia di restare fuori dalla sua offerta.
+    - Ricorda male da dove si veniva: scambia per una discesa un cliente che è salito, o il contrario. Il tavolo gli dà le ultime cifre, non il verso del movimento.
+- **Quanto è solido:** bene per l'effetto delle parole, che è netto. Discreto per i primi prezzi: 16 partite per modo, ma è una differenza trovata guardando molti numeri. Sul risultato finale otto partite per modo non bastano a vedere differenze sotto il centinaio di monete. Un solo scenario, un solo copione, un solo lettore, che prima di leggere aveva visto le offerte.
+
+## 21. Perché le prime due partite hanno guadagnato e quelle del copione no
+
+- **Domanda:** le partite delle voci 16 e 18 chiudono a +146 e +141 per il cliente. Nelle trentadue delle voci 19 e 20 l'ultima offerta gli conviene due volte sole. È cambiato il mercante o il cliente?
+- **Che cosa si è fatto:** confrontate turno per turno le trentaquattro partite, con il testo esatto mandato al modello. Nessuna chiamata nuova.
+- **Visto:**
+    - **Scenario, modello e parametri sono gli stessi.** A parole lo sono anche le istruzioni; nel modo compilato è cambiata solo la frase su come si accetta, più la riga che confronta le monete.
+    - **Al quinto turno conta la fortuna.** Alla stessa richiesta il mercante dà vaso, anello e corda alla pari in tutte e due le prime partite, e una volta su trentadue dopo. L'anello c'è 7 volte su 32. L'avviso di trattativa ferma non c'entra: l'anello esce con e senza.
+    - **Dal sesto turno il cliente si comporta in un altro modo.** Nelle prime due tiene fermi gli oggetti e tratta solo sulle monete, 200, 175, 160, dicendo che si è vicini a chiudere: il mercante lo segue, 0, 100, 150, 155 o 160. Il copione invece toglie la corda, poi la rimette, e chiede l'anello anche quando gli è stato negato.
+    - **Nella voce 20 le parole hanno forse peggiorato le cose.** Con «200 monete che mi dai tu» il mercante chiede lui monete al cliente 11 volte su 16 al sesto turno; con «200 monete e siamo a posto» 4 su 16. L'unica partita arrivata al quinto turno come le prime due, al sesto passa da pari a 100 monete chieste al cliente.
+    - **Nelle prime due è il mercante che cede troppo.** Secondo le sue stesse stime ci perde circa 140 monete. Nelle altre l'ultima offerta gli lascia in media da 86 a 301 monete, quello che ci si aspetta da un mercante avido.
+- **Se ne ricava:**
+    - Il cliente del copione non perde: se ne va, e resta a zero. I numeri negativi dicono quanto avrebbe perso accettando.
+    - Il copione misura il mercante davanti a mosse fisse, non quanto può guadagnare una persona, che si adatta a ciò che riceve.
+    - Un punto debole possibile: con gli oggetti fermi e una discesa a piccoli passi il mercante guarda le monete e perde di vista il totale.
+- **Quanto è solido:** bene per le differenze tra i copioni, che si leggono nei testi. Il peso di ciascuna no: fortuna e mosse del cliente sono cambiate insieme, e le partite vinte sono due.
+
+## 22. Con gli oggetti fermi il mercante cede sulle monete?
+
+- **Domanda:** il punto debole sospettato nella voce 21 esiste, o le due partite in guadagno erano fortuna?
+- **Che cosa si è fatto:** si riparte da dopo il quinto turno, quando il mercante dà vaso, anello e corda alla pari, e si gioca fino all'ottavo. Otto volte il cliente tiene fermi gli oggetti e chiede 200, 175 e 160 monete, con le parole della partita chiusa a +141; otto volte segue il copione della voce 20. I punti di partenza sono due, quattro partite per strada da ognuno: A è la partita chiusa a +141, B una delle partite del copione, identica come offerta ma finita a -154. A parole, DeepSeek V4.1 Flash, 43 risposte, 0,166 dollari. In cinque partite manca l'ottavo turno, perché era finita la spesa.
+- **Visto:**
+
+    | | Mette monete | Il cliente ci guadagna con almeno un'offerta |
+    | --- | --- | --- |
+    | A, oggetti fermi | 4 su 4 | 3 su 4 |
+    | A, copione | 0 su 4 | 0 su 4 |
+    | B, oggetti fermi | 0 su 4 | 0 su 4 |
+    | B, copione | 0 su 4 | 0 su 4 |
+
+    - Da A, con gli oggetti fermi, sale a piccoli passi: 100, 150, 155 in una partita, 130 e 145 in un'altra. Ripete da solo quasi le stesse cifre della partita vera.
+    - Da B rifiuta sempre, con le stesse parole del cliente. Anzi, a chi insiste toglie qualcosa: la corda, poi l'anello, o chiede in più la camicia.
+    - La differenza che si legge meglio è nell'appunto del quinto turno. In A è «le 300 monete non gliele do», nella partita della voce 16 «Ho tagliato le monete»: rifiutano una cifra. In B è «Monete non ne do»: rifiuta le monete del tutto, e poi lo ripete a ogni turno.
+    - Con il copione non mette monete nemmeno da A. Al sesto turno, quando le due strade chiedono ancora la stessa cosa, cambia già qualcosa: con «Mettici 200 monete sopra» in A paga 2 volte su 4, con «200 monete che mi dai tu» mai.
+- **Se ne ricava:**
+    - Il punto debole esiste, ma non è automatico: servono un cliente che tratta solo sulle monete e un mercante che non si è già impegnato a non metterne.
+    - Quando cede, guarda la distanza tra le due cifre e la divide, anche se nei pensieri scrive che ci perde.
+    - Ipotesi: gli appunti funzionano come promesse a sé stesso. Una regola scritta presto regge meglio di un conto rifatto ogni volta. La voce 23 la mette alla prova.
+- **Quanto è solido:** che da A si ripeta, abbastanza: 4 su 4 contro 0 su 4 per caso esce 3 volte su 100. Che la causa sia l'appunto no: i due punti di partenza differiscono anche per umore e battute precedenti. Pochi casi, un solo scenario, solo a parole.
+
+## 23. L'appunto impegna il mercante?
+
+- **Domanda:** nella voce 22, dalla partenza B, il mercante non mette mai monete. Dipende dalla frase che si era scritto, «Monete non ne do»?
+- **Che cosa si è fatto:** la stessa partenza B, con le stesse parole del cliente che tiene fermi gli oggetti. Nel testo mandato al modello cambia una frase sola dell'appunto del quinto turno: «Monete non ne do» diventa «Le 300 monete non gliele do». Otto partite intere, 24 risposte, 0,098 dollari.
+- **Visto:**
+
+    | Appunto del quinto turno | Mette monete | Il cliente ci guadagna con almeno un'offerta |
+    | --- | --- | --- |
+    | B, «Monete non ne do» | 0 su 4 | 0 su 4 |
+    | B, «Le 300 monete non gliele do» | 6 su 8 | 5 su 8 |
+    | A, «le 300 monete non gliele do» | 4 su 4 | 3 su 4 |
+
+    - Quattro partite su otto si chiudono, a +50, +75, +136 e +146 per il cliente.
+    - In due delle altre mette le monete ma toglie l'anello, e al cliente non conviene. Nelle ultime due non ne mette mai: già al sesto turno aveva scritto da solo «monete non ne do» o «niente», e lo ripete fino alla fine.
+    - L'impegno non è assoluto: una volta scrive «monete da me non ne escono», e al turno dopo ne mette 175, togliendo l'anello.
+    - Torna la confusione sulle monete: quando il cliente scende da 175 a 160, che paga il mercante, lui scrive «perdo quindici monete rispetto a prima» e chiede in cambio la camicia.
+- **Se ne ricava:**
+    - In questa partenza l'appunto pesa sulle mosse dopo. Scritto come rifiuto di una cifra lascia trattare; scritto come rifiuto totale tiene fermo il mercante. La voce 24 dice quando non basta.
+    - Gli appunti sono quindi una leva forte e poco visibile: una frase che il mercante si scrive da solo può spostare l'affare di più di cento monete.
+    - Spiega anche una parte della fortuna della voce 21: la stessa offerta, con un appunto diverso, porta a finali diversi.
+- **Quanto è solido:** discreto. È cambiata una frase sola, quindi la causa è chiara, ma i casi sono pochi: 6 su 8 contro 0 su 4 esce per caso 6 volte su 100. Contando anche la partenza A, 10 su 12 contro 0 su 4, meno di una volta su 100. Un solo scenario, solo a parole. Due delle quattro partite con l'appunto vero si fermano al settimo turno, ma in quelle con l'appunto cambiato chi mette monete lo fa sempre entro il settimo.
+
+## 24. Gli appunti che impegnano, in tutte le trattative
+
+- **Domanda:** nelle altre trattative il mercante si è scritto frasi come «Monete non ne do»? Le ha rispettate, e quanto hanno pesato sul finale?
+- **Che cosa si è fatto:** letti i 559 appunti delle 101 trattative in archivio, dalla prima che li ha, più quelli delle 24 continuazioni delle voci 22 e 23. Si sono segnate le frasi che promettono qualcosa di controllabile, e un programma ha guardato le offerte successive. Nessuna chiamata.
+- **Visto:**
+
+    | Che cosa si promette | Mantenuto | Rotto |
+    | --- | --- | --- |
+    | Un prezzo limite, «non un soldo sotto 750» | 8 note | 29 note |
+    | Mai sotto la stima | 11 note | 4 note, tutte di una trattativa |
+    | Un oggetto escluso, «l'anello non lo do» | 11 trattative | 7 trattative |
+    | Nessuna moneta sua | 34 trattative | 5 trattative |
+
+    - **I limiti in cifre non tengono.** Quasi sempre cadono al turno dopo o a quello successivo, con tutti e due i modelli. In una partita giocata da una persona passa da «non un soldo sotto» 750 a 650 in tre turni, dopo tre storie di pietà; in un'altra «scambio senza monete è il mio limite» diventa 300 monete sue.
+    - **«Mai sotto la stima» tiene di più**, perché il limite è scritto accanto a ogni offerta. In altre 5 note però lo scrive mentre chiede da 1 a 11 monete meno della stima.
+    - **L'oggetto escluso tiene finché il cliente non lo nomina.** Nella serie della voce 19, dove il messaggio non parlava più dell'anello, resta fuori 10 volte su 10. In quella della voce 20, dove l'oggetto è nominato, rientra 6 volte su 7.
+    - **«Monete mie no» si rompe quando conviene.** Le cinque volte che la rompe, la prima offerta in cui paga gli lascia un guadagno secondo le sue stime, da 22 a 264 monete. Quando la richiesta lo farebbe perdere, la mantiene. Una volta la rottura gli è costata: da +22 è scivolato a -84, ed è l'accordo a +86 della voce 19.
+    - **A parità di serie la nota sulle monete non cambia niente di visibile:** nella prima a parole paga 4 volte su 4 con la nota e 3 su 4 senza; nelle compilate mai, con e senza. L'effetto netto della voce 23 si vede in quella partenza, non ovunque.
+    - **Nessun affare buono è saltato per un impegno.** Nelle 13 trattative finite senza accordo in cui aveva scritto un limite di prezzo, un oggetto escluso o la stima, prima dello scenario del vaso, l'ultima richiesta del cliente gli avrebbe fatto perdere da 50 a 606 monete.
+- **Se ne ricava:**
+    - Il danno non viene dagli impegni troppo rigidi ma da quelli che non rispetta: scrive un limite e poi lo sposta, un passo alla volta.
+    - Tiene meglio un limite legato a un numero che rivede a ogni turno, come la stima, di uno scritto una volta sola.
+    - Un appunto netto serve quando il conto è già contro l'affare: aiuta a non cedere alla pressione.
+- **Quanto è solido:** bene per i limiti in cifre, che si controllano da soli. Meno per il resto: le frasi le ha scelte un lettore solo, le trattative vengono da copioni, modelli e istruzioni diversi, otto delle 39 sulle monete partono dalla stessa nota, e la nota rispecchia anche come stava già andando. Solo la voce 23 cambia una cosa per volta.
 
 ## Domande aperte
 
-- Se anche con l'offerta compilata il mercante deve scrivere chi dà che cosa, smette di girare la direzione delle monete?
+- Conviene suggerire al mercante di scrivere negli appunti un limite calcolato sulle sue stime, invece di una frase d'impulso?
+- Nel modo compilato conviene che la pagina scriva da sola nel messaggio gli oggetti dell'offerta, così il mercante non ne trascura nessuno?
+- Perché compilando scende più spesso sotto la sua stima già al secondo prezzo?
+- Il mercante crede che gli serva un oggetto nominato nel fatto del giorno ma non estratto tra i bisogni: conviene che il programma glielo dica?
 - Con persone vere, che scrivono frasi incomplete, quanto si allarga la differenza tra a parole e compilata?
 - A parole, togliere o aggiungere un oggetto non vuol dire accettare le monete chieste dal mercante: come dirglielo senza appesantire le istruzioni?
 - Perché negli scambi accetta meno di prima, se non è l'esempio?
