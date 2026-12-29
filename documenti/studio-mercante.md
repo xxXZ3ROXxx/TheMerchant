@@ -122,6 +122,17 @@ Ogni voce ha quattro parti: la domanda, che cosa si è visto, che cosa se ne ric
 - **Se ne ricava:** con messaggi chiari capire il cliente non è più il punto debole. Compilare serve quando la frase è incompleta, e lì toglie proprio gli errori più costosi, cioè accordi che nessuno ha fatto. Non cambia come tratta.
 - **Quanto è solido:** indicativo. Una sola partita per modo e per copione, con frasi scritte in anticipo: una persona vera è meno ordinata, quindi la differenza può essere più grande. Istruzioni più corte e proposta compilata sono state provate insieme.
 
+## 14. La pagina con le offerte compilate, dal vero
+
+- **Domanda:** l'offerta arriva al mercante come è stata compilata, e i due modi restano separati?
+- **Che cosa si è fatto:** due trattative dalla pagina con DeepSeek V4.1 Flash, stesso scenario, una compilata e una a parole. Il cliente non era una persona.
+- **Visto:**
+    - Compilata, 6 turni: letture e offerte giuste, anche quando le monete le chiede il cliente. Nessuna scheda rifatta.
+    - Una battuta dice il contrario dei conti: «ti tolgo 35 monete dalle 45», ma 35 è il prezzo nuovo e lo sconto è di dieci. Nella valutazione il conto era giusto, «calo di dieci monete»: ha messo il segnaposto della somma intera dove serviva la differenza. Quando il cliente glielo chiede risponde bene, «dieci in meno».
+    - A parole, 4 turni: capisce le tre offerte e il sì. Una battuta gira l'oggetto, «così il coltello da caccia è tuo», quando il coltello lo prende lui. L'offerta scritta sotto è giusta.
+- **Se ne ricava:** la somma intera al posto della differenza è rara: cercata nelle 1734 schede con un'offerta dell'archivio, è l'unica. Le istruzioni permettono già di scrivere in cifre di quanto cambia l'offerta, quindi restano come sono.
+- **Quanto è solido:** le due partite dicono che la pagina funziona, non quanto spesso il mercante sbaglia. La ricerca nell'archivio trova solo le frasi con «ti tolgo», «sconto di», «scendo di» e simili.
+
 ## Domande aperte
 
 - Con persone vere, che scrivono frasi incomplete, quanto si allarga la differenza tra a parole e compilata?

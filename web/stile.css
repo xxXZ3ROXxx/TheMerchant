@@ -34,6 +34,8 @@ body {
   font: 17px/1.5 "Alegreya Sans", "Segoe UI", sans-serif;
   font-variant-numeric: lining-nums;
 }
+/* Si sente con un lettore di schermo e non si vede. */
+.solo-voce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 h1, h2 { font-family: var(--titoli); line-height: 1.1; margin: 0; }
 p { margin: 0; }
 
@@ -72,6 +74,7 @@ textarea, select, input[type=number] {
 }
 select, input[type=number] { min-height: 44px; }
 textarea { resize: vertical; }
+#testo { field-sizing: content; max-height: 160px; }
 :focus-visible { outline: 3px solid var(--ottone); outline-offset: 2px; }
 
 /* Le parti che si aprono: la freccia sta a destra e si gira */
@@ -258,7 +261,7 @@ main { display: flex; flex-direction: column; min-height: 0; }
 
 #scrivi, #rilettura { flex: none; padding: 12px 14px 8px; border-radius: 14px 14px 0 0; background: var(--calce); }
 #scrivi { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; }
-#testo { height: 52px; min-height: 52px; }
+#testo { min-height: 52px; }
 #invia { height: 52px; }
 #scrivi .piede {
   grid-column: 1 / -1;
@@ -330,7 +333,7 @@ aside {
 }
 .categoria > summary:hover { background: var(--turchese-scuro); }
 .categoria > summary::after { margin-left: 0; }
-.categoria small { font: 500 14px/1.5 "Alegreya Sans", sans-serif; }
+.categoria small { font: 500 14px/1.5 "Alegreya Sans", sans-serif; font-variant-numeric: lining-nums; }
 .categoria .esperto { padding: 0 9px; border-radius: 10px; background: var(--ottone); color: var(--inchiostro); }
 .categoria .quanti { margin-left: auto; }
 .categoria > div { margin: 4px 0 4px 10px; padding-left: 6px; border-left: 2px solid var(--riga); }
@@ -421,6 +424,8 @@ dialog label { display: block; margin: 12px 0 4px; }
 .salvata:hover { background: var(--calce-scura); }
 .salvata small { color: var(--tenue); font-size: 15px; }
 .salvata small:last-child { text-align: right; }
+/* Senza niente a destra la descrizione prende tutta la riga. */
+.salvata small:only-of-type { grid-column: 1 / -1; text-align: left; }
 
 /* Uno schermo basso: gli archi lasciano posto alla chat. */
 @media (max-height: 800px) { .archi { height: 40px; } }

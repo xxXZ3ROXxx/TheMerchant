@@ -133,8 +133,9 @@ function disegnaLato() {
   cerca("monete").textContent = budget - spese;
   cerca("monete-parola").textContent = budget - spese === 1 ? "moneta in tasca" : "monete in tasca";
   cerca("apri-lato").textContent = `Banco e oggetti, ${inMonete(budget - spese)}`;
-  cerca("obiettivo").textContent =
-    `Sei venuto per ${cercato}, ma puoi trattare su tutto.` + (situazione ? ` Da provare, se vuoi: ${situazione}` : "");
+  cerca("obiettivo").textContent = rilettura
+    ? `Il cliente era venuto per ${cercato}. ${situazione}`
+    : `Sei venuto per ${cercato}, ma puoi trattare su tutto.` + (situazione ? ` Da provare, se vuoi: ${situazione}` : "");
 
   const categorie = [...new Set(banco.map((oggetto) => oggetto.categoria))];
   cerca("banco").querySelector(".contenuto").replaceChildren(
@@ -153,6 +154,8 @@ function disegnaLato() {
     }),
   );
   cerca("oggetti").querySelector(".contenuto").replaceChildren(...oggetti.map((oggetto) => disegnaOggetto(oggetto, "tuoi")));
+  // Chi compila li deve toccare; sul telefono si aprono insieme al banco.
+  if (trattativa.compilate && innerWidth > 900) cerca("oggetti").open = true;
 }
 
 // A che punto è e come si gioca: cambia a ogni turno.
@@ -444,7 +447,8 @@ function disegnaResoconto() {
       evento.preventDefault();
       if (casella.value.trim()) annota(casella, null);
     };
-    riquadro.append(modulo);
+    const ancora = crea("button", { type: "button", className: "deciso", onclick: () => cerca("nuova").showModal() }, "Nuova trattativa");
+    riquadro.append(modulo, crea("div", { className: "azioni" }, ancora));
   }
   return riquadro;
 }
@@ -457,6 +461,14 @@ const inFondo = () => {
   // Sugli schermi stretti scorre la pagina intera, e in fondo c'è la casella per scrivere.
   if (innerWidth <= 900) scrollTo(0, document.body.scrollHeight);
 };
+
+// Dopo una risposta: in fondo se il turno ci sta tutto, altrimenti da dove comincia, così si legge in ordine.
+function mostraUltimoTurno() {
+  inFondo();
+  const ultimo = [...document.querySelectorAll("#battute > .cliente")].at(-1);
+  const inizio = innerWidth <= 900 ? 0 : cerca("battute").getBoundingClientRect().top;
+  if (ultimo && ultimo.getBoundingClientRect().top < inizio) ultimo.scrollIntoView({ block: "start" });
+}
 
 function disegna() {
   // Le note cominciate e non salvate restano dov'erano.
@@ -487,7 +499,7 @@ function disegna() {
   cerca("scrivi").hidden = !siTratta;
   cerca("proposta").hidden = !trattativa.compilate;
   cerca("nome-suo").textContent = `${trattativa.mercante} mette`;
-  cerca("dalla-sua").textContent = "Parti dalla sua";
+  cerca("dalla-sua").title = `Riempie i campi con l'ultima offerta di ${trattativa.mercante}`;
   cerca("testo").placeholder = trattativa.compilate ? "Due parole, se vuoi" : "Parla con il mercante";
   disegnaPartita();
   disegnaProposta();
@@ -501,7 +513,7 @@ function disegna() {
   } else if (rilettura && finoA === null) {
     cerca("battute").scrollTop = 0;
   } else {
-    inFondo();
+    mostraUltimoTurno();
   }
 }
 
@@ -517,7 +529,10 @@ function mostra(nuova, daRileggere = false) {
   const finita = Boolean(nuova.esito) !== Boolean(trattativa?.esito);
   trattativa = nuova;
   rilettura = daRileggere;
-  if (cambiata) finoA = negato = null;
+  if (cambiata) {
+    finoA = negato = null;
+    cerca("testo").value = "";
+  }
   if (cambiata || finita) {
     disegnaLato();
     riparti(null);
@@ -572,6 +587,7 @@ async function mossa(nome) {
   occupato(true);
   try {
     mostra(await chiedi(`trattative/${trattativa.id}/${nome}`, {}));
+    if (trattativa.esito) cerca("annuncio").textContent = titoloFinale(trattativa.resoconto);
   } catch (errore) {
     avvisa(errore.problemi?.join("; ") ?? errore.spiegazione);
   }
@@ -611,6 +627,7 @@ async function manda(testo, offerta) {
   try {
     mostra(await chiedi(`trattative/${trattativa.id}/turni`, { testo, offerta }));
     riparti(null);
+    cerca("annuncio").textContent = `${trattativa.mercante}: ${trattativa.turni.at(-1).battuta}`;
   } catch (errore) {
     // Il messaggio non conta: torna nella casella, da correggere o da rimandare.
     attesa.forEach((elemento) => elemento.remove());
@@ -676,6 +693,7 @@ const CHI = {
 
 function disegnaSalvata(voce) {
   const guadagno = voce.guadagno_vero;
+  const aDestra = guadagno === null ? (voce.si_riprende ? "Riprendi" : null) : `Mercante ${conSegno(guadagno)}`;
   const esito = voce.esito ?? (voce.si_riprende ? "in pausa" : "interrotta");
   const segni = [
     `${voce.modello}.`,
@@ -689,7 +707,7 @@ function disegnaSalvata(voce) {
     crea("b", {}, quando(voce.quando)),
     crea("span", {}, `${maiuscola(esito)}, ${voce.turni} ${voce.turni === 1 ? "turno" : "turni"}`),
     crea("small", {}, segni.join(" ")),
-    crea("small", {}, guadagno === null ? (voce.si_riprende ? "Riprendi" : "") : `Mercante ${conSegno(guadagno)}`),
+    aDestra && crea("small", {}, aDestra),
   );
 }
 

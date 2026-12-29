@@ -22,7 +22,9 @@
   <div class="corpo">
     <main>
       <!-- Le battute, la domanda sull'accordo e il resoconto: li disegna pagina.js. -->
-      <div id="battute" aria-live="polite"></div>
+      <div id="battute"></div>
+      <!-- La chat si ridisegna tutta a ogni turno: a chi usa un lettore di schermo serve solo la risposta. -->
+      <p id="annuncio" class="solo-voce" aria-live="polite"></p>
 
       <form id="scrivi" hidden>
         <!-- Solo se le offerte si compilano: gli oggetti si toccano a lato oppure si trascinano qui. -->
@@ -39,8 +41,8 @@
           </fieldset>
           <div class="sotto">
             <p id="riepilogo" aria-live="polite"></p>
-            <button type="button" class="leggero" id="dalla-sua"></button>
-            <button type="button" class="leggero" id="dalla-tua">Riparti dalla tua</button>
+            <button type="button" class="leggero" id="dalla-sua">Parti dalla sua</button>
+            <button type="button" class="leggero" id="dalla-tua" title="Riempie i campi con la tua ultima offerta">Riparti dalla tua</button>
             <button type="button" class="leggero" id="svuota">Svuota</button>
           </div>
         </div>
@@ -94,7 +96,7 @@
     </aside>
   </div>
 
-  <dialog id="nuova">
+  <dialog id="nuova" closedby="any">
     <h2>Nuova trattativa</h2>
     <p>Il banco, la giornata del mercante e i tuoi oggetti cambiano ogni volta.</p>
     <fieldset class="modi">
@@ -123,7 +125,7 @@
     </div>
   </dialog>
 
-  <dialog id="salvate">
+  <dialog id="salvate" closedby="any">
     <h2>Trattative salvate</h2>
     <label class="spunta"><input type="checkbox" id="automatiche"> Anche quelle automatiche, giocate dalle prove</label>
     <div id="elenco"></div>
