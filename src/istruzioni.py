@@ -130,7 +130,9 @@ la tua, oppure dirgli di metterla sul tavolo.""",
     lettura="""\
 - detto_dal_cliente: che cosa ha detto il cliente in questo messaggio, in breve.""",
     decidere="""\
-    - accetta: ti va bene l'offerta compilata dal cliente. In offerta la ricopi uguale.
+    - accetta: ti va bene l'offerta compilata dal cliente. In offerta la ricopi uguale. Con questa battuta \
+la trattativa finisce: ricapitoli l'affare a parole tue, che cosa dai tu e che cosa ti dà il cliente, monete \
+comprese.
     - controfferta: proponi un'offerta tua. Puoi cambiare il prezzo, gli oggetti o chiedere uno scambio.""",
     conversa="""\
     - conversa: rispondi a una domanda, a una chiacchiera o a una critica, senza offerte.""",

@@ -18,7 +18,7 @@ from mondo import carica_mondo
 from offerta import Offerta
 from prova_modelli import COPIONI, PRIMO_SEME, PROPOSTE, chi_tratta, compila, gioca_copione, riempi
 from registro import Registro, leggi, ricostruisci, trattative
-from richiesta import componi
+from richiesta import componi, di_quanto_cambia
 from scenario import crea_scenario
 from scheda import SchedaSenzaLettura
 from test_archivio import SCOPO, archivio, comune  # noqa: F401
@@ -88,6 +88,44 @@ def test_un_offerta_uguale_alla_sua_si_vede():
     trattativa = Trattativa.comincia(SCENARIO, compilate=True)
     gioca(trattativa, modello(voce("controfferta", 900, "Sono {monete_che_ricevi}.")))
     assert "fatta ora: uguale alla tua" in utente(trattativa, in_monete(900))
+
+
+@pytest.mark.parametrize(
+    ("mia", "sua", "attesa"),
+    [
+        # Paga il mercante: il cliente chiede dieci monete in più, o gliene lascia dieci.
+        (-150, -160, "tu metti 10 monete in più."),
+        (-150, -140, "tu metti 10 monete in meno."),
+        (-1, 0, "tu metti 1 moneta in meno."),
+        # Paga il cliente.
+        (255, 200, "il cliente mette 55 monete in meno."),
+        (0, 40, "il cliente mette 40 monete in più."),
+        # Le monete passano dall'altra parte.
+        (100, -50, "prima ne metteva 100 il cliente, ora ne metti 50 tu."),
+        (-50, 100, "prima ne mettevi 50 tu, ora ne mette 100 il cliente."),
+    ],
+)
+def test_di_quanto_cambia_la_sua_offerta(mia, sua, attesa):
+    prima, adesso = (SCAMBIO.model_copy(update={"monete": monete}) for monete in (mia, sua))
+    assert di_quanto_cambia(prima, adesso) == f"Rispetto alla tua cambiano solo le monete: {attesa}"
+
+
+def test_la_differenza_si_dice_solo_se_gli_oggetti_sono_gli_stessi():
+    assert di_quanto_cambia(SCAMBIO, SCAMBIO) is None
+    assert di_quanto_cambia(SCAMBIO, SCAMBIO.model_copy(update={"oggetti_cliente": [], "monete": 5})) is None
+    trattativa = Trattativa.comincia(SCENARIO, compilate=True)
+    gioca(trattativa, modello(voce("controfferta", 900, "Sono {monete_che_ricevi}.")))
+    assert "il cliente mette 100 monete in meno" in utente(trattativa, in_monete(800))
+    # A parole la sua offerta non si conosce ancora: il confronto lo fa il mercante.
+    a_parole = Trattativa.comincia(SCENARIO)
+    gioca(a_parole, modello(voce("controfferta", 900, "Sono {monete_che_ricevi}.")))
+    assert "Rispetto alla tua" not in utente(a_parole, MessaggioCliente(testo="800 monete."))
+
+
+def test_chi_chiude_ricapitola_solo_se_l_offerta_e_compilata():
+    # A parole l'accordo si conferma nella pagina; qui lo racconta lui, e si vede che cosa ha capito.
+    assert "ricapitoli l'affare a parole tue" in componi_istruzioni(OTTONE, compilate=True)
+    assert "ricapitoli l'affare" not in componi_istruzioni(OTTONE)
 
 
 def test_un_accordo_su_un_offerta_compilata_chiude_subito():

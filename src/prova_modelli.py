@@ -252,11 +252,16 @@ def chi_tratta(scenario: Scenario) -> Cliente:
 
 
 def turni_veri() -> Iterator[tuple[str, int, Callable[[], Trattativa], MessaggioCliente]]:
-    """Ogni messaggio scritto da una persona, con la trattativa com'era un attimo prima."""
+    """Ogni messaggio scritto da una persona, con la trattativa com'era un attimo prima.
+
+    Solo da quelle a parole: nelle altre il mercante trovava l'offerta già compilata.
+    """
     for file in trattative():
         if leggi_contesto(file.parent.parent).scopo.cliente != "persona":
             continue
         registrata = leggi(file)
+        if registrata.partenza.compilate:
+            continue
         for posizione, riga in enumerate(registrata.turni):
             prima = registrata.turni[:posizione]
 
@@ -377,7 +382,7 @@ if __name__ == "__main__":
     )
     scelte = argomenti.parse_args()
     if scelte.compilate and scelte.parte == "turni":
-        argomenti.error("--compilate vale solo per le trattative: nei turni veri nessuno le ha compilate")
+        argomenti.error("--compilate vale solo per le trattative: i turni veri si rigiocano a parole")
     scopo = Scopo(
         titolo=f"Stesse situazioni {scelte.parte} {scelte.modello}{' compilate' * scelte.compilate}",
         parte="modello del mercante",

@@ -186,6 +186,30 @@ def conti(offerta: Offerta, scenario: Scenario) -> str:
     return f"- tu metti {tuo}\n- il cliente mette {suo}"
 
 
+def di_quanto_cambia(mia: Offerta, sua: Offerta) -> str | None:
+    """Di quanto il cliente cambia l'offerta del mercante, se gli oggetti restano gli stessi.
+
+    I totali c'erano già, ma le due cifre il mercante le confrontava da solo: una volta ha creduto di
+    incassare dieci monete che invece pagava, e ha accettato per quello.
+    """
+    stessi_oggetti = sorted(mia.oggetti_mercante) == sorted(sua.oggetti_mercante) and sorted(
+        mia.oggetti_cliente
+    ) == sorted(sua.oggetti_cliente)
+    if not stessi_oggetti or mia.monete == sua.monete:
+        return None
+    inizio = "Rispetto alla tua cambiano solo le monete:"
+    if mia.monete < 0 < sua.monete:
+        return f"{inizio} prima ne mettevi {-mia.monete} tu, ora ne mette {sua.monete} il cliente."
+    if sua.monete < 0 < mia.monete:
+        return f"{inizio} prima ne metteva {mia.monete} il cliente, ora ne metti {-sua.monete} tu."
+    paga_il_mercante = min(mia.monete, sua.monete) < 0
+    differenza = abs(sua.monete) - abs(mia.monete)
+    return (
+        f"{inizio} {'tu metti' if paga_il_mercante else 'il cliente mette'} {in_monete(abs(differenza))} "
+        f"in {'più' if differenza > 0 else 'meno'}."
+    )
+
+
 def con_aggiunte(offerta: Offerta, nominati: list[str], scenario: Scenario) -> list[str]:
     """Il totale aggiungendo ciò che il cliente nomina e che sul tavolo non c'è ancora, un oggetto per volta.
 
@@ -374,6 +398,9 @@ def tavolo(trattativa: Trattativa, messaggio: MessaggioCliente, catalogo: list[T
     if sua and sua != mia:
         quando = "Offerta del cliente, fatta ora" if messaggio.offerta else "Ultima offerta del cliente"
         righe.append(f"{quando}:\n{conti(sua, scenario)}")
+        cambia = di_quanto_cambia(mia, sua) if mia and messaggio.offerta else None
+        if cambia:
+            righe.append(cambia)
     elif messaggio.offerta:
         # Compilata uguale alla sua: senza dirlo il mercante non saprebbe che il cliente ci sta.
         righe.append("Offerta del cliente, fatta ora: uguale alla tua, ci sta.")

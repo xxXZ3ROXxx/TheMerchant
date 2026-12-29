@@ -140,8 +140,46 @@ Ogni voce ha quattro parti: la domanda, che cosa si è visto, che cosa se ne ric
 - **Se ne ricava:** sono errori di copiatura, non ripensamenti. La correzione automatica resta spenta: un caso ogni 150 non la giustifica, e il secondo tentativo è bastato.
 - **Quanto è solido:** poco sul perché, con due casi. Il conteggio invece è di tutto l'archivio.
 
+## 16. Compilata, ma alla fine crede di incassare
+
+- **Domanda:** con l'offerta già scritta il mercante sa sempre chi mette le monete?
+- **Che cosa si è fatto:** la prima trattativa compilata giocata da persone, 8 turni con DeepSeek V4.1 Flash. Accordo, nessuna scheda rifatta.
+- **Visto:**
+    - Le offerte sono state lette tutte giuste, e quelle scritte sotto le battute anche.
+    - All'ultimo passo, però, il mercante si confonde su chi paga. Dà lui le monete: ne offriva 150, il cliente ne chiede 160. Nella valutazione i totali sono giusti, «metto 1670–1830, ricevo 1318–1895», ma subito dopo scrive «incasso dieci monete in più della mia ultima offerta». Accetta per questo, e dice «160? Va bene, li prendo». Un turno prima, dopo essere salito da 100 a 150, aveva detto «poi non scendo più», come se vendesse.
+    - Scopre che la camicia non arriva a 80 di manifattura: è 20. Della spada lunga «con almeno 85 punti» dice «vero», perché la vede tra 53 e 93: era 72. Poteva essere vero, non lo era per forza.
+- **Se ne ricava:** compilare toglie gli errori di lettura, non quelli di ragionamento. Il dato era sul tavolo, ma il mercante confronta da solo la cifra nuova con la sua, e lì gira la direzione. Sul tavolo non c'è scritto di quanto cambia l'offerta e per chi.
+- **Quanto è solido:** un caso solo. Nell'archivio i turni in cui paga il mercante e il cliente cambia solo la cifra sono 7, e gli altri 6 sono giusti. Non si sa se avrebbe accettato 160 anche ragionando bene: erano dieci monete.
+
+## 17. Dire di quanto cambia l'offerta non basta
+
+- **Domanda:** se il tavolo dice «tu metti 10 monete in più», il mercante smette di credere che le incassa?
+- **Che cosa si è fatto:** l'ultimo turno della partita compilata della voce 16, rigiocato con la riga e senza, con la stessa conversazione. Le schede lette sono 16; una risposta in più è andata persa, 8000 token di ragionamento senza testo.
+- **Visto:**
+    - Direzione girata 1 volta su 7 con la riga, «dieci monete in più per me. Meglio di 150», e 1 su 9 senza, «incasso le dieci monete». Un caso dubbio per parte.
+    - Nel campo su che cosa vuole il cliente, 8 schede su 16 dicono che «paga», mentre le monete le riceve. Quasi sempre la decisione resta giusta.
+    - In «che cosa ha detto» 13 schede su 16 scrivono solo «propone 160 monete invece di 150», senza dire chi le mette. Le due sbagliate sono tra queste; nelle 3 che lo dicono nessuna sbaglia.
+    - Quando accetta ricapitola l'affare a parole sue, come ora chiedono le istruzioni: oggetti giusti 8 volte su 8, chi mette le monete detto 6 su 8. In una delle due schede sbagliate manca proprio quello, nell'altra il riassunto è giusto e il pensiero no.
+- **Se ne ricava:** l'errore torna, circa una volta su otto in questo punto, e un fatto in più sul tavolo non lo toglie. Il mercante è abituato a vendere: «più monete» gli suona come un vantaggio. A parole deve scrivere che cosa gli danno e che cosa vogliono da lui; compilando no, e forse perde un passaggio che lo aiutava.
+- **Quanto è solido:** poco. Un turno solo, 7 schede contro 9: una differenza piccola non si vedrebbe.
+
+## 18. La stessa partita, compilata e a parole
+
+- **Domanda:** le stesse offerte, dette a parole, portano allo stesso risultato?
+- **Che cosa si è fatto:** offerte e battute della partita della voce 16, riscritte come le direbbe una persona e giocate un turno per volta sullo stesso scenario, adattandole a ciò che rispondeva. Il cliente non era una persona.
+- **Visto:**
+    - Capisce 8 offerte su 8, compresa quella in cui il cliente cambia tutto e chiede vaso, anello, corda e 300 monete. Riconosce anche il turno senza offerta e il sì finale.
+    - Fa quasi le stesse mosse: 270, 245, camicia e 195, alla pari, 100, 150, 155 monete a parole; 255, 240, camicia e 200, alla pari, 100, 150, 160 compilata. Guadagno vero -141 e -146.
+    - All'ultimo passo non si confonde: «metto 5 monete in più: 155». Nei pensieri però scrive anche qui che il cliente vuole chiudere «pagando il meno possibile».
+    - Altri inciampi a parole: progetta di tenere fuori la corda e poi la mette nell'offerta; due battute non tornano, «la corda la paghi tu così» mentre è lui che aggiunge monete, e «dammi la spada lunga e la rete da pesca e portale a casa». Compilata: «da 255 è sceso a 200», quando il cliente era salito, «pensaci, ma non di mattina», e «poi non scendo più» mentre sale.
+    - Scopre la bugia sulla camicia e crede a quella sulla spada in tutti e due i modi, con le stesse parole.
+    - A parole 9 turni, 0,0228 dollari, 8,7 secondi l'uno; compilata 8 turni, 0,0174 dollari, 6 secondi.
+- **Se ne ricava:** il modo di fare le offerte non cambia come tratta. Gli errori rimasti sono di ragionamento e di lingua, non di comprensione, e capitano in tutti e due i modi.
+- **Quanto è solido:** poco, una partita per modo. Che le mosse siano così simili però conferma la voce 13.
+
 ## Domande aperte
 
+- Se anche con l'offerta compilata il mercante deve scrivere chi dà che cosa, smette di girare la direzione delle monete?
 - Con persone vere, che scrivono frasi incomplete, quanto si allarga la differenza tra a parole e compilata?
 - A parole, togliere o aggiungere un oggetto non vuol dire accettare le monete chieste dal mercante: come dirglielo senza appesantire le istruzioni?
 - Perché negli scambi accetta meno di prima, se non è l'esempio?

@@ -285,3 +285,9 @@ Le istruzioni sono state rilette per intero dopo il controllore e il registro, p
 - **La spesa si stima in un posto solo.** Il costo previsto sta in `modelli.py`, accanto ai prezzi, e il caso peggiore di un turno in `turno.py`: il conto era scritto quattro volte. `prova_regole.py` dice quanto costerà circa la prova e avvisa se la spesa massima può fermarla a metà.
 - **Gli accordi ricopiati male si rifanno ancora.** Il 25 dicembre si era deciso di aspettare almeno 5 casi prima di farli correggere al codice. Dopo 296 accettazioni sono 2, e in entrambi rifare il turno è bastato: `correggi_accordi` resta spento.
 - **Tolti due programmi.** `prova.py`, la prima chiamata di prova, non salvava la risposta nell'archivio, che è una regola del progetto. `prova_scheda.py` provava la forma della scheda con istruzioni ridotte che non conoscono più tutti i campi.
+
+## 2026-12-29 — Dopo la prima partita compilata giocata da persone
+
+- **Chi chiude ricapitola.** Con le offerte compilate un «accetta» del mercante chiude subito, senza conferma: il cliente ha già scritto che cosa vuole. Ora, chiudendo, il mercante dice a parole sue che cosa dà e che cosa riceve, monete comprese, e la pagina si ferma su quella battuta prima del resoconto. Motivo: si vede se ciò che pensa coincide con ciò che ha accettato. Nella prima partita non coincideva. A parole resta la domanda di conferma, e le istruzioni non cambiano.
+- **Di quanto cambia l'offerta.** Se il cliente compila la stessa offerta con altre monete, il tavolo aggiunge una frase fissa con il conto già fatto: «Rispetto alla tua cambiano solo le monete: tu metti 10 monete in più.». Nella prova non ha ridotto gli errori (voce 17 di `studio-mercante.md`).
+- **I turni veri si rigiocano solo a parole.** `prova_modelli.py turni` salta le partite compilate: con le istruzioni dell'altro modo misurerebbe di nuovo un modo misto.

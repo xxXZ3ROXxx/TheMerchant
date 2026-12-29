@@ -633,6 +633,8 @@ async function manda(testo, offerta) {
     mostra(await chiedi(`trattative/${trattativa.id}/turni`, { testo, offerta }));
     riparti(null);
     cerca("annuncio").textContent = `${trattativa.mercante}: ${trattativa.turni.at(-1).battuta}`;
+    // Se ha chiuso lui, prima si legge che cosa ha detto e poi com'è andata.
+    if (trattativa.esito) [...document.querySelectorAll("#battute > .cliente")].at(-1).scrollIntoView({ block: "start" });
   } catch (errore) {
     // Il messaggio non conta: torna nella casella, da correggere o da rimandare.
     attesa.forEach((elemento) => elemento.remove());
