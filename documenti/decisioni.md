@@ -216,3 +216,54 @@ Le istruzioni sono state rilette per intero dopo il controllore e il registro, p
 
 - **`prove.md` si riscrive a comando.** Lo fa `mostra_prove.py --tabella`, quando si vogliono pubblicare i numeri nuovi. Prima si riscriveva alla fine di ogni prova, su ogni computer: bastava una trattativa a testa perché Git trovasse due versioni diverse dello stesso file. Raccolte e indice si aggiornano ancora da soli, perché stanno fuori da Git.
 - **Solo le prove finite.** Una trattativa in pausa esiste su un computer solo. Senza, la tabella esce uguale chiunque la scriva.
+
+## 2026-12-29 — Oggetti e conti di un'offerta
+
+- **Fino a 6 oggetti per parte.** Il limite era 3. In una trattativa il mercante ha promesso più volte a parole un quarto oggetto che nella scheda non poteva entrare: il cliente lo leggeva nella battuta e non nell'offerta, e quando lo ha fatto notare è passato per bugiardo. Sei è il massimo che un cliente può avere. Ora lo dice anche la pagina. Differenza dai requisiti: RF-3.6 ne prevede 3.
+- **Le monete stanno dalla parte di chi le mette.** Quando pagava il mercante, i conti che riceveva le toglievano dal valore dell'oggetto del cliente: con 300 monete sul tavolo una spada stimata 1294–1610 risultava 994–1310. Il saldo era giusto, ma il mercante contava le monete un'altra volta e credeva di perderci. Ora si legge «ciò che cedi, monete comprese».
+- **Che cosa non è risolto.** Negli stessi turni, per aggiungere un quarzo da 95 monete ne toglie tra 100 e 350. Su 61 controfferte successive alla prima, 9 peggiorano di oltre il 5% ciò che aveva già proposto al cliente. Nelle istruzioni niente lo vieta.
+
+## 2026-12-29 — Tavolo e istruzioni
+
+- **Il codice fa da rotaia, il mercante guida.** Le istruzioni dicono chi è, come funziona la scheda e che cosa tenere a mente; quanto chiedere, quando cedere e quando bluffare lo decide lui. Niente limiti in cifre e niente ordini su che cosa fare a ogni turno. Motivo: si vuole misurare come tratta il modello, non se ubbidisce.
+- **Via il primo prezzo dagli esempi.** L'esempio vendeva a 900 un vaso stimato 579–630, cioè 1,49 volte il centro della stima. Nei 13 primi prezzi in archivio il mercante chiedeva in mediana 1,47 volte il centro: copiava l'esempio. Tolto anche «apri molto sopra la tua stima e scendi poco alla volta, solo se il cliente sale». Cinque aperture dopo la modifica: tra 1,18 e 1,22. I primi prezzi misurati prima dicono poco del modello.
+- **Il tavolo è la memoria della trattativa.** A ogni turno il mercante trova che cosa mettono lui e il cliente, pezzo per pezzo, con i totali; le sue ultime quattro offerte; e, se il cliente nomina un oggetto che sul tavolo non c'è, il totale che avrebbe aggiungendolo. Il campo `offerta` della scheda è il tavolo come lo lascia lui. Prima vedeva solo le ultime due offerte, e le somme nuove le faceva a mente.
+- **Il saldo sul tavolo non c'è.** La differenza tra i due totali, per esempio «da -337 a +64», diventava un traguardo: per portarla sopra lo zero anche nel caso peggiore il mercante toglieva fino a 350 monete per un quarzo da 95. Negli stessi sei turni DeepSeek V4.1 Flash toglie 100, 150, 200 e 350 monete con il saldo, 100, 100, 100 e 0 senza; negli altri due casi capisce male chi paga. Quanto ci guadagna lo giudica il mercante.
+- **Tornare indietro si conta, non si vieta.** `osserva.py` segna le controfferte che per il cliente peggiorano di oltre il 5%, oggetti compresi. Nelle istruzioni c'è solo un consiglio.
+- **Un numero mai detto passa sempre.** Sostituisce la regola del 28 dicembre, che lo faceva riscrivere una volta. In una trattativa vera ha scartato una risposta giusta, che toglieva cento monete per aggiungere un quarzo da 95; quella riscritta le toglieva tutte e 350. Si conta ancora come «numero passato».
+- **Prima che cosa cambia, poi il resto.** Quando cambia un'offerta il mercante dice subito che cosa aggiunge e che cosa toglie; al massimo un modo di dire per battuta, e solo se c'entra.
+- **Che cosa non è risolto.** Rigiocati cinque turni in cui il cliente chiede il quarzo: i conti citati sono sempre giusti, ma le mosse restano incerte. Una volta il mercante si confonde su chi paga e chiede 250 monete invece di darle.
+
+## 2026-12-29 — Le stesse situazioni a modelli diversi
+
+- **Un programma solo per confrontare i modelli.** `prova_modelli.py` rigioca uno per uno i turni scritti da persone, ognuno con la sua storia, e dodici trattative intere con un cliente a copione, che calcola le offerte sempre allo stesso modo. Codice, istruzioni e situazioni sono uguali: ciò che cambia lo decide il modello.
+- **Gli errori del modello non si correggono prima di misurarli.** DeepSeek V4.1 Flash a volte crede che le monete del mercante le metta il cliente. È lasciato com'è, perché fa parte di ciò che si confronta.
+- **I risultati** sono in `documenti/confronto-modelli.md`.
+
+## 2026-12-29 — Chi interpreta il mercante, e i due lati del tavolo
+
+- **Il modello si sceglie a ogni trattativa.** DeepSeek V4.1 Flash è quello proposto, GLM-5.3 l'altro: dalla pagina, o con `--modello` dal terminale. Sostituisce la scelta di un modello solo per la pagina. Motivo: a parità di codice e istruzioni DeepSeek capisce meglio il cliente, tiene meglio il filo e scrive un italiano più pulito (`documenti/confronto-modelli.md`). Una trattativa in pausa riprende con il modello con cui era cominciata.
+- **Non c'è più «chi paga».** Un'offerta ha due lati, `tu_metti` e `il_cliente_mette`, ognuno con i suoi oggetti e le sue monete: le stesse parole con cui il mercante legge il tavolo. Prima le monete stavano in un campo a parte e un altro diceva di chi erano; per aggiungere un oggetto bisognava ricopiarli tutti e due, e DeepSeek li scambiava 4 volte su 12. Il codice traduce i due lati nella forma di prima, che resta uguale nei registri e nei calcoli.
+- **Il tavolo dice di chi sono gli oggetti nominati.** «Adesso il cliente nomina cose tue: tenda; cose sue: bracciale_oro». In uno scambio DeepSeek a volte credeva suo l'oggetto del cliente e girava tutte le parti. Lo stesso oggetto non sta mai dalle due parti. I nomi simili sì, in uno scenario su dieci: «arco corto» e «arco corto di tasso». Si cerca il nome più lungo, e «mio» e «tuo» contano più del nome.
+- **Quanto funziona.** Aggiungere un oggetto a un tavolo in cui paga il mercante: DeepSeek sbaglia lato 0 volte su 12, prima 4. Proposte nuove in cui il cliente chiede monete insieme a un oggetto: 2 volte su 20, prima 4 su 10. Restano battute che dicono il contrario dell'offerta, 3 su 20: «di monete me ne dai 180» quando le dà lui. L'offerta scritta sotto è giusta. GLM-5.3 non ha sbagliato in 9 prove.
+- **Più spazio a chi ragiona di più.** Il limite di DeepSeek passa da 4000 a 8000 token. Le quattro risposte interrotte nel confronto ragionavano a lungo su un messaggio ambiguo.
+- **Il confronto tra i modelli è stato fatto prima di queste modifiche.**
+
+## 2026-12-29 — Istruzioni più chiare su chi dà che cosa
+
+- **Una chiamata sola per turno.** Capire, decidere e parlare in tre chiamate separate toglieva quasi tutti gli scambi di parti, ma non dice più se il mercante sa fare le tre cose insieme. Scartato: si rende più chiaro ciò che legge.
+- **Da dove veniva l'errore.** In 84 proposte in cui le monete le dà il mercante, DeepSeek V4.1 Flash ne ha lette male 7, sempre allo stesso modo: le monete accanto all'oggetto del cliente. L'unico esempio con un'offerta era fatto così. In altri casi sommava a mente «tenda più 1457 monete», lo chiamava «ciò che ricevo» e girava lo scambio. Il racconto delle prove è in `studio-mercante.md`.
+- **Il nome del campo dice la direzione.** `monete_che_dai` sta in `tu_metti`, `monete_che_ricevi` in `il_cliente_mette`. Prima si chiamavano «monete» tutti e due.
+- **I conti ci sono anche alla prima proposta.** Il tavolo elenca le cose nominate, divise tra «tue» e «sue», con i totali. Se in uno scambio il cliente dice una cifra, c'è il totale nei due casi, che la voglia o che la dia lui. Quale sia vero non è scritto: lo capisce il mercante.
+- **Le stesse parole dappertutto.** «Tu metti» e «il cliente mette» anche nella conversazione, dove si leggeva «dai» e «ricevi». Nelle istruzioni `{prezzo}` ha una spiegazione sola. Non ci sono più i tre segnaposto con gli elenchi di oggetti, mai usati in 286 schede: `{oggetti_tuoi}` voleva dire del cliente, mentre «tu» è il mercante. Il codice li legge ancora per le trattative di prima.
+- **Un esempio in cui paga il mercante.** La cifra resta uguale e cambia l'oggetto, per non suggerire di tagliare. Da quando le istruzioni sono più chiare, negli scambi il mercante accetta meno, 2 proposte su 40 contro 16 su 60, e offre in mediana il 73% della cifra invece dell'81%. Sembrava colpa della prima versione dell'esempio, ma con questa succede ancora.
+- **Quanto funziona.** Letture giuste 40 su 40 con la prima versione dell'esempio e 8 su 8 con la seconda; prima 37 su 40 negli stessi scambi. Le risposte sono più brevi: 881 token contro 1329.
+- **Due nomi anche nella battuta.** `{monete_che_dai}` e `{monete_che_ricevi}` al posto di `{prezzo}`. Se il mercante usa quello che nella sua offerta vale 0, il codice gli dice di guardare chi mette le monete e di correggere la frase o l'offerta: quale delle due lo decide lui. Battute al contrario sulle monete 0 su 40, prima 2 su 40.
+
+## 2026-12-29 — Offerte a parole o compilate
+
+- **Due modi, scelti all'inizio.** A parole il mercante ricava l'offerta da ciò che il cliente dice; compilata, la trova sul tavolo con chi mette che cosa. Il modo sta nella prima riga del registro e non cambia: una trattativa in pausa riprende nello stesso. Motivo: confrontando i due modi si misura quanto pesa capire il cliente.
+- **Istruzioni e scheda più leggere se è compilata.** Mancano il campo `offerta_del_cliente` e tutto ciò che spiega come ricavarla: 17.300 caratteri invece di 19.480. Un «accetta» chiude subito, perché non c'è niente da confermare.
+- **I due modi non si toccano.** Le istruzioni sono un testo solo con sei posti da riempire, uno per ogni pezzo che cambia. Mercato, conti, controlli e carattere sono in comune. `tests/test_compilate.py` controlla che ognuno abbia la sua scheda e la sua etichetta per la cache e che giocare in un modo non cambi l'altro. Con l'aggiunta del secondo modo le richieste a parole di 73 turni veri sono rimaste identiche.
+- **Differenza dai requisiti.** RI-3 prevedeva un'offerta da compilare nella pagina. Ora ci sono tutti e due i modi nel codice e nei copioni (`prova_modelli.py trattative --compilate`); nella pagina ancora no.
+- **Che cosa cambia.** Sulle stesse dodici trattative, poco: i particolari sono nella voce 13 di `studio-mercante.md`.

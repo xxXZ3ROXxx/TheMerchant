@@ -194,39 +194,16 @@ def test_una_scheda_giusta_dopo_quelle_sbagliate(trattativa, sbagliate):
     assert len(trattativa.scambi) == 1
 
 
-CITATA = voce("controfferta", 900, "Siamo sui 70 di manifattura: {prezzo}.")
-
-
-@pytest.mark.parametrize(
-    ("prime", "attese"),
-    [
-        ([], [["numero"], []]),
-        # Avvisato una volta, il numero non fa rifare più niente in quel turno.
-        ([CITATA, SVENDITA], [["numero"], ["soglia"], []]),
-        # All'ultimo tentativo passa anche senza avviso: da solo non chiude la trattativa.
-        ([SVENDITA, SVENDITA], [["soglia"], ["soglia"], []]),
-    ],
-)
-def test_un_numero_mai_detto_si_fa_riscrivere_una_volta_sola(trattativa, prime, attese):
-    finto = modello(*(prime or [CITATA]), CITATA)
-    turno = gioca(trattativa, finto)
-    assert [[errore.regola for errore in c.errori] for c in turno.controlli] == attese
-    assert (turno.bloccato, turno.esito) == (False, None)
+def test_un_numero_mai_detto_non_fa_rifare_il_turno(trattativa):
+    citata = voce("controfferta", 900, "Siamo sui 70 di manifattura: {prezzo}.")
+    turno = gioca(trattativa, modello(citata))
     assert turno.battuta == "Siamo sui 70 di manifattura: 900 monete."
-    assert turno.offerta == "Offerta: lo zafferano per 900 monete"
-    assert [fatta.testo for fatta in turno.controlli[-1].correzioni if fatta.tipo == "numero passato"] == [
+    assert [fatta.testo for fatta in turno.controlli[0].correzioni if fatta.tipo == "numero passato"] == [
         "70"
     ]
-
-
-def test_un_numero_gia_letto_si_puo_ripetere(trattativa):
-    gioca(trattativa, modello(CITATA, CITATA))
-    turno = gioca(trattativa, modello(CITATA))
-    assert [errore.regola for errore in turno.controlli[0].errori] == []
-    # Un altro numero invece è di nuovo mai detto: ogni turno ha il suo avviso.
-    altro = voce("controfferta", 900, "Facciamo 85 di manifattura: {prezzo}.")
-    turno = gioca(trattativa, modello(altro, GIUSTA))
-    assert [[errore.regola for errore in c.errori] for c in turno.controlli] == [["numero"], []]
+    # Al turno dopo il cliente l'ha già letto: non è più mai detto.
+    di_nuovo = gioca(trattativa, modello(citata))
+    assert "numero passato" not in [fatta.tipo for fatta in di_nuovo.controlli[0].correzioni]
 
 
 def test_tre_schede_sbagliate(trattativa):

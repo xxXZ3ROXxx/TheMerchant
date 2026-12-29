@@ -15,7 +15,7 @@ from typing import NamedTuple
 from archivio import ARCHIVIO, Archivio, Raccolta, leggi_chiamate
 from battuta import in_vista
 from cliente_regole import MossaNonValida, controlla_accettazione
-from modelli import MODELLO_MERCANTE, ClientModelli, ModelloNonDisponibile
+from modelli import MERCANTI, MODELLO_MERCANTE, ClientModelli, ModelloNonDisponibile
 from mondo import Mondo, carica_mondo
 from partita import (
     SPESA_MASSIMA,
@@ -261,8 +261,8 @@ def chiudi(partita: Partita, schermo: Schermo) -> None:
 def scegli_partita(scelte: argparse.Namespace, mondo: Mondo, archivio: Archivio) -> Partita:
     """Una partita nuova, oppure l'ultima in pausa."""
 
-    def crea_client(raccolta: Raccolta) -> ClientModelli:
-        return ClientModelli(MODELLO_MERCANTE, raccolta)
+    def crea_client(raccolta: Raccolta, modello: str) -> ClientModelli:
+        return ClientModelli(modello, raccolta)
 
     if scelte.riprendi:
         in_pausa = interrotte(archivio)
@@ -283,6 +283,7 @@ def scegli_partita(scelte: argparse.Namespace, mondo: Mondo, archivio: Archivio)
         crea_client,
         Trattativa.comincia(scenario),
         situazione=situazione.testo,
+        modello=scelte.modello,
         carte_scoperte=scelte.professore,
         massimo=scelte.massimo,
     )
@@ -290,6 +291,9 @@ def scegli_partita(scelte: argparse.Namespace, mondo: Mondo, archivio: Archivio)
 
 if __name__ == "__main__":
     argomenti = argparse.ArgumentParser(description="Tratta con il mercante. I suoi turni si pagano.")
+    argomenti.add_argument(
+        "--modello", default=MODELLO_MERCANTE, choices=MERCANTI, help="chi interpreta il mercante"
+    )
     argomenti.add_argument("--riprendi", action="store_true", help="continua l'ultima trattativa in pausa")
     argomenti.add_argument(
         "--professore", action="store_true", help="mostra ragionamento, statistiche e scarti"

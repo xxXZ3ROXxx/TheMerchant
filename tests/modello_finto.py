@@ -13,15 +13,24 @@ CARTELLA = Path(__file__).resolve().parent / "risposte_finte"
 def come_la_scrive(scheda):
     """La scheda come testo, nella forma del modello.
 
-    Nelle prove le monete hanno il segno, come nel codice; il modello invece dice chi paga.
+    Nelle prove le monete hanno il segno, come nel codice; il modello invece le mette sul lato di chi le dà.
     """
     scritta = dict(scheda)
     for campo in ("offerta_del_cliente", "offerta"):
         offerta = scheda.get(campo)
-        if offerta and "chi_paga" not in offerta:
-            monete = offerta["monete"]
-            chi_paga = "cliente" if monete > 0 else "mercante" if monete < 0 else "nessuno"
-            scritta[campo] = {**offerta, "chi_paga": chi_paga, "monete": abs(monete)}
+        if offerta and "tu_metti" not in offerta:
+            monete, altro = (
+                offerta["monete"],
+                set(offerta) - {"oggetti_mercante", "oggetti_cliente", "monete"},
+            )
+            scritta[campo] = {
+                "tu_metti": {"oggetti": offerta["oggetti_mercante"], "monete_che_dai": max(0, -monete)},
+                "il_cliente_mette": {
+                    "oggetti": offerta["oggetti_cliente"],
+                    "monete_che_ricevi": max(0, monete),
+                },
+                **{nome: offerta[nome] for nome in altro},
+            }
     return json.dumps(scritta, ensure_ascii=False)
 
 
@@ -35,11 +44,16 @@ class ClientModelliFinto:
         self.richieste = []
         self.controlli = []
 
-    def compila_scheda(self, messaggi, etichetta_cache=None, etichette=None):
+    def compila_scheda(self, messaggi, etichetta_cache=None, etichette=None, compilate=False):
         """La prossima risposta, letta come quella di un modello vero: può avere la forma sbagliata."""
         self.richieste.append(messaggi)
         risposta = self._prossima()
-        risposta.scheda, risposta.errore_di_forma = leggi_scheda(risposta.testo)
+        if compilate:
+            # Con le offerte compilate dal cliente il modello quel campo non lo scrive.
+            scritta = json.loads(risposta.testo)
+            scritta.pop("offerta_del_cliente", None)
+            risposta.testo = json.dumps(scritta, ensure_ascii=False)
+        risposta.scheda, risposta.errore_di_forma = leggi_scheda(risposta.testo, compilate)
         return risposta
 
     def scrivi_congedo(self, messaggi, etichette=None):

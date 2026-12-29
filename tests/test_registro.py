@@ -250,7 +250,7 @@ def test_con_un_altro_mercante_non_si_riprende(aperta, monkeypatch):
     _, registro = aperta
     with pytest.raises(RipresaImpossibile, match="mercante è cambiato"):
         Registro.riprendi(registro.file, "mistral-5-flash")
-    monkeypatch.setattr(registro_modulo, "etichetta_cache", lambda mercante: "ottone-nuovo")
+    monkeypatch.setattr(registro_modulo, "etichetta_cache", lambda mercante, compilate: "ottone-nuovo")
     with pytest.raises(RipresaImpossibile, match="ottone-nuovo"):
         Registro.riprendi(registro.file, MODELLO_MERCANTE)
 
@@ -294,7 +294,7 @@ def test_dal_registro_si_risale_a_ogni_chiamata(raccolta, archivio):  # noqa: F8
     registro = Registro.comincia(raccolta, "numeri", trattativa, MODELLO_MERCANTE)
     svendita, giusta = (come_la_scrive(v["scheda"]) for v in (SVENDITA, GIUSTA))
     rete = ReteFinta(risposta_ok(testo=giusta), risposta_ok(testo=svendita), risposta_errore(402))
-    finto = client(rete, raccolta)
+    finto = client(rete, raccolta, MODELLO_MERCANTE)
     fai_turno(trattativa, MESSAGGI[0], MONDO.catalogo, finto, registro=registro)
     with pytest.raises(ModelloNonDisponibile):
         fai_turno(trattativa, MESSAGGI[1], MONDO.catalogo, finto, registro=registro)
@@ -303,7 +303,9 @@ def test_dal_registro_si_risale_a_ogni_chiamata(raccolta, archivio):  # noqa: F8
     ripresa = RaccoltaRipresa(raccolta.contesto.id, archivio)
     registro, trattativa = Registro.riprendi(registro.file, MODELLO_MERCANTE)
     rete = ReteFinta(risposta_ok(testo=svendita), risposta_ok(testo=giusta))
-    fai_turno(trattativa, MESSAGGI[1], MONDO.catalogo, client(rete, ripresa), registro=registro)
+    fai_turno(
+        trattativa, MESSAGGI[1], MONDO.catalogo, client(rete, ripresa, MODELLO_MERCANTE), registro=registro
+    )
     prima, seconda = leggi(registro.file).turni
     # Le chiamate 2 e 3 sono del turno interrotto: restano nell'archivio, ma non sono di nessun turno.
     assert (prima.chiamate, seconda.chiamate) == ([1], [4, 5])

@@ -97,12 +97,27 @@ def test_riassunto_e_frasi(giocata):
 
 def test_i_numeri_mai_detti_si_contano(giocata):
     citata = voce("controfferta", 900, "Siamo sui 70 di manifattura: {prezzo}.")
-    file = giocata([citata, voce("controfferta", 900, "{prezzo}.")], [citata, citata])
+    file = giocata(voce("controfferta", 900, "{prezzo}."), citata)
     visto = osserva(file)
-    # Nel primo turno l'ha tolto, nel secondo il cliente l'ha letto.
-    assert visto.scartate["numero"] == 2
     assert visto.numeri_passati == [2]
     assert "turno 2: Siamo sui 70 di manifattura" in frasi(file, visto)
+
+
+def test_i_passi_indietro_contano_anche_gli_oggetti(giocata):
+    in_banco = next(e.id for e in SCENARIO.banco if e.id != SCENARIO.cliente.obiettivo.id)
+    con_un_altro = voce("controfferta", 900, "{prezzo}.")
+    con_un_altro["scheda"]["offerta"]["oggetti_mercante"].append(in_banco)
+    # Al terzo turno toglie l'oggetto che aveva aggiunto, allo stesso prezzo; al quarto scende.
+    file = giocata(
+        voce("controfferta", 900, "{prezzo}."),
+        con_un_altro,
+        voce("controfferta", 900, "{prezzo}."),
+        voce("controfferta", 800, "{prezzo}."),
+    )
+    visto = osserva(file)
+    assert visto.passi_indietro == [3]
+    # Il prezzo in monete non è mai salito.
+    assert visto.rincari == []
 
 
 def test_le_parole_vietate_si_contano(giocata):

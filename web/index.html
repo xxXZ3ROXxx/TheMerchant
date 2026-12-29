@@ -59,6 +59,7 @@
           <ul>
             <li>Si tratta a parole, come al mercato: le offerte le capisce il mercante.</li>
             <li>Tocca un oggetto per scriverne il nome nel messaggio.</li>
+            <li>Un'offerta può contenere fino a 6 oggetti tuoi, fino a 6 del mercante e una somma in monete.</li>
             <li>La manifattura va da 10 a 100 e dice in che stato è un oggetto. Ne vedi solo un intervallo: più è lunga la parte colorata, meno ne sei sicuro.</li>
             <li>Il prezzo è una tua stima e può sbagliare. Sbagli meno nella categoria di cui ti intendi.</li>
             <li>Ogni turno si salva da solo: puoi chiudere la pagina e riprendere un altro giorno.</li>
@@ -71,6 +72,8 @@
   <dialog id="nuova">
     <h2>Nuova trattativa</h2>
     <p>Il banco, la giornata del mercante e i tuoi oggetti cambiano ogni volta.</p>
+    <label for="modello">Chi interpreta il mercante</label>
+    <select id="modello"></select>
     <details class="opzioni">
       <summary>Opzioni</summary>
       <label for="situazione">Che cosa vuoi provare</label>

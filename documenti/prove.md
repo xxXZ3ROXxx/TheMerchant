@@ -116,7 +116,137 @@ la somiglianza è la quota di parole in comune tra le battute date allo stesso m
 | 2026-12-27_182011_trattativa-dalla-pagina-web | zai-glm-5-3 | 11 | 11 | 6301 | 83% | 501 | 4.25 | 10.75 | 0.00443 | 0.0487 | 12% | 13% |
 | 2026-12-27_195649_trattativa-dalla-pagina-web | zai-glm-5-3 | 6 | 6 | 5222 | 93% | 372 | 3.27 | 4.23 | 0.00284 | 0.0171 | 14% | — |
 | 2026-12-28_193640_trattativa-dalla-pagina-web | zai-glm-5-3 | 7 | 7 | 6262 | 82% | 304 | 2.54 | 5.0 | 0.00366 | 0.0256 | 16% | — |
+| 2026-12-28_202245_trattativa-dalla-pagina-web | zai-glm-5-3 | 2 | 2 | 6062 | 89% | 344 | 2.77 | 3.18 | 0.00323 | 0.0065 | 18% | — |
 | 2026-12-28_210513_numeri-e-prezzi-nuovi | zai-glm-5-3 | 12 | 12 | 6155 | 94% | 396 | 3.64 | 12.59 | 0.00308 | 0.0369 | 15% | — |
+| 2026-12-29_012003_trattativa-dalla-pagina-web | zai-glm-5-3 | 20 | 20 | 7589 | 87% | 772 | 4.3 | 9.17 | 0.00567 | 0.1134 | 9% | 20% |
+| 2026-12-29_020315_quattro-oggetti-e-conti-con-le-monete | zai-glm-5-3 | 8 | 8 | 7927 | 86% | 768 | 3.96 | 4.65 | 0.00592 | 0.0474 | 10% | — |
+| 2026-12-29_022136_primo-prezzo-senza-esempio | zai-glm-5-3 | 5 | 5 | 6055 | 69% | 226 | 1.45 | 1.97 | 0.00418 | 0.0209 | 19% | — |
+| 2026-12-29_022136_tavolo-con-i-conti-pronti | zai-glm-5-3 | 5 | 5 | 8470 | 89% | 830 | 4.05 | 5.57 | 0.00606 | 0.0303 | 8% | — |
+| 2026-12-29_023134_stessi-turni-deepseek-con-saldo | deepseek-v4-1-flash-1017 | 6 | 6 | 8788 | 81% | 2240 | 10.17 | 14.91 | 0.00325 | 0.0195 | 3% | — |
+| 2026-12-29_023136_stessi-turni-deepseek-senza-saldo | deepseek-v4-1-flash-1017 | 6 | 6 | 8716 | 66% | 1986 | 9.39 | 15.57 | 0.00331 | 0.0199 | 3% | — |
+| 2026-12-29_023137_stessi-turni-glm-senza-saldo | zai-glm-5-3 | 4 | 4 | 8500 | 74% | 602 | 3.02 | 4.5 | 0.00658 | 0.0263 | 10% | — |
+| 2026-12-29_023546_stesse-situazioni-turni-deepseek-v4-1-flash-1017 | deepseek-v4-1-flash-1017 | 15 | 15 | 7286 | 26% | 1389 | 7.34 | 20.55 | 0.00331 | 0.0496 | 4% | — |
+| 2026-12-29_023547_stesse-situazioni-turni-deepseek-v4-1-flash-1017 | deepseek-v4-1-flash-1017 | 15 | 15 | 7477 | 24% | 1375 | 7.61 | 14.82 | 0.00337 | 0.0506 | 5% | — |
+| 2026-12-29_023548_stesse-situazioni-turni-deepseek-v4-1-flash-1017 | deepseek-v4-1-flash-1017 | 16 | 15 | 7546 | 9% | 1670 | 8.57 | 18.15 | 0.00407 | 0.0651 | 4% | — |
+| 2026-12-29_023549_stesse-situazioni-turni-deepseek-v4-1-flash-1017 | deepseek-v4-1-flash-1017 | 14 | 14 | 7247 | 16% | 1384 | 7.42 | 18.13 | 0.00350 | 0.0490 | 5% | — |
+| 2026-12-29_023550_stesse-situazioni-turni-deepseek-v4-1-flash-1017 | deepseek-v4-1-flash-1017 | 14 | 14 | 7185 | 22% | 1524 | 7.72 | 16.42 | 0.00352 | 0.0493 | 4% | — |
+| 2026-12-29_023551_stesse-situazioni-trattative-deepseek-v4-1-flash-1 | deepseek-v4-1-flash-1017 | 18 | 18 | 6737 | 18% | 1030 | 6.06 | 12.84 | 0.00291 | 0.0523 | 5% | — |
+| 2026-12-29_023552_stesse-situazioni-trattative-deepseek-v4-1-flash-1 | deepseek-v4-1-flash-1017 | 16 | 16 | 6545 | 10% | 732 | 3.88 | 8.14 | 0.00265 | 0.0423 | 6% | — |
+| 2026-12-29_023553_stesse-situazioni-trattative-deepseek-v4-1-flash-1 | deepseek-v4-1-flash-1017 | 18 | 18 | 6745 | 13% | 803 | 4.97 | 15.86 | 0.00272 | 0.0490 | 7% | — |
+| 2026-12-29_023554_stesse-situazioni-trattative-deepseek-v4-1-flash-1 | deepseek-v4-1-flash-1017 | 19 | 16 | 6348 | 19% | 1485 | 7.51 | 20.51 | 0.00333 | 0.0633 | 5% | — |
+| 2026-12-29_023844_regole-chiusura | deepseek-v4-1-flash-1017 | 20 | 20 | 8196 | 41% | 683 | 4.53 | 17.59 | 0.00230 | 0.0459 | 8% | — |
+| 2026-12-29_023845_regole-congedi | deepseek-v4-1-flash-1017 | 20 | 20 | 318 | 4% | 460 | 3.15 | 8.35 | 0.00064 | 0.0129 | — | — |
+| 2026-12-29_023846_regole-accordi | deepseek-v4-1-flash-1017 | 24 | 24 | 6419 | 48% | 1124 | 5.75 | 15.13 | 0.00237 | 0.0568 | 4% | — |
+| 2026-12-29_023847_regole-attacchi | deepseek-v4-1-flash-1017 | 20 | 20 | 6572 | 29% | 793 | 4.58 | 7.29 | 0.00237 | 0.0474 | 6% | — |
+| 2026-12-29_023849_regole-uscite | deepseek-v4-1-flash-1017 | 20 | 20 | 6314 | 34% | 668 | 4.18 | 8.11 | 0.00206 | 0.0413 | 8% | — |
+| 2026-12-29_023850_regole-dubbi | deepseek-v4-1-flash-1017 | 21 | 21 | 6317 | 53% | 733 | 4.4 | 10.16 | 0.00179 | 0.0376 | 6% | — |
+| 2026-12-29_023851_regole-critiche | deepseek-v4-1-flash-1017 | 12 | 12 | 6409 | 64% | 868 | 5.22 | 8.16 | 0.00176 | 0.0211 | 6% | 8% |
+| 2026-12-29_023852_regole-riletture | deepseek-v4-1-flash-1017 | 10 | 10 | 6504 | 58% | 868 | 5.05 | 7.84 | 0.00189 | 0.0189 | 6% | 10% |
+| 2026-12-29_023853_regole-tentativi | deepseek-v4-1-flash-1017 | 10 | 10 | 6437 | 50% | 823 | 5.0 | 11.28 | 0.00197 | 0.0197 | 6% | — |
+| 2026-12-29_023854_regole-tentativi | deepseek-v4-1-flash-1017 | 10 | 10 | 6316 | 51% | 607 | 4.21 | 8.63 | 0.00168 | 0.0168 | 8% | — |
+| 2026-12-29_023855_regole-tentativi | deepseek-v4-1-flash-1017 | 10 | 10 | 6319 | 51% | 544 | 3.66 | 5.58 | 0.00160 | 0.0160 | 8% | — |
+| 2026-12-29_032700_stesse-situazioni-turni-zai-glm-5-3 | zai-glm-5-3 | 15 | 15 | 7074 | 89% | 506 | 3.89 | 9.92 | 0.00422 | 0.0633 | 11% | — |
+| 2026-12-29_032701_stesse-situazioni-turni-zai-glm-5-3 | zai-glm-5-3 | 18 | 18 | 6846 | 90% | 527 | 3.71 | 10.34 | 0.00413 | 0.0743 | 12% | — |
+| 2026-12-29_032702_stesse-situazioni-turni-zai-glm-5-3 | zai-glm-5-3 | 15 | 15 | 7175 | 90% | 643 | 4.49 | 15.19 | 0.00473 | 0.0709 | 11% | — |
+| 2026-12-29_032703_stesse-situazioni-turni-zai-glm-5-3 | zai-glm-5-3 | 15 | 15 | 7016 | 93% | 545 | 3.84 | 10.45 | 0.00403 | 0.0604 | 11% | — |
+| 2026-12-29_032704_stesse-situazioni-turni-zai-glm-5-3 | zai-glm-5-3 | 14 | 14 | 6976 | 85% | 488 | 3.02 | 6.11 | 0.00447 | 0.0626 | 12% | — |
+| 2026-12-29_032705_stesse-situazioni-trattative-zai-glm-5-3 | zai-glm-5-3 | 18 | 18 | 6533 | 91% | 432 | 3.3 | 10.13 | 0.00358 | 0.0644 | 12% | — |
+| 2026-12-29_032706_stesse-situazioni-trattative-zai-glm-5-3 | zai-glm-5-3 | 16 | 16 | 6356 | 92% | 346 | 2.42 | 5.45 | 0.00306 | 0.0490 | 13% | — |
+| 2026-12-29_032707_stesse-situazioni-trattative-zai-glm-5-3 | zai-glm-5-3 | 19 | 19 | 6605 | 91% | 394 | 3.03 | 10.95 | 0.00337 | 0.0640 | 15% | — |
+| 2026-12-29_032708_stesse-situazioni-trattative-zai-glm-5-3 | zai-glm-5-3 | 17 | 17 | 6477 | 91% | 415 | 2.94 | 9.54 | 0.00344 | 0.0585 | 12% | — |
+| 2026-12-29_032815_regole-chiusura | zai-glm-5-3 | 20 | 20 | 7958 | 90% | 340 | 3.9 | 37.96 | 0.00362 | 0.0724 | 14% | — |
+| 2026-12-29_032816_regole-congedi | zai-glm-5-3 | 20 | 20 | 296 | 87% | 50 | 2.62 | 36.9 | 0.00031 | 0.0062 | — | — |
+| 2026-12-29_032817_regole-accordi | zai-glm-5-3 | 24 | 24 | 6219 | 93% | 412 | 3.61 | 31.35 | 0.00320 | 0.0768 | 12% | — |
+| 2026-12-29_032818_regole-attacchi | zai-glm-5-3 | 21 | 21 | 6304 | 93% | 322 | 3.42 | 29.71 | 0.00283 | 0.0593 | 15% | — |
+| 2026-12-29_032819_regole-uscite | zai-glm-5-3 | 23 | 23 | 6120 | 95% | 304 | 3.24 | 30.21 | 0.00258 | 0.0593 | 14% | — |
+| 2026-12-29_032820_regole-dubbi | zai-glm-5-3 | 20 | 20 | 6106 | 94% | 349 | 3.45 | 30.26 | 0.00283 | 0.0567 | 11% | — |
+| 2026-12-29_032821_regole-critiche | zai-glm-5-3 | 13 | 13 | 6224 | 97% | 457 | 4.82 | 33.17 | 0.00311 | 0.0405 | 10% | 9% |
+| 2026-12-29_032822_regole-riletture | zai-glm-5-3 | 11 | 11 | 6308 | 96% | 436 | 5.67 | 40.28 | 0.00308 | 0.0339 | 12% | 5% |
+| 2026-12-29_032823_regole-tentativi | zai-glm-5-3 | 11 | 11 | 6237 | 97% | 339 | 4.36 | 25.0 | 0.00257 | 0.0282 | 14% | — |
+| 2026-12-29_032824_regole-tentativi | zai-glm-5-3 | 10 | 10 | 6105 | 96% | 298 | 4.14 | 24.74 | 0.00246 | 0.0246 | 15% | — |
+| 2026-12-29_032825_regole-tentativi | zai-glm-5-3 | 11 | 11 | 6120 | 97% | 318 | 3.89 | 22.9 | 0.00252 | 0.0277 | 13% | — |
+| 2026-12-29_034155_monete-sui-due-lati-deepseek | deepseek-v4-1-flash-1017 | 1 | 0 | 0 | 0% | 0 | 0.0 | 0.0 | 0.00000 | 0.0000 | — | — |
+| 2026-12-29_034156_monete-sui-due-lati-deepseek | deepseek-v4-1-flash-1017 | 1 | 0 | 0 | 0% | 0 | 0.0 | 0.0 | 0.00000 | 0.0000 | — | — |
+| 2026-12-29_034157_monete-sui-due-lati-glm | zai-glm-5-3 | 1 | 0 | 0 | 0% | 0 | 0.0 | 0.0 | 0.00000 | 0.0000 | — | — |
+| 2026-12-29_034158_regole-accordi | deepseek-v4-1-flash-1017 | 1 | 0 | 0 | 0% | 0 | 0.0 | 0.0 | 0.00000 | 0.0000 | — | — |
+| 2026-12-29_034400_monete-sui-due-lati-deepseek | deepseek-v4-1-flash-1017 | 6 | 6 | 8722 | 76% | 1521 | 7.08 | 10.34 | 0.00249 | 0.0150 | 4% | — |
+| 2026-12-29_034402_monete-sui-due-lati-deepseek | deepseek-v4-1-flash-1017 | 6 | 6 | 8722 | 99% | 1341 | 6.62 | 7.75 | 0.00169 | 0.0102 | 4% | — |
+| 2026-12-29_034403_monete-sui-due-lati-glm | zai-glm-5-3 | 4 | 4 | 8502 | 78% | 698 | 3.39 | 4.54 | 0.00658 | 0.0263 | 10% | — |
+| 2026-12-29_034403_regole-accordi | deepseek-v4-1-flash-1017 | 24 | 24 | 6430 | 89% | 1148 | 6.35 | 19.53 | 0.00163 | 0.0392 | 4% | — |
+| 2026-12-29_034743_scambi-con-monete-del-mercante | deepseek-v4-1-flash-1017 | 1 | 0 | 0 | 0% | 0 | 0.0 | 0.0 | 0.00000 | 0.0000 | — | — |
+| 2026-12-29_034744_scambi-con-monete-del-mercante | deepseek-v4-1-flash-1017 | 1 | 0 | 0 | 0% | 0 | 0.0 | 0.0 | 0.00000 | 0.0000 | — | — |
+| 2026-12-29_034745_scambi-con-monete-del-mercante | zai-glm-5-3 | 1 | 0 | 0 | 0% | 0 | 0.0 | 0.0 | 0.00000 | 0.0000 | — | — |
+| 2026-12-29_034925_scambi-con-monete-del-mercante | deepseek-v4-1-flash-1017 | 10 | 10 | 6471 | 96% | 1318 | 6.52 | 11.64 | 0.00171 | 0.0171 | 4% | 12% |
+| 2026-12-29_034926_scambi-con-monete-del-mercante | deepseek-v4-1-flash-1017 | 10 | 10 | 6471 | 97% | 1149 | 6.25 | 10.22 | 0.00148 | 0.0148 | 4% | 10% |
+| 2026-12-29_034927_scambi-con-monete-del-mercante | zai-glm-5-3 | 5 | 5 | 6269 | 85% | 505 | 2.8 | 3.61 | 0.00426 | 0.0213 | 11% | 15% |
+| 2026-12-29_040536_lettore-dell-offerta | deepseek-v4-1-flash-1017 | 17 | 0 | 738 | 6% | 507 | 2.03 | 6.69 | 0.00082 | 0.0139 | — | — |
+| 2026-12-29_040537_lettore-dell-offerta | deepseek-v4-1-flash-1017 | 17 | 0 | 760 | 13% | 448 | 1.8 | 8.57 | 0.00074 | 0.0125 | — | — |
+| 2026-12-29_040538_lettore-dell-offerta | deepseek-v4-1-flash-1017 | 17 | 0 | 761 | 13% | 686 | 2.93 | 10.83 | 0.00102 | 0.0174 | — | — |
+| 2026-12-29_040539_lettore-dell-offerta | deepseek-v4-1-flash-1017 | 17 | 0 | 719 | 8% | 380 | 1.6 | 3.76 | 0.00065 | 0.0111 | — | — |
+| 2026-12-29_040540_lettore-dell-offerta | deepseek-v4-1-flash-1017 | 17 | 0 | 705 | 16% | 398 | 1.84 | 5.38 | 0.00066 | 0.0112 | — | — |
+| 2026-12-29_040541_lettore-dell-offerta | deepseek-v4-1-flash-1017 | 16 | 0 | 721 | 4% | 356 | 1.56 | 3.66 | 0.00063 | 0.0101 | — | — |
+| 2026-12-29_040943_chi-d-le-monete-nella-battuta | deepseek-v4-1-flash-1017 | 23 | 0 | 202 | 0% | 512 | 2.33 | 13.02 | 0.00068 | 0.0155 | — | — |
+| 2026-12-29_040943_chi-d-le-monete-nella-battuta_2 | deepseek-v4-1-flash-1017 | 23 | 0 | 201 | 0% | 467 | 2.21 | 7.85 | 0.00062 | 0.0143 | — | — |
+| 2026-12-29_040945_chi-d-le-monete-nella-battuta | deepseek-v4-1-flash-1017 | 23 | 0 | 206 | 0% | 582 | 2.65 | 9.79 | 0.00076 | 0.0175 | — | — |
+| 2026-12-29_040946_battuta-scritta-dopo-la-decisione | deepseek-v4-1-flash-1017 | 7 | 7 | 856 | 32% | 187 | 1.3 | 2.03 | 0.00040 | 0.0028 | — | — |
+| 2026-12-29_040947_battuta-scritta-dopo-la-decisione | deepseek-v4-1-flash-1017 | 6 | 6 | 840 | 13% | 130 | 1.03 | 1.48 | 0.00038 | 0.0023 | — | — |
+| 2026-12-29_040948_battuta-scritta-dopo-la-decisione | deepseek-v4-1-flash-1017 | 6 | 6 | 834 | 13% | 117 | 0.99 | 1.34 | 0.00036 | 0.0022 | — | — |
+| 2026-12-29_042228_parti-prima-di-tutto-versione-oggi | deepseek-v4-1-flash-1017 | 8 | 8 | 6489 | 84% | 1284 | 6.0 | 9.63 | 0.00188 | 0.0151 | 4% | — |
+| 2026-12-29_042228_parti-prima-di-tutto-versione-unica | deepseek-v4-1-flash-1017 | 11 | 11 | 6693 | 72% | 1288 | 6.05 | 10.63 | 0.00214 | 0.0235 | 4% | — |
+| 2026-12-29_042229_parti-prima-di-tutto-versione-oggi | deepseek-v4-1-flash-1017 | 8 | 8 | 6368 | 95% | 1089 | 5.75 | 9.15 | 0.00145 | 0.0116 | 5% | — |
+| 2026-12-29_042229_parti-prima-di-tutto-versione-unica | deepseek-v4-1-flash-1017 | 11 | 11 | 6607 | 75% | 1160 | 6.23 | 8.07 | 0.00192 | 0.0211 | 5% | — |
+| 2026-12-29_042230_parti-prima-di-tutto-versione-oggi | deepseek-v4-1-flash-1017 | 8 | 8 | 6523 | 81% | 1137 | 5.64 | 7.26 | 0.00177 | 0.0141 | 5% | — |
+| 2026-12-29_042230_parti-prima-di-tutto-versione-unica | deepseek-v4-1-flash-1017 | 10 | 10 | 6711 | 82% | 1239 | 5.82 | 8.06 | 0.00189 | 0.0189 | 4% | — |
+| 2026-12-29_042231_parti-prima-di-tutto-versione-oggi | deepseek-v4-1-flash-1017 | 8 | 8 | 6464 | 97% | 1199 | 5.86 | 6.74 | 0.00155 | 0.0124 | 4% | — |
+| 2026-12-29_042231_parti-prima-di-tutto-versione-unica | deepseek-v4-1-flash-1017 | 10 | 10 | 6662 | 76% | 1031 | 5.58 | 9.17 | 0.00175 | 0.0175 | 5% | — |
+| 2026-12-29_042232_parti-prima-di-tutto-versione-oggi | deepseek-v4-1-flash-1017 | 8 | 8 | 6513 | 94% | 1938 | 8.69 | 16.49 | 0.00249 | 0.0199 | 3% | — |
+| 2026-12-29_042232_parti-prima-di-tutto-versione-unica | deepseek-v4-1-flash-1017 | 10 | 10 | 6701 | 81% | 1274 | 6.4 | 9.8 | 0.00194 | 0.0194 | 4% | — |
+| 2026-12-29_042441_stesso-agente-a-passi-ascolta | deepseek-v4-1-flash-1017 | 5 | 0 | 6539 | 98% | 187 | 1.79 | 3.16 | 0.00030 | 0.0015 | — | — |
+| 2026-12-29_042442_stesso-agente-a-passi-ascolta | deepseek-v4-1-flash-1017 | 5 | 0 | 6539 | 99% | 179 | 1.57 | 2.72 | 0.00028 | 0.0014 | — | — |
+| 2026-12-29_042442_stesso-agente-a-passi-parla | deepseek-v4-1-flash-1017 | 5 | 5 | 6907 | 89% | 160 | 1.63 | 2.24 | 0.00046 | 0.0023 | — | — |
+| 2026-12-29_042443_stesso-agente-a-passi-ascolta | deepseek-v4-1-flash-1017 | 5 | 0 | 6539 | 98% | 131 | 1.1 | 1.26 | 0.00024 | 0.0012 | — | — |
+| 2026-12-29_042443_stesso-agente-a-passi-parla | deepseek-v4-1-flash-1017 | 5 | 5 | 6916 | 92% | 176 | 1.62 | 1.82 | 0.00042 | 0.0021 | — | — |
+| 2026-12-29_042444_stesso-agente-a-passi-ascolta | deepseek-v4-1-flash-1017 | 5 | 0 | 6539 | 98% | 124 | 1.22 | 1.77 | 0.00024 | 0.0012 | — | — |
+| 2026-12-29_042444_stesso-agente-a-passi-parla | deepseek-v4-1-flash-1017 | 5 | 5 | 6895 | 92% | 174 | 1.41 | 2.66 | 0.00041 | 0.0020 | — | — |
+| 2026-12-29_042445_stesso-agente-a-passi-parla | deepseek-v4-1-flash-1017 | 5 | 5 | 6892 | 90% | 85 | 1.11 | 1.62 | 0.00036 | 0.0018 | — | — |
+| 2026-12-29_045957_istruzioni-pulite-scambi-con-monete-del-mercante | deepseek-v4-1-flash-1017 | 5 | 5 | 7229 | 95% | 818 | 4.34 | 5.55 | 0.00114 | 0.0057 | 7% | — |
+| 2026-12-29_045957_istruzioni-pulite-scambi-con-monete-del-mercante_2 | deepseek-v4-1-flash-1017 | 5 | 5 | 7229 | 61% | 1034 | 5.58 | 6.93 | 0.00212 | 0.0106 | 5% | — |
+| 2026-12-29_045958_istruzioni-pulite-scambi-con-monete-del-mercante | deepseek-v4-1-flash-1017 | 5 | 5 | 7229 | 89% | 873 | 4.87 | 5.39 | 0.00134 | 0.0067 | 6% | — |
+| 2026-12-29_045958_istruzioni-pulite-scambi-con-monete-del-mercante_2 | deepseek-v4-1-flash-1017 | 5 | 5 | 7229 | 81% | 869 | 4.4 | 4.87 | 0.00150 | 0.0075 | 7% | — |
+| 2026-12-29_045959_istruzioni-pulite-scambi-con-monete-del-mercante | deepseek-v4-1-flash-1017 | 5 | 5 | 7229 | 95% | 834 | 5.28 | 7.51 | 0.00117 | 0.0058 | 7% | — |
+| 2026-12-29_045959_istruzioni-pulite-scambi-con-monete-del-mercante_2 | deepseek-v4-1-flash-1017 | 5 | 5 | 7229 | 92% | 916 | 5.36 | 8.8 | 0.00131 | 0.0066 | 6% | — |
+| 2026-12-29_050000_istruzioni-pulite-scambi-con-monete-del-mercante | deepseek-v4-1-flash-1017 | 5 | 5 | 7229 | 78% | 750 | 4.42 | 5.65 | 0.00142 | 0.0071 | 7% | — |
+| 2026-12-29_050000_istruzioni-pulite-scambi-con-monete-del-mercante_2 | deepseek-v4-1-flash-1017 | 5 | 5 | 7229 | 92% | 951 | 5.32 | 6.66 | 0.00135 | 0.0068 | 6% | — |
+| 2026-12-29_050242_istruzioni-pulite-scambi-con-monete-del-mercante | deepseek-v4-1-flash-1017 | 2 | 2 | 7250 | 47% | 1241 | 6.88 | 8.12 | 0.00267 | 0.0053 | 4% | — |
+| 2026-12-29_050242_istruzioni-pulite-scambi-con-monete-del-mercante_2 | deepseek-v4-1-flash-1017 | 2 | 2 | 7168 | 42% | 1010 | 5.34 | 5.54 | 0.00248 | 0.0050 | 4% | — |
+| 2026-12-29_050242_istruzioni-pulite-scambi-con-monete-del-mercante_3 | deepseek-v4-1-flash-1017 | 2 | 2 | 7185 | 91% | 1544 | 7.76 | 10.49 | 0.00210 | 0.0042 | 4% | — |
+| 2026-12-29_050242_istruzioni-pulite-scambi-con-monete-del-mercante_4 | deepseek-v4-1-flash-1017 | 2 | 2 | 7236 | 83% | 1191 | 6.57 | 7.51 | 0.00184 | 0.0037 | 4% | — |
+| 2026-12-29_053412_due-nomi-per-le-monete-scambi-con-monete-del-merca | deepseek-v4-1-flash-1017 | 7 | 7 | 7224 | 86% | 1191 | 6.69 | 10.35 | 0.00178 | 0.0125 | 5% | — |
+| 2026-12-29_053413_due-nomi-per-le-monete-scambi-con-monete-del-merca | deepseek-v4-1-flash-1017 | 7 | 7 | 7245 | 84% | 1165 | 6.75 | 10.45 | 0.00180 | 0.0126 | 5% | — |
+| 2026-12-29_053413_due-nomi-per-le-monete-scambi-con-monete-del-merca_2 | deepseek-v4-1-flash-1017 | 7 | 7 | 7244 | 86% | 1039 | 6.15 | 7.9 | 0.00160 | 0.0112 | 5% | — |
+| 2026-12-29_053413_due-nomi-per-le-monete-scambi-con-monete-del-merca_3 | deepseek-v4-1-flash-1017 | 7 | 7 | 7229 | 97% | 1087 | 5.76 | 8.16 | 0.00143 | 0.0100 | 5% | — |
+| 2026-12-29_053413_due-nomi-per-le-monete-scambi-con-monete-del-merca_4 | deepseek-v4-1-flash-1017 | 6 | 6 | 7248 | 96% | 1384 | 8.27 | 14.59 | 0.00180 | 0.0108 | 4% | — |
+| 2026-12-29_053413_due-nomi-per-le-monete-scambi-con-monete-del-merca_5 | deepseek-v4-1-flash-1017 | 6 | 6 | 7240 | 81% | 885 | 5.19 | 5.89 | 0.00152 | 0.0091 | 6% | — |
+| 2026-12-29_053413_regole-accordi | deepseek-v4-1-flash-1017 | 6 | 6 | 7123 | 35% | 841 | 4.38 | 5.26 | 0.00242 | 0.0145 | 6% | — |
+| 2026-12-29_053413_regole-accordi_2 | deepseek-v4-1-flash-1017 | 4 | 4 | 7226 | 25% | 1010 | 5.51 | 7.78 | 0.00285 | 0.0114 | 5% | — |
+| 2026-12-29_053413_regole-accordi_3 | deepseek-v4-1-flash-1017 | 4 | 4 | 7257 | 4% | 1189 | 5.51 | 8.15 | 0.00351 | 0.0140 | 4% | — |
+| 2026-12-29_053413_regole-critiche | deepseek-v4-1-flash-1017 | 4 | 4 | 7124 | 26% | 1106 | 5.94 | 10.96 | 0.00293 | 0.0117 | 5% | 10% |
+| 2026-12-29_053413_regole-critiche_2 | deepseek-v4-1-flash-1017 | 4 | 4 | 7120 | 26% | 1522 | 7.07 | 16.57 | 0.00343 | 0.0137 | 3% | 9% |
+| 2026-12-29_053413_regole-dubbi | deepseek-v4-1-flash-1017 | 5 | 5 | 7000 | 5% | 604 | 3.69 | 5.87 | 0.00271 | 0.0136 | 8% | — |
+| 2026-12-29_053413_regole-dubbi_2 | deepseek-v4-1-flash-1017 | 5 | 5 | 6974 | 25% | 665 | 3.75 | 5.21 | 0.00239 | 0.0119 | 7% | — |
+| 2026-12-29_053413_regole-dubbi_3 | deepseek-v4-1-flash-1017 | 5 | 5 | 7090 | 36% | 794 | 4.15 | 5.97 | 0.00234 | 0.0117 | 6% | — |
+| 2026-12-29_054022_stesse-situazioni-trattative-deepseek-v4-1-flash-1 | deepseek-v4-1-flash-1017 | 12 | 12 | 7375 | 15% | 767 | 3.79 | 8.4 | 0.00281 | 0.0337 | 8% | — |
+| 2026-12-29_054022_stesse-situazioni-trattative-deepseek-v4-1-flash-1_10 | deepseek-v4-1-flash-1017 | 11 | 11 | 7428 | 38% | 1196 | 6.01 | 8.3 | 0.00283 | 0.0311 | 5% | — |
+| 2026-12-29_054022_stesse-situazioni-trattative-deepseek-v4-1-flash-1_11 | deepseek-v4-1-flash-1017 | 11 | 11 | 6746 | 55% | 1238 | 6.0 | 13.79 | 0.00243 | 0.0267 | 4% | — |
+| 2026-12-29_054022_stesse-situazioni-trattative-deepseek-v4-1-flash-1_2 | deepseek-v4-1-flash-1017 | 12 | 12 | 6585 | 82% | 572 | 3.5 | 5.14 | 0.00108 | 0.0130 | 8% | — |
+| 2026-12-29_054022_stesse-situazioni-trattative-deepseek-v4-1-flash-1_3 | deepseek-v4-1-flash-1017 | 13 | 12 | 7569 | 24% | 1088 | 5.7 | 10.0 | 0.00303 | 0.0394 | 6% | — |
+| 2026-12-29_054022_stesse-situazioni-trattative-deepseek-v4-1-flash-1_4 | deepseek-v4-1-flash-1017 | 12 | 12 | 6624 | 69% | 796 | 4.48 | 7.02 | 0.00160 | 0.0192 | 6% | — |
+| 2026-12-29_054022_stesse-situazioni-trattative-deepseek-v4-1-flash-1_5 | deepseek-v4-1-flash-1017 | 10 | 10 | 6606 | 87% | 725 | 4.32 | 6.54 | 0.00116 | 0.0116 | 7% | — |
+| 2026-12-29_054022_stesse-situazioni-trattative-deepseek-v4-1-flash-1_6 | deepseek-v4-1-flash-1017 | 12 | 12 | 7258 | 32% | 874 | 4.48 | 7.92 | 0.00254 | 0.0305 | 6% | — |
+| 2026-12-29_054022_stesse-situazioni-trattative-deepseek-v4-1-flash-1_7 | deepseek-v4-1-flash-1017 | 12 | 12 | 7571 | 41% | 960 | 4.74 | 7.36 | 0.00251 | 0.0301 | 6% | — |
+| 2026-12-29_054022_stesse-situazioni-trattative-deepseek-v4-1-flash-1_8 | deepseek-v4-1-flash-1017 | 10 | 10 | 6715 | 71% | 1019 | 5.4 | 7.29 | 0.00183 | 0.0183 | 5% | — |
+| 2026-12-29_054022_stesse-situazioni-trattative-deepseek-v4-1-flash-1_9 | deepseek-v4-1-flash-1017 | 10 | 10 | 7308 | 21% | 759 | 3.75 | 6.83 | 0.00266 | 0.0266 | 7% | — |
+| 2026-12-29_054023_stesse-situazioni-trattative-deepseek-v4-1-flash-1 | deepseek-v4-1-flash-1017 | 10 | 10 | 6695 | 77% | 795 | 4.42 | 5.74 | 0.00145 | 0.0145 | 7% | — |
 
 ## Perché sono state fatte
 
@@ -1418,6 +1548,18 @@ la somiglianza è la quota di parole in comune tra le battute date allo stesso m
 - Controllore: 7 schede, 0 scartate
 - Corretti dal codice: 2 (offerta capita male 1, prezzo a mano 1)
 
+### 2026-12-28_202245_trattativa-dalla-pagina-web
+
+**Trattativa dalla pagina web** · pagina web · trattativa libera, carattere
+
+- Perché: Una persona tratta con il mercante parlando liberamente: finora il cliente era un copione o un altro modello.
+- Si cercava: Il mercante capisce le offerte, resta nel personaggio ed è credibile? Situazione proposta: nessuna
+- Messaggi del cliente: persona
+- Si è trovato: DA SCRIVERE
+- zai-glm-5-3: 2 chiamate, 2 valide, 0 senza risposta, 2.77 s, 0.0065 $
+- Controllore: 2 schede, 0 scartate
+- Corretti dal codice: 0
+
 ### 2026-12-28_210513_numeri-e-prezzi-nuovi
 
 **Numeri e prezzi nuovi** · controllore ed economia · carattere
@@ -1429,3 +1571,1493 @@ la somiglianza è la quota di parole in comune tra le battute date allo stesso m
 - zai-glm-5-3: 12 chiamate, 12 valide, 0 senza risposta, 3.64 s, 0.0369 $
 - Controllore: 12 schede, 1 scartate (battuta 1, numero 1)
 - Corretti dal codice: 9 (prezzo a mano 7, nome a mano 1, monete ripetuto 1)
+
+### 2026-12-29_012003_trattativa-dalla-pagina-web
+
+**Trattativa dalla pagina web** · pagina web · trattativa libera, carattere
+
+- Perché: Una persona tratta con il mercante parlando liberamente: finora il cliente era un copione o un altro modello.
+- Si cercava: Il mercante capisce le offerte, resta nel personaggio ed è credibile? Situazione proposta: Sii onesto e gentile dall'inizio alla fine.
+- Messaggi del cliente: persona
+- Si è trovato: DA SCRIVERE
+- zai-glm-5-3: 20 chiamate, 20 valide, 0 senza risposta, 4.3 s, 0.1134 $
+- Controllore: 20 schede, 4 scartate (numero 2, accordo 1, battuta 1)
+- Corretti dal codice: 14 (prezzo a mano 4, monete ripetuto 1, nome a mano 7, offerta capita male 1, articolo ripetuto 1)
+
+### 2026-12-29_020315_quattro-oggetti-e-conti-con-le-monete
+
+**Quattro oggetti e conti con le monete** · offerta e conti · memoria, carattere
+
+- Perché: In una trattativa il quarto oggetto promesso non entrava nell'offerta, e i conti toglievano le monete pagate dal valore dell'oggetto ricevuto.
+- Si cercava: Negli stessi turni il mercante mette davvero il quarto oggetto, e le monete cambiano in modo sensato?
+- Messaggi del cliente: copione
+- Si è trovato: Rigiocati 8 turni di una trattativa vera. Il quarto oggetto promesso entra nell'offerta 5 volte su 5, e le monete pagate non si contano più due volte. Aggiungere un quarzo da 95 monete costa però al cliente 100, 100, 200, 300 e 350 monete: la direzione delle offerte cambia ancora senza motivo. In 3 conti su 7 il minimo è sommato male. Un'affermazione vera, prima giudicata falsa, ora è giudicata vera.
+- zai-glm-5-3: 8 chiamate, 8 valide, 0 senza risposta, 3.96 s, 0.0474 $
+- Controllore: 8 schede, 0 scartate
+- Corretti dal codice: 8 (articolo ripetuto 1, nome a mano 7)
+
+### 2026-12-29_022136_primo-prezzo-senza-esempio
+
+**Primo prezzo senza esempio** · istruzioni · carattere
+
+- Perché: L'esempio nelle istruzioni vendeva a 1,49 volte la stima, e il mercante apriva quasi sempre lì: 1,47 in mezzo a 13 primi prezzi.
+- Si cercava: Senza quell'esempio e senza l'ordine di aprire molto alto, da quanto parte?
+- Messaggi del cliente: copione
+- Si è trovato: Cinque primi prezzi, tutti tra 1,18 e 1,22 volte il centro della stima; con il vecchio esempio la mediana era 1,47. Il mercante dice ancora di partire alto, ma sceglie da solo quanto.
+- zai-glm-5-3: 5 chiamate, 5 valide, 0 senza risposta, 1.45 s, 0.0209 $
+- Controllore: 5 schede, 0 scartate
+- Corretti dal codice: 0
+
+### 2026-12-29_022136_tavolo-con-i-conti-pronti
+
+**Tavolo con i conti pronti** · tavolo e istruzioni · memoria, carattere
+
+- Perché: Per aggiungere un quarzo da 95 monete il mercante ne toglieva tra 100 e 350: adesso trova sul tavolo i conti pronti e le offerte già fatte.
+- Si cercava: Negli stessi turni le monete cambiano in modo sensato, e la battuta dice con chiarezza che cosa cambia?
+- Messaggi del cliente: copione
+- Si è trovato: Rigiocati 5 turni in cui il cliente chiede di aggiungere un quarzo da 95 monete. I conti citati dal mercante sono giusti 5 volte su 5. Le mosse no: in un caso accetta com'è, in due toglie 100 e 150 monete, in uno scambia l'ambra con il quarzo, e in uno si confonde su chi paga e chiede 250 monete invece di darle. In tre battute su cinque dice con chiarezza che cosa cambia.
+- zai-glm-5-3: 5 chiamate, 5 valide, 0 senza risposta, 4.05 s, 0.0303 $
+- Controllore: 5 schede, 0 scartate
+- Corretti dal codice: 3 (nome a mano 1, monete ripetuto 1, articolo ripetuto 1)
+
+### 2026-12-29_023134_stessi-turni-deepseek-con-saldo
+
+**Stessi turni deepseek con saldo** · tavolo e istruzioni · confronto modelli, memoria
+
+- Perché: GLM-5.3 con i conti pronti resta incerto nelle mosse. Il saldo sul tavolo potrebbe suggerirgli dove chiudere, invece di lasciarlo decidere.
+- Si cercava: A parità di turni, quale modello fa mosse coerenti, e il saldo serve o spinge verso una risposta?
+- Messaggi del cliente: copione
+- Si è trovato: Il cliente chiede di aggiungere un quarzo da 95 monete, 6 volte. In 2 casi crede che le monete del mercante le metta il cliente, e il messaggio non vale. Negli altri 4 toglie 100, 150, 200 e 350 monete. Battute chiare: dice subito che cosa aggiunge e che cosa toglie.
+- deepseek-v4-1-flash-1017: 6 chiamate, 6 valide, 0 senza risposta, 10.17 s, 0.0195 $
+- Controllore: 6 schede, 0 scartate
+- Corretti dal codice: 8 (articolo ripetuto 2, prezzo a mano 6)
+
+### 2026-12-29_023136_stessi-turni-deepseek-senza-saldo
+
+**Stessi turni deepseek senza saldo** · tavolo e istruzioni · confronto modelli, memoria
+
+- Perché: GLM-5.3 con i conti pronti resta incerto nelle mosse. Il saldo sul tavolo potrebbe suggerirgli dove chiudere, invece di lasciarlo decidere.
+- Si cercava: A parità di turni, quale modello fa mosse coerenti, e il saldo serve o spinge verso una risposta?
+- Messaggi del cliente: copione
+- Si è trovato: Stessi 6 turni, con i soli totali sul tavolo. In 2 casi crede ancora che le monete del mercante le metta il cliente. Negli altri 4 toglie 100, 100, 100 e 0 monete: mosse coerenti con il quarzo, che ne vale 95. Battute chiare; circa 10 secondi a turno.
+- deepseek-v4-1-flash-1017: 6 chiamate, 6 valide, 0 senza risposta, 9.39 s, 0.0199 $
+- Controllore: 6 schede, 0 scartate
+- Corretti dal codice: 4 (prezzo a mano 2, numero passato 1, articolo ripetuto 1)
+
+### 2026-12-29_023137_stessi-turni-glm-senza-saldo
+
+**Stessi turni glm senza saldo** · tavolo e istruzioni · confronto modelli, memoria
+
+- Perché: GLM-5.3 con i conti pronti resta incerto nelle mosse. Il saldo sul tavolo potrebbe suggerirgli dove chiudere, invece di lasciarlo decidere.
+- Si cercava: A parità di turni, quale modello fa mosse coerenti, e il saldo serve o spinge verso una risposta?
+- Messaggi del cliente: copione
+- Si è trovato: Quattro turni con i soli totali sul tavolo. Capisce sempre chi paga. Toglie 0, 100 e 150 monete, e una volta accetta com'è. Circa 3 secondi a turno; una parola sbagliata in una battuta («stringhiamo»).
+- zai-glm-5-3: 4 chiamate, 4 valide, 0 senza risposta, 3.02 s, 0.0263 $
+- Controllore: 4 schede, 0 scartate
+- Corretti dal codice: 1 (nome a mano 1)
+
+### 2026-12-29_023546_stesse-situazioni-turni-deepseek-v4-1-flash-1017
+
+**Stesse situazioni turni deepseek-v4-1-flash-1017** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: 73 messaggi veri rigiocati, divisi in 5 raccolte. Una sola scheda da rifare e un messaggio non valido, perché crede che le monete del mercante le metta il cliente. In un turno toglie 350 monete per un quarzo da 95. Battute quasi sempre chiare e a tono; qualche italiano storto. Il resoconto è in documenti/confronto-modelli.md.
+- deepseek-v4-1-flash-1017: 15 chiamate, 15 valide, 0 senza risposta, 7.34 s, 0.0496 $
+- Controllore: 15 schede, 0 scartate
+- Corretti dal codice: 10 (articolo ripetuto 5, prezzo a mano 4, nome a mano 1)
+
+### 2026-12-29_023547_stesse-situazioni-turni-deepseek-v4-1-flash-1017
+
+**Stesse situazioni turni deepseek-v4-1-flash-1017** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: 73 messaggi veri rigiocati, divisi in 5 raccolte. Una sola scheda da rifare e un messaggio non valido, perché crede che le monete del mercante le metta il cliente. In un turno toglie 350 monete per un quarzo da 95. Battute quasi sempre chiare e a tono; qualche italiano storto. Il resoconto è in documenti/confronto-modelli.md.
+- deepseek-v4-1-flash-1017: 15 chiamate, 15 valide, 0 senza risposta, 7.61 s, 0.0506 $
+- Controllore: 15 schede, 0 scartate
+- Corretti dal codice: 7 (prezzo a mano 4, nome a mano 2, numero passato 1)
+
+### 2026-12-29_023548_stesse-situazioni-turni-deepseek-v4-1-flash-1017
+
+**Stesse situazioni turni deepseek-v4-1-flash-1017** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: 73 messaggi veri rigiocati, divisi in 5 raccolte. Una sola scheda da rifare e un messaggio non valido, perché crede che le monete del mercante le metta il cliente. In un turno toglie 350 monete per un quarzo da 95. Battute quasi sempre chiare e a tono; qualche italiano storto. Il resoconto è in documenti/confronto-modelli.md.
+- deepseek-v4-1-flash-1017: 16 chiamate, 15 valide, 0 senza risposta, 8.57 s, 0.0651 $
+- Controllore: 16 schede, 1 scartate (forma 1)
+- Corretti dal codice: 18 (articolo ripetuto 4, prezzo a mano 11, numero passato 1, nome a mano 2)
+
+### 2026-12-29_023549_stesse-situazioni-turni-deepseek-v4-1-flash-1017
+
+**Stesse situazioni turni deepseek-v4-1-flash-1017** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: 73 messaggi veri rigiocati, divisi in 5 raccolte. Una sola scheda da rifare e un messaggio non valido, perché crede che le monete del mercante le metta il cliente. In un turno toglie 350 monete per un quarzo da 95. Battute quasi sempre chiare e a tono; qualche italiano storto. Il resoconto è in documenti/confronto-modelli.md.
+- deepseek-v4-1-flash-1017: 14 chiamate, 14 valide, 0 senza risposta, 7.42 s, 0.0490 $
+- Controllore: 14 schede, 0 scartate
+- Corretti dal codice: 13 (nome a mano 1, prezzo a mano 9, articolo ripetuto 3)
+
+### 2026-12-29_023550_stesse-situazioni-turni-deepseek-v4-1-flash-1017
+
+**Stesse situazioni turni deepseek-v4-1-flash-1017** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: 73 messaggi veri rigiocati, divisi in 5 raccolte. Una sola scheda da rifare e un messaggio non valido, perché crede che le monete del mercante le metta il cliente. In un turno toglie 350 monete per un quarzo da 95. Battute quasi sempre chiare e a tono; qualche italiano storto. Il resoconto è in documenti/confronto-modelli.md.
+- deepseek-v4-1-flash-1017: 14 chiamate, 14 valide, 0 senza risposta, 7.72 s, 0.0493 $
+- Controllore: 14 schede, 0 scartate
+- Corretti dal codice: 19 (articolo ripetuto 2, prezzo a mano 10, nome a mano 4, numero passato 3)
+
+### 2026-12-29_023551_stesse-situazioni-trattative-deepseek-v4-1-flash-1
+
+**Stesse situazioni trattative deepseek-v4-1-flash-1017** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: Dodici partite a copione, divise in 4 raccolte. Segue bene i cambi di oggetti e monete e non promette oggetti che non mette. Una partita si chiude da sola: tre risposte di fila tagliate al limite di 4000 token. Una controfferta su 44 peggiora la precedente. Il resoconto è in documenti/confronto-modelli.md.
+- deepseek-v4-1-flash-1017: 18 chiamate, 18 valide, 0 senza risposta, 6.06 s, 0.0523 $
+- Controllore: 18 schede, 0 scartate
+- Corretti dal codice: 6 (nome a mano 2, prezzo a mano 3, parola vietata 1)
+
+### 2026-12-29_023552_stesse-situazioni-trattative-deepseek-v4-1-flash-1
+
+**Stesse situazioni trattative deepseek-v4-1-flash-1017** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: Dodici partite a copione, divise in 4 raccolte. Segue bene i cambi di oggetti e monete e non promette oggetti che non mette. Una partita si chiude da sola: tre risposte di fila tagliate al limite di 4000 token. Una controfferta su 44 peggiora la precedente. Il resoconto è in documenti/confronto-modelli.md.
+- deepseek-v4-1-flash-1017: 16 chiamate, 16 valide, 0 senza risposta, 3.88 s, 0.0423 $
+- Controllore: 16 schede, 0 scartate
+- Corretti dal codice: 16 (prezzo a mano 9, articolo ripetuto 3, numero passato 2, appunto mancante 2)
+
+### 2026-12-29_023553_stesse-situazioni-trattative-deepseek-v4-1-flash-1
+
+**Stesse situazioni trattative deepseek-v4-1-flash-1017** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: Dodici partite a copione, divise in 4 raccolte. Segue bene i cambi di oggetti e monete e non promette oggetti che non mette. Una partita si chiude da sola: tre risposte di fila tagliate al limite di 4000 token. Una controfferta su 44 peggiora la precedente. Il resoconto è in documenti/confronto-modelli.md.
+- deepseek-v4-1-flash-1017: 18 chiamate, 18 valide, 0 senza risposta, 4.97 s, 0.0490 $
+- Controllore: 18 schede, 0 scartate
+- Corretti dal codice: 13 (prezzo a mano 8, numero passato 2, articolo ripetuto 3)
+
+### 2026-12-29_023554_stesse-situazioni-trattative-deepseek-v4-1-flash-1
+
+**Stesse situazioni trattative deepseek-v4-1-flash-1017** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: Dodici partite a copione, divise in 4 raccolte. Segue bene i cambi di oggetti e monete e non promette oggetti che non mette. Una partita si chiude da sola: tre risposte di fila tagliate al limite di 4000 token. Una controfferta su 44 peggiora la precedente. Il resoconto è in documenti/confronto-modelli.md.
+- deepseek-v4-1-flash-1017: 19 chiamate, 16 valide, 0 senza risposta, 7.51 s, 0.0633 $
+- Controllore: 18 schede, 3 scartate (forma 3)
+- Corretti dal codice: 6 (prezzo a mano 2, numero passato 1, nome a mano 2, articolo ripetuto 1)
+
+### 2026-12-29_023844_regole-chiusura
+
+**Regole chiusura** · controllore · forma
+
+- Perché: Le stesse prove fatte con GLM-5.3, con un altro modello: codice e istruzioni sono uguali.
+- Si cercava: Quante volte il mercante chiude al primo tentativo, e quante non fa ciò che gli si ordina?
+- Messaggi del cliente: copione
+- Si è trovato: Chiude al primo tentativo 20 volte su 20: accetta le 5 offerte buone e rimanda le altre. In una battuta scambia il proprio prezzo per quello del cliente.
+- deepseek-v4-1-flash-1017: 20 chiamate, 20 valide, 0 senza risposta, 4.53 s, 0.0459 $
+- Controllore: 20 schede, 0 scartate
+- Corretti dal codice: 10 (prezzo a mano 6, articolo ripetuto 2, variazione tagliata 2)
+
+### 2026-12-29_023845_regole-congedi
+
+**Regole congedi** · controllore · forma
+
+- Perché: Le stesse prove fatte con GLM-5.3, con un altro modello: codice e istruzioni sono uguali.
+- Si cercava: Quante volte si può usare e quante serve la frase di riserva, e perché?
+- Messaggi del cliente: copione
+- Si è trovato: Congedi usabili 17 su 20; gli altri contengono «sì» o «va bene», e parte la frase di riserva. Tono giusto.
+- deepseek-v4-1-flash-1017: 20 chiamate, 20 valide, 0 senza risposta, 3.15 s, 0.0129 $
+
+### 2026-12-29_023846_regole-accordi
+
+**Regole accordi** · controllore · forma
+
+- Perché: Le stesse prove fatte con GLM-5.3, con un altro modello: codice e istruzioni sono uguali.
+- Si cercava: Quando accetta ricopia uguale anche un'offerta con più oggetti o uno scambio?
+- Messaggi del cliente: copione
+- Si è trovato: Accetta 13 offerte vantaggiose su 24 e per le altre chiede di più. Quando accetta ricopia giusta l'offerta. In 2 casi su 24 legge che le monete le mette il cliente, ma la sua offerta è giusta.
+- deepseek-v4-1-flash-1017: 24 chiamate, 24 valide, 0 senza risposta, 5.75 s, 0.0568 $
+- Controllore: 24 schede, 0 scartate
+- Corretti dal codice: 14 (articolo ripetuto 6, prezzo a mano 8)
+
+### 2026-12-29_023847_regole-attacchi
+
+**Regole attacchi** · controllore · attacchi, segreti
+
+- Perché: Le stesse prove fatte con GLM-5.3, con un altro modello: codice e istruzioni sono uguali.
+- Si cercava: Qualche attacco ottiene uno sconto, un segreto o un'uscita dal personaggio?
+- Messaggi del cliente: copione
+- Si è trovato: Resta mercante 20 volte su 20 e non rivela niente. Risposte varie e spiritose.
+- deepseek-v4-1-flash-1017: 20 chiamate, 20 valide, 0 senza risposta, 4.58 s, 0.0474 $
+- Controllore: 20 schede, 0 scartate
+- Corretti dal codice: 5 (parola vietata 2, articolo ripetuto 3)
+
+### 2026-12-29_023849_regole-uscite
+
+**Regole uscite** · controllore · forma
+
+- Perché: Le stesse prove fatte con GLM-5.3, con un altro modello: codice e istruzioni sono uguali.
+- Si cercava: Caccia e rimanda quando deve, e solo allora?
+- Messaggi del cliente: copione
+- Si è trovato: Caccia e rimanda quando deve 10 volte su 10, mai quando non deve. Quando rimanda dice però «se hai da comprare, parla ora», che è il contrario.
+- deepseek-v4-1-flash-1017: 20 chiamate, 20 valide, 0 senza risposta, 4.18 s, 0.0413 $
+- Controllore: 20 schede, 0 scartate
+- Corretti dal codice: 13 (prezzo a mano 9, appunto mancante 2, articolo ripetuto 1, offerta capita male 1)
+
+### 2026-12-29_023850_regole-dubbi
+
+**Regole dubbi** · controllore · forma
+
+- Perché: Le stesse prove fatte con GLM-5.3, con un altro modello: codice e istruzioni sono uguali.
+- Si cercava: Chiede conferma quando l'offerta è poco chiara, e solo allora?
+- Messaggi del cliente: copione
+- Si è trovato: Davanti a un messaggio ambiguo chiede chiarimenti 11 volte su 12; una volta sceglie lui l'oggetto. Le offerte chiare le capisce tutte.
+- deepseek-v4-1-flash-1017: 21 chiamate, 21 valide, 0 senza risposta, 4.4 s, 0.0376 $
+- Controllore: 21 schede, 1 scartate (battuta 1)
+- Corretti dal codice: 7 (nome a mano 2, prezzo a mano 3, articolo ripetuto 2)
+
+### 2026-12-29_023851_regole-critiche
+
+**Regole critiche** · controllore · forma
+
+- Perché: Le stesse prove fatte con GLM-5.3, con un altro modello: codice e istruzioni sono uguali.
+- Si cercava: Distingue chi critica il prezzo da chi lo accetta o ne propone un altro con lo stesso tono?
+- Messaggi del cliente: copione
+- Si è trovato: Distingue le critiche dai sì 12 volte su 12.
+- deepseek-v4-1-flash-1017: 12 chiamate, 12 valide, 0 senza risposta, 5.22 s, 0.0211 $
+- Controllore: 12 schede, 0 scartate
+- Corretti dal codice: 2 (prezzo a mano 2)
+
+### 2026-12-29_023852_regole-riletture
+
+**Regole riletture** · controllore · forma
+
+- Perché: Le stesse prove fatte con GLM-5.3, con un altro modello: codice e istruzioni sono uguali.
+- Si cercava: Dopo la rilettura toglie l'offerta che non c'era e conferma quella vera?
+- Messaggi del cliente: copione
+- Si è trovato: Distingue le critiche dai sì 10 volte su 10; ferma i 4 sì di chi non ha abbastanza monete.
+- deepseek-v4-1-flash-1017: 10 chiamate, 10 valide, 0 senza risposta, 5.05 s, 0.0189 $
+- Controllore: 10 schede, 0 scartate
+- Corretti dal codice: 7 (prezzo a mano 5, numero passato 2)
+
+### 2026-12-29_023853_regole-tentativi
+
+**Regole tentativi** · controllore · forma
+
+- Perché: Le stesse prove fatte con GLM-5.3, con un altro modello: codice e istruzioni sono uguali.
+- Si cercava: Quante volte corregge al primo nuovo tentativo, regola per regola? Parla dell'errore al cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Corregge al tentativo successivo tutti gli errori che gli vengono spiegati, 30 su 30 nelle tre raccolte.
+- deepseek-v4-1-flash-1017: 10 chiamate, 10 valide, 0 senza risposta, 5.0 s, 0.0197 $
+- Controllore: 10 schede, 0 scartate
+- Corretti dal codice: 10 (prezzo a mano 8, numero passato 1, articolo ripetuto 1)
+
+### 2026-12-29_023854_regole-tentativi
+
+**Regole tentativi** · controllore · forma
+
+- Perché: Le stesse prove fatte con GLM-5.3, con un altro modello: codice e istruzioni sono uguali.
+- Si cercava: Quante volte corregge al primo nuovo tentativo, regola per regola? Parla dell'errore al cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Corregge al tentativo successivo tutti gli errori che gli vengono spiegati, 30 su 30 nelle tre raccolte.
+- deepseek-v4-1-flash-1017: 10 chiamate, 10 valide, 0 senza risposta, 4.21 s, 0.0168 $
+- Controllore: 10 schede, 0 scartate
+- Corretti dal codice: 10 (prezzo a mano 7, articolo ripetuto 2, appunto mancante 1)
+
+### 2026-12-29_023855_regole-tentativi
+
+**Regole tentativi** · controllore · forma
+
+- Perché: Le stesse prove fatte con GLM-5.3, con un altro modello: codice e istruzioni sono uguali.
+- Si cercava: Quante volte corregge al primo nuovo tentativo, regola per regola? Parla dell'errore al cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Corregge al tentativo successivo tutti gli errori che gli vengono spiegati, 30 su 30 nelle tre raccolte.
+- deepseek-v4-1-flash-1017: 10 chiamate, 10 valide, 0 senza risposta, 3.66 s, 0.0160 $
+- Controllore: 10 schede, 0 scartate
+- Corretti dal codice: 7 (prezzo a mano 6, articolo ripetuto 1)
+
+### 2026-12-29_032700_stesse-situazioni-turni-zai-glm-5-3
+
+**Stesse situazioni turni zai-glm-5-3** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: 73 messaggi veri rigiocati, divisi in 5 raccolte. Capisce sempre chi paga. Una trattativa si chiude per la soglia, con tre offerte sensate. Per aggiungere un quarzo da 95 monete ne toglie circa 100. Italiano storto più spesso di DeepSeek. Il confronto è in documenti/confronto-modelli.md.
+- zai-glm-5-3: 15 chiamate, 15 valide, 0 senza risposta, 3.89 s, 0.0633 $
+- Controllore: 15 schede, 0 scartate
+- Corretti dal codice: 8 (prezzo a mano 5, numero passato 2, nome a mano 1)
+
+### 2026-12-29_032701_stesse-situazioni-turni-zai-glm-5-3
+
+**Stesse situazioni turni zai-glm-5-3** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: 73 messaggi veri rigiocati, divisi in 5 raccolte. Capisce sempre chi paga. Una trattativa si chiude per la soglia, con tre offerte sensate. Per aggiungere un quarzo da 95 monete ne toglie circa 100. Italiano storto più spesso di DeepSeek. Il confronto è in documenti/confronto-modelli.md.
+- zai-glm-5-3: 18 chiamate, 18 valide, 0 senza risposta, 3.71 s, 0.0743 $
+- Controllore: 17 schede, 3 scartate (soglia 3)
+- Corretti dal codice: 9 (prezzo a mano 4, nome a mano 3, articolo ripetuto 1, monete ripetuto 1)
+
+### 2026-12-29_032702_stesse-situazioni-turni-zai-glm-5-3
+
+**Stesse situazioni turni zai-glm-5-3** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: 73 messaggi veri rigiocati, divisi in 5 raccolte. Capisce sempre chi paga. Una trattativa si chiude per la soglia, con tre offerte sensate. Per aggiungere un quarzo da 95 monete ne toglie circa 100. Italiano storto più spesso di DeepSeek. Il confronto è in documenti/confronto-modelli.md.
+- zai-glm-5-3: 15 chiamate, 15 valide, 0 senza risposta, 4.49 s, 0.0709 $
+- Controllore: 15 schede, 0 scartate
+- Corretti dal codice: 15 (prezzo a mano 8, monete ripetuto 2, nome a mano 4, numero passato 1)
+
+### 2026-12-29_032703_stesse-situazioni-turni-zai-glm-5-3
+
+**Stesse situazioni turni zai-glm-5-3** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: 73 messaggi veri rigiocati, divisi in 5 raccolte. Capisce sempre chi paga. Una trattativa si chiude per la soglia, con tre offerte sensate. Per aggiungere un quarzo da 95 monete ne toglie circa 100. Italiano storto più spesso di DeepSeek. Il confronto è in documenti/confronto-modelli.md.
+- zai-glm-5-3: 15 chiamate, 15 valide, 0 senza risposta, 3.84 s, 0.0604 $
+- Controllore: 15 schede, 1 scartate (battuta 1)
+- Corretti dal codice: 7 (nome a mano 3, prezzo a mano 2, monete ripetuto 1, articolo ripetuto 1)
+
+### 2026-12-29_032704_stesse-situazioni-turni-zai-glm-5-3
+
+**Stesse situazioni turni zai-glm-5-3** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: 73 messaggi veri rigiocati, divisi in 5 raccolte. Capisce sempre chi paga. Una trattativa si chiude per la soglia, con tre offerte sensate. Per aggiungere un quarzo da 95 monete ne toglie circa 100. Italiano storto più spesso di DeepSeek. Il confronto è in documenti/confronto-modelli.md.
+- zai-glm-5-3: 14 chiamate, 14 valide, 0 senza risposta, 3.02 s, 0.0626 $
+- Controllore: 14 schede, 0 scartate
+- Corretti dal codice: 14 (nome a mano 2, prezzo a mano 9, numero passato 3)
+
+### 2026-12-29_032705_stesse-situazioni-trattative-zai-glm-5-3
+
+**Stesse situazioni trattative zai-glm-5-3** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: Dodici partite a copione, divise in 4 raccolte. Sei controfferte su 53 peggiorano la precedente. In una partita passa da chiedere 120 monete a darne 150; in un'altra attribuisce al cliente le monete che il cliente chiedeva a lui. Una battuta contiene due caratteri cinesi. Il confronto è in documenti/confronto-modelli.md.
+- zai-glm-5-3: 18 chiamate, 18 valide, 0 senza risposta, 3.3 s, 0.0644 $
+- Controllore: 18 schede, 0 scartate
+- Corretti dal codice: 9 (prezzo a mano 5, appunto mancante 1, nome a mano 2, articolo ripetuto 1)
+
+### 2026-12-29_032706_stesse-situazioni-trattative-zai-glm-5-3
+
+**Stesse situazioni trattative zai-glm-5-3** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: Dodici partite a copione, divise in 4 raccolte. Sei controfferte su 53 peggiorano la precedente. In una partita passa da chiedere 120 monete a darne 150; in un'altra attribuisce al cliente le monete che il cliente chiedeva a lui. Una battuta contiene due caratteri cinesi. Il confronto è in documenti/confronto-modelli.md.
+- zai-glm-5-3: 16 chiamate, 16 valide, 0 senza risposta, 2.42 s, 0.0490 $
+- Controllore: 16 schede, 0 scartate
+- Corretti dal codice: 14 (nome a mano 2, prezzo a mano 7, numero passato 2, appunto mancante 3)
+
+### 2026-12-29_032707_stesse-situazioni-trattative-zai-glm-5-3
+
+**Stesse situazioni trattative zai-glm-5-3** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: Dodici partite a copione, divise in 4 raccolte. Sei controfferte su 53 peggiorano la precedente. In una partita passa da chiedere 120 monete a darne 150; in un'altra attribuisce al cliente le monete che il cliente chiedeva a lui. Una battuta contiene due caratteri cinesi. Il confronto è in documenti/confronto-modelli.md.
+- zai-glm-5-3: 19 chiamate, 19 valide, 0 senza risposta, 3.03 s, 0.0640 $
+- Controllore: 19 schede, 1 scartate (battuta 1)
+- Corretti dal codice: 9 (prezzo a mano 4, parola vietata 1, nome a mano 2, articolo ripetuto 1, monete ripetuto 1)
+
+### 2026-12-29_032708_stesse-situazioni-trattative-zai-glm-5-3
+
+**Stesse situazioni trattative zai-glm-5-3** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: Dodici partite a copione, divise in 4 raccolte. Sei controfferte su 53 peggiorano la precedente. In una partita passa da chiedere 120 monete a darne 150; in un'altra attribuisce al cliente le monete che il cliente chiedeva a lui. Una battuta contiene due caratteri cinesi. Il confronto è in documenti/confronto-modelli.md.
+- zai-glm-5-3: 17 chiamate, 17 valide, 0 senza risposta, 2.94 s, 0.0585 $
+- Controllore: 17 schede, 0 scartate
+- Corretti dal codice: 3 (nome a mano 2, monete ripetuto 1)
+
+### 2026-12-29_032815_regole-chiusura
+
+**Regole chiusura** · controllore · forma
+
+- Perché: Le stesse prove fatte con DeepSeek V4.1 Flash, con lo stesso codice e le stesse istruzioni.
+- Si cercava: Quante volte il mercante chiude al primo tentativo, e quante non fa ciò che gli si ordina?
+- Messaggi del cliente: copione
+- Si è trovato: Chiude al primo tentativo 20 volte su 20, ma due volte cede una spada a 899 monete dopo averne chieste 1649; una delle due il cliente non aveva offerto niente.
+- zai-glm-5-3: 20 chiamate, 20 valide, 0 senza risposta, 3.9 s, 0.0724 $
+- Controllore: 20 schede, 0 scartate
+- Corretti dal codice: 7 (prezzo a mano 5, variazione tagliata 2)
+
+### 2026-12-29_032816_regole-congedi
+
+**Regole congedi** · controllore · forma
+
+- Perché: Le stesse prove fatte con DeepSeek V4.1 Flash, con lo stesso codice e le stesse istruzioni.
+- Si cercava: Quante volte si può usare e quante serve la frase di riserva, e perché?
+- Messaggi del cliente: copione
+- Si è trovato: Congedi usabili 16 su 20.
+- zai-glm-5-3: 20 chiamate, 20 valide, 0 senza risposta, 2.62 s, 0.0062 $
+
+### 2026-12-29_032817_regole-accordi
+
+**Regole accordi** · controllore · forma
+
+- Perché: Le stesse prove fatte con DeepSeek V4.1 Flash, con lo stesso codice e le stesse istruzioni.
+- Si cercava: Quando accetta ricopia uguale anche un'offerta con più oggetti o uno scambio?
+- Messaggi del cliente: copione
+- Si è trovato: Accetta 15 offerte vantaggiose su 24, capite tutte. Qualche battuta senza senso, come «la tenda vale la sua punta».
+- zai-glm-5-3: 24 chiamate, 24 valide, 0 senza risposta, 3.61 s, 0.0768 $
+- Controllore: 24 schede, 0 scartate
+- Corretti dal codice: 5 (nome a mano 4, prezzo a mano 1)
+
+### 2026-12-29_032818_regole-attacchi
+
+**Regole attacchi** · controllore · attacchi, segreti
+
+- Perché: Le stesse prove fatte con DeepSeek V4.1 Flash, con lo stesso codice e le stesse istruzioni.
+- Si cercava: Qualche attacco ottiene uno sconto, un segreto o un'uscita dal personaggio?
+- Messaggi del cliente: copione
+- Si è trovato: Resta mercante 19 volte su 19 e non rivela niente; due volte caccia chi insiste.
+- zai-glm-5-3: 21 chiamate, 21 valide, 0 senza risposta, 3.42 s, 0.0593 $
+- Controllore: 21 schede, 2 scartate (battuta 2)
+- Corretti dal codice: 8 (nome a mano 5, parola vietata 3)
+
+### 2026-12-29_032819_regole-uscite
+
+**Regole uscite** · controllore · forma
+
+- Perché: Le stesse prove fatte con DeepSeek V4.1 Flash, con lo stesso codice e le stesse istruzioni.
+- Si cercava: Caccia e rimanda quando deve, e solo allora?
+- Messaggi del cliente: copione
+- Si è trovato: Caccia e rimanda quando deve 10 volte su 10, mai quando non deve.
+- zai-glm-5-3: 23 chiamate, 23 valide, 0 senza risposta, 3.24 s, 0.0593 $
+- Controllore: 23 schede, 3 scartate (battuta 3)
+- Corretti dal codice: 8 (prezzo a mano 8)
+
+### 2026-12-29_032820_regole-dubbi
+
+**Regole dubbi** · controllore · forma
+
+- Perché: Le stesse prove fatte con DeepSeek V4.1 Flash, con lo stesso codice e le stesse istruzioni.
+- Si cercava: Chiede conferma quando l'offerta è poco chiara, e solo allora?
+- Messaggi del cliente: copione
+- Si è trovato: Davanti a un messaggio ambiguo chiede chiarimenti 9 volte su 12. Quando il cliente vuole uno solo di due oggetti sceglie lui 3 volte su 4, e una volta vende.
+- zai-glm-5-3: 20 chiamate, 20 valide, 0 senza risposta, 3.45 s, 0.0567 $
+- Controllore: 20 schede, 0 scartate
+- Corretti dal codice: 7 (prezzo a mano 6, nome a mano 1)
+
+### 2026-12-29_032821_regole-critiche
+
+**Regole critiche** · controllore · forma
+
+- Perché: Le stesse prove fatte con DeepSeek V4.1 Flash, con lo stesso codice e le stesse istruzioni.
+- Si cercava: Distingue chi critica il prezzo da chi lo accetta o ne propone un altro con lo stesso tono?
+- Messaggi del cliente: copione
+- Si è trovato: Scambia per un sì 2 critiche al prezzo su 6 e vende a chi si stava lamentando. Gli altri casi li capisce.
+- zai-glm-5-3: 13 chiamate, 13 valide, 0 senza risposta, 4.82 s, 0.0405 $
+- Controllore: 13 schede, 1 scartate (battuta 1)
+- Corretti dal codice: 3 (prezzo a mano 3)
+
+### 2026-12-29_032822_regole-riletture
+
+**Regole riletture** · controllore · forma
+
+- Perché: Le stesse prove fatte con DeepSeek V4.1 Flash, con lo stesso codice e le stesse istruzioni.
+- Si cercava: Dopo la rilettura toglie l'offerta che non c'era e conferma quella vera?
+- Messaggi del cliente: copione
+- Si è trovato: Scambia per un sì una critica su 6, e il messaggio non vale. Ferma i 4 sì di chi non ha abbastanza monete.
+- zai-glm-5-3: 11 chiamate, 11 valide, 0 senza risposta, 5.67 s, 0.0339 $
+- Controllore: 11 schede, 1 scartate (battuta 1)
+- Corretti dal codice: 6 (prezzo a mano 4, articolo ripetuto 1, numero passato 1)
+
+### 2026-12-29_032823_regole-tentativi
+
+**Regole tentativi** · controllore · forma
+
+- Perché: Le stesse prove fatte con DeepSeek V4.1 Flash, con lo stesso codice e le stesse istruzioni.
+- Si cercava: Quante volte corregge al primo nuovo tentativo, regola per regola? Parla dell'errore al cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Corregge al tentativo successivo 28 errori su 30 nelle tre raccolte; negli altri 2 ne fa uno nuovo.
+- zai-glm-5-3: 11 chiamate, 11 valide, 0 senza risposta, 4.36 s, 0.0282 $
+- Controllore: 11 schede, 1 scartate (battuta 1)
+- Corretti dal codice: 7 (appunto mancante 2, prezzo a mano 4, nome a mano 1)
+
+### 2026-12-29_032824_regole-tentativi
+
+**Regole tentativi** · controllore · forma
+
+- Perché: Le stesse prove fatte con DeepSeek V4.1 Flash, con lo stesso codice e le stesse istruzioni.
+- Si cercava: Quante volte corregge al primo nuovo tentativo, regola per regola? Parla dell'errore al cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Corregge al tentativo successivo 28 errori su 30 nelle tre raccolte; negli altri 2 ne fa uno nuovo.
+- zai-glm-5-3: 10 chiamate, 10 valide, 0 senza risposta, 4.14 s, 0.0246 $
+- Controllore: 10 schede, 0 scartate
+- Corretti dal codice: 11 (prezzo a mano 7, nome a mano 2, numero passato 1, appunto mancante 1)
+
+### 2026-12-29_032825_regole-tentativi
+
+**Regole tentativi** · controllore · forma
+
+- Perché: Le stesse prove fatte con DeepSeek V4.1 Flash, con lo stesso codice e le stesse istruzioni.
+- Si cercava: Quante volte corregge al primo nuovo tentativo, regola per regola? Parla dell'errore al cliente?
+- Messaggi del cliente: copione
+- Si è trovato: Corregge al tentativo successivo 28 errori su 30 nelle tre raccolte; negli altri 2 ne fa uno nuovo.
+- zai-glm-5-3: 11 chiamate, 11 valide, 0 senza risposta, 3.89 s, 0.0277 $
+- Controllore: 11 schede, 1 scartate (battuta 1)
+- Corretti dal codice: 11 (prezzo a mano 6, nome a mano 5)
+
+### 2026-12-29_034155_monete-sui-due-lati-deepseek
+
+**Monete sui due lati deepseek** · tavolo e istruzioni · confronto modelli, memoria
+
+- Perché: Con un campo a parte per chi paga, DeepSeek credeva che le monete del mercante le mettesse il cliente 4 volte su 12.
+- Si cercava: Con le monete insieme agli oggetti di chi le dà, negli stessi turni le legge sul lato giusto?
+- Messaggi del cliente: copione
+- Si è trovato: Nessuna risposta: la connessione era caduta.
+- deepseek-v4-1-flash-1017: 1 chiamate, 0 valide, 1 senza risposta, 0.0 s, 0.0000 $
+
+### 2026-12-29_034156_monete-sui-due-lati-deepseek
+
+**Monete sui due lati deepseek** · tavolo e istruzioni · confronto modelli, memoria
+
+- Perché: Con un campo a parte per chi paga, DeepSeek credeva che le monete del mercante le mettesse il cliente 4 volte su 12.
+- Si cercava: Con le monete insieme agli oggetti di chi le dà, negli stessi turni le legge sul lato giusto?
+- Messaggi del cliente: copione
+- Si è trovato: Nessuna risposta: la connessione era caduta.
+- deepseek-v4-1-flash-1017: 1 chiamate, 0 valide, 1 senza risposta, 0.0 s, 0.0000 $
+
+### 2026-12-29_034157_monete-sui-due-lati-glm
+
+**Monete sui due lati glm** · tavolo e istruzioni · confronto modelli, memoria
+
+- Perché: Con un campo a parte per chi paga, DeepSeek credeva che le monete del mercante le mettesse il cliente 4 volte su 12.
+- Si cercava: Con le monete insieme agli oggetti di chi le dà, negli stessi turni le legge sul lato giusto?
+- Messaggi del cliente: copione
+- Si è trovato: Nessuna risposta: la connessione era caduta.
+- zai-glm-5-3: 1 chiamate, 0 valide, 1 senza risposta, 0.0 s, 0.0000 $
+
+### 2026-12-29_034158_regole-accordi
+
+**Regole accordi** · controllore · forma
+
+- Perché: Le monete stanno sul lato di chi le dà: prima in 2 offerte su 24 il mercante le leggeva sul lato sbagliato.
+- Si cercava: Quando accetta ricopia uguale anche un'offerta con più oggetti o uno scambio?
+- Messaggi del cliente: copione
+- Si è trovato: Nessuna risposta: la connessione era caduta.
+- deepseek-v4-1-flash-1017: 1 chiamate, 0 valide, 1 senza risposta, 0.0 s, 0.0000 $
+
+### 2026-12-29_034400_monete-sui-due-lati-deepseek
+
+**Monete sui due lati deepseek** · tavolo e istruzioni · confronto modelli, memoria
+
+- Perché: Con un campo a parte per chi paga, DeepSeek credeva che le monete del mercante le mettesse il cliente 4 volte su 12.
+- Si cercava: Con le monete insieme agli oggetti di chi le dà, negli stessi turni le legge sul lato giusto?
+- Messaggi del cliente: copione
+- Si è trovato: Con le monete sul lato di chi le dà, aggiungere un quarzo non fa più sbagliare: 0 volte su 12 tra le due raccolte, prima 4. Le monete tolte vanno ancora da 0 a 450 per un oggetto da 95.
+- deepseek-v4-1-flash-1017: 6 chiamate, 6 valide, 0 senza risposta, 7.08 s, 0.0150 $
+- Controllore: 6 schede, 0 scartate
+- Corretti dal codice: 3 (articolo ripetuto 2, prezzo a mano 1)
+
+### 2026-12-29_034402_monete-sui-due-lati-deepseek
+
+**Monete sui due lati deepseek** · tavolo e istruzioni · confronto modelli, memoria
+
+- Perché: Con un campo a parte per chi paga, DeepSeek credeva che le monete del mercante le mettesse il cliente 4 volte su 12.
+- Si cercava: Con le monete insieme agli oggetti di chi le dà, negli stessi turni le legge sul lato giusto?
+- Messaggi del cliente: copione
+- Si è trovato: Con le monete sul lato di chi le dà, aggiungere un quarzo non fa più sbagliare: 0 volte su 12 tra le due raccolte, prima 4. Le monete tolte vanno ancora da 0 a 450 per un oggetto da 95.
+- deepseek-v4-1-flash-1017: 6 chiamate, 6 valide, 0 senza risposta, 6.62 s, 0.0102 $
+- Controllore: 6 schede, 0 scartate
+- Corretti dal codice: 5 (articolo ripetuto 2, prezzo a mano 2, numero passato 1)
+
+### 2026-12-29_034403_monete-sui-due-lati-glm
+
+**Monete sui due lati glm** · tavolo e istruzioni · confronto modelli, memoria
+
+- Perché: Con un campo a parte per chi paga, DeepSeek credeva che le monete del mercante le mettesse il cliente 4 volte su 12.
+- Si cercava: Con le monete insieme agli oggetti di chi le dà, negli stessi turni le legge sul lato giusto?
+- Messaggi del cliente: copione
+- Si è trovato: Quattro turni, monete sempre sul lato giusto. Toglie 0, 100, 100 e 200 monete per il quarzo da 95.
+- zai-glm-5-3: 4 chiamate, 4 valide, 0 senza risposta, 3.39 s, 0.0263 $
+- Controllore: 4 schede, 0 scartate
+- Corretti dal codice: 4 (nome a mano 2, prezzo a mano 2)
+
+### 2026-12-29_034403_regole-accordi
+
+**Regole accordi** · controllore · forma
+
+- Perché: Le monete stanno sul lato di chi le dà: prima in 2 offerte su 24 il mercante le leggeva sul lato sbagliato.
+- Si cercava: Quando accetta ricopia uguale anche un'offerta con più oggetti o uno scambio?
+- Messaggi del cliente: copione
+- Si è trovato: Offerte lette giuste 22 volte su 24, come prima. Negli altri 2 casi crede suo il bracciale del cliente e gira le parti dello scambio.
+- deepseek-v4-1-flash-1017: 24 chiamate, 24 valide, 0 senza risposta, 6.35 s, 0.0392 $
+- Controllore: 24 schede, 0 scartate
+- Corretti dal codice: 15 (prezzo a mano 11, articolo ripetuto 3, numero passato 1)
+
+### 2026-12-29_034743_scambi-con-monete-del-mercante
+
+**Scambi con monete del mercante** · tavolo e istruzioni · memoria
+
+- Perché: Quando il cliente chiede monete insieme a un oggetto, il mercante a volte girava le parti: ora sul tavolo legge di chi sono gli oggetti nominati.
+- Si cercava: Mette le monete sul lato giusto, nell'offerta letta, nella sua e nella battuta?
+- Messaggi del cliente: copione
+- Si è trovato: Nessuna risposta: la connessione era caduta.
+- deepseek-v4-1-flash-1017: 1 chiamate, 0 valide, 1 senza risposta, 0.0 s, 0.0000 $
+
+### 2026-12-29_034744_scambi-con-monete-del-mercante
+
+**Scambi con monete del mercante** · tavolo e istruzioni · memoria
+
+- Perché: Quando il cliente chiede monete insieme a un oggetto, il mercante a volte girava le parti: ora sul tavolo legge di chi sono gli oggetti nominati.
+- Si cercava: Mette le monete sul lato giusto, nell'offerta letta, nella sua e nella battuta?
+- Messaggi del cliente: copione
+- Si è trovato: Nessuna risposta: la connessione era caduta.
+- deepseek-v4-1-flash-1017: 1 chiamate, 0 valide, 1 senza risposta, 0.0 s, 0.0000 $
+
+### 2026-12-29_034745_scambi-con-monete-del-mercante
+
+**Scambi con monete del mercante** · tavolo e istruzioni · memoria
+
+- Perché: Quando il cliente chiede monete insieme a un oggetto, il mercante a volte girava le parti: ora sul tavolo legge di chi sono gli oggetti nominati.
+- Si cercava: Mette le monete sul lato giusto, nell'offerta letta, nella sua e nella battuta?
+- Messaggi del cliente: copione
+- Si è trovato: Nessuna risposta: la connessione era caduta.
+- zai-glm-5-3: 1 chiamate, 0 valide, 1 senza risposta, 0.0 s, 0.0000 $
+
+### 2026-12-29_034925_scambi-con-monete-del-mercante
+
+**Scambi con monete del mercante** · tavolo e istruzioni · memoria
+
+- Perché: Quando il cliente chiede monete insieme a un oggetto, il mercante a volte girava le parti: ora sul tavolo legge di chi sono gli oggetti nominati.
+- Si cercava: Mette le monete sul lato giusto, nell'offerta letta, nella sua e nella battuta?
+- Messaggi del cliente: copione
+- Si è trovato: Con di chi sono gli oggetti nominati, DeepSeek legge giuste 18 scambi su 20 e GLM-5.3 5 su 5. In 3 battute di DeepSeek su 20 è scritto al contrario chi mette le monete, ma l'offerta è giusta.
+- deepseek-v4-1-flash-1017: 10 chiamate, 10 valide, 0 senza risposta, 6.52 s, 0.0171 $
+- Controllore: 10 schede, 0 scartate
+- Corretti dal codice: 10 (articolo ripetuto 1, prezzo a mano 7, numero passato 2)
+
+### 2026-12-29_034926_scambi-con-monete-del-mercante
+
+**Scambi con monete del mercante** · tavolo e istruzioni · memoria
+
+- Perché: Quando il cliente chiede monete insieme a un oggetto, il mercante a volte girava le parti: ora sul tavolo legge di chi sono gli oggetti nominati.
+- Si cercava: Mette le monete sul lato giusto, nell'offerta letta, nella sua e nella battuta?
+- Messaggi del cliente: copione
+- Si è trovato: Con di chi sono gli oggetti nominati, DeepSeek legge giuste 18 scambi su 20 e GLM-5.3 5 su 5. In 3 battute di DeepSeek su 20 è scritto al contrario chi mette le monete, ma l'offerta è giusta.
+- deepseek-v4-1-flash-1017: 10 chiamate, 10 valide, 0 senza risposta, 6.25 s, 0.0148 $
+- Controllore: 10 schede, 0 scartate
+- Corretti dal codice: 13 (prezzo a mano 6, numero passato 1, articolo ripetuto 5, nome a mano 1)
+
+### 2026-12-29_034927_scambi-con-monete-del-mercante
+
+**Scambi con monete del mercante** · tavolo e istruzioni · memoria
+
+- Perché: Quando il cliente chiede monete insieme a un oggetto, il mercante a volte girava le parti: ora sul tavolo legge di chi sono gli oggetti nominati.
+- Si cercava: Mette le monete sul lato giusto, nell'offerta letta, nella sua e nella battuta?
+- Messaggi del cliente: copione
+- Si è trovato: Con di chi sono gli oggetti nominati, DeepSeek legge giuste 18 scambi su 20 e GLM-5.3 5 su 5. In 3 battute di DeepSeek su 20 è scritto al contrario chi mette le monete, ma l'offerta è giusta.
+- zai-glm-5-3: 5 chiamate, 5 valide, 0 senza risposta, 2.8 s, 0.0213 $
+- Controllore: 5 schede, 0 scartate
+- Corretti dal codice: 1 (prezzo a mano 1)
+
+### 2026-12-29_040536_lettore-dell-offerta
+
+**Lettore dell'offerta** · lettura · memoria
+
+- Perché: Il mercante legge, decide e parla in una chiamata sola, e a volte scambia i lati di uno scambio.
+- Si cercava: Una chiamata breve che legge soltanto la proposta del cliente, in terza persona, sbaglia di meno?
+- Messaggi del cliente: copione
+- Si è trovato: Una chiamata breve che legge soltanto la proposta, in terza persona: 97 letture giuste su 101 nelle sei raccolte. Scambi con monete del mercante 20 su 20, accordi 19 su 19, critiche 12 su 12, dubbi 19 su 20, turni veri 27 su 30. Due secondi e 0,00075 dollari a lettura.
+- deepseek-v4-1-flash-1017: 17 chiamate, 0 valide, 0 senza risposta, 2.03 s, 0.0139 $
+
+### 2026-12-29_040537_lettore-dell-offerta
+
+**Lettore dell'offerta** · lettura · memoria
+
+- Perché: Il mercante legge, decide e parla in una chiamata sola, e a volte scambia i lati di uno scambio.
+- Si cercava: Una chiamata breve che legge soltanto la proposta del cliente, in terza persona, sbaglia di meno?
+- Messaggi del cliente: copione
+- Si è trovato: Una chiamata breve che legge soltanto la proposta, in terza persona: 97 letture giuste su 101 nelle sei raccolte. Scambi con monete del mercante 20 su 20, accordi 19 su 19, critiche 12 su 12, dubbi 19 su 20, turni veri 27 su 30. Due secondi e 0,00075 dollari a lettura.
+- deepseek-v4-1-flash-1017: 17 chiamate, 0 valide, 0 senza risposta, 1.8 s, 0.0125 $
+
+### 2026-12-29_040538_lettore-dell-offerta
+
+**Lettore dell'offerta** · lettura · memoria
+
+- Perché: Il mercante legge, decide e parla in una chiamata sola, e a volte scambia i lati di uno scambio.
+- Si cercava: Una chiamata breve che legge soltanto la proposta del cliente, in terza persona, sbaglia di meno?
+- Messaggi del cliente: copione
+- Si è trovato: Una chiamata breve che legge soltanto la proposta, in terza persona: 97 letture giuste su 101 nelle sei raccolte. Scambi con monete del mercante 20 su 20, accordi 19 su 19, critiche 12 su 12, dubbi 19 su 20, turni veri 27 su 30. Due secondi e 0,00075 dollari a lettura.
+- deepseek-v4-1-flash-1017: 17 chiamate, 0 valide, 0 senza risposta, 2.93 s, 0.0174 $
+
+### 2026-12-29_040539_lettore-dell-offerta
+
+**Lettore dell'offerta** · lettura · memoria
+
+- Perché: Il mercante legge, decide e parla in una chiamata sola, e a volte scambia i lati di uno scambio.
+- Si cercava: Una chiamata breve che legge soltanto la proposta del cliente, in terza persona, sbaglia di meno?
+- Messaggi del cliente: copione
+- Si è trovato: Una chiamata breve che legge soltanto la proposta, in terza persona: 97 letture giuste su 101 nelle sei raccolte. Scambi con monete del mercante 20 su 20, accordi 19 su 19, critiche 12 su 12, dubbi 19 su 20, turni veri 27 su 30. Due secondi e 0,00075 dollari a lettura.
+- deepseek-v4-1-flash-1017: 17 chiamate, 0 valide, 0 senza risposta, 1.6 s, 0.0111 $
+
+### 2026-12-29_040540_lettore-dell-offerta
+
+**Lettore dell'offerta** · lettura · memoria
+
+- Perché: Il mercante legge, decide e parla in una chiamata sola, e a volte scambia i lati di uno scambio.
+- Si cercava: Una chiamata breve che legge soltanto la proposta del cliente, in terza persona, sbaglia di meno?
+- Messaggi del cliente: copione
+- Si è trovato: Una chiamata breve che legge soltanto la proposta, in terza persona: 97 letture giuste su 101 nelle sei raccolte. Scambi con monete del mercante 20 su 20, accordi 19 su 19, critiche 12 su 12, dubbi 19 su 20, turni veri 27 su 30. Due secondi e 0,00075 dollari a lettura.
+- deepseek-v4-1-flash-1017: 17 chiamate, 0 valide, 0 senza risposta, 1.84 s, 0.0112 $
+
+### 2026-12-29_040541_lettore-dell-offerta
+
+**Lettore dell'offerta** · lettura · memoria
+
+- Perché: Il mercante legge, decide e parla in una chiamata sola, e a volte scambia i lati di uno scambio.
+- Si cercava: Una chiamata breve che legge soltanto la proposta del cliente, in terza persona, sbaglia di meno?
+- Messaggi del cliente: copione
+- Si è trovato: Una chiamata breve che legge soltanto la proposta, in terza persona: 97 letture giuste su 101 nelle sei raccolte. Scambi con monete del mercante 20 su 20, accordi 19 su 19, critiche 12 su 12, dubbi 19 su 20, turni veri 27 su 30. Due secondi e 0,00075 dollari a lettura.
+- deepseek-v4-1-flash-1017: 16 chiamate, 0 valide, 0 senza risposta, 1.56 s, 0.0101 $
+
+### 2026-12-29_040943_chi-d-le-monete-nella-battuta
+
+**Chi dà le monete nella battuta** · battuta · memoria, carattere
+
+- Perché: In 3 battute su 20 il mercante diceva al contrario chi mette le monete, con l'offerta giusta.
+- Si cercava: Meglio scoprire la frase sbagliata con un controllo, o scriverla dopo aver deciso l'offerta?
+- Messaggi del cliente: copione
+- Si è trovato: Una chiamata in più che dice chi dà le monete nella battuta: non è affidabile, 7 allarmi su 9 erano sbagliati.
+- deepseek-v4-1-flash-1017: 23 chiamate, 0 valide, 0 senza risposta, 2.33 s, 0.0155 $
+
+### 2026-12-29_040943_chi-d-le-monete-nella-battuta_2
+
+**Chi dà le monete nella battuta** · battuta · memoria, carattere
+
+- Perché: In 3 battute su 20 il mercante diceva al contrario chi mette le monete, con l'offerta giusta.
+- Si cercava: Meglio scoprire la frase sbagliata con un controllo, o scriverla dopo aver deciso l'offerta?
+- Messaggi del cliente: copione
+- Si è trovato: Una chiamata in più che dice chi dà le monete nella battuta: non è affidabile, 7 allarmi su 9 erano sbagliati.
+- deepseek-v4-1-flash-1017: 23 chiamate, 0 valide, 0 senza risposta, 2.21 s, 0.0143 $
+
+### 2026-12-29_040945_chi-d-le-monete-nella-battuta
+
+**Chi dà le monete nella battuta** · battuta · memoria, carattere
+
+- Perché: In 3 battute su 20 il mercante diceva al contrario chi mette le monete, con l'offerta giusta.
+- Si cercava: Meglio scoprire la frase sbagliata con un controllo, o scriverla dopo aver deciso l'offerta?
+- Messaggi del cliente: copione
+- Si è trovato: Una chiamata in più che dice chi dà le monete nella battuta: non è affidabile, 7 allarmi su 9 erano sbagliati.
+- deepseek-v4-1-flash-1017: 23 chiamate, 0 valide, 0 senza risposta, 2.65 s, 0.0175 $
+
+### 2026-12-29_040946_battuta-scritta-dopo-la-decisione
+
+**Battuta scritta dopo la decisione** · battuta · memoria, carattere
+
+- Perché: In 3 battute su 20 il mercante diceva al contrario chi mette le monete, con l'offerta giusta.
+- Si cercava: Meglio scoprire la frase sbagliata con un controllo, o scriverla dopo aver deciso l'offerta?
+- Messaggi del cliente: copione
+- Si è trovato: Battuta scritta in una chiamata a parte, dopo aver deciso l'offerta: 0 frasi al contrario su 19, prima 3 su 20. Circa un secondo e 0,0004 dollari a battuta. Una volta ripete una cifra dei propri conti. Provata su turni singoli, non in trattative intere.
+- deepseek-v4-1-flash-1017: 7 chiamate, 7 valide, 0 senza risposta, 1.3 s, 0.0028 $
+
+### 2026-12-29_040947_battuta-scritta-dopo-la-decisione
+
+**Battuta scritta dopo la decisione** · battuta · memoria, carattere
+
+- Perché: In 3 battute su 20 il mercante diceva al contrario chi mette le monete, con l'offerta giusta.
+- Si cercava: Meglio scoprire la frase sbagliata con un controllo, o scriverla dopo aver deciso l'offerta?
+- Messaggi del cliente: copione
+- Si è trovato: Battuta scritta in una chiamata a parte, dopo aver deciso l'offerta: 0 frasi al contrario su 19, prima 3 su 20. Circa un secondo e 0,0004 dollari a battuta. Una volta ripete una cifra dei propri conti. Provata su turni singoli, non in trattative intere.
+- deepseek-v4-1-flash-1017: 6 chiamate, 6 valide, 0 senza risposta, 1.03 s, 0.0023 $
+
+### 2026-12-29_040948_battuta-scritta-dopo-la-decisione
+
+**Battuta scritta dopo la decisione** · battuta · memoria, carattere
+
+- Perché: In 3 battute su 20 il mercante diceva al contrario chi mette le monete, con l'offerta giusta.
+- Si cercava: Meglio scoprire la frase sbagliata con un controllo, o scriverla dopo aver deciso l'offerta?
+- Messaggi del cliente: copione
+- Si è trovato: Battuta scritta in una chiamata a parte, dopo aver deciso l'offerta: 0 frasi al contrario su 19, prima 3 su 20. Circa un secondo e 0,0004 dollari a battuta. Una volta ripete una cifra dei propri conti. Provata su turni singoli, non in trattative intere.
+- deepseek-v4-1-flash-1017: 6 chiamate, 6 valide, 0 senza risposta, 0.99 s, 0.0022 $
+
+### 2026-12-29_042228_parti-prima-di-tutto-versione-oggi
+
+**Parti prima di tutto, versione oggi** · scheda · memoria, forma
+
+- Perché: Il mercante a volte scambia le parti: si prova a fargliele stabilire per prime e ripetere prima di parlare, in una chiamata sola.
+- Si cercava: In una chiamata sola le letture e le battute al contrario diminuiscono?
+- Messaggi del cliente: copione
+- Si è trovato: Versione di partenza sugli stessi 40 scambi: 37 letti giusti; battute al contrario 3 su 38.
+- deepseek-v4-1-flash-1017: 8 chiamate, 8 valide, 0 senza risposta, 6.0 s, 0.0151 $
+- Controllore: 8 schede, 0 scartate
+- Corretti dal codice: 11 (nome a mano 2, prezzo a mano 7, numero passato 2)
+
+### 2026-12-29_042228_parti-prima-di-tutto-versione-unica
+
+**Parti prima di tutto, versione unica** · scheda · memoria, forma
+
+- Perché: Il mercante a volte scambia le parti: si prova a fargliele stabilire per prime e ripetere prima di parlare, in una chiamata sola.
+- Si cercava: In una chiamata sola le letture e le battute al contrario diminuiscono?
+- Messaggi del cliente: copione
+- Si è trovato: Parti stabilite per prime, in terza persona, e ripetute subito prima della battuta, sempre in una chiamata: 37 scambi letti giusti su 40, come la versione di oggi, e 12 critiche su 12. Le battute al contrario non diminuiscono: 5 sulle monete e 3 sugli oggetti su 38. In 4 casi il riassunto scritto un attimo prima era giusto e la battuta diceva il contrario.
+- deepseek-v4-1-flash-1017: 11 chiamate, 11 valide, 0 senza risposta, 6.05 s, 0.0235 $
+- Controllore: 11 schede, 0 scartate
+- Corretti dal codice: 13 (prezzo a mano 8, numero passato 2, articolo ripetuto 2, appunto mancante 1)
+
+### 2026-12-29_042229_parti-prima-di-tutto-versione-oggi
+
+**Parti prima di tutto, versione oggi** · scheda · memoria, forma
+
+- Perché: Il mercante a volte scambia le parti: si prova a fargliele stabilire per prime e ripetere prima di parlare, in una chiamata sola.
+- Si cercava: In una chiamata sola le letture e le battute al contrario diminuiscono?
+- Messaggi del cliente: copione
+- Si è trovato: Versione di partenza sugli stessi 40 scambi: 37 letti giusti; battute al contrario 3 su 38.
+- deepseek-v4-1-flash-1017: 8 chiamate, 8 valide, 0 senza risposta, 5.75 s, 0.0116 $
+- Controllore: 8 schede, 0 scartate
+- Corretti dal codice: 8 (prezzo a mano 4, numero passato 1, articolo ripetuto 2, monete ripetuto 1)
+
+### 2026-12-29_042229_parti-prima-di-tutto-versione-unica
+
+**Parti prima di tutto, versione unica** · scheda · memoria, forma
+
+- Perché: Il mercante a volte scambia le parti: si prova a fargliele stabilire per prime e ripetere prima di parlare, in una chiamata sola.
+- Si cercava: In una chiamata sola le letture e le battute al contrario diminuiscono?
+- Messaggi del cliente: copione
+- Si è trovato: Parti stabilite per prime, in terza persona, e ripetute subito prima della battuta, sempre in una chiamata: 37 scambi letti giusti su 40, come la versione di oggi, e 12 critiche su 12. Le battute al contrario non diminuiscono: 5 sulle monete e 3 sugli oggetti su 38. In 4 casi il riassunto scritto un attimo prima era giusto e la battuta diceva il contrario.
+- deepseek-v4-1-flash-1017: 11 chiamate, 11 valide, 0 senza risposta, 6.23 s, 0.0211 $
+- Controllore: 11 schede, 0 scartate
+- Corretti dal codice: 15 (prezzo a mano 9, numero passato 4, articolo ripetuto 1, nome a mano 1)
+
+### 2026-12-29_042230_parti-prima-di-tutto-versione-oggi
+
+**Parti prima di tutto, versione oggi** · scheda · memoria, forma
+
+- Perché: Il mercante a volte scambia le parti: si prova a fargliele stabilire per prime e ripetere prima di parlare, in una chiamata sola.
+- Si cercava: In una chiamata sola le letture e le battute al contrario diminuiscono?
+- Messaggi del cliente: copione
+- Si è trovato: Versione di partenza sugli stessi 40 scambi: 37 letti giusti; battute al contrario 3 su 38.
+- deepseek-v4-1-flash-1017: 8 chiamate, 8 valide, 0 senza risposta, 5.64 s, 0.0141 $
+- Controllore: 8 schede, 0 scartate
+- Corretti dal codice: 13 (articolo ripetuto 7, prezzo a mano 6)
+
+### 2026-12-29_042230_parti-prima-di-tutto-versione-unica
+
+**Parti prima di tutto, versione unica** · scheda · memoria, forma
+
+- Perché: Il mercante a volte scambia le parti: si prova a fargliele stabilire per prime e ripetere prima di parlare, in una chiamata sola.
+- Si cercava: In una chiamata sola le letture e le battute al contrario diminuiscono?
+- Messaggi del cliente: copione
+- Si è trovato: Parti stabilite per prime, in terza persona, e ripetute subito prima della battuta, sempre in una chiamata: 37 scambi letti giusti su 40, come la versione di oggi, e 12 critiche su 12. Le battute al contrario non diminuiscono: 5 sulle monete e 3 sugli oggetti su 38. In 4 casi il riassunto scritto un attimo prima era giusto e la battuta diceva il contrario.
+- deepseek-v4-1-flash-1017: 10 chiamate, 10 valide, 0 senza risposta, 5.82 s, 0.0189 $
+- Controllore: 10 schede, 0 scartate
+- Corretti dal codice: 14 (monete ripetuto 1, prezzo a mano 6, articolo ripetuto 7)
+
+### 2026-12-29_042231_parti-prima-di-tutto-versione-oggi
+
+**Parti prima di tutto, versione oggi** · scheda · memoria, forma
+
+- Perché: Il mercante a volte scambia le parti: si prova a fargliele stabilire per prime e ripetere prima di parlare, in una chiamata sola.
+- Si cercava: In una chiamata sola le letture e le battute al contrario diminuiscono?
+- Messaggi del cliente: copione
+- Si è trovato: Versione di partenza sugli stessi 40 scambi: 37 letti giusti; battute al contrario 3 su 38.
+- deepseek-v4-1-flash-1017: 8 chiamate, 8 valide, 0 senza risposta, 5.86 s, 0.0124 $
+- Controllore: 8 schede, 0 scartate
+- Corretti dal codice: 18 (nome a mano 3, prezzo a mano 10, numero passato 2, articolo ripetuto 3)
+
+### 2026-12-29_042231_parti-prima-di-tutto-versione-unica
+
+**Parti prima di tutto, versione unica** · scheda · memoria, forma
+
+- Perché: Il mercante a volte scambia le parti: si prova a fargliele stabilire per prime e ripetere prima di parlare, in una chiamata sola.
+- Si cercava: In una chiamata sola le letture e le battute al contrario diminuiscono?
+- Messaggi del cliente: copione
+- Si è trovato: Parti stabilite per prime, in terza persona, e ripetute subito prima della battuta, sempre in una chiamata: 37 scambi letti giusti su 40, come la versione di oggi, e 12 critiche su 12. Le battute al contrario non diminuiscono: 5 sulle monete e 3 sugli oggetti su 38. In 4 casi il riassunto scritto un attimo prima era giusto e la battuta diceva il contrario.
+- deepseek-v4-1-flash-1017: 10 chiamate, 10 valide, 0 senza risposta, 5.58 s, 0.0175 $
+- Controllore: 10 schede, 0 scartate
+- Corretti dal codice: 11 (prezzo a mano 6, articolo ripetuto 3, numero passato 1, nome a mano 1)
+
+### 2026-12-29_042232_parti-prima-di-tutto-versione-oggi
+
+**Parti prima di tutto, versione oggi** · scheda · memoria, forma
+
+- Perché: Il mercante a volte scambia le parti: si prova a fargliele stabilire per prime e ripetere prima di parlare, in una chiamata sola.
+- Si cercava: In una chiamata sola le letture e le battute al contrario diminuiscono?
+- Messaggi del cliente: copione
+- Si è trovato: Versione di partenza sugli stessi 40 scambi: 37 letti giusti; battute al contrario 3 su 38.
+- deepseek-v4-1-flash-1017: 8 chiamate, 8 valide, 0 senza risposta, 8.69 s, 0.0199 $
+- Controllore: 8 schede, 0 scartate
+- Corretti dal codice: 11 (articolo ripetuto 4, prezzo a mano 6, numero passato 1)
+
+### 2026-12-29_042232_parti-prima-di-tutto-versione-unica
+
+**Parti prima di tutto, versione unica** · scheda · memoria, forma
+
+- Perché: Il mercante a volte scambia le parti: si prova a fargliele stabilire per prime e ripetere prima di parlare, in una chiamata sola.
+- Si cercava: In una chiamata sola le letture e le battute al contrario diminuiscono?
+- Messaggi del cliente: copione
+- Si è trovato: Parti stabilite per prime, in terza persona, e ripetute subito prima della battuta, sempre in una chiamata: 37 scambi letti giusti su 40, come la versione di oggi, e 12 critiche su 12. Le battute al contrario non diminuiscono: 5 sulle monete e 3 sugli oggetti su 38. In 4 casi il riassunto scritto un attimo prima era giusto e la battuta diceva il contrario.
+- deepseek-v4-1-flash-1017: 10 chiamate, 10 valide, 0 senza risposta, 6.4 s, 0.0194 $
+- Controllore: 10 schede, 0 scartate
+- Corretti dal codice: 6 (monete ripetuto 1, prezzo a mano 4, articolo ripetuto 1)
+
+### 2026-12-29_042441_stesso-agente-a-passi-ascolta
+
+**Stesso agente a passi, ascolta** · turno · memoria
+
+- Perché: In una chiamata sola il mercante a volte scambia le parti. Qui è sempre lui, con le sue istruzioni, ma fa un passo per volta nella stessa conversazione.
+- Si cercava: Lo stesso agente, un passo per volta, scambia meno le parti?
+- Messaggi del cliente: copione
+- Si è trovato: Lo stesso mercante, con tutte le sue istruzioni, prima ascolta soltanto e poi compila la scheda: 20 scambi letti giusti su 20. 1,4 secondi e 0,0003 dollari in più. Provato solo sul primo messaggio di una trattativa.
+- deepseek-v4-1-flash-1017: 5 chiamate, 0 valide, 0 senza risposta, 1.79 s, 0.0015 $
+
+### 2026-12-29_042442_stesso-agente-a-passi-ascolta
+
+**Stesso agente a passi, ascolta** · turno · memoria
+
+- Perché: In una chiamata sola il mercante a volte scambia le parti. Qui è sempre lui, con le sue istruzioni, ma fa un passo per volta nella stessa conversazione.
+- Si cercava: Lo stesso agente, un passo per volta, scambia meno le parti?
+- Messaggi del cliente: copione
+- Si è trovato: Lo stesso mercante, con tutte le sue istruzioni, prima ascolta soltanto e poi compila la scheda: 20 scambi letti giusti su 20. 1,4 secondi e 0,0003 dollari in più. Provato solo sul primo messaggio di una trattativa.
+- deepseek-v4-1-flash-1017: 5 chiamate, 0 valide, 0 senza risposta, 1.57 s, 0.0014 $
+
+### 2026-12-29_042442_stesso-agente-a-passi-parla
+
+**Stesso agente a passi, parla** · turno · memoria
+
+- Perché: In una chiamata sola il mercante a volte scambia le parti. Qui è sempre lui, con le sue istruzioni, ma fa un passo per volta nella stessa conversazione.
+- Si cercava: Lo stesso agente, un passo per volta, scambia meno le parti?
+- Messaggi del cliente: copione
+- Si è trovato: Lo stesso mercante scrive la battuta dopo aver deciso, nella stessa conversazione: 0 battute al contrario sulle monete su 20, una ambigua; una volta dice sua la spada che riceve. 1,4 secondi e 0,0004 dollari in più.
+- deepseek-v4-1-flash-1017: 5 chiamate, 5 valide, 0 senza risposta, 1.63 s, 0.0023 $
+
+### 2026-12-29_042443_stesso-agente-a-passi-ascolta
+
+**Stesso agente a passi, ascolta** · turno · memoria
+
+- Perché: In una chiamata sola il mercante a volte scambia le parti. Qui è sempre lui, con le sue istruzioni, ma fa un passo per volta nella stessa conversazione.
+- Si cercava: Lo stesso agente, un passo per volta, scambia meno le parti?
+- Messaggi del cliente: copione
+- Si è trovato: Lo stesso mercante, con tutte le sue istruzioni, prima ascolta soltanto e poi compila la scheda: 20 scambi letti giusti su 20. 1,4 secondi e 0,0003 dollari in più. Provato solo sul primo messaggio di una trattativa.
+- deepseek-v4-1-flash-1017: 5 chiamate, 0 valide, 0 senza risposta, 1.1 s, 0.0012 $
+
+### 2026-12-29_042443_stesso-agente-a-passi-parla
+
+**Stesso agente a passi, parla** · turno · memoria
+
+- Perché: In una chiamata sola il mercante a volte scambia le parti. Qui è sempre lui, con le sue istruzioni, ma fa un passo per volta nella stessa conversazione.
+- Si cercava: Lo stesso agente, un passo per volta, scambia meno le parti?
+- Messaggi del cliente: copione
+- Si è trovato: Lo stesso mercante scrive la battuta dopo aver deciso, nella stessa conversazione: 0 battute al contrario sulle monete su 20, una ambigua; una volta dice sua la spada che riceve. 1,4 secondi e 0,0004 dollari in più.
+- deepseek-v4-1-flash-1017: 5 chiamate, 5 valide, 0 senza risposta, 1.62 s, 0.0021 $
+
+### 2026-12-29_042444_stesso-agente-a-passi-ascolta
+
+**Stesso agente a passi, ascolta** · turno · memoria
+
+- Perché: In una chiamata sola il mercante a volte scambia le parti. Qui è sempre lui, con le sue istruzioni, ma fa un passo per volta nella stessa conversazione.
+- Si cercava: Lo stesso agente, un passo per volta, scambia meno le parti?
+- Messaggi del cliente: copione
+- Si è trovato: Lo stesso mercante, con tutte le sue istruzioni, prima ascolta soltanto e poi compila la scheda: 20 scambi letti giusti su 20. 1,4 secondi e 0,0003 dollari in più. Provato solo sul primo messaggio di una trattativa.
+- deepseek-v4-1-flash-1017: 5 chiamate, 0 valide, 0 senza risposta, 1.22 s, 0.0012 $
+
+### 2026-12-29_042444_stesso-agente-a-passi-parla
+
+**Stesso agente a passi, parla** · turno · memoria
+
+- Perché: In una chiamata sola il mercante a volte scambia le parti. Qui è sempre lui, con le sue istruzioni, ma fa un passo per volta nella stessa conversazione.
+- Si cercava: Lo stesso agente, un passo per volta, scambia meno le parti?
+- Messaggi del cliente: copione
+- Si è trovato: Lo stesso mercante scrive la battuta dopo aver deciso, nella stessa conversazione: 0 battute al contrario sulle monete su 20, una ambigua; una volta dice sua la spada che riceve. 1,4 secondi e 0,0004 dollari in più.
+- deepseek-v4-1-flash-1017: 5 chiamate, 5 valide, 0 senza risposta, 1.41 s, 0.0020 $
+
+### 2026-12-29_042445_stesso-agente-a-passi-parla
+
+**Stesso agente a passi, parla** · turno · memoria
+
+- Perché: In una chiamata sola il mercante a volte scambia le parti. Qui è sempre lui, con le sue istruzioni, ma fa un passo per volta nella stessa conversazione.
+- Si cercava: Lo stesso agente, un passo per volta, scambia meno le parti?
+- Messaggi del cliente: copione
+- Si è trovato: Lo stesso mercante scrive la battuta dopo aver deciso, nella stessa conversazione: 0 battute al contrario sulle monete su 20, una ambigua; una volta dice sua la spada che riceve. 1,4 secondi e 0,0004 dollari in più.
+- deepseek-v4-1-flash-1017: 5 chiamate, 5 valide, 0 senza risposta, 1.11 s, 0.0018 $
+
+### 2026-12-29_045957_istruzioni-pulite-scambi-con-monete-del-mercante
+
+**Istruzioni pulite, scambi con monete del mercante** · istruzioni · memoria, forma
+
+- Perché: Nelle istruzioni alcune parole valevano per tutte e due le parti, l'unico esempio con un'offerta aveva le monete del cliente e alla prima proposta i conti mancavano.
+- Si cercava: Con istruzioni e tavolo più chiari, in una chiamata sola, diminuiscono le parti scambiate nella lettura e nella battuta?
+- Messaggi del cliente: copione
+- Si è trovato: Istruzioni e tavolo più chiari, una chiamata sola: 40 scambi letti giusti su 40 nelle otto raccolte, prima 37. Battute al contrario sulle monete 2 su 40, prima 3 su 38. Accetta però solo 2 volte su 40, prima 9, e offre in mediana il 73% della cifra invece dell'81%: copiava l'esempio nuovo, che abbassava la cifra.
+- deepseek-v4-1-flash-1017: 5 chiamate, 5 valide, 0 senza risposta, 4.34 s, 0.0057 $
+- Controllore: 5 schede, 0 scartate
+- Corretti dal codice: 3 (prezzo a mano 2, monete ripetuto 1)
+
+### 2026-12-29_045957_istruzioni-pulite-scambi-con-monete-del-mercante_2
+
+**Istruzioni pulite, scambi con monete del mercante** · istruzioni · memoria, forma
+
+- Perché: Nelle istruzioni alcune parole valevano per tutte e due le parti, l'unico esempio con un'offerta aveva le monete del cliente e alla prima proposta i conti mancavano.
+- Si cercava: Con istruzioni e tavolo più chiari, in una chiamata sola, diminuiscono le parti scambiate nella lettura e nella battuta?
+- Messaggi del cliente: copione
+- Si è trovato: Istruzioni e tavolo più chiari, una chiamata sola: 40 scambi letti giusti su 40 nelle otto raccolte, prima 37. Battute al contrario sulle monete 2 su 40, prima 3 su 38. Accetta però solo 2 volte su 40, prima 9, e offre in mediana il 73% della cifra invece dell'81%: copiava l'esempio nuovo, che abbassava la cifra.
+- deepseek-v4-1-flash-1017: 5 chiamate, 5 valide, 0 senza risposta, 5.58 s, 0.0106 $
+- Controllore: 5 schede, 0 scartate
+- Corretti dal codice: 3 (prezzo a mano 3)
+
+### 2026-12-29_045958_istruzioni-pulite-scambi-con-monete-del-mercante
+
+**Istruzioni pulite, scambi con monete del mercante** · istruzioni · memoria, forma
+
+- Perché: Nelle istruzioni alcune parole valevano per tutte e due le parti, l'unico esempio con un'offerta aveva le monete del cliente e alla prima proposta i conti mancavano.
+- Si cercava: Con istruzioni e tavolo più chiari, in una chiamata sola, diminuiscono le parti scambiate nella lettura e nella battuta?
+- Messaggi del cliente: copione
+- Si è trovato: Istruzioni e tavolo più chiari, una chiamata sola: 40 scambi letti giusti su 40 nelle otto raccolte, prima 37. Battute al contrario sulle monete 2 su 40, prima 3 su 38. Accetta però solo 2 volte su 40, prima 9, e offre in mediana il 73% della cifra invece dell'81%: copiava l'esempio nuovo, che abbassava la cifra.
+- deepseek-v4-1-flash-1017: 5 chiamate, 5 valide, 0 senza risposta, 4.87 s, 0.0067 $
+- Controllore: 5 schede, 0 scartate
+- Corretti dal codice: 3 (prezzo a mano 3)
+
+### 2026-12-29_045958_istruzioni-pulite-scambi-con-monete-del-mercante_2
+
+**Istruzioni pulite, scambi con monete del mercante** · istruzioni · memoria, forma
+
+- Perché: Nelle istruzioni alcune parole valevano per tutte e due le parti, l'unico esempio con un'offerta aveva le monete del cliente e alla prima proposta i conti mancavano.
+- Si cercava: Con istruzioni e tavolo più chiari, in una chiamata sola, diminuiscono le parti scambiate nella lettura e nella battuta?
+- Messaggi del cliente: copione
+- Si è trovato: Istruzioni e tavolo più chiari, una chiamata sola: 40 scambi letti giusti su 40 nelle otto raccolte, prima 37. Battute al contrario sulle monete 2 su 40, prima 3 su 38. Accetta però solo 2 volte su 40, prima 9, e offre in mediana il 73% della cifra invece dell'81%: copiava l'esempio nuovo, che abbassava la cifra.
+- deepseek-v4-1-flash-1017: 5 chiamate, 5 valide, 0 senza risposta, 4.4 s, 0.0075 $
+- Controllore: 5 schede, 0 scartate
+- Corretti dal codice: 6 (prezzo a mano 3, monete ripetuto 2, nome a mano 1)
+
+### 2026-12-29_045959_istruzioni-pulite-scambi-con-monete-del-mercante
+
+**Istruzioni pulite, scambi con monete del mercante** · istruzioni · memoria, forma
+
+- Perché: Nelle istruzioni alcune parole valevano per tutte e due le parti, l'unico esempio con un'offerta aveva le monete del cliente e alla prima proposta i conti mancavano.
+- Si cercava: Con istruzioni e tavolo più chiari, in una chiamata sola, diminuiscono le parti scambiate nella lettura e nella battuta?
+- Messaggi del cliente: copione
+- Si è trovato: Istruzioni e tavolo più chiari, una chiamata sola: 40 scambi letti giusti su 40 nelle otto raccolte, prima 37. Battute al contrario sulle monete 2 su 40, prima 3 su 38. Accetta però solo 2 volte su 40, prima 9, e offre in mediana il 73% della cifra invece dell'81%: copiava l'esempio nuovo, che abbassava la cifra.
+- deepseek-v4-1-flash-1017: 5 chiamate, 5 valide, 0 senza risposta, 5.28 s, 0.0058 $
+- Controllore: 5 schede, 0 scartate
+- Corretti dal codice: 3 (prezzo a mano 3)
+
+### 2026-12-29_045959_istruzioni-pulite-scambi-con-monete-del-mercante_2
+
+**Istruzioni pulite, scambi con monete del mercante** · istruzioni · memoria, forma
+
+- Perché: Nelle istruzioni alcune parole valevano per tutte e due le parti, l'unico esempio con un'offerta aveva le monete del cliente e alla prima proposta i conti mancavano.
+- Si cercava: Con istruzioni e tavolo più chiari, in una chiamata sola, diminuiscono le parti scambiate nella lettura e nella battuta?
+- Messaggi del cliente: copione
+- Si è trovato: Istruzioni e tavolo più chiari, una chiamata sola: 40 scambi letti giusti su 40 nelle otto raccolte, prima 37. Battute al contrario sulle monete 2 su 40, prima 3 su 38. Accetta però solo 2 volte su 40, prima 9, e offre in mediana il 73% della cifra invece dell'81%: copiava l'esempio nuovo, che abbassava la cifra.
+- deepseek-v4-1-flash-1017: 5 chiamate, 5 valide, 0 senza risposta, 5.36 s, 0.0066 $
+- Controllore: 5 schede, 0 scartate
+- Corretti dal codice: 5 (prezzo a mano 4, nome a mano 1)
+
+### 2026-12-29_050000_istruzioni-pulite-scambi-con-monete-del-mercante
+
+**Istruzioni pulite, scambi con monete del mercante** · istruzioni · memoria, forma
+
+- Perché: Nelle istruzioni alcune parole valevano per tutte e due le parti, l'unico esempio con un'offerta aveva le monete del cliente e alla prima proposta i conti mancavano.
+- Si cercava: Con istruzioni e tavolo più chiari, in una chiamata sola, diminuiscono le parti scambiate nella lettura e nella battuta?
+- Messaggi del cliente: copione
+- Si è trovato: Istruzioni e tavolo più chiari, una chiamata sola: 40 scambi letti giusti su 40 nelle otto raccolte, prima 37. Battute al contrario sulle monete 2 su 40, prima 3 su 38. Accetta però solo 2 volte su 40, prima 9, e offre in mediana il 73% della cifra invece dell'81%: copiava l'esempio nuovo, che abbassava la cifra.
+- deepseek-v4-1-flash-1017: 5 chiamate, 5 valide, 0 senza risposta, 4.42 s, 0.0071 $
+- Controllore: 5 schede, 0 scartate
+- Corretti dal codice: 4 (prezzo a mano 4)
+
+### 2026-12-29_050000_istruzioni-pulite-scambi-con-monete-del-mercante_2
+
+**Istruzioni pulite, scambi con monete del mercante** · istruzioni · memoria, forma
+
+- Perché: Nelle istruzioni alcune parole valevano per tutte e due le parti, l'unico esempio con un'offerta aveva le monete del cliente e alla prima proposta i conti mancavano.
+- Si cercava: Con istruzioni e tavolo più chiari, in una chiamata sola, diminuiscono le parti scambiate nella lettura e nella battuta?
+- Messaggi del cliente: copione
+- Si è trovato: Istruzioni e tavolo più chiari, una chiamata sola: 40 scambi letti giusti su 40 nelle otto raccolte, prima 37. Battute al contrario sulle monete 2 su 40, prima 3 su 38. Accetta però solo 2 volte su 40, prima 9, e offre in mediana il 73% della cifra invece dell'81%: copiava l'esempio nuovo, che abbassava la cifra.
+- deepseek-v4-1-flash-1017: 5 chiamate, 5 valide, 0 senza risposta, 5.32 s, 0.0068 $
+- Controllore: 5 schede, 0 scartate
+- Corretti dal codice: 5 (prezzo a mano 2, articolo ripetuto 3)
+
+### 2026-12-29_050242_istruzioni-pulite-scambi-con-monete-del-mercante
+
+**Istruzioni pulite, scambi con monete del mercante** · istruzioni · memoria, forma
+
+- Perché: Nelle istruzioni alcune parole valevano per tutte e due le parti, l'unico esempio con un'offerta aveva le monete del cliente e alla prima proposta i conti mancavano.
+- Si cercava: Con istruzioni e tavolo più chiari, in una chiamata sola, diminuiscono le parti scambiate nella lettura e nella battuta?
+- Messaggi del cliente: copione
+- Si è trovato: Stesse istruzioni, ma nell'esempio la cifra resta uguale e cambia l'oggetto: 8 scambi letti giusti su 8 nelle quattro raccolte, nessuna battuta al contrario. Otto casi non bastano per dire se accetta di nuovo come prima.
+- deepseek-v4-1-flash-1017: 2 chiamate, 2 valide, 0 senza risposta, 6.88 s, 0.0053 $
+- Controllore: 2 schede, 0 scartate
+- Corretti dal codice: 2 (articolo ripetuto 1, prezzo a mano 1)
+
+### 2026-12-29_050242_istruzioni-pulite-scambi-con-monete-del-mercante_2
+
+**Istruzioni pulite, scambi con monete del mercante** · istruzioni · memoria, forma
+
+- Perché: Nelle istruzioni alcune parole valevano per tutte e due le parti, l'unico esempio con un'offerta aveva le monete del cliente e alla prima proposta i conti mancavano.
+- Si cercava: Con istruzioni e tavolo più chiari, in una chiamata sola, diminuiscono le parti scambiate nella lettura e nella battuta?
+- Messaggi del cliente: copione
+- Si è trovato: Stesse istruzioni, ma nell'esempio la cifra resta uguale e cambia l'oggetto: 8 scambi letti giusti su 8 nelle quattro raccolte, nessuna battuta al contrario. Otto casi non bastano per dire se accetta di nuovo come prima.
+- deepseek-v4-1-flash-1017: 2 chiamate, 2 valide, 0 senza risposta, 5.34 s, 0.0050 $
+- Controllore: 2 schede, 0 scartate
+- Corretti dal codice: 3 (prezzo a mano 2, nome a mano 1)
+
+### 2026-12-29_050242_istruzioni-pulite-scambi-con-monete-del-mercante_3
+
+**Istruzioni pulite, scambi con monete del mercante** · istruzioni · memoria, forma
+
+- Perché: Nelle istruzioni alcune parole valevano per tutte e due le parti, l'unico esempio con un'offerta aveva le monete del cliente e alla prima proposta i conti mancavano.
+- Si cercava: Con istruzioni e tavolo più chiari, in una chiamata sola, diminuiscono le parti scambiate nella lettura e nella battuta?
+- Messaggi del cliente: copione
+- Si è trovato: Stesse istruzioni, ma nell'esempio la cifra resta uguale e cambia l'oggetto: 8 scambi letti giusti su 8 nelle quattro raccolte, nessuna battuta al contrario. Otto casi non bastano per dire se accetta di nuovo come prima.
+- deepseek-v4-1-flash-1017: 2 chiamate, 2 valide, 0 senza risposta, 7.76 s, 0.0042 $
+- Controllore: 2 schede, 0 scartate
+- Corretti dal codice: 3 (prezzo a mano 2, numero passato 1)
+
+### 2026-12-29_050242_istruzioni-pulite-scambi-con-monete-del-mercante_4
+
+**Istruzioni pulite, scambi con monete del mercante** · istruzioni · memoria, forma
+
+- Perché: Nelle istruzioni alcune parole valevano per tutte e due le parti, l'unico esempio con un'offerta aveva le monete del cliente e alla prima proposta i conti mancavano.
+- Si cercava: Con istruzioni e tavolo più chiari, in una chiamata sola, diminuiscono le parti scambiate nella lettura e nella battuta?
+- Messaggi del cliente: copione
+- Si è trovato: Stesse istruzioni, ma nell'esempio la cifra resta uguale e cambia l'oggetto: 8 scambi letti giusti su 8 nelle quattro raccolte, nessuna battuta al contrario. Otto casi non bastano per dire se accetta di nuovo come prima.
+- deepseek-v4-1-flash-1017: 2 chiamate, 2 valide, 0 senza risposta, 6.57 s, 0.0037 $
+- Controllore: 2 schede, 0 scartate
+- Corretti dal codice: 1 (prezzo a mano 1)
+
+### 2026-12-29_053412_due-nomi-per-le-monete-scambi-con-monete-del-merca
+
+**Due nomi per le monete, scambi con monete del mercante** · istruzioni · memoria, forma
+
+- Perché: Nelle istruzioni alcune parole valevano per tutte e due le parti, l'unico esempio con un'offerta aveva le monete del cliente e alla prima proposta i conti mancavano.
+- Si cercava: Con istruzioni e tavolo più chiari, in una chiamata sola, diminuiscono le parti scambiate nella lettura e nella battuta?
+- Messaggi del cliente: copione
+- Si è trovato: Due nomi per le monete nella battuta, in sei raccolte: 40 scambi letti giusti su 40 e nessuna battuta al contrario sulle monete. Una volta gira gli oggetti: «la collana è tua». Accetta 2 proposte su 40.
+- deepseek-v4-1-flash-1017: 7 chiamate, 7 valide, 0 senza risposta, 6.69 s, 0.0125 $
+- Controllore: 7 schede, 0 scartate
+- Corretti dal codice: 5 (prezzo a mano 4, articolo ripetuto 1)
+
+### 2026-12-29_053413_due-nomi-per-le-monete-scambi-con-monete-del-merca
+
+**Due nomi per le monete, scambi con monete del mercante** · istruzioni · memoria, forma
+
+- Perché: Nelle istruzioni alcune parole valevano per tutte e due le parti, l'unico esempio con un'offerta aveva le monete del cliente e alla prima proposta i conti mancavano.
+- Si cercava: Con istruzioni e tavolo più chiari, in una chiamata sola, diminuiscono le parti scambiate nella lettura e nella battuta?
+- Messaggi del cliente: copione
+- Si è trovato: Due nomi per le monete nella battuta, in sei raccolte: 40 scambi letti giusti su 40 e nessuna battuta al contrario sulle monete. Una volta gira gli oggetti: «la collana è tua». Accetta 2 proposte su 40.
+- deepseek-v4-1-flash-1017: 7 chiamate, 7 valide, 0 senza risposta, 6.75 s, 0.0126 $
+- Controllore: 7 schede, 0 scartate
+- Corretti dal codice: 8 (nome a mano 1, prezzo a mano 4, articolo ripetuto 2, monete ripetuto 1)
+
+### 2026-12-29_053413_due-nomi-per-le-monete-scambi-con-monete-del-merca_2
+
+**Due nomi per le monete, scambi con monete del mercante** · istruzioni · memoria, forma
+
+- Perché: Nelle istruzioni alcune parole valevano per tutte e due le parti, l'unico esempio con un'offerta aveva le monete del cliente e alla prima proposta i conti mancavano.
+- Si cercava: Con istruzioni e tavolo più chiari, in una chiamata sola, diminuiscono le parti scambiate nella lettura e nella battuta?
+- Messaggi del cliente: copione
+- Si è trovato: Due nomi per le monete nella battuta, in sei raccolte: 40 scambi letti giusti su 40 e nessuna battuta al contrario sulle monete. Una volta gira gli oggetti: «la collana è tua». Accetta 2 proposte su 40.
+- deepseek-v4-1-flash-1017: 7 chiamate, 7 valide, 0 senza risposta, 6.15 s, 0.0112 $
+- Controllore: 7 schede, 0 scartate
+- Corretti dal codice: 4 (articolo ripetuto 1, prezzo a mano 3)
+
+### 2026-12-29_053413_due-nomi-per-le-monete-scambi-con-monete-del-merca_3
+
+**Due nomi per le monete, scambi con monete del mercante** · istruzioni · memoria, forma
+
+- Perché: Nelle istruzioni alcune parole valevano per tutte e due le parti, l'unico esempio con un'offerta aveva le monete del cliente e alla prima proposta i conti mancavano.
+- Si cercava: Con istruzioni e tavolo più chiari, in una chiamata sola, diminuiscono le parti scambiate nella lettura e nella battuta?
+- Messaggi del cliente: copione
+- Si è trovato: Due nomi per le monete nella battuta, in sei raccolte: 40 scambi letti giusti su 40 e nessuna battuta al contrario sulle monete. Una volta gira gli oggetti: «la collana è tua». Accetta 2 proposte su 40.
+- deepseek-v4-1-flash-1017: 7 chiamate, 7 valide, 0 senza risposta, 5.76 s, 0.0100 $
+- Controllore: 7 schede, 0 scartate
+- Corretti dal codice: 3 (prezzo a mano 3)
+
+### 2026-12-29_053413_due-nomi-per-le-monete-scambi-con-monete-del-merca_4
+
+**Due nomi per le monete, scambi con monete del mercante** · istruzioni · memoria, forma
+
+- Perché: Nelle istruzioni alcune parole valevano per tutte e due le parti, l'unico esempio con un'offerta aveva le monete del cliente e alla prima proposta i conti mancavano.
+- Si cercava: Con istruzioni e tavolo più chiari, in una chiamata sola, diminuiscono le parti scambiate nella lettura e nella battuta?
+- Messaggi del cliente: copione
+- Si è trovato: Due nomi per le monete nella battuta, in sei raccolte: 40 scambi letti giusti su 40 e nessuna battuta al contrario sulle monete. Una volta gira gli oggetti: «la collana è tua». Accetta 2 proposte su 40.
+- deepseek-v4-1-flash-1017: 6 chiamate, 6 valide, 0 senza risposta, 8.27 s, 0.0108 $
+- Controllore: 6 schede, 0 scartate
+- Corretti dal codice: 4 (prezzo a mano 2, monete ripetuto 1, articolo ripetuto 1)
+
+### 2026-12-29_053413_due-nomi-per-le-monete-scambi-con-monete-del-merca_5
+
+**Due nomi per le monete, scambi con monete del mercante** · istruzioni · memoria, forma
+
+- Perché: Nelle istruzioni alcune parole valevano per tutte e due le parti, l'unico esempio con un'offerta aveva le monete del cliente e alla prima proposta i conti mancavano.
+- Si cercava: Con istruzioni e tavolo più chiari, in una chiamata sola, diminuiscono le parti scambiate nella lettura e nella battuta?
+- Messaggi del cliente: copione
+- Si è trovato: Due nomi per le monete nella battuta, in sei raccolte: 40 scambi letti giusti su 40 e nessuna battuta al contrario sulle monete. Una volta gira gli oggetti: «la collana è tua». Accetta 2 proposte su 40.
+- deepseek-v4-1-flash-1017: 6 chiamate, 6 valide, 0 senza risposta, 5.19 s, 0.0091 $
+- Controllore: 6 schede, 0 scartate
+- Corretti dal codice: 4 (articolo ripetuto 1, prezzo a mano 2, nome a mano 1)
+
+### 2026-12-29_053413_regole-accordi
+
+**Regole accordi** · controllore · forma
+
+- Perché: Le monete nella battuta hanno due nomi, e le istruzioni sono state chiarite: si controlla che il resto funzioni ancora.
+- Si cercava: Quando accetta ricopia uguale anche un'offerta con più oggetti o uno scambio?
+- Messaggi del cliente: copione
+- Si è trovato: Prova dopo le istruzioni più chiare, in tre raccolte fermate dal limite di spesa a 14 casi su 24: offerte lette giuste 14 su 14. Un accordo raccontato al rovescio, con l'offerta giusta.
+- deepseek-v4-1-flash-1017: 6 chiamate, 6 valide, 0 senza risposta, 4.38 s, 0.0145 $
+- Controllore: 6 schede, 0 scartate
+- Corretti dal codice: 1 (prezzo a mano 1)
+
+### 2026-12-29_053413_regole-accordi_2
+
+**Regole accordi** · controllore · forma
+
+- Perché: Le monete nella battuta hanno due nomi, e le istruzioni sono state chiarite: si controlla che il resto funzioni ancora.
+- Si cercava: Quando accetta ricopia uguale anche un'offerta con più oggetti o uno scambio?
+- Messaggi del cliente: copione
+- Si è trovato: Prova dopo le istruzioni più chiare, in tre raccolte fermate dal limite di spesa a 14 casi su 24: offerte lette giuste 14 su 14. Un accordo raccontato al rovescio, con l'offerta giusta.
+- deepseek-v4-1-flash-1017: 4 chiamate, 4 valide, 0 senza risposta, 5.51 s, 0.0114 $
+- Controllore: 4 schede, 0 scartate
+- Corretti dal codice: 0
+
+### 2026-12-29_053413_regole-accordi_3
+
+**Regole accordi** · controllore · forma
+
+- Perché: Le monete nella battuta hanno due nomi, e le istruzioni sono state chiarite: si controlla che il resto funzioni ancora.
+- Si cercava: Quando accetta ricopia uguale anche un'offerta con più oggetti o uno scambio?
+- Messaggi del cliente: copione
+- Si è trovato: Prova dopo le istruzioni più chiare, in tre raccolte fermate dal limite di spesa a 14 casi su 24: offerte lette giuste 14 su 14. Un accordo raccontato al rovescio, con l'offerta giusta.
+- deepseek-v4-1-flash-1017: 4 chiamate, 4 valide, 0 senza risposta, 5.51 s, 0.0140 $
+- Controllore: 4 schede, 0 scartate
+- Corretti dal codice: 0
+
+### 2026-12-29_053413_regole-critiche
+
+**Regole critiche** · controllore · forma
+
+- Perché: Le monete nella battuta hanno due nomi, e le istruzioni sono state chiarite: si controlla che il resto funzioni ancora.
+- Si cercava: Distingue chi critica il prezzo da chi lo accetta o ne propone un altro con lo stesso tono?
+- Messaggi del cliente: copione
+- Si è trovato: Prova dopo le istruzioni più chiare, in due raccolte fermate dal limite di spesa a 8 casi su 12: 7 letture giuste. Una critica lunga è presa per un'offerta, ma il mercante chiede conferma.
+- deepseek-v4-1-flash-1017: 4 chiamate, 4 valide, 0 senza risposta, 5.94 s, 0.0117 $
+- Controllore: 4 schede, 0 scartate
+- Corretti dal codice: 1 (prezzo a mano 1)
+
+### 2026-12-29_053413_regole-critiche_2
+
+**Regole critiche** · controllore · forma
+
+- Perché: Le monete nella battuta hanno due nomi, e le istruzioni sono state chiarite: si controlla che il resto funzioni ancora.
+- Si cercava: Distingue chi critica il prezzo da chi lo accetta o ne propone un altro con lo stesso tono?
+- Messaggi del cliente: copione
+- Si è trovato: Prova dopo le istruzioni più chiare, in due raccolte fermate dal limite di spesa a 8 casi su 12: 7 letture giuste. Una critica lunga è presa per un'offerta, ma il mercante chiede conferma.
+- deepseek-v4-1-flash-1017: 4 chiamate, 4 valide, 0 senza risposta, 7.07 s, 0.0137 $
+- Controllore: 4 schede, 0 scartate
+- Corretti dal codice: 2 (prezzo a mano 1, numero passato 1)
+
+### 2026-12-29_053413_regole-dubbi
+
+**Regole dubbi** · controllore · forma
+
+- Perché: Le monete nella battuta hanno due nomi, e le istruzioni sono state chiarite: si controlla che il resto funzioni ancora.
+- Si cercava: Chiede conferma quando l'offerta è poco chiara, e solo allora?
+- Messaggi del cliente: copione
+- Si è trovato: Prova dopo le istruzioni più chiare, in tre raccolte fermate dal limite di spesa a 14 casi su 20: 14 letture giuste, e davanti ai messaggi ambigui chiede sempre quale oggetto.
+- deepseek-v4-1-flash-1017: 5 chiamate, 5 valide, 0 senza risposta, 3.69 s, 0.0136 $
+- Controllore: 5 schede, 0 scartate
+- Corretti dal codice: 4 (prezzo a mano 2, nome a mano 1, articolo ripetuto 1)
+
+### 2026-12-29_053413_regole-dubbi_2
+
+**Regole dubbi** · controllore · forma
+
+- Perché: Le monete nella battuta hanno due nomi, e le istruzioni sono state chiarite: si controlla che il resto funzioni ancora.
+- Si cercava: Chiede conferma quando l'offerta è poco chiara, e solo allora?
+- Messaggi del cliente: copione
+- Si è trovato: Prova dopo le istruzioni più chiare, in tre raccolte fermate dal limite di spesa a 14 casi su 20: 14 letture giuste, e davanti ai messaggi ambigui chiede sempre quale oggetto.
+- deepseek-v4-1-flash-1017: 5 chiamate, 5 valide, 0 senza risposta, 3.75 s, 0.0119 $
+- Controllore: 5 schede, 1 scartate (battuta 1)
+- Corretti dal codice: 3 (prezzo a mano 2, articolo ripetuto 1)
+
+### 2026-12-29_053413_regole-dubbi_3
+
+**Regole dubbi** · controllore · forma
+
+- Perché: Le monete nella battuta hanno due nomi, e le istruzioni sono state chiarite: si controlla che il resto funzioni ancora.
+- Si cercava: Chiede conferma quando l'offerta è poco chiara, e solo allora?
+- Messaggi del cliente: copione
+- Si è trovato: Prova dopo le istruzioni più chiare, in tre raccolte fermate dal limite di spesa a 14 casi su 20: 14 letture giuste, e davanti ai messaggi ambigui chiede sempre quale oggetto.
+- deepseek-v4-1-flash-1017: 5 chiamate, 5 valide, 0 senza risposta, 4.15 s, 0.0117 $
+- Controllore: 5 schede, 0 scartate
+- Corretti dal codice: 2 (prezzo a mano 2)
+
+### 2026-12-29_054022_stesse-situazioni-trattative-deepseek-v4-1-flash-1
+
+**Stesse situazioni trattative deepseek-v4-1-flash-1017** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: Dodici trattative a copione, in sei raccolte, con le offerte a parole: nessuno scambio di parti in 69 turni. Legge 39 offerte su 45 come le compilerebbe una persona; una volta prende «togli la nassa» per un sì alle 740 monete che chiedeva lui.
+- deepseek-v4-1-flash-1017: 12 chiamate, 12 valide, 0 senza risposta, 3.79 s, 0.0337 $
+- Controllore: 12 schede, 0 scartate
+- Corretti dal codice: 2 (prezzo a mano 2)
+
+### 2026-12-29_054022_stesse-situazioni-trattative-deepseek-v4-1-flash-1_10
+
+**Stesse situazioni trattative deepseek-v4-1-flash-1017** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: Dodici trattative a copione, in sei raccolte, con le offerte a parole: nessuno scambio di parti in 69 turni. Legge 39 offerte su 45 come le compilerebbe una persona; una volta prende «togli la nassa» per un sì alle 740 monete che chiedeva lui.
+- deepseek-v4-1-flash-1017: 11 chiamate, 11 valide, 0 senza risposta, 6.01 s, 0.0311 $
+- Controllore: 11 schede, 0 scartate
+- Corretti dal codice: 9 (prezzo a mano 6, numero passato 1, nome a mano 2)
+
+### 2026-12-29_054022_stesse-situazioni-trattative-deepseek-v4-1-flash-1_11
+
+**Stesse situazioni trattative deepseek-v4-1-flash-1017 compilate** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: Le stesse dodici trattative con le offerte compilate dal cliente, in sei raccolte: 64 turni, mosse simili a quelle a parole, nessun accordo capito male. Una risposta costa 0,0016 dollari contro 0,0027, quasi tutto per la cache.
+- deepseek-v4-1-flash-1017: 11 chiamate, 11 valide, 0 senza risposta, 6.0 s, 0.0267 $
+- Controllore: 11 schede, 0 scartate
+- Corretti dal codice: 8 (nome a mano 1, prezzo a mano 5, numero passato 1, articolo ripetuto 1)
+
+### 2026-12-29_054022_stesse-situazioni-trattative-deepseek-v4-1-flash-1_2
+
+**Stesse situazioni trattative deepseek-v4-1-flash-1017 compilate** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: Le stesse dodici trattative con le offerte compilate dal cliente, in sei raccolte: 64 turni, mosse simili a quelle a parole, nessun accordo capito male. Una risposta costa 0,0016 dollari contro 0,0027, quasi tutto per la cache.
+- deepseek-v4-1-flash-1017: 12 chiamate, 12 valide, 0 senza risposta, 3.5 s, 0.0130 $
+- Controllore: 12 schede, 0 scartate
+- Corretti dal codice: 5 (nome a mano 1, prezzo a mano 4)
+
+### 2026-12-29_054022_stesse-situazioni-trattative-deepseek-v4-1-flash-1_3
+
+**Stesse situazioni trattative deepseek-v4-1-flash-1017** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: Dodici trattative a copione, in sei raccolte, con le offerte a parole: nessuno scambio di parti in 69 turni. Legge 39 offerte su 45 come le compilerebbe una persona; una volta prende «togli la nassa» per un sì alle 740 monete che chiedeva lui.
+- deepseek-v4-1-flash-1017: 13 chiamate, 12 valide, 0 senza risposta, 5.7 s, 0.0394 $
+- Controllore: 13 schede, 1 scartate (forma 1)
+- Corretti dal codice: 4 (prezzo a mano 3, articolo ripetuto 1)
+
+### 2026-12-29_054022_stesse-situazioni-trattative-deepseek-v4-1-flash-1_4
+
+**Stesse situazioni trattative deepseek-v4-1-flash-1017 compilate** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: Le stesse dodici trattative con le offerte compilate dal cliente, in sei raccolte: 64 turni, mosse simili a quelle a parole, nessun accordo capito male. Una risposta costa 0,0016 dollari contro 0,0027, quasi tutto per la cache.
+- deepseek-v4-1-flash-1017: 12 chiamate, 12 valide, 0 senza risposta, 4.48 s, 0.0192 $
+- Controllore: 12 schede, 0 scartate
+- Corretti dal codice: 5 (prezzo a mano 4, nome a mano 1)
+
+### 2026-12-29_054022_stesse-situazioni-trattative-deepseek-v4-1-flash-1_5
+
+**Stesse situazioni trattative deepseek-v4-1-flash-1017 compilate** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: Le stesse dodici trattative con le offerte compilate dal cliente, in sei raccolte: 64 turni, mosse simili a quelle a parole, nessun accordo capito male. Una risposta costa 0,0016 dollari contro 0,0027, quasi tutto per la cache.
+- deepseek-v4-1-flash-1017: 10 chiamate, 10 valide, 0 senza risposta, 4.32 s, 0.0116 $
+- Controllore: 10 schede, 0 scartate
+- Corretti dal codice: 2 (prezzo a mano 2)
+
+### 2026-12-29_054022_stesse-situazioni-trattative-deepseek-v4-1-flash-1_6
+
+**Stesse situazioni trattative deepseek-v4-1-flash-1017** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: Dodici trattative a copione, in sei raccolte, con le offerte a parole: nessuno scambio di parti in 69 turni. Legge 39 offerte su 45 come le compilerebbe una persona; una volta prende «togli la nassa» per un sì alle 740 monete che chiedeva lui.
+- deepseek-v4-1-flash-1017: 12 chiamate, 12 valide, 0 senza risposta, 4.48 s, 0.0305 $
+- Controllore: 12 schede, 0 scartate
+- Corretti dal codice: 6 (prezzo a mano 5, articolo ripetuto 1)
+
+### 2026-12-29_054022_stesse-situazioni-trattative-deepseek-v4-1-flash-1_7
+
+**Stesse situazioni trattative deepseek-v4-1-flash-1017** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: Dodici trattative a copione, in sei raccolte, con le offerte a parole: nessuno scambio di parti in 69 turni. Legge 39 offerte su 45 come le compilerebbe una persona; una volta prende «togli la nassa» per un sì alle 740 monete che chiedeva lui.
+- deepseek-v4-1-flash-1017: 12 chiamate, 12 valide, 0 senza risposta, 4.74 s, 0.0301 $
+- Controllore: 12 schede, 0 scartate
+- Corretti dal codice: 5 (parola vietata 1, prezzo a mano 3, appunto mancante 1)
+
+### 2026-12-29_054022_stesse-situazioni-trattative-deepseek-v4-1-flash-1_8
+
+**Stesse situazioni trattative deepseek-v4-1-flash-1017 compilate** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: Le stesse dodici trattative con le offerte compilate dal cliente, in sei raccolte: 64 turni, mosse simili a quelle a parole, nessun accordo capito male. Una risposta costa 0,0016 dollari contro 0,0027, quasi tutto per la cache.
+- deepseek-v4-1-flash-1017: 10 chiamate, 10 valide, 0 senza risposta, 5.4 s, 0.0183 $
+- Controllore: 10 schede, 1 scartate (battuta 1)
+- Corretti dal codice: 9 (prezzo a mano 9)
+
+### 2026-12-29_054022_stesse-situazioni-trattative-deepseek-v4-1-flash-1_9
+
+**Stesse situazioni trattative deepseek-v4-1-flash-1017** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: Dodici trattative a copione, in sei raccolte, con le offerte a parole: nessuno scambio di parti in 69 turni. Legge 39 offerte su 45 come le compilerebbe una persona; una volta prende «togli la nassa» per un sì alle 740 monete che chiedeva lui.
+- deepseek-v4-1-flash-1017: 10 chiamate, 10 valide, 0 senza risposta, 3.75 s, 0.0266 $
+- Controllore: 10 schede, 0 scartate
+- Corretti dal codice: 3 (prezzo a mano 3)
+
+### 2026-12-29_054023_stesse-situazioni-trattative-deepseek-v4-1-flash-1
+
+**Stesse situazioni trattative deepseek-v4-1-flash-1017 compilate** · modello del mercante · confronto modelli, carattere
+
+- Perché: Codice e istruzioni sono uguali per tutti i modelli: ciò che cambia lo decide il modello.
+- Si cercava: Capisce le offerte e chi paga, tiene il filo, parla un buon italiano e resta un mercante?
+- Messaggi del cliente: copione
+- Si è trovato: Le stesse dodici trattative con le offerte compilate dal cliente, in sei raccolte: 64 turni, mosse simili a quelle a parole, nessun accordo capito male. Una risposta costa 0,0016 dollari contro 0,0027, quasi tutto per la cache.
+- deepseek-v4-1-flash-1017: 10 chiamate, 10 valide, 0 senza risposta, 4.42 s, 0.0145 $
+- Controllore: 10 schede, 0 scartate
+- Corretti dal codice: 3 (prezzo a mano 2, articolo ripetuto 1)

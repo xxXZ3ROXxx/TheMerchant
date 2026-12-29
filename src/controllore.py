@@ -19,7 +19,7 @@ from stato import VARIAZIONE_MASSIMA
 from trattativa import MessaggioCliente, Trattativa
 from viste import aumenti_del_mercante, stime_del_mercante
 
-# «segreti» non si usa più: serve a rileggere i controlli salvati quando quelle parole fermavano la scheda.
+# «numero» e «segreti» non si usano più: servono a rileggere i controlli salvati quando fermavano la scheda.
 Regola = Literal[
     "forma", "lettura", "accordo", "oggetti", "soglia", "uscita", "battuta", "numero", "segreti", "guasto"
 ]
@@ -220,29 +220,21 @@ def appunto_mancante(scheda: Scheda, trattativa: Trattativa) -> str | None:
     return " ".join(note) or None
 
 
-def verifica_segnaposto(senza_valore: list[str]) -> list[Errore]:
-    """I segnaposto della battuta che il codice non può riempire, spiegati al modello."""
-    perche = "ma nelle offerte quel dato non c'è: di' la frase senza."
-    return [
-        Errore(regola="battuta", messaggio=f"nella battuta usi {segnaposto}, {perche}")
-        for segnaposto in dict.fromkeys(senza_valore)
-    ]
+def verifica_segnaposto(senza_valore: list[str], mia: Offerta | None) -> list[Errore]:
+    """I segnaposto della battuta che il codice non può riempire, spiegati al modello.
 
-
-def verifica_numeri(diverse: list[str]) -> list[Errore]:
-    """Un numero che nessuno ha ancora detto: il cliente può scambiarlo per un prezzo diverso dall'offerta.
-
-    Il messaggio dice qual è: senza saperlo il modello lo riscriveva, se per lui non era un prezzo.
+    mia è l'offerta di cui parla la battuta. Se le monete vanno nell'altra direzione può essere sbagliata la
+    frase o l'offerta: quale delle due lo decide il mercante.
     """
-    if not diverse:
-        return []
-    numeri = " e ".join(f"«{numero}»" for numero in dict.fromkeys(diverse))
-    testo = (
-        f"nella battuta c'è {numeri}, che nessuno dei due ha ancora detto: può sembrare un prezzo. Per il "
-        "tuo prezzo usa {prezzo}. Se parli d'altro, come la manifattura o una differenza, fai capire che non "
-        "è un'offerta."
-    )
-    return [Errore(regola="numero", messaggio=testo)]
+    errori = []
+    for segnaposto in dict.fromkeys(senza_valore):
+        perche = "ma nelle offerte quel dato non c'è: di' la frase senza."
+        if mia and segnaposto in ("{monete_che_dai}", "{monete_che_ricevi}"):
+            perche = (
+                "ma nella tua offerta quelle monete sono 0. Guarda chi le mette e correggi l'una o l'altra."
+            )
+        errori.append(Errore(regola="battuta", messaggio=f"nella battuta usi {segnaposto}, {perche}"))
+    return errori
 
 
 def somme_gia_dette(scheda: Scheda, trattativa: Trattativa, messaggio: MessaggioCliente) -> set[int]:
@@ -272,13 +264,11 @@ def verifica(
     messaggio: MessaggioCliente,
     catalogo: list[TipoOggetto],
     correggi_accordi: bool = False,
-    numeri_passano: bool = False,
 ) -> Verifica:
     """Controlla una scheda e corregge ciò che può; restituisce tutti gli errori insieme.
 
     Con correggi_accordi un «accetta» con l'offerta sbagliata non fa rifare il turno: vale l'offerta
     vera del cliente. Senza, il turno si rifà e si vede che cosa voleva il mercante.
-    Con numeri_passano un numero mai detto si conta soltanto (turno.py dice quando).
     """
     correzioni = taglia_variazioni(scheda)
     noti = conosciuti(trattativa, messaggio, catalogo)
@@ -320,9 +310,7 @@ def verifica(
         chiesti=sua.oggetti_mercante if sua else [],
     )
     correzioni += sistemata.correzioni
-    errori += verifica_segnaposto(sistemata.senza_valore)
-    if not numeri_passano:
-        errori += verifica_numeri(sistemata.somme_diverse)
+    errori += verifica_segnaposto(sistemata.senza_valore, mie[0] if mie else None)
     if not errori:
         correzioni += da_contare(sistemata.testo, sistemata.somme_diverse)
 

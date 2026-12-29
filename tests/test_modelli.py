@@ -8,7 +8,16 @@ import pytest
 from mistralai.client import Mistral
 
 import modelli
-from modelli import ClientModelli, ModelloNonDisponibile, Token, costo_in_dollari, formato_scheda
+from modelli import (
+    MERCANTI,
+    PREZZI,
+    ClientModelli,
+    ModelloNonDisponibile,
+    Token,
+    costo_in_dollari,
+    formato_scheda,
+    token_massimi,
+)
 from modello_finto import ClientModelliFinto
 from scheda import Scheda
 
@@ -61,7 +70,7 @@ class ReteFinta:
 
     def client(self):
         trasporto = httpx2.Client(transport=httpx2.MockTransport(self))
-        return ClientModelli(client=Mistral(api_key=CHIAVE_FINTA, client=trasporto))
+        return ClientModelli("zai-glm-5-3", client=Mistral(api_key=CHIAVE_FINTA, client=trasporto))
 
 
 @pytest.fixture
@@ -282,3 +291,9 @@ def test_temperatura_solo_se_richiesta():
     assert finto.compila_scheda(MESSAGGI).parametri["temperature"] == 0.7
     assert "temperature" not in rete.richieste[0]
     assert rete.richieste[1]["temperature"] == 0.7
+
+
+def test_ogni_modello_proposto_ha_un_prezzo_e_il_suo_limite():
+    assert set(MERCANTI) <= set(PREZZI)
+    # Chi ragiona di più ha bisogno di più spazio per finire la scheda.
+    assert token_massimi("deepseek-v4-1-flash-1017") > token_massimi("zai-glm-5-3") == 4000

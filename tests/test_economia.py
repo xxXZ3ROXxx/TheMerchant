@@ -144,6 +144,12 @@ def test_valore_di_un_pacchetto():
     assert valore_offerta(pacchetto, STIME_MERCANTE, {}) == ((480, 789), (600, 600))
 
 
+def test_le_monete_stanno_dalla_parte_di_chi_le_mette():
+    # Paga 300 monete per la pelle, stimata 300–500: la pelle non vale di meno perché lui paga.
+    acquisto = offerta(mercante=["lanterna"], cliente=["pelle_lupo"], monete=-300)
+    assert valore_offerta(acquisto, STIME_MERCANTE, {}) == ((420, 429), (300, 500))
+
+
 def test_soglia_del_pacchetto_lanterna_e_canna():
     # Metà degli estremi bassi: (120 + 360) / 2 = 240 monete.
     assert soglia_rispettata(offerta(mercante=["lanterna", "canna_pesca"], monete=240), STIME_MERCANTE, {})

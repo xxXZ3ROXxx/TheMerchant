@@ -13,7 +13,8 @@ from richiesta import oggetti_nominati
 MONDO = carica_mondo()
 OTTONE = carica_mercante(MONDO)
 ISTRUZIONI = componi_istruzioni(OTTONE)
-BATTUTE = [scheda.battuta for _, _, scheda in ESEMPI]
+SCHEDE = [esempio.scheda for esempio in ESEMPI]
+BATTUTE = [scheda.battuta for scheda in SCHEDE]
 
 
 def test_sette_parti_in_ordine():
@@ -25,7 +26,7 @@ def test_sette_parti_in_ordine():
         "# Come ti comporti",
         "# Come cambi durante la trattativa",
         "# Come compili la scheda",
-        "# Tre turni d'esempio",
+        "# Quattro turni d'esempio",
     ]
     posizioni = [ISTRUZIONI.index(titolo) for titolo in titoli]
     assert posizioni == sorted(posizioni)
@@ -57,6 +58,27 @@ def test_la_soglia_non_compare():
     assert "controllore" not in ISTRUZIONI.lower()
 
 
+def test_gli_esempi_non_suggeriscono_un_primo_prezzo():
+    # Con un esempio a una volta e mezza la stima, il mercante apriva quasi sempre lì.
+    for scheda in SCHEDE:
+        if scheda.azione == "controfferta":
+            assert scheda.offerta_del_cliente
+            assert abs(scheda.offerta.monete - scheda.offerta_del_cliente.monete) <= 20
+    assert "apri molto sopra" not in ISTRUZIONI
+
+
+def test_gli_esempi_mostrano_le_monete_da_tutte_e_due_le_parti():
+    # Con il solo esempio in cui paga il cliente, il mercante scriveva lì anche le monete che dava lui.
+    monete = [scheda.offerta.monete for scheda in SCHEDE if scheda.offerta]
+    assert min(monete) < 0 < max(monete)
+    assert '"monete_che_dai":60' in ISTRUZIONI
+
+
+def test_i_segnaposto_con_gli_elenchi_non_si_insegnano_piu():
+    # «Tuoi» voleva dire del cliente, mentre nella scheda «tu» è il mercante.
+    assert not re.search(r"\{oggetti_\w+\}", ISTRUZIONI)
+
+
 @pytest.mark.parametrize("battuta", BATTUTE)
 def test_battute_di_esempio(battuta):
     fuori_dalle_graffe = re.sub(r"\{\w+\}", "", battuta)
@@ -66,11 +88,10 @@ def test_battute_di_esempio(battuta):
 
 
 def test_appunti_di_esempio():
-    schede = [scheda for _, _, scheda in ESEMPI]
-    assert all(len(scheda.appunto.split()) <= 25 for scheda in schede)
+    assert all(len(scheda.appunto.split()) <= 25 for scheda in SCHEDE)
     # Un esempio mostra che si può lasciare vuoto, ma mai dopo una bugia scoperta.
-    assert any(scheda.appunto == "" for scheda in schede)
-    for scheda in schede:
+    assert any(scheda.appunto == "" for scheda in SCHEDE)
+    for scheda in SCHEDE:
         if any(affermazione.giudizio == "falso" for affermazione in scheda.affermazioni):
             assert scheda.appunto
 
@@ -109,7 +130,9 @@ def test_nessuna_frase_pronta_per_il_prezzo():
     # Un esempio di frase finisce copiato in molte battute: per i prezzi si spiega solo che cosa dicono.
     istruzioni = componi_istruzioni(OTTONE)
     assert "{prezzo_di_prima}" in istruzioni
-    assert "{prezzo_di_prima} a {prezzo}" not in istruzioni
+    assert "{prezzo_di_prima} a {" not in istruzioni
+    # Una parola sola per le monete che dà e per quelle che riceve faceva dire il contrario dell'offerta.
+    assert "{prezzo}" not in istruzioni
     assert "Le tue battute sono varie" in istruzioni
 
 

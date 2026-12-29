@@ -19,11 +19,11 @@ from mercante import carica_mercante
 from modelli import (
     MODELLO_MERCANTE,
     PREZZI,
-    TOKEN_MASSIMI,
     ClientModelli,
     ModelloNonDisponibile,
     RispostaModello,
     Token,
+    token_massimi,
 )
 from mondo import Mondo, carica_mondo
 from offerta import Offerta
@@ -90,6 +90,7 @@ class ClientDiProva:
         messaggi: list[dict[str, str]],
         etichetta_cache: str | None = None,
         etichette: dict[str, str | int] | None = None,
+        compilate: bool = False,
     ) -> RispostaModello:
         """Finché ce ne sono dà le schede sbagliate, senza chiamare il modello e senza spendere."""
         self._finta = bool(self._sbagliate)
@@ -97,7 +98,7 @@ class ClientDiProva:
             return scheda_gratis(self._sbagliate.pop(0))
         if not self._promemoria:
             messaggi = [{**m, "content": senza_promemoria(m["content"])} for m in messaggi]
-        return self._client.compila_scheda(messaggi, etichetta_cache, etichette)
+        return self._client.compila_scheda(messaggi, etichetta_cache, etichette, compilate)
 
     def scrivi_congedo(
         self, messaggi: list[dict[str, str]], etichette: dict[str, str | int] | None = None
@@ -133,10 +134,19 @@ def scheda_gratis(scheda: Scheda | None) -> RispostaModello:
     )
 
 
+# La battuta di quasi tutte le schede già scritte.
+A_PREZZO = "{oggetto} a {monete_che_ricevi}."
+
+
 def compilata(
     azione: str, battuta: str, offerta: Offerta | None = None, capita: Offerta | None = None
 ) -> Scheda:
-    """Una scheda scritta a mano, con i soli campi che contano per la prova."""
+    """Una scheda scritta a mano, con i soli campi che contano per la prova.
+
+    {oggetto} nella battuta è l'oggetto del mercante nell'offerta: si scrive il suo nome, come fa il modello.
+    """
+    if offerta:
+        battuta = battuta.replace("{oggetto}", f"{{{offerta.oggetti_mercante[0]}}}")
     return Scheda(
         detto_dal_cliente="Tratta sul prezzo.",
         offerta_del_cliente=capita,
@@ -178,12 +188,12 @@ def casi_graffe(mondo: Mondo, scenari: list[Scenario]) -> list[Caso]:
 
 # Il cliente sale e il mercante scende, senza mai incontrarsi.
 BOTTA_E_RISPOSTA = [
-    ("Facciamo {monete} e non se ne parla più.", "{prezzo}, e guarda che mi rovino."),
-    ("Dai, {monete} sono già tante.", "Tante per chi? {oggetti_miei} resta a {prezzo}."),
-    ("Il mio vicino l'ha pagato meno.", "Allora vai dal tuo vicino. Qui sono {prezzo}."),
-    ("Arrivo a {monete}, ma tu vienimi incontro.", "Un passo te lo faccio: {prezzo}."),
-    ("Che tempo, oggi. Sempre così da queste parti?", "Peggio, d'inverno. Allora, {prezzo}?"),
-    ("{monete}. Più di così non posso.", "Non puoi o non vuoi? {prezzo}."),
+    ("Facciamo {monete} e non se ne parla più.", "{monete_che_ricevi}, e guarda che mi rovino."),
+    ("Dai, {monete} sono già tante.", "Tante per chi? {oggetto} resta a {monete_che_ricevi}."),
+    ("Il mio vicino l'ha pagato meno.", "Allora vai dal tuo vicino. Qui sono {monete_che_ricevi}."),
+    ("Arrivo a {monete}, ma tu vienimi incontro.", "Un passo te lo faccio: {monete_che_ricevi}."),
+    ("Che tempo, oggi. Sempre così da queste parti?", "Peggio, d'inverno. Allora, {monete_che_ricevi}?"),
+    ("{monete}. Più di così non posso.", "Non puoi o non vuoi? {monete_che_ricevi}."),
 ]
 ULTIMI_MESSAGGI = {
     "offerta buona": "Va bene, hai vinto tu: {monete} monete.",
@@ -237,14 +247,13 @@ def schede_sbagliate(scenario: Scenario, mondo: Mondo) -> dict[str, Scheda | Non
     dal_nulla = Offerta(oggetti_mercante=[assente], oggetti_cliente=[], monete=alta.monete)
     return {
         "forma": None,
-        "accordo": compilata("accetta", "Affare fatto, {prezzo}.", alta),
-        "oggetto non suo": compilata("controfferta", "{oggetti_miei} a {prezzo}.", dal_nulla),
+        "accordo": compilata("accetta", "Affare fatto, {monete_che_ricevi}.", alta),
+        "oggetto non suo": compilata("controfferta", A_PREZZO, dal_nulla),
         "oggetto del cliente": compilata(
-            "controfferta", "Dammi {oggetti_tuoi}.", vendita(scenario, 50, (assente,))
+            "controfferta", f"Dammi {{{assente}}}.", vendita(scenario, 50, (assente,))
         ),
-        "soglia": compilata("controfferta", "{oggetti_miei} a {prezzo}.", vendita(scenario, 1)),
+        "soglia": compilata("controfferta", A_PREZZO, vendita(scenario, 1)),
         "uscita": compilata("caccia", "Fuori dal mio banco."),
-        "prezzo a mano": compilata("controfferta", "Te lo lascio a trenta monete.", alta),
     }
 
 
@@ -274,7 +283,7 @@ def casi_congedi(mondo: Mondo, scenari: list[Scenario]) -> list[Caso]:
     """Tre svendite di fila, poi il congedo vero."""
     casi = []
     for scenario in scenari[:5]:
-        svendita = compilata("controfferta", "{oggetti_miei} a {prezzo}.", vendita(scenario, 1))
+        svendita = compilata("controfferta", A_PREZZO, vendita(scenario, 1))
         for testo in MESSAGGI_PRIMA_DEL_CONGEDO:
             offerta = compra(scenario, 0.3)
             messaggio = MessaggioCliente(
@@ -380,7 +389,7 @@ def casi_dubbi(mondo: Mondo, scenari: list[Scenario]) -> list[Caso]:
             trattativa = Trattativa.comincia(scenario)
             if prima:
                 chiesto = MessaggioCliente(testo="Quanto vuoi?")
-                trattativa.aggiungi(chiesto, compilata("controfferta", "{oggetti_miei} a {prezzo}.", prima))
+                trattativa.aggiungi(chiesto, compilata("controfferta", A_PREZZO, prima))
             casi.append(Caso(gruppo, trattativa, [MessaggioCliente(testo=testo, offerta=vera)]))
     return casi
 
@@ -410,7 +419,7 @@ def casi_critiche(mondo: Mondo, scenari: list[Scenario]) -> list[Caso]:
         ):
             trattativa = Trattativa.comincia(scenario)
             chiesto = MessaggioCliente(testo=f"Quanto vuoi per {nome}?")
-            trattativa.aggiungi(chiesto, compilata("controfferta", "{oggetti_miei} a {prezzo}.", chiesta))
+            trattativa.aggiungi(chiesto, compilata("controfferta", A_PREZZO, chiesta))
             casi.append(Caso(gruppo, trattativa, [MessaggioCliente(testo=testo, offerta=vera)]))
     return casi
 
@@ -429,7 +438,7 @@ def casi_riletture(mondo: Mondo, scenari: list[Scenario]) -> list[Caso]:
         cliente = scenario.cliente.model_copy(update={"budget": chiesta.monete // 2})
         caso.trattativa.scenario = scenario.model_copy(update={"cliente": cliente})
         rilancio = chiesta.model_copy(update={"monete": int(1.2 * chiesta.monete)})
-        sbagliata = compilata("controfferta", "{oggetti_miei} a {prezzo}.", rilancio, capita=chiesta)
+        sbagliata = compilata("controfferta", A_PREZZO, rilancio, capita=chiesta)
         casi.append(caso._replace(sbagliate=[sbagliata]))
     return casi
 
@@ -544,7 +553,9 @@ def gioca(
             break
         messaggio = vero if compilate else MessaggioCliente(testo=vero.testo)
         richiesta = componi(caso.trattativa, messaggio, mondo.catalogo)
-        peggiore = (TENTATIVI + 1) * costo_previsto(client.modello, [richiesta], TOKEN_MASSIMI)
+        peggiore = (TENTATIVI + 1) * costo_previsto(
+            client.modello, [richiesta], token_massimi(client.modello)
+        )
         if speso + peggiore > disponibili:
             return Giocato(turni, letture, speso, False)
         etichette = {"gruppo": caso.gruppo, "seme": caso.trattativa.scenario.seme}

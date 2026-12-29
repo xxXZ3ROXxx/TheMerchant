@@ -20,9 +20,9 @@ from battuta import con_articolo, in_vista
 from cliente_regole import MossaNonValida, controlla_accettazione
 from giornata import carica_elenchi
 from mercante import carica_mercante
-from modelli import MODELLO_MERCANTE, TOKEN_MASSIMI, ClientModelli, ModelloNonDisponibile
+from modelli import MODELLO_MERCANTE, ClientModelli, ModelloNonDisponibile, token_massimi
 from mondo import Mondo, carica_mondo
-from offerta import Offerta
+from offerta import OGGETTI_MASSIMI, Offerta
 from prova_scheda import costo_previsto
 from registro import (
     Registrata,
@@ -215,7 +215,9 @@ def gioca(nome: str, mossa: argparse.Namespace, ambiente: Ambiente) -> str:
             messaggio = MessaggioCliente(testo=mossa.testo, offerta=compila_offerta(mossa))
             richiesta = componi(trattativa, messaggio, mondo.catalogo)
             # Il caso peggiore: tutti i tentativi e il congedo, ognuno lungo quanto il massimo.
-            peggiore = (TENTATIVI + 1) * costo_previsto(MODELLO_MERCANTE, [richiesta], TOKEN_MASSIMI)
+            peggiore = (TENTATIVI + 1) * costo_previsto(
+                MODELLO_MERCANTE, [richiesta], token_massimi(MODELLO_MERCANTE)
+            )
             if not aspetta_i_soldi(archivio, in_corso, nome, peggiore):
                 raise SystemExit("FERMO: la spesa massima è raggiunta. Non mandare altri comandi.")
             client = ambiente.crea_client(raccolta)
@@ -239,7 +241,7 @@ def compila_offerta(mossa: argparse.Namespace) -> Offerta | None:
     try:
         offerta = Offerta(oggetti_mercante=mossa.voglio, oggetti_cliente=mossa.do, monete=mossa.monete)
     except ValidationError:
-        raise MossaNonValida(["al massimo 3 oggetti per parte"]) from None
+        raise MossaNonValida([f"al massimo {OGGETTI_MASSIMI} oggetti per parte"]) from None
     return offerta
 
 

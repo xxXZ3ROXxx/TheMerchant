@@ -26,7 +26,7 @@ from archivio import (
 )
 from economia import Intervallo, guadagni, guadagno_creduto
 from istruzioni import etichetta_cache
-from modelli import RAGIONAMENTO, TOKEN_MASSIMI, Token
+from modelli import RAGIONAMENTO, Token, token_massimi
 from offerta import Offerta
 from scenario import Scenario
 from scheda import Scheda
@@ -57,6 +57,8 @@ class RigaScenario(BaseModel):
     interprete: str
     # Che cosa si voleva provare, se il programma ha proposto una situazione.
     situazione: str = ""
+    # Il cliente compilava le sue offerte, invece di dirle a parole.
+    compilate: bool = False
     # Chi trattava leggeva anche i pensieri del mercante: i guadagni di questa trattativa non contano.
     carte_scoperte: bool = False
     statistiche: Statistiche
@@ -167,7 +169,9 @@ def leggi(file: Path) -> Registrata:
 def ricostruisci(registrata: Registrata) -> Trattativa:
     """La trattativa com'era dopo l'ultimo turno salvato, senza chiamare il modello."""
     partenza = registrata.partenza
-    trattativa = Trattativa(scenario=partenza.scenario, statistiche=partenza.statistiche)
+    trattativa = Trattativa(
+        scenario=partenza.scenario, statistiche=partenza.statistiche, compilate=partenza.compilate
+    )
     for riga in registrata.turni:
         # Un turno bloccato non entra nella conversazione: chiude soltanto.
         if riga.scheda:
@@ -231,10 +235,11 @@ class Registro:
                 commit=raccolta.contesto.commit,
                 modificato=raccolta.contesto.modificato,
                 modello=modello,
-                parametri={"reasoning_effort": RAGIONAMENTO, "max_tokens": TOKEN_MASSIMI},
-                istruzioni=etichetta_cache(trattativa.scenario.mercante),
+                parametri={"reasoning_effort": RAGIONAMENTO, "max_tokens": token_massimi(modello)},
+                istruzioni=etichetta_cache(trattativa.scenario.mercante, trattativa.compilate),
                 interprete=interprete,
                 situazione=situazione,
+                compilate=trattativa.compilate,
                 carte_scoperte=carte_scoperte,
                 statistiche=trattativa.statistiche,
                 scenario=trattativa.scenario,
@@ -256,7 +261,7 @@ class Registro:
             raise RipresaImpossibile(f"la trattativa è già finita: {trattativa.esito}")
         if partenza.computer != platform.node():
             raise RipresaImpossibile(f"è cominciata su un altro computer: {partenza.computer}")
-        adesso_vale = etichetta_cache(partenza.scenario.mercante)
+        adesso_vale = etichetta_cache(partenza.scenario.mercante, partenza.compilate)
         if (partenza.istruzioni, partenza.modello) != (adesso_vale, modello):
             raise RipresaImpossibile(
                 f"il mercante è cambiato: era {partenza.istruzioni} con {partenza.modello}, "

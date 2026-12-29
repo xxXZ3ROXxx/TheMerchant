@@ -71,7 +71,7 @@ def nuova(archivio):  # noqa: F811
         partita = Partita(
             MONDO,
             archivio,
-            lambda raccolta: client(finta, raccolta),
+            lambda raccolta, modello: client(finta, raccolta, modello),
             Trattativa.comincia(SCENARIO),
             **opzioni,
         )
@@ -343,3 +343,13 @@ def test_si_riprendono_solo_le_partite_del_terminale(nuova, archivio):  # noqa: 
         scegli_partita(Namespace(riprendi=True), MONDO, vuoto)
     assert len(leggi_chiamate(partita.raccolta.cartella)) == 1
     assert Registro.riprendi(partita.registro.file, MODELLO_MERCANTE)[1] == partita.trattativa
+
+
+def test_una_partita_in_pausa_riprende_con_il_suo_modello(nuova, archivio):  # noqa: F811
+    partita = nuova(SALUTO, SALUTO, modello="zai-glm-5-3")
+    partita.manda("Buongiorno!")
+    # Anche se intanto quello proposto è un altro.
+    assert MODELLO_MERCANTE != "zai-glm-5-3"
+    ripresa = riprendi(partita.registro.file, MONDO, archivio, partita.crea_client)
+    ripresa.manda("Eccomi di nuovo.")
+    assert [richiesta["model"] for richiesta in partita.rete.richieste] == ["zai-glm-5-3"] * 2

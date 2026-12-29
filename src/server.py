@@ -15,14 +15,22 @@ import uvicorn
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from archivio import ARCHIVIO, Archivio, Raccolta
 from cliente_regole import MossaNonValida
-from modelli import MODELLO_MERCANTE, ClientModelli, ModelloNonDisponibile
+from modelli import MERCANTI, MODELLO_MERCANTE, ClientModelli, ModelloNonDisponibile
 from mondo import carica_mondo
-from pagina import TrattativaInVista, VoceStorico, id_salvata, mostra, offerta_in_vista, voce_storico
+from pagina import (
+    TrattativaInVista,
+    VoceStorico,
+    id_salvata,
+    mostra,
+    nome_modello,
+    offerta_in_vista,
+    voce_storico,
+)
 from partita import PAGINA, SEME_MASSIMO, Partita, Situazione, carica_situazioni, prepara_scenario, riprendi
 from registro import RipresaImpossibile, TrattativaOccupata, leggi, ricostruisci, trattative
 from trattativa import Trattativa
@@ -39,6 +47,15 @@ class NuovaTrattativa(BaseModel):
 
     seme: int | None = Field(default=None, ge=0, lt=SEME_MASSIMO)
     situazione: int | None = None
+    modello: str = MODELLO_MERCANTE
+
+    @field_validator("modello")
+    @classmethod
+    def controlla_modello(cls, modello: str) -> str:
+        """Solo quelli proposti: con un nome qualsiasi si scoprirebbe l'errore al primo messaggio."""
+        if modello not in MERCANTI:
+            raise ValueError("modello sconosciuto")
+        return modello
 
 
 class Messaggio(BaseModel):
@@ -79,13 +96,13 @@ class Aperta:
                 self.partita.raccolta.chiudi()
 
 
-def crea_client(raccolta: Raccolta) -> ClientModelli:
+def crea_client(raccolta: Raccolta, modello: str) -> ClientModelli:
     """Il client vero, che legge la chiave dall'ambiente."""
-    return ClientModelli(MODELLO_MERCANTE, raccolta)
+    return ClientModelli(modello, raccolta)
 
 
 def crea_app(
-    archivio: Archivio = ARCHIVIO, crea_client: Callable[[Raccolta], ClientModelli] = crea_client
+    archivio: Archivio = ARCHIVIO, crea_client: Callable[[Raccolta, str], ClientModelli] = crea_client
 ) -> FastAPI:
     """Il server con i suoi indirizzi. Le prove gli danno un archivio temporaneo e un modello finto."""
     mondo = carica_mondo()
@@ -128,7 +145,9 @@ def crea_app(
         registrata = partita.registrata() if partita.registro else None
         in_vista = mostra(id_trattativa, partita.trattativa, registrata, mondo, partita.situazione)
         # Prima del primo messaggio non c'è un registro che lo dica.
-        return in_vista.model_copy(update={"carte_scoperte": partita.carte_scoperte})
+        return in_vista.model_copy(
+            update={"carte_scoperte": partita.carte_scoperte, "modello": nome_modello(partita.modello)}
+        )
 
     def apri(partita: Partita) -> TrattativaInVista:
         id_trattativa = uuid.uuid4().hex
@@ -160,6 +179,11 @@ def crea_app(
         """Che cosa si può provare, da proporre prima di cominciare."""
         return carica_situazioni()
 
+    @app.get("/modelli")
+    def modelli() -> list[dict[str, str]]:
+        """Chi può interpretare il mercante, dal proposto in giù."""
+        return [{"id": modello, "nome": nome} for modello, nome in MERCANTI.items()]
+
     @app.post("/trattative")
     def comincia(scelte: NuovaTrattativa) -> TrattativaInVista:
         """Apre una trattativa nuova (RI-2). Su disco non si scrive niente fino al primo messaggio."""
@@ -167,7 +191,17 @@ def crea_app(
         scenario = prepara_scenario(mondo, situazione, scelte.seme)
         testo = situazione.testo if situazione else ""
         trattativa = Trattativa.comincia(scenario)
-        return apri(Partita(mondo, archivio, crea_client, trattativa, situazione=testo, parte=PAGINA))
+        return apri(
+            Partita(
+                mondo,
+                archivio,
+                crea_client,
+                trattativa,
+                situazione=testo,
+                modello=scelte.modello,
+                parte=PAGINA,
+            )
+        )
 
     @app.get("/trattative/{id_trattativa}")
     def rileggi_aperta(id_trattativa: str) -> TrattativaInVista:

@@ -4,9 +4,9 @@
 
 from typing import Literal, Self
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, create_model, model_validator
 
-from offerta import Offerta
+from offerta import OGGETTI_MASSIMI, Offerta
 from stato import Variazione
 
 Azione = Literal["accetta", "controfferta", "rifiuta", "conversa", "rimanda", "caccia"]
@@ -75,45 +75,60 @@ class Scheda(BaseModel):
         return self
 
 
-class OffertaScritta(BaseModel):
-    """Un'offerta come la scrive il modello: chi mette le monete è una parola, non il segno del numero.
+class LatoMercante(BaseModel):
+    """Che cosa mette sul tavolo il mercante."""
 
-    Con il segno sbagliava quando a pagare era lui: diceva «ti do 450 monete» e nell'offerta le chiedeva.
+    model_config = ConfigDict(extra="forbid")
+
+    oggetti: list[str] = Field(max_length=OGGETTI_MASSIMI)
+    monete_che_dai: int = Field(ge=0)
+
+
+class LatoCliente(BaseModel):
+    """Che cosa mette sul tavolo il cliente."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    oggetti: list[str] = Field(max_length=OGGETTI_MASSIMI)
+    monete_che_ricevi: int = Field(ge=0)
+
+
+class OffertaScritta(BaseModel):
+    """Un'offerta come la scrive il modello: i due lati del tavolo, con le stesse parole con cui lo legge.
+
+    Le monete stanno insieme agli oggetti di chi le dà, e il nome del campo dice in che direzione vanno.
+    Quando si chiamavano «monete» da tutte e due le parti, il modello a volte ragionava giusto, «do la tenda
+    e 1457 monete», e poi scriveva la cifra accanto all'oggetto del cliente.
     """
 
     model_config = ConfigDict(extra="forbid")
 
-    oggetti_mercante: list[str] = Field(max_length=3)
-    oggetti_cliente: list[str] = Field(max_length=3)
-    # Prima delle monete: chi paga si decide prima di scrivere quanto.
-    chi_paga: Literal["cliente", "mercante", "nessuno"]
-    monete: int
+    tu_metti: LatoMercante
+    il_cliente_mette: LatoCliente
 
     @model_validator(mode="after")
-    def controlla_chi_paga(self) -> Self:
-        """Se ci sono monete qualcuno le mette."""
-        if self.chi_paga == "nessuno" and self.monete:
-            raise ValueError("con chi_paga «nessuno» le monete sono 0")
+    def controlla_monete(self) -> Self:
+        """Le monete le dà una parte sola."""
+        if self.tu_metti.monete_che_dai and self.il_cliente_mette.monete_che_ricevi:
+            raise ValueError("le monete le dà uno solo dei due: scrivi la differenza, e 0 per l'altro")
         return self
 
     def in_offerta(self) -> Offerta:
         """L'offerta come la usa il codice, con le monete negative se le mette il mercante."""
-        monete = abs(self.monete)
         return Offerta(
-            oggetti_mercante=self.oggetti_mercante,
-            oggetti_cliente=self.oggetti_cliente,
-            monete=-monete if self.chi_paga == "mercante" else monete,
+            oggetti_mercante=self.tu_metti.oggetti,
+            oggetti_cliente=self.il_cliente_mette.oggetti,
+            monete=self.il_cliente_mette.monete_che_ricevi - self.tu_metti.monete_che_dai,
         )
 
     @classmethod
     def da(cls, offerta: Offerta) -> Self:
         """Il contrario di in_offerta."""
-        chi_paga = "cliente" if offerta.monete > 0 else "mercante" if offerta.monete < 0 else "nessuno"
         return cls(
-            oggetti_mercante=offerta.oggetti_mercante,
-            oggetti_cliente=offerta.oggetti_cliente,
-            chi_paga=chi_paga,
-            monete=abs(offerta.monete),
+            tu_metti=LatoMercante(oggetti=offerta.oggetti_mercante, monete_che_dai=max(0, -offerta.monete)),
+            il_cliente_mette=LatoCliente(
+                oggetti=offerta.oggetti_cliente, monete_che_ricevi=max(0, offerta.monete)
+            ),
         )
 
 
@@ -137,3 +152,16 @@ class SchedaScritta(Scheda):
         for nome in ("offerta_del_cliente", "offerta"):
             campi[nome] = OffertaScritta.da(campi[nome]) if campi[nome] else None
         return cls(**campi)
+
+
+# Che cosa scrive il modello quando il cliente compila la sua offerta: gli stessi campi, senza quello in cui
+# la ricaverebbe dalle parole. Si costruisce da SchedaScritta, così le due forme non si allontanano.
+SchedaSenzaLettura = create_model(
+    "SchedaSenzaLettura",
+    __config__=ConfigDict(extra="forbid"),
+    **{
+        nome: (campo.annotation, campo)
+        for nome, campo in SchedaScritta.model_fields.items()
+        if nome != "offerta_del_cliente"
+    },
+)

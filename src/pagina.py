@@ -10,6 +10,7 @@ from pydantic import BaseModel
 from archivio import leggi_contesto
 from battuta import con_articolo
 from economia import Intervallo
+from modelli import MERCANTI
 from mondo import Mondo, TipoOggetto
 from offerta import Offerta
 from partita import Resoconto, resoconto, si_riprende
@@ -79,6 +80,8 @@ class TrattativaInVista(BaseModel):
 
     id: str
     mercante: str
+    # Il nome del modello che lo interpreta.
+    modello: str
     citta: str
     budget: int
     cercato: str
@@ -107,12 +110,18 @@ class VoceStorico(BaseModel):
     computer: str
     cliente: str
     situazione: str
+    modello: str
     turni: int
     # Manca se è stata interrotta.
     esito: Esito | None
     guadagno_vero: int | None
     carte_scoperte: bool
     si_riprende: bool
+
+
+def nome_modello(modello: str) -> str:
+    """Il nome da leggere; uno usato solo nelle prove resta con il suo identificativo."""
+    return MERCANTI.get(modello, modello)
 
 
 def id_salvata(file: Path) -> str:
@@ -185,6 +194,7 @@ def mostra(
     return TrattativaInVista(
         id=identificativo,
         mercante=scenario.mercante.nome,
+        modello=nome_modello(registrata.partenza.modello) if registrata else "",
         citta=vista.citta,
         budget=vista.budget,
         cercato=con_articolo(vista.obiettivo),
@@ -224,6 +234,7 @@ def voce_storico(file: Path) -> VoceStorico:
         computer=partenza.computer,
         cliente=leggi_contesto(file.parent.parent).scopo.cliente,
         situazione=partenza.situazione,
+        modello=nome_modello(partenza.modello),
         turni=len(registrata.turni),
         esito=fine.esito if fine else None,
         guadagno_vero=fine.guadagno_vero if fine else None,

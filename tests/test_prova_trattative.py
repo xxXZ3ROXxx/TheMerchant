@@ -30,7 +30,7 @@ from viste import aumenti_del_mercante
 @pytest.fixture
 def ambiente(archivio):  # noqa: F811
     rete = ReteFinta(*[risposta_ok(cache=5000)] * 10)
-    return Ambiente(MONDO, archivio, lambda raccolta: client(rete, raccolta))
+    return Ambiente(MONDO, archivio, lambda raccolta: client(rete, raccolta, MODELLO_MERCANTE))
 
 
 @pytest.fixture
@@ -129,8 +129,8 @@ def test_una_distrazione_non_si_paga(pronte):
     assert leggi_chiamate(registro_di(pronte).parent.parent) == []
     # Se è voluto, per esempio per una bugia, si può mandare lo stesso.
     assert "messaggi mandati: 1" in esegui(turno("Altrove costa 300 monete.", confermo=True), pronte)
-    with pytest.raises(MossaNonValida, match="al massimo 3"):
-        esegui(turno("Voglio tutto.", voglio=["a", "b", "c", "d"], monete=1), pronte)
+    with pytest.raises(MossaNonValida, match="al massimo 6"):
+        esegui(turno("Voglio tutto.", voglio=list("abcdefg"), monete=1), pronte)
 
 
 def test_la_spesa_massima_vale_per_tutte_insieme(pronte, monkeypatch):

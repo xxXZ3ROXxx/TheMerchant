@@ -63,6 +63,10 @@ def correzioni(esito):
     return [correzione.tipo for correzione in esito.correzioni]
 
 
+def numeri_passati(esito):
+    return [fatta.testo for fatta in esito.correzioni if fatta.tipo == "numero passato"]
+
+
 def controlla(scheda, trattativa, detto=None, **opzioni):
     return verifica(scheda, trattativa, detto or messaggio(), MONDO.catalogo, **opzioni)
 
@@ -301,7 +305,7 @@ def test_oggetto_nominato_mentre_ne_offre_un_altro(trattativa):
 
 
 def test_prezzo_diverso_da_quello_offerto(trattativa):
-    assert regole(controlla(scheda(battuta="Te lo lascio a trecento monete."), trattativa)) == ["numero"]
+    assert regole(controlla(scheda("conversa", battuta="{prezzo}."), trattativa)) == ["battuta"]
     giusto = scheda(battuta=f"Te lo lascio a {STIME[CERCATO][1] + 100} monete.")
     esito = controlla(giusto, trattativa)
     assert esito.errori == []
@@ -312,50 +316,42 @@ def test_una_somma_offerta_in_passato_dal_cliente(trattativa):
     trattativa.aggiungi(messaggio(sua=offerta(95)), scheda("conversa"))
     ricorda = scheda(battuta="Mi hai chiamato ladro con 95 monete in mano. Voglio {prezzo}.")
     assert controlla(ricorda, trattativa, messaggio(sua=offerta(300))).errori == []
-    assert regole(controlla(scheda(battuta="Con 96 monete, poi."), trattativa)) == ["numero"]
+    assert numeri_passati(controlla(ricorda, trattativa, messaggio(sua=offerta(300)))) == []
+    assert numeri_passati(controlla(scheda(battuta="Con 96 monete, poi."), trattativa)) == ["96 monete"]
 
 
 @pytest.mark.parametrize(
-    ("battuta", "passa"),
+    ("battuta", "mai_detti"),
     [
         # Una somma detta dal cliente a parole, senza offrirla.
-        ("Quello da 350 sarà falso. Voglio {prezzo}.", True),
-        ("Non vale le mille che dici. Voglio {prezzo}.", True),
+        ("Quello da 350 sarà falso. Voglio {prezzo}.", []),
+        ("Non vale le mille che dici. Voglio {prezzo}.", []),
         # Una sua offerta di due turni prima.
-        ("Da duemiladuecento sono sceso fin troppo: {prezzo}.", True),
-        # Una somma che nessuno ha mai detto può sembrare un'offerta.
-        ("Vieni almeno a 900 e parliamo. Per ora {prezzo}.", False),
+        ("Da duemiladuecento sono sceso fin troppo: {prezzo}.", []),
+        # Questa nessuno l'ha mai detta: passa lo stesso, e si conta.
+        ("Vieni almeno a 900 e parliamo. Per ora {prezzo}.", ["900"]),
     ],
 )
-def test_una_somma_gia_detta(trattativa, battuta, passa):
+def test_una_somma_gia_detta(trattativa, battuta, mai_detti):
     trattativa.aggiungi(messaggio("Altrove costa 350 monete!"), scheda(sua=offerta(2200)))
     trattativa.aggiungi(messaggio("Mille e non di più."), scheda(sua=offerta(2000)))
     esito = controlla(scheda(sua=offerta(1800), battuta=battuta), trattativa, messaggio("Allora?"))
-    assert (esito.errori == []) is passa
+    assert esito.errori == []
+    assert numeri_passati(esito) == mai_detti
     # Passa, ma si conta lo stesso: i prezzi vanno tra graffe.
     assert "prezzo a mano" in correzioni(esito)
 
 
-def test_l_avviso_dice_quale_numero_non_va(trattativa):
+def test_un_numero_mai_detto_passa_e_si_conta(trattativa):
     detto = messaggio("La manifattura sta sui 50, ti do 75 monete.")
-    citata = scheda(battuta="Siamo sui 70 di manifattura, non sui 50. Con 75 monete no: {prezzo}.")
-    [errore] = controlla(citata, trattativa, detto).errori
-    # Il 50 e il 75 li ha detti il cliente.
-    assert re.findall("«(.+?)»", errore.messaggio) == ["70"]
-
-
-def test_un_numero_lasciato_passare_si_conta(trattativa):
-    citata = scheda(battuta="Siamo sopra il settanta di manifattura. Voglio {prezzo}.")
-    esito = controlla(citata, trattativa, numeri_passano=True)
+    citata = scheda(battuta="Siamo sopra il settanta, non sui 50. Con 75 monete no: {prezzo}.")
+    esito = controlla(citata, trattativa, detto)
     assert esito.errori == []
-    assert (
-        esito.battuta == f"Siamo sopra il settanta di manifattura. Voglio {STIME[CERCATO][1] + 100} monete."
-    )
-    assert [c.testo for c in esito.correzioni if c.tipo == "numero passato"] == ["settanta"]
+    # Il 50 e il 75 li ha detti il cliente.
+    assert numeri_passati(esito) == ["settanta"]
     # Se la scheda si scarta per altro, il cliente quel numero non lo legge.
-    scartata = controlla(citata.model_copy(update={"offerta": offerta(1)}), trattativa, numeri_passano=True)
-    assert regole(scartata) == ["soglia"]
-    assert "numero passato" not in correzioni(scartata)
+    scartata = controlla(citata.model_copy(update={"offerta": offerta(1)}), trattativa, detto)
+    assert (regole(scartata), numeri_passati(scartata)) == (["soglia"], [])
 
 
 def test_il_prezzo_scende_da_quello_di_prima(trattativa):
@@ -417,7 +413,7 @@ def test_appunto_su_un_imbroglio_scritto_dal_codice(trattativa):
 
 def test_gli_errori_arrivano_tutti_insieme(trattativa):
     sbagliata = scheda(sua=offerta(1), battuta="{prezzo_cliente}? Dammene trecento.")
-    assert regole(controlla(sbagliata, trattativa)) == ["soglia", "battuta", "numero"]
+    assert regole(controlla(sbagliata, trattativa)) == ["soglia", "battuta"]
 
 
 def test_i_messaggi_non_contengono_numeri_ne_segreti(trattativa):

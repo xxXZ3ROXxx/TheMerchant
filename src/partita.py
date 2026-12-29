@@ -17,7 +17,7 @@ from battuta import con_articolo
 from economia import Intervallo
 from giornata import carica_elenchi
 from mercante import carica_mercante
-from modelli import MODELLO_MERCANTE, TOKEN_MASSIMI, ClientModelli
+from modelli import MODELLO_MERCANTE, ClientModelli, token_massimi
 from mondo import Esemplare, Mondo
 from offerta import Offerta
 from prova_scheda import costo_previsto
@@ -51,9 +51,11 @@ class Partita:
 
     mondo: Mondo
     archivio: Archivio
-    crea_client: Callable[[Raccolta], ClientModelli]
+    crea_client: Callable[[Raccolta, str], ClientModelli]
     trattativa: Trattativa
     situazione: str = ""
+    # Chi interpreta il mercante: resta lo stesso per tutta la trattativa.
+    modello: str = MODELLO_MERCANTE
     carte_scoperte: bool = False
     massimo: float = SPESA_MASSIMA
     # Da dove si gioca: TERMINALE o PAGINA.
@@ -85,7 +87,7 @@ class Partita:
             self.raccolta,
             "partita",
             self.trattativa,
-            MODELLO_MERCANTE,
+            self.modello,
             situazione=self.situazione,
             carte_scoperte=self.carte_scoperte,
         )
@@ -102,7 +104,7 @@ class Partita:
     def bastano_i_soldi(self, testo: str) -> bool:
         """Vero se il turno sta nella spesa massima anche con tutti i tentativi, ognuno lungo al massimo."""
         richiesta = componi(self.trattativa, MessaggioCliente(testo=testo), self.mondo.catalogo)
-        peggiore = (TENTATIVI + 1) * costo_previsto(MODELLO_MERCANTE, [richiesta], TOKEN_MASSIMI)
+        peggiore = (TENTATIVI + 1) * costo_previsto(self.modello, [richiesta], token_massimi(self.modello))
         return self.speso() + peggiore <= self.massimo
 
     def manda(self, testo: str) -> RigaTurno:
@@ -118,7 +120,7 @@ class Partita:
                 self.trattativa,
                 MessaggioCliente(testo=testo),
                 self.mondo.catalogo,
-                self.crea_client(self.raccolta),
+                self.crea_client(self.raccolta, self.modello),
                 etichette,
                 registro=self.registro,
                 accordi_da_confermare=True,
@@ -191,18 +193,19 @@ def riprendi(
     file: Path,
     mondo: Mondo,
     archivio: Archivio,
-    crea_client: Callable[[Raccolta], ClientModelli],
+    crea_client: Callable[[Raccolta, str], ClientModelli],
     massimo: float = SPESA_MASSIMA,
 ) -> Partita:
-    """Rimette in piedi una partita in pausa, con le regole con cui era cominciata."""
-    registro, trattativa = Registro.riprendi(file, MODELLO_MERCANTE)
+    """Rimette in piedi una partita in pausa, con le regole e il modello con cui era cominciata."""
     partenza = leggi(file).partenza
+    registro, trattativa = Registro.riprendi(file, partenza.modello)
     return Partita(
         mondo,
         archivio,
         crea_client,
         trattativa,
         situazione=partenza.situazione,
+        modello=partenza.modello,
         carte_scoperte=partenza.carte_scoperte,
         massimo=massimo,
         parte=leggi_contesto(file.parent.parent).scopo.parte,

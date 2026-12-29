@@ -7,7 +7,7 @@ import re
 from economia import Intervallo, valore_offerta, valore_per_lui
 from istruzioni import componi_istruzioni
 from mondo import TipoOggetto
-from offerta import Offerta
+from offerta import OGGETTI_MASSIMI, Offerta
 from scenario import Scenario
 from somme import somme_dette
 from stato import VARIAZIONE_MASSIMA, Statistiche
@@ -28,6 +28,8 @@ ORDINE_DI_CHIUDERE = (
 )
 # Quanti oggetti ricordare per nome al massimo: di più allungherebbe la richiesta senza aiutare.
 OGGETTI_DA_RICORDARE = 4
+# Quante offerte passate del mercante si ripetono sul tavolo; le altre restano nella conversazione.
+OFFERTE_DA_RICORDARE = 4
 # Sotto questa pazienza il congedo è brusco, sopra è solo asciutto.
 PAZIENZA_BRUSCA = 40
 
@@ -104,14 +106,12 @@ def in_monete(quante: int) -> str:
 
 
 def a_parole(offerta: Offerta) -> str:
-    """Un'offerta vista dal mercante: che cosa dà e che cosa riceve."""
-    dai = list(offerta.oggetti_mercante)
-    ricevi = list(offerta.oggetti_cliente)
-    if offerta.monete > 0:
-        ricevi.append(in_monete(offerta.monete))
-    elif offerta.monete < 0:
-        dai.append(in_monete(-offerta.monete))
-    return f"dai {' e '.join(dai) or 'niente'}, ricevi {' e '.join(ricevi) or 'niente'}"
+    """Un'offerta vista dal mercante, con le parole del tavolo e della scheda: che cosa mette ciascuno."""
+    tuoi = list(offerta.oggetti_mercante)
+    suoi = list(offerta.oggetti_cliente)
+    if offerta.monete:
+        (suoi if offerta.monete > 0 else tuoi).append(in_monete(abs(offerta.monete)))
+    return f"tu metti {' e '.join(tuoi) or 'niente'}, il cliente mette {' e '.join(suoi) or 'niente'}"
 
 
 def conversazione(trattativa: Trattativa) -> str:
@@ -156,23 +156,122 @@ def stato(statistiche: Statistiche) -> str:
     return "\n".join(righe)
 
 
-def con_segno(monete: int) -> str:
-    """Un saldo in monete con il segno davanti, tranne lo zero."""
-    return f"{monete:+d}" if monete else "0"
+def con_totale(voci: list[str], totale: Intervallo) -> str:
+    """«tenda 519–534, corda 71–74: in tutto 590–608»; con una voce sola il totale è già scritto."""
+    testo = ", ".join(voci) or "niente"
+    return f"{testo}: in tutto {intervallo(totale)}" if len(voci) > 1 else testo
+
+
+def lati(offerta: Offerta, scenario: Scenario) -> tuple[str, str]:
+    """Che cosa mettono il mercante e il cliente, pezzo per pezzo, con i totali: il modello non fa somme.
+
+    La differenza tra i due totali non c'è di proposito: letta come un traguardo, spingeva il mercante a
+    portarla sopra lo zero nel caso peggiore, anche togliendo 350 monete per un oggetto da 95.
+    """
+    stime, aumenti = stime_del_mercante(scenario), aumenti_del_mercante(scenario)
+    cedi, ricevi = valore_offerta(offerta, stime, aumenti)
+    miei = [f"{nome} {intervallo(stime[nome])}" for nome in offerta.oggetti_mercante]
+    suoi = [
+        f"{nome} {intervallo(valore_per_lui(stime[nome], aumenti.get(nome, 0)))}"
+        for nome in offerta.oggetti_cliente
+    ]
+    if offerta.monete:
+        (suoi if offerta.monete > 0 else miei).append(in_monete(abs(offerta.monete)))
+    return con_totale(miei, cedi), con_totale(suoi, ricevi)
 
 
 def conti(offerta: Offerta, scenario: Scenario) -> str:
-    """Quanto vale un'offerta per il mercante, bisogni compresi: il modello non deve fare somme."""
-    cedi, ricevi = valore_offerta(offerta, stime_del_mercante(scenario), aumenti_del_mercante(scenario))
-    # Il caso peggiore: ciò che riceve vale il minimo e ciò che cede il massimo. Il migliore è il contrario.
-    peggiore, migliore = ricevi[0] - cedi[1], ricevi[1] - cedi[0]
-    saldo = con_segno(peggiore)
-    if migliore != peggiore:
-        saldo = f"da {con_segno(peggiore)} a {con_segno(migliore)}"
+    """I due lati di un'offerta, uno per riga."""
+    tuo, suo = lati(offerta, scenario)
+    return f"- tu metti {tuo}\n- il cliente mette {suo}"
+
+
+def con_aggiunte(offerta: Offerta, nominati: list[str], scenario: Scenario) -> list[str]:
+    """Il totale aggiungendo ciò che il cliente nomina e che sul tavolo non c'è ancora, un oggetto per volta.
+
+    Il mercante decide in una chiamata sola: senza questi conti dovrebbe farli a mente, e li sbaglia.
+    """
+    stime, aumenti = stime_del_mercante(scenario), aumenti_del_mercante(scenario)
+    sul_banco = {esemplare.id for esemplare in scenario.banco}
+    righe = []
+    for nome in nominati:
+        campo = "oggetti_mercante" if nome in sul_banco else "oggetti_cliente"
+        presenti = getattr(offerta, campo)
+        if nome in presenti or len(presenti) == OGGETTI_MASSIMI:
+            continue
+        nuova = offerta.model_copy(update={campo: [*presenti, nome]})
+        cedi, ricevi = valore_offerta(nuova, stime, aumenti)
+        aggiunta = f"{nome} ({intervallo(stime[nome])}) e non cambia altro"
+        if nome in sul_banco:
+            righe.append(f"Se aggiungi {aggiunta}, tu metti in tutto {intervallo(cedi)}.")
+        else:
+            righe.append(f"Se il cliente aggiunge {aggiunta}, lui mette in tutto {intervallo(ricevi)}.")
+    return righe
+
+
+def cifra_detta(somma: int, offerta: Offerta, scenario: Scenario) -> str:
+    """In uno scambio, i totali con la cifra detta dal cliente: se la vuole dal mercante e se la offre lui.
+
+    Quale dei due casi è vero non lo dice: lo capisce il mercante dalle parole del cliente.
+    """
+    stime, aumenti = stime_del_mercante(scenario), aumenti_del_mercante(scenario)
+    cedi, _ = valore_offerta(offerta.model_copy(update={"monete": -somma}), stime, aumenti)
+    _, ricevi = valore_offerta(offerta.model_copy(update={"monete": somma}), stime, aumenti)
     return (
-        f"Per te ciò che cedi vale {intervallo(cedi)} monete e ciò che ricevi {intervallo(ricevi)}: "
-        f"il saldo è {saldo}."
+        f"- la cifra {somma}: se sono monete che vuole da te, tu metti in tutto {intervallo(cedi)}; "
+        f"se sono monete che ti dà lui, il cliente mette in tutto {intervallo(ricevi)}"
     )
+
+
+def nominati_ora(
+    messaggio: MessaggioCliente,
+    tuoi: list[str],
+    suoi: list[str],
+    adesso: Offerta | None,
+    trattativa: Trattativa,
+) -> list[str]:
+    """Di chi sono gli oggetti nominati nel messaggio e, alla prima proposta, quanto valgono in tutto.
+
+    adesso è l'offerta già sul tavolo, che i conti li ha. Senza, il mercante li faceva a mente: sommava alle
+    sue cose le monete che gli chiedevano, le chiamava «ciò che ricevo» e girava le parti dello scambio.
+    """
+    scenario = trattativa.scenario
+    mie, sue, scambio = ", ".join(tuoi), ", ".join(suoi), adesso
+    # Più oggetti del limite non possono essere un'offerta sola: resta l'elenco dei nomi.
+    if not adesso and max(len(tuoi), len(suoi)) <= OGGETTI_MASSIMI:
+        scambio = Offerta(oggetti_mercante=tuoi, oggetti_cliente=suoi, monete=0)
+        mie, sue = lati(scambio, scenario)
+    righe = []
+    if tuoi:
+        righe.append(f"- cose tue: {mie}")
+    if suoi:
+        righe.append(f"- cose sue: {sue}")
+    somme = somme_dette(messaggio.testo)
+    # In una vendita semplice paga per forza chi non dà oggetti: il dubbio c'è solo in uno scambio, e solo se
+    # l'offerta va ricavata dalle parole.
+    if (
+        not trattativa.compilate
+        and scambio
+        and scambio.oggetti_mercante
+        and scambio.oggetti_cliente
+        and len(somme) == 1
+    ):
+        somma = somme.pop()
+        if somma != abs(scambio.monete):
+            righe.append(cifra_detta(somma, scambio, scenario))
+    return ["\n".join(["Adesso il cliente nomina:", *righe])] if righe else []
+
+
+def offerte_di_prima(trattativa: Trattativa) -> list[str]:
+    """Le offerte che il mercante ha già fatto e poi cambiato: il cliente se le ricorda."""
+    fatte = [
+        (numero, scambio.scheda.offerta)
+        for numero, scambio in enumerate(trattativa.scambi, start=1)
+        if scambio.scheda.azione == "controfferta"
+    ]
+    return [
+        f"- turno {numero}: {a_parole(offerta)}" for numero, offerta in fatte[-1 - OFFERTE_DA_RICORDARE : -1]
+    ]
 
 
 def oggetti_offerti(nomi: list[str], scenario: Scenario) -> list[str]:
@@ -207,12 +306,28 @@ def oggetti_nominati(testo: str, catalogo: list[TipoOggetto]) -> list[str]:
     return list(dict.fromkeys(nomi[nome] for nome in trovati))
 
 
+def senza_cose_di(possessivi: str, testo: str) -> str:
+    """Il testo senza ciò che segue questi possessivi: «la mia spada lunga» non è la spada del mercante."""
+    return re.sub(rf"\b(?:{possessivi})\s+\w+(?:\s+(?:di\s+)?\w+)?", " ", testo, flags=re.I)
+
+
+def oggetti_del_banco_nominati(testo: str, scenario: Scenario, catalogo: list[TipoOggetto]) -> list[str]:
+    """Gli oggetti del mercante che compaiono nel messaggio.
+
+    Si cercano i nomi di tutto il catalogo: in «arco corto di tasso» non c'è l'arco corto.
+    """
+    sul_banco = {esemplare.id for esemplare in scenario.banco}
+    nominati = oggetti_nominati(senza_cose_di("mio|mia|miei|mie", testo), catalogo)
+    return [nome for nome in nominati if nome in sul_banco]
+
+
 def oggetti_accennati(testo: str, scenario: Scenario) -> list[str]:
     """Gli oggetti del cliente di cui parla lui stesso, anche chiamati con una parola sola: «il mio anello».
 
     Se sul banco c'è un oggetto che comincia allo stesso modo, la parola sola non basta: «la spada» può
     essere quella del mercante. Serve il nome intero, oppure «mio».
     """
+    testo = senza_cose_di("tuo|tua|tuoi|tue", testo)
     suoi = {esemplare.id: nome_cercabile(esemplare.tipo) for esemplare in scenario.cliente.inventario}
     del_banco = {nome_cercabile(esemplare.tipo).split()[0] for esemplare in scenario.banco}
     interi = oggetti_nominati(testo, [e.tipo for e in scenario.banco + scenario.cliente.inventario])
@@ -236,22 +351,36 @@ def oggetti_mostrati(trattativa: Trattativa, messaggio: MessaggioCliente) -> lis
 
 
 def tavolo(trattativa: Trattativa, messaggio: MessaggioCliente, catalogo: list[TipoOggetto]) -> str:
-    """Le ultime due offerte con i loro conti, gli oggetti offerti e quelli che il mercante non ha."""
+    """Che cosa c'è sul tavolo e quanto vale, che cosa cambierebbe, e gli oggetti del cliente.
+
+    È la memoria della trattativa: il mercante parte da qui e cambia solo ciò che vuole cambiare.
+    """
     scenario = trattativa.scenario
     mia = trattativa.ultima_del_mercante()
     sua = messaggio.offerta or trattativa.ultima_del_cliente()
+    adesso = messaggio.offerta or mia or sua
     # Anche quelli di un'offerta passata: il mercante può chiederli ancora, e senza la stima andrebbe a caso.
     # E quelli appena nominati: se il cliente li sta offrendo a voce, il mercante deve sapere quanto valgono.
     mostrati = oggetti_mostrati(trattativa, messaggio)
+    tuoi = oggetti_del_banco_nominati(messaggio.testo, scenario, catalogo)
+    suoi = oggetti_accennati(messaggio.testo, scenario)
     righe = []
     if mia:
-        righe.append(f"La tua ultima offerta: {a_parole(mia)}. {conti(mia, scenario)}")
-    if sua:
+        righe.append(f"Adesso sul tavolo, come l'hai lasciato tu:\n{conti(mia, scenario)}")
+        righe += con_aggiunte(mia, list(dict.fromkeys(tuoi + suoi))[:OGGETTI_DA_RICORDARE], scenario)
+        prima = offerte_di_prima(trattativa)
+        if prima:
+            righe.append("\n".join(["Le offerte che hai fatto prima di questa:", *prima]))
+    if sua and sua != mia:
         quando = "Offerta del cliente, fatta ora" if messaggio.offerta else "Ultima offerta del cliente"
-        righe.append(f"{quando}: {a_parole(sua)}. {conti(sua, scenario)}")
-    righe += oggetti_offerti(mostrati, scenario)
+        righe.append(f"{quando}:\n{conti(sua, scenario)}")
+    elif messaggio.offerta:
+        # Compilata uguale alla sua: senza dirlo il mercante non saprebbe che il cliente ci sta.
+        righe.append("Offerta del cliente, fatta ora: uguale alla tua, ci sta.")
     if not righe:
         righe.append("Nessuna offerta sul tavolo.")
+    righe += nominati_ora(messaggio, tuoi, suoi, adesso, trattativa)
+    righe += oggetti_offerti(mostrati, scenario)
     # Senza il nome in codice il mercante non saprebbe come scriverli nella battuta.
     noti = {esemplare.id for esemplare in scenario.banco} | {b.oggetto.id for b in scenario.bisogni}
     noti |= set(mostrati)
@@ -277,13 +406,17 @@ def promemoria(trattativa: Trattativa, messaggio: MessaggioCliente, catalogo: li
     testo = "Nella battuta ogni oggetto e ogni somma stanno tra graffe, anche se li hai appena nominati."
     scritti = [f"{{{nome}}}" for nome in dict.fromkeys(nomi)][:OGGETTI_DA_RICORDARE]
     if scritti:
-        testo += f" Qui: {', '.join(scritti)}, {{prezzo}}."
+        # Anche con l'offerta giusta, ogni tanto la frase diceva il contrario: «di monete me ne dai 180».
+        testo += (
+            f" Qui: {', '.join(scritti)}. Le monete della tua offerta sono {{monete_che_dai}} se le metti "
+            "tu, {monete_che_ricevi} se le mette il cliente."
+        )
     altre = sorted(somme_dette(messaggio.testo) - {abs(o.monete) for o in offerte if o})
     if altre:
         testo += (
-            f"\nIl cliente ha detto {' e '.join(str(somma) for somma in altre)}. La sua offerta si scrive "
-            "{prezzo_cliente}; una somma detta per altro, come un prezzo visto in giro, si scrive in cifre, "
-            "senza graffe."
+            f"\nIl cliente ha detto {' e '.join(str(somma) for somma in altre)}. Le monete della sua offerta "
+            "si scrivono {prezzo_cliente}; una somma detta per altro, come un prezzo visto in giro, si "
+            "scrive in cifre, senza graffe."
         )
     if altre and scritti:
         valori = ", ".join(f"{{valore_{nome}}}" for nome in dict.fromkeys(nomi))
@@ -321,7 +454,7 @@ def componi(
     if errore:
         parti.append(sezione("errore", errore))
     return [
-        {"role": "system", "content": componi_istruzioni(scenario.mercante)},
+        {"role": "system", "content": componi_istruzioni(scenario.mercante, trattativa.compilate)},
         {"role": "user", "content": "\n\n".join(parti)},
     ]
 

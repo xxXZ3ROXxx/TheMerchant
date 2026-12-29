@@ -98,7 +98,7 @@ function disegnaLato() {
   cerca("monete").textContent = budget - spese;
   cerca("monete-parola").textContent = budget - spese === 1 ? "moneta in tasca" : "monete in tasca";
   cerca("obiettivo").textContent =
-    `Sei venuto per ${cercato}, ma puoi trattare su tutto.` + (situazione ? ` Da provare, se vuoi: ${situazione}` : "");
+    `Sei venuto per ${cercato}, ma puoi trattare su tutto. Lo interpreta ${trattativa.modello}.` + (situazione ? ` Da provare, se vuoi: ${situazione}` : "");
 
   const categorie = [...new Set(banco.map((oggetto) => oggetto.categoria))];
   cerca("banco").querySelector(".contenuto").replaceChildren(
@@ -497,6 +497,7 @@ async function comincia() {
     mostra(await chiedi("trattative", {
       seme: seme === "" ? null : Number(seme),
       situazione: situazione === "" ? null : Number(situazione),
+      ...(cerca("modello").value ? { modello: cerca("modello").value } : {}),
     }));
     // Se la vista docente era già accesa vale da subito.
     if (cerca("docente").checked) await scopriCarte();
@@ -517,7 +518,11 @@ const CHI = {
 function disegnaSalvata(voce) {
   const guadagno = voce.guadagno_vero;
   const esito = voce.esito ?? (voce.si_riprende ? "in pausa" : "interrotta");
-  const segni = [CHI[voce.cliente] + voce.situazione, voce.carte_scoperte ? "Carte scoperte." : ""].filter(Boolean);
+  const segni = [
+    `${voce.modello}.`,
+    CHI[voce.cliente] + voce.situazione,
+    voce.carte_scoperte ? "Carte scoperte." : "",
+  ].filter(Boolean);
   return crea(
     "button",
     { type: "button", className: "salvata", onclick: () => apriSalvata(voce) },
@@ -614,6 +619,8 @@ async function avvia() {
   } catch {
     benvenuto();
   }
+  const modelli = await chiedi("modelli").catch(() => []);
+  cerca("modello").append(...modelli.map(({ id, nome }) => crea("option", { value: id }, nome)));
   const situazioni = await chiedi("situazioni").catch(() => []);
   cerca("situazione").append(...situazioni.map(({ numero, testo }) => crea("option", { value: numero }, testo)));
 }

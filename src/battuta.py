@@ -37,8 +37,12 @@ class Correzione(BaseModel):
     testo: str
 
 
-# I segnaposto che dipendono dalle offerte; gli altri sono i nomi degli oggetti.
+# I segnaposto che dipendono dalle offerte; gli altri sono i nomi degli oggetti. I tre con gli elenchi di
+# oggetti e «prezzo» non sono più nelle istruzioni: servono alle trattative di prima. Al posto di «prezzo»
+# ce ne sono due, con i nomi della scheda: con uno solo il mercante diceva «mi dai 750» se le dava lui.
 SEGNAPOSTO = (
+    "monete_che_dai",
+    "monete_che_ricevi",
     "prezzo",
     "prezzo_di_prima",
     "prezzo_cliente",
@@ -139,6 +143,9 @@ def valori_segnaposto(
             valori[del_cliente] = [tipi[nome] for nome in offerta.oggetti_cliente if nome in tipi]
             if del_mercante:
                 valori[del_mercante] = [tipi[nome] for nome in offerta.oggetti_mercante if nome in tipi]
+    if mia:
+        # Ce n'è uno solo: l'altro resta senza valore, e chi scambia le parti se ne accorge.
+        valori["monete_che_dai" if mia.monete < 0 else "monete_che_ricevi"] = abs(mia.monete)
     if prima:
         valori["prezzo_di_prima"] = abs(prima.monete)
     for valore in dichiarati:
@@ -214,13 +221,14 @@ def _sistema_graffe(
 
     def cita_il_prezzo_di_prima(trovato: re.Match) -> str:
         correzioni.append(Correzione(tipo="graffe scambiate", testo=trovato[0]))
-        return f"{trovato[1]}{{prezzo_di_prima}}{trovato[2]}{{prezzo}}"
+        return f"{trovato[1]}{{prezzo_di_prima}}{trovato[3]}{{{trovato[2]}}}"
 
     if "prezzo_di_prima" in valori:
-        # «Da {prezzo} scendo a {prezzo}» direbbe due volte lo stesso prezzo, e con i due segnaposto
-        # invertiti il cliente leggerebbe il contrario: si parte sempre dal prezzo di prima.
+        # «Da {monete_che_ricevi} scendo a {monete_che_ricevi}» direbbe due volte la stessa somma, e con i
+        # segnaposto invertiti il cliente leggerebbe il contrario: si parte sempre dal prezzo di prima.
+        adesso = "prezzo|monete_che_dai|monete_che_ricevi"
         testo = re.sub(
-            r"\b(da\s+)\{prezzo\}((?:\s+\w+){0,4}\s+a\s+)\{prezzo(?:_di_prima)?\}",
+            rf"\b(da\s+)\{{({adesso})\}}((?:\s+\w+){{0,4}}\s+a\s+)\{{({adesso}|prezzo_di_prima)\}}",
             cita_il_prezzo_di_prima,
             testo,
             flags=re.I,
@@ -232,7 +240,7 @@ def _sistema_graffe(
 
     # «{prezzo} monete», «{prezzo} in monete», «{prezzo} di monete»: la parola c'è già nel segnaposto.
     testo = re.sub(
-        r"(\{(?:prezzo|prezzo_cliente|prezzo_di_prima|valore_\w+)\})\s+(?:(?:in|di)\s+)?monet[ae]\b",
+        r"(\{(?:monete_che_\w+|prezzo|prezzo_cliente|prezzo_di_prima|valore_\w+)\})\s+(?:(?:in|di)\s+)?monet[ae]\b",
         togli_monete,
         testo,
     )
@@ -303,7 +311,7 @@ def _sistema_somme(
         if somma not in somme:
             diverse.append(trovato[0].strip())
         if trovato["cifre"] and trovato["monete"]:
-            for nome in ("prezzo", "prezzo_cliente"):
+            for nome in ("monete_che_dai", "monete_che_ricevi", "prezzo_cliente"):
                 if valori.get(nome) == somma:
                     return f"{{{nome}}}"
         return trovato[0]
@@ -342,7 +350,7 @@ def riempi(battuta: str, valori: dict[str, Valore]) -> str:
         if isinstance(valore, int):
             # «da 1200 scendo a 1100 monete»: la seconda somma, poco dopo, dice già che sono monete.
             segue = trovato["nome"] == "prezzo_di_prima" and re.match(
-                r"[^.!?]*\{prezzo\}", battuta[trovato.end() :]
+                r"[^.!?]*\{(?:prezzo|monete_che_\w+)\}", battuta[trovato.end() :]
             )
             testo = davanti + (str(valore) if segue else in_monete(valore))
         elif parola in RADICI:

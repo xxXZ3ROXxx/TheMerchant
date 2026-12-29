@@ -87,7 +87,6 @@ def controlla(
     messaggio: MessaggioCliente,
     catalogo: list[TipoOggetto],
     correggi_accordi: bool,
-    numeri_passano: bool,
 ) -> Verifica:
     """Il controllo di una risposta. Una forma sbagliata è un errore come gli altri (RNF-9)."""
     if risposta.scheda is None:
@@ -96,7 +95,7 @@ def controlla(
             scheda=None, battuta="", errori=[Errore(regola="forma", messaggio=testo)], correzioni=[]
         )
     try:
-        return verifica(risposta.scheda, trattativa, messaggio, catalogo, correggi_accordi, numeri_passano)
+        return verifica(risposta.scheda, trattativa, messaggio, catalogo, correggi_accordi)
     except Exception as errore:  # noqa: BLE001
         # Un difetto del controllore non deve far arrivare al cliente una scheda non controllata,
         # né fermare la trattativa: la scheda si scarta e l'errore resta scritto nell'archivio.
@@ -152,7 +151,8 @@ def fai_turno(
     Se Mistral non risponde solleva ModelloNonDisponibile e la trattativa resta com'era: è un guasto,
     non un errore del mercante. correggi_accordi è spiegato in controllore.verifica.
     Con accordi_da_confermare un «accetta» del mercante non chiude: il cliente potrebbe non aver detto di sì,
-    e la trattativa resta aperta finché non lo conferma con il_cliente_accetta o va avanti a parlare.
+    e la trattativa resta aperta finché non lo conferma con il_cliente_accetta o va avanti a parlare. Se il
+    cliente compila le offerte non serve: ha scritto lui che cosa vuole, e un «accetta» chiude subito.
     """
     controlla_aperta(trattativa)
     if messaggio.offerta:
@@ -161,7 +161,13 @@ def fai_turno(
             raise MossaNonValida(problemi)
     prima = trattativa.statistiche
     turno = rispondi(
-        trattativa, messaggio, catalogo, client, etichette or {}, correggi_accordi, accordi_da_confermare
+        trattativa,
+        messaggio,
+        catalogo,
+        client,
+        etichette or {},
+        correggi_accordi,
+        accordi_da_confermare and not trattativa.compilate,
     )
     if registro:
         registro.aggiungi_turno(trattativa, messaggio, turno, prima)
@@ -231,22 +237,19 @@ def rispondi(
     numero = len(trattativa.scambi) + 1
     ultimo = trattativa.ultimo_turno()
     stallo = in_stallo(trattativa.distanze(messaggio))
-    etichetta = etichetta_cache(trattativa.scenario.mercante)
+    etichetta = etichetta_cache(trattativa.scenario.mercante, trattativa.compilate)
     etichette = {**etichette, "turno": numero}
     risposte: list[RispostaModello] = []
     controlli: list[Controllo] = []
     capita: Offerta | None = None
     riletto = False
-    avvisato = False
     errore = None
     for tentativo in range(1, TENTATIVI + 1):
         richiesta = componi(trattativa, messaggio, catalogo, stallo=stallo, errore=errore)
-        risposta = client.compila_scheda(richiesta, etichetta, {**etichette, "tentativo": tentativo})
-        # Un numero che può sembrare un prezzo si fa riscrivere una volta sola, e mai all'ultimo tentativo:
-        # può confondere una frase, ma non basta a chiudere una trattativa (RF-4.4).
-        numeri_passano = avvisato or tentativo == TENTATIVI
-        esito = controlla(risposta, trattativa, messaggio, catalogo, correggi_accordi, numeri_passano)
-        avvisato = avvisato or any(sbaglio.regola == "numero" for sbaglio in esito.errori)
+        risposta = client.compila_scheda(
+            richiesta, etichetta, {**etichette, "tentativo": tentativo}, trattativa.compilate
+        )
+        esito = controlla(risposta, trattativa, messaggio, catalogo, correggi_accordi)
         capita = offerta_a_voce(risposta.scheda, messaggio, trattativa, catalogo) or capita
         problemi = controlla_offerta(capita, trattativa.scenario, catalogo) if capita else []
         if problemi and not riletto and tentativo < TENTATIVI and ripete_il_mercante(capita, trattativa):

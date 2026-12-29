@@ -14,15 +14,20 @@ from mistralai.extra import response_format_from_pydantic_model
 from pydantic import BaseModel, Field, ValidationError
 
 from archivio import InvioFallito, Raccolta, adesso
-from scheda import Scheda, SchedaScritta
+from scheda import Scheda, SchedaScritta, SchedaSenzaLettura
 
-MODELLO_MERCANTE = "zai-glm-5-3"
+# I modelli che possono interpretare il mercante, con il nome da mostrare. Si sceglie a ogni trattativa.
+MERCANTI = {"deepseek-v4-1-flash-1017": "DeepSeek V4.1 Flash", "zai-glm-5-3": "GLM-5.3"}
+# Quello proposto se non si sceglie.
+MODELLO_MERCANTE = next(iter(MERCANTI))
 
 # Va scritto sempre: se manca, ogni modello usa il suo livello, e Large 4 parte da quello alto,
 # che scrive più token e costa di più.
 RAGIONAMENTO = "low"
 # Una protezione contro le risposte senza fine: un turno tipico ne scrive circa 750.
 TOKEN_MASSIMI = 4000
+# DeepSeek ragiona di più: con 4000 token 4 risposte su 322 si interrompevano a metà.
+TOKEN_DI_CHI_RAGIONA = {"deepseek-v4-1-flash-1017": 8000}
 SECONDI_MASSIMI = 60
 
 INVII_MASSIMI = 5
@@ -54,7 +59,14 @@ PREZZI = {
     "zai-glm-5-3": Prezzo(1.40, 0.14, 4.40),
     "mistral-large-4-0": Prezzo(0.70, 0.07, 2.10),
     "mistral-5-flash": Prezzo(0.21, 0.025, 0.60),
+    # Aggiunto con il confronto tra modelli del 27 dicembre.
+    "deepseek-v4-1-flash-1017": Prezzo(0.30, 0.007, 1.20),
 }
+
+
+def token_massimi(modello: str) -> int:
+    """Quanti token può scrivere al massimo in una risposta, ragionamento compreso."""
+    return TOKEN_DI_CHI_RAGIONA.get(modello, TOKEN_MASSIMI)
 
 
 class ModelloNonDisponibile(Exception):
@@ -151,18 +163,25 @@ def senza_descrizioni(schema: dict | list) -> dict | list:
     }
 
 
-def formato_scheda() -> dict:
+def formato_scheda(compilate: bool = False) -> dict:
     """La forma che Mistral impone alla risposta, ricavata dalla classe SchedaScritta.
+
+    Con le offerte compilate dal cliente manca il campo in cui il modello le ricaverebbe dalle parole.
 
     Pydantic ci copia le docstring delle classi: sono note per chi legge il codice, e il modello
     ne trarrebbe indicazioni che nessuno ha deciso, per esempio che le truffe si contano.
     """
-    return senza_descrizioni(response_format_from_pydantic_model(SchedaScritta))
+    return senza_descrizioni(
+        response_format_from_pydantic_model(SchedaSenzaLettura if compilate else SchedaScritta)
+    )
 
 
-def leggi_scheda(testo: str) -> tuple[Scheda | None, str | None]:
+def leggi_scheda(testo: str, compilate: bool = False) -> tuple[Scheda | None, str | None]:
     """La scheda scritta dal modello, oppure l'elenco di ciò che non va nella sua forma."""
     try:
+        if compilate:
+            campi = dict(SchedaSenzaLettura.model_validate_json(testo))
+            return SchedaScritta(offerta_del_cliente=None, **campi).in_scheda(), None
         return SchedaScritta.model_validate_json(testo).in_scheda(), None
     except ValidationError as errore:
         problemi = []
@@ -219,8 +238,11 @@ class ClientModelli:
         messaggi: list[dict[str, str]],
         etichetta_cache: str | None = None,
         etichette: dict[str, str | int] | None = None,
+        compilate: bool = False,
     ) -> RispostaModello:
         """Chiede al mercante la scheda del turno. Se la forma è sbagliata non ripete la chiamata.
+
+        compilate dice se il cliente compila le sue offerte: la scheda ha un campo in meno.
 
         L'etichetta, uguale per le richieste con le stesse istruzioni, aiuta Mistral a riprendere
         dalla cache l'inizio già visto, che così si paga un decimo. Le etichette, come il turno e il seme,
@@ -228,7 +250,9 @@ class ClientModelli:
         """
         # chat.parse farebbe da sola la lettura, ma davanti a una scheda scritta male solleva un errore
         # e perde testo e token, che sono già pagati.
-        return self._chiedi_e_salva(messaggi, formato_scheda(), etichetta_cache, etichette)
+        return self._chiedi_e_salva(
+            messaggi, formato_scheda(compilate), etichetta_cache, etichette, compilate
+        )
 
     def scrivi_congedo(
         self, messaggi: list[dict[str, str]], etichette: dict[str, str | int] | None = None
@@ -247,9 +271,10 @@ class ClientModelli:
         formato: dict | None,
         etichetta_cache: str | None,
         etichette: dict[str, str | int] | None,
+        compilate: bool = False,
     ) -> RispostaModello:
         """L'unica strada per arrivare a Mistral: ciò che torna, o l'errore, si salva prima di usarlo."""
-        parametri = {"reasoning_effort": RAGIONAMENTO, "max_tokens": TOKEN_MASSIMI}
+        parametri = {"reasoning_effort": RAGIONAMENTO, "max_tokens": token_massimi(self.modello)}
         if self.temperatura is not None:
             parametri["temperature"] = self.temperatura
         if etichetta_cache:
@@ -259,7 +284,7 @@ class ClientModelli:
         try:
             risposta = self._chiedi(messaggi, formato, parametri)
             if formato and risposta.errore_di_forma is None:
-                risposta.scheda, risposta.errore_di_forma = leggi_scheda(risposta.testo)
+                risposta.scheda, risposta.errore_di_forma = leggi_scheda(risposta.testo, compilate)
         except ModelloNonDisponibile as errore:
             guasto = errore
         if self._raccolta:
@@ -290,7 +315,7 @@ class ClientModelli:
         token = conta_token(consegna.risposta.usage)
         errore = None
         if scelta.finish_reason == "length":
-            errore = f"risposta tagliata al limite di {TOKEN_MASSIMI} token"
+            errore = f"risposta tagliata al limite di {token_massimi(self.modello)} token"
         elif scelta.finish_reason != "stop":
             errore = f"risposta interrotta: {scelta.finish_reason}"
         elif not testo.strip():

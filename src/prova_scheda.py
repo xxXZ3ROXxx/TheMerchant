@@ -12,13 +12,13 @@ from mercante import Mercante, carica_mercante
 from modelli import (
     MODELLO_MERCANTE,
     PREZZI,
-    TOKEN_MASSIMI,
     ClientModelli,
     ModelloNonDisponibile,
     RispostaModello,
     Token,
     costo_in_dollari,
     formato_scheda,
+    token_massimi,
 )
 from mondo import carica_mondo
 from scenario import Scenario, crea_scenario
@@ -51,8 +51,8 @@ il giudizio e il motivo; vuoto se non ce ne sono.
 - variazioni_stato: come cambiano pazienza, fiducia, sospetto e fretta, in punti, e perché.
 - strategia: che cosa vuoi ottenere con questa mossa.
 - azione: accetta, controfferta, rifiuta, conversa, rimanda o caccia.
-- offerta: solo con «accetta» e «controfferta», altrimenti null. Gli oggetti si indicano con il loro id; \
-in chi_paga c'è chi mette le monete: cliente, mercante o nessuno.
+- offerta: solo con «accetta» e «controfferta», altrimenti null. Ha due lati, tu_metti e \
+il_cliente_mette, ognuno con i suoi oggetti, indicati con il loro id, e le monete di chi le dà.
 - valori_dichiarati: gli oggetti di cui dici a voce il valore, con le monete; vuoto se non lo fai.
 - appunto: in una frase, che cosa vuoi ricordare al prossimo turno.
 - battuta: che cosa dici al cliente.
@@ -150,7 +150,7 @@ if __name__ == "__main__":
         for seme, (frase, quota) in enumerate(FRASI[: scelte.chiamate], start=1)
     ]
     previsto = sum(costo_previsto(modello, richieste, 750) for modello in scelte.modelli)
-    massimo = sum(costo_previsto(modello, richieste, TOKEN_MASSIMI) for modello in scelte.modelli)
+    massimo = sum(costo_previsto(modello, richieste, token_massimi(modello)) for modello in scelte.modelli)
     print(f"{len(richieste)} chiamate per ogni modello: {', '.join(scelte.modelli)}")
     print(f"Costo previsto {previsto:.2f} $, al massimo {massimo:.2f} $")
     if input("Procedo? (s/N) ").strip().lower() == "s":

@@ -69,9 +69,9 @@ def niente_attese(monkeypatch):
     monkeypatch.setattr(modelli.time, "sleep", lambda secondi: None)
 
 
-def client(rete, raccolta):
+def client(rete, raccolta, modello="zai-glm-5-3"):
     trasporto = httpx2.Client(transport=httpx2.MockTransport(rete))
-    return ClientModelli(raccolta=raccolta, client=Mistral(api_key=CHIAVE_FINTA, client=trasporto))
+    return ClientModelli(modello, raccolta, Mistral(api_key=CHIAVE_FINTA, client=trasporto))
 
 
 def test_ogni_risposta_si_salva_intera(archivio):

@@ -140,6 +140,26 @@ def test_nome_per_esteso_tra_graffe():
     assert letta("{la spilla di smalto} è bella.") == "La spilla di smalto è bella."
 
 
+@pytest.mark.parametrize(
+    ("monete", "piena", "vuota"),
+    [(320, "monete_che_ricevi", "monete_che_dai"), (-320, "monete_che_dai", "monete_che_ricevi")],
+)
+def test_le_monete_hanno_il_nome_della_loro_direzione(monete, piena, vuota):
+    valori = valori_segnaposto(VENDITA.model_copy(update={"monete": monete}), None, [], CATALOGO)
+    assert valori[piena] == 320
+    # Il modello che scambia le parti usa una somma che non c'è, e la battuta torna indietro.
+    assert vuota not in valori
+    sistemata = sistema(f"Allora {{{vuota}}}.", valori, CATALOGO, set())
+    assert sistemata.senza_valore == [f"{{{vuota}}}"]
+
+
+def test_da_una_somma_all_altra_con_i_nomi_della_scheda():
+    prima = VENDITA.model_copy(update={"monete": 400})
+    valori = valori_segnaposto(VENDITA, None, [], CATALOGO, prima=prima)
+    sistemata = sistema("Da {monete_che_ricevi} scendo a {monete_che_ricevi}.", valori, CATALOGO, set())
+    assert riempi(sistemata.testo, valori) == "Da 400 scendo a 320 monete."
+
+
 @pytest.mark.parametrize("segnaposto", ["{prezzo_cliente}", "{oggetti_tuoi}", "{valore_tenda}"])
 def test_segnaposto_senza_un_valore(segnaposto):
     # Il cliente non ha offerto niente, e in una vendita non ci sono oggetti suoi.
@@ -173,7 +193,7 @@ def test_somme_scritte_a_mano(scritta, contata, diverse):
 
 
 def test_la_somma_giusta_in_cifre_torna_tra_graffe():
-    assert corretta("Te la lascio a 320 monete.").testo == "Te la lascio a {prezzo}."
+    assert corretta("Te la lascio a 320 monete.").testo == "Te la lascio a {monete_che_ricevi}."
 
 
 def test_numeri_in_lettere():

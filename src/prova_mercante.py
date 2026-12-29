@@ -11,7 +11,7 @@ from archivio import Raccolta, Scopo, Tema
 from battuta import con_articolo
 from giornata import carica_elenchi
 from mercante import Mercante, carica_mercante
-from modelli import MODELLO_MERCANTE, PREZZI, TOKEN_MASSIMI, ClientModelli, ModelloNonDisponibile
+from modelli import MODELLO_MERCANTE, PREZZI, ClientModelli, ModelloNonDisponibile, token_massimi
 from mondo import Mondo, carica_mondo
 from offerta import Offerta
 from prova_scheda import costo_previsto
@@ -200,7 +200,9 @@ def svolgi(prova: Prova, mondo: Mondo, client: ClientModelli, disponibili: float
             break
         # Il caso peggiore: tutti i tentativi e il congedo, ognuno lungo quanto il massimo.
         richiesta = componi(trattativa, messaggio, mondo.catalogo)
-        peggiore = (TENTATIVI + 1) * costo_previsto(client.modello, [richiesta], TOKEN_MASSIMI)
+        peggiore = (TENTATIVI + 1) * costo_previsto(
+            client.modello, [richiesta], token_massimi(client.modello)
+        )
         if sum(turno.costo() for turno in turni) + peggiore > disponibili:
             return turni, False
         etichette = {"prova": nome, "seme": trattativa.scenario.seme}

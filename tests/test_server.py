@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 
 import partita as partita_modulo
 from archivio import leggi_contesto
+from modelli import MERCANTI, MODELLO_MERCANTE
 from osserva import si_conta
 from pagina import id_salvata
 from partita import PAGINA
@@ -30,7 +31,7 @@ def pagina(archivio):  # noqa: F811
 
     def crea(*voci):
         finta = rete(*voci)
-        app = crea_app(archivio, lambda raccolta: client(finta, raccolta))
+        app = crea_app(archivio, lambda raccolta, modello: client(finta, raccolta, modello))
         browser = TestClient(app, base_url=f"http://{INDIRIZZO}")
         browser.rete = finta
         return browser
@@ -247,3 +248,18 @@ def test_la_pagina_non_contiene_la_chiave_e_non_carica_niente_da_fuori(pagina):
             assert "https://" not in testo
             # I testi entrano come testo: con innerHTML un messaggio potrebbe contenere codice.
             assert "innerHTML" not in testo
+
+
+def test_si_sceglie_chi_interpreta_il_mercante(pagina, archivio):  # noqa: F811
+    browser = pagina(SALUTO, SALUTO, SALUTO)
+    proposti = browser.get("/modelli").json()
+    assert [voce["id"] for voce in proposti] == list(MERCANTI)
+    for scelto, usato in (({}, MODELLO_MERCANTE), ({"modello": "zai-glm-5-3"}, "zai-glm-5-3")):
+        nuova = comincia(browser, **scelto)
+        assert nuova["modello"] == MERCANTI[usato]
+        assert di(browser, nuova, "Buongiorno!").json()["modello"] == MERCANTI[usato]
+        # Il modello scelto è quello che riceve la richiesta, ed è scritto nel registro.
+        assert browser.rete.richieste[-1]["model"] == usato
+        assert leggi(trattative(archivio)[-1]).partenza.modello == usato
+    assert {voce["modello"] for voce in browser.get("/registri").json()} == set(MERCANTI.values())
+    assert browser.post("/trattative", json={"modello": "un-altro"}).status_code == 422

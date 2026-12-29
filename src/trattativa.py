@@ -32,8 +32,8 @@ class MessaggioCliente(BaseModel):
     """Ciò che il cliente manda in un turno."""
 
     testo: str
-    # Solo se è già compilata, come nei copioni delle prove. Chi parla e basta non la scrive: la capisce il
-    # mercante, e sta nella sua scheda.
+    # Solo se il cliente l'ha compilata, o nei copioni delle prove. Chi parla e basta non la scrive: la
+    # capisce il mercante, e sta nella sua scheda.
     offerta: Offerta | None = None
 
 
@@ -57,14 +57,17 @@ class Trattativa(BaseModel):
 
     scenario: Scenario
     statistiche: Statistiche
+    # Come fa le offerte il cliente: le compila, oppure le dice e il mercante le ricava dalle parole. Si
+    # sceglie all'inizio e non cambia, perché il mercante riceve istruzioni e scheda diverse.
+    compilate: bool = False
     scambi: list[Scambio] = []
     # Manca finché la trattativa è aperta.
     esito: Esito | None = None
 
     @classmethod
-    def comincia(cls, scenario: Scenario) -> Self:
+    def comincia(cls, scenario: Scenario, compilate: bool = False) -> Self:
         """Una trattativa nuova, con una copia delle statistiche del giorno: quelle dello scenario restano."""
-        return cls(scenario=scenario, statistiche=scenario.statistiche.model_copy())
+        return cls(scenario=scenario, statistiche=scenario.statistiche.model_copy(), compilate=compilate)
 
     def aggiungi(self, messaggio: MessaggioCliente, scheda: Scheda) -> None:
         """Chiude un turno: conserva lo scambio e applica le variazioni scelte dal mercante."""

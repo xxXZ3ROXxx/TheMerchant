@@ -13,17 +13,22 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
+from economia import Intervallo, saldo_al_centro
 from offerta import Offerta
 from registro import Registrata, RigaTurno, leggi, trattative
+from viste import stime_del_mercante
 
-# «Da {prezzo_di_prima} scendo a {prezzo}», in qualunque ordine dentro la stessa frase.
-DA_UN_PREZZO_ALL_ALTRO = r"\{prezzo_di_prima\}[^.!?]*\{prezzo\}|\{prezzo\}[^.!?]*\{prezzo_di_prima\}"
+# «Da {prezzo_di_prima} scendo a {monete_che_ricevi}», in qualunque ordine dentro la stessa frase.
+ADESSO = r"\{(?:prezzo|monete_che_dai|monete_che_ricevi)\}"
+DA_UN_PREZZO_ALL_ALTRO = rf"\{{prezzo_di_prima\}}[^.!?]*{ADESSO}|{ADESSO}[^.!?]*\{{prezzo_di_prima\}}"
 DICE_CHE_SCENDE = r"\b(?:scend|sces|cal[oa]\b|calat|abbass)\w*"
 ULTIMA_PAROLA = (
     r"\bultim[oa]\s+(?:passo|volta|parola|prezzo|offerta|movimento)|\bqui (?:chiudo|mi fermo)|\blì mi fermo"
 )
 # Quante parole di fila devono tornare uguali per parlare di ripetizione.
 PAROLE_DI_FILA = 3
+# Un'offerta è un passo indietro se per il cliente peggiora di più di questa parte del suo valore.
+PASSO_INDIETRO = 0.05
 
 
 class Osservato(BaseModel):
@@ -35,6 +40,8 @@ class Osservato(BaseModel):
     # Chiede più di prima per gli stessi oggetti; il secondo elenco è quando intanto dice di scendere.
     rincari: list[int] = []
     rincari_negati: list[int] = []
+    # Propone al cliente qualcosa di peggio della propria offerta di prima, contando anche gli oggetti.
+    passi_indietro: list[int] = []
     da_un_prezzo_all_altro: list[int] = []
     # Dice che è l'ultima offerta; il secondo elenco è quando poi chiede di meno per gli stessi oggetti.
     ultime_parole: list[int] = []
@@ -98,6 +105,7 @@ def osserva(file: Path) -> Osservato:
     # Un turno bloccato non ha una battuta sua: quella del congedo non è una mossa della trattativa.
     mosse = [riga for riga in registrata.turni if riga.scheda]
     osserva_prezzi(mosse, visto)
+    osserva_direzione(mosse, stime_del_mercante(registrata.partenza.scenario), visto)
     chiusa = registrata.fine and registrata.fine.esito == "accordo"
     visto.accordi_negati = [
         riga.numero
@@ -112,6 +120,20 @@ def osserva(file: Path) -> Osservato:
             visto.sequenze.update(sue & gia_usate)
         gia_usate |= sue
     return visto
+
+
+def osserva_direzione(mosse: list[RigaTurno], stime: dict[str, Intervallo], visto: Osservato) -> None:
+    """Quando il mercante torna indietro: si conta soltanto, perché può essere una scelta."""
+    prima: float | None = None
+    for riga in mosse:
+        offerta = riga.scheda.offerta
+        if not offerta or riga.scheda.azione != "controfferta":
+            continue
+        adesso = saldo_al_centro(offerta, stime)
+        valore = sum(sum(stime[nome]) / 2 for nome in offerta.oggetti_mercante + offerta.oggetti_cliente)
+        if prima is not None and adesso - prima > PASSO_INDIETRO * valore:
+            visto.passi_indietro.append(riga.numero)
+        prima = adesso
 
 
 def osserva_prezzi(mosse: list[RigaTurno], visto: Osservato) -> None:
@@ -142,6 +164,7 @@ def osserva_prezzi(mosse: list[RigaTurno], visto: Osservato) -> None:
 VOCI = {
     "rincari": "rincara",
     "rincari_negati": "rincara dicendo che scende",
+    "passi_indietro": "peggiora la sua offerta",
     "da_un_prezzo_all_altro": "«da un prezzo a un altro»",
     "ultime_parole": "dice che è l'ultima offerta",
     "non_mantenute": "e poi chiede di meno",

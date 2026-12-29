@@ -132,12 +132,11 @@ def valore_offerta(
         for id_esemplare in offerta.oggetti_cliente
     ]
     # Sommare intervalli vuol dire sommare tra loro gli estremi bassi e tra loro gli alti.
-    # Le monete negative, quando paga il mercante, entrano da sole nella somma.
-    cede = (sum(basso for basso, _ in ceduti), sum(alto for _, alto in ceduti))
-    riceve = (
-        offerta.monete + sum(basso for basso, _ in ricevuti),
-        offerta.monete + sum(alto for _, alto in ricevuti),
-    )
+    # Le monete stanno dalla parte di chi le mette. Tolte da ciò che il mercante riceve davano lo stesso
+    # saldo, ma lui leggeva che l'oggetto del cliente valeva meno, e poi le contava un'altra volta.
+    pagate, incassate = max(0, -offerta.monete), max(0, offerta.monete)
+    cede = (pagate + sum(basso for basso, _ in ceduti), pagate + sum(alto for _, alto in ceduti))
+    riceve = (incassate + sum(basso for basso, _ in ricevuti), incassate + sum(alto for _, alto in ricevuti))
     return cede, riceve
 
 
@@ -149,9 +148,7 @@ def soglia_rispettata(offerta: Offerta, stime: dict[str, Intervallo], aumenti: d
     quando vende e quando compra.
     """
     cede, riceve = valore_offerta(offerta, stime, aumenti)
-    # In valore_offerta le monete pagate sono già tolte da ciò che riceve: qui passano dall'altra parte.
-    pagate = max(0, -offerta.monete)
-    return riceve[0] + pagate >= QUOTA_SOGLIA * (cede[0] + pagate)
+    return riceve[0] >= QUOTA_SOGLIA * cede[0]
 
 
 def saldo_al_centro(offerta: Offerta, stime: dict[str, Intervallo]) -> float:

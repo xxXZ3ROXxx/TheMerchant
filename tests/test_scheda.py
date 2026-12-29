@@ -52,8 +52,14 @@ def test_azione_inventata_rifiutata():
         Scheda.model_validate(scheda_con(azione="chiude"))
 
 
-def test_quattro_oggetti_rifiutati():
-    troppi = {**OFFERTA, "oggetti_mercante": ["lanterna", "corda", "tenda", "quarzo"]}
+def test_quanti_oggetti_per_parte():
+    sei = ["lanterna", "corda", "tenda", "quarzo", "ambra", "sella"]
+    piena = {**OFFERTA, "oggetti_mercante": sei}
+    assert (
+        Scheda.model_validate(scheda_con(azione="controfferta", offerta=piena)).offerta.oggetti_mercante
+        == sei
+    )
+    troppi = {**OFFERTA, "oggetti_mercante": [*sei, "vaso_dipinto"]}
     with pytest.raises(ValidationError, match="oggetti_mercante"):
         Scheda.model_validate(scheda_con(azione="controfferta", offerta=troppi))
 
@@ -84,21 +90,26 @@ def test_giudizi_ammessi():
         Scheda.model_validate(scheda_con(affermazioni=[{**affermazione, "giudizio": "forse"}]))
 
 
-@pytest.mark.parametrize(
-    ("chi_paga", "monete", "attese"), [("cliente", 450, 450), ("mercante", 450, -450), ("nessuno", 0, 0)]
-)
-def test_chi_paga_decide_il_segno(chi_paga, monete, attese):
-    # Il modello scrive chi mette le monete: con il segno sbagliava quando a pagare era lui.
-    scritta = OffertaScritta(
-        oggetti_mercante=["rete_pesca"], oggetti_cliente=["arco_corto"], chi_paga=chi_paga, monete=monete
-    )
+def lati(mie, sue):
+    """Una rete contro un arco, con queste monete sui due lati."""
+    return {
+        "tu_metti": {"oggetti": ["rete_pesca"], "monete_che_dai": mie},
+        "il_cliente_mette": {"oggetti": ["arco_corto"], "monete_che_ricevi": sue},
+    }
+
+
+@pytest.mark.parametrize(("mie", "sue", "attese"), [(0, 450, 450), (450, 0, -450), (0, 0, 0)])
+def test_le_monete_stanno_sul_lato_di_chi_le_da(mie, sue, attese):
+    scritta = OffertaScritta.model_validate(lati(mie, sue))
     assert scritta.in_offerta().monete == attese
     assert OffertaScritta.da(scritta.in_offerta()) == scritta
 
 
-def test_se_nessuno_paga_non_ci_sono_monete():
-    with pytest.raises(ValidationError, match="le monete sono 0"):
-        OffertaScritta(oggetti_mercante=["sella"], oggetti_cliente=[], chi_paga="nessuno", monete=30)
+def test_le_monete_non_stanno_su_tutti_e_due_i_lati():
+    with pytest.raises(ValidationError, match="uno solo dei due"):
+        OffertaScritta.model_validate(lati(30, 50))
+    with pytest.raises(ValidationError, match="monete"):
+        OffertaScritta.model_validate(lati(-30, 0))
 
 
 def test_la_scheda_scritta_torna_uguale():
