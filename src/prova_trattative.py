@@ -20,10 +20,9 @@ from battuta import con_articolo, in_vista
 from cliente_regole import MossaNonValida, controlla_accettazione
 from giornata import carica_elenchi
 from mercante import carica_mercante
-from modelli import MODELLO_MERCANTE, ClientModelli, ModelloNonDisponibile, token_massimi
+from modelli import MODELLO_MERCANTE, ClientModelli, ModelloNonDisponibile
 from mondo import Mondo, carica_mondo
 from offerta import OGGETTI_MASSIMI, Offerta
-from prova_scheda import costo_previsto
 from registro import (
     Registrata,
     Registro,
@@ -37,7 +36,7 @@ from richiesta import componi, in_monete
 from rivedi import detto_dal_mercante, dialogo, finale
 from scenario import crea_scenario
 from trattativa import MessaggioCliente, Trattativa
-from turno import TENTATIVI, fai_turno, il_cliente_accetta, il_cliente_se_ne_va
+from turno import costo_massimo, fai_turno, il_cliente_accetta, il_cliente_se_ne_va
 from vista_cliente import che_cosa_sai, oggetti
 from viste import VistaCliente, vista_cliente
 
@@ -121,7 +120,9 @@ def prepara(ambiente: Ambiente, interprete: str, massimo: float) -> InCorso:
     mercante, elenchi = carica_mercante(mondo), carica_elenchi(mondo)
     in_corso = InCorso(massimo=massimo, raccolte={})
     for nome, ritratto in CLIENTI.items():
-        trattativa = Trattativa.comincia(crea_scenario(ritratto.seme, mondo, mercante, elenchi))
+        scenario = crea_scenario(ritratto.seme, mondo, mercante, elenchi)
+        # Il comando ha un'opzione per ogni parte dell'offerta: chi fa il cliente la compila sempre.
+        trattativa = Trattativa.comincia(scenario, compilate=True)
         raccolta = Raccolta(
             Scopo(
                 titolo=f"Trattativa intera {nome}",
@@ -213,11 +214,7 @@ def gioca(nome: str, mossa: argparse.Namespace, ambiente: Ambiente) -> str:
             il_cliente_se_ne_va(trattativa, registro, mossa.testo)
         else:
             messaggio = MessaggioCliente(testo=mossa.testo, offerta=compila_offerta(mossa))
-            richiesta = componi(trattativa, messaggio, mondo.catalogo)
-            # Il caso peggiore: tutti i tentativi e il congedo, ognuno lungo quanto il massimo.
-            peggiore = (TENTATIVI + 1) * costo_previsto(
-                MODELLO_MERCANTE, [richiesta], token_massimi(MODELLO_MERCANTE)
-            )
+            peggiore = costo_massimo(MODELLO_MERCANTE, componi(trattativa, messaggio, mondo.catalogo))
             if not aspetta_i_soldi(archivio, in_corso, nome, peggiore):
                 raise SystemExit("FERMO: la spesa massima è raggiunta. Non mandare altri comandi.")
             client = ambiente.crea_client(raccolta)

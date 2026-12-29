@@ -1,5 +1,6 @@
 # Prove sul comando con cui si giocano le trattative vere: qui il modello è finto e l'archivio temporaneo.
 
+import json
 from argparse import Namespace
 
 import pytest
@@ -22,14 +23,16 @@ from prova_trattative import (
 )
 from registro import leggi, ricostruisci
 from test_archivio import archivio, client, comune  # noqa: F401
-from test_modelli import ReteFinta, risposta_ok
+from test_modelli import TURNO_ESEMPIO, ReteFinta, risposta_ok
 from test_turno import MONDO
 from viste import aumenti_del_mercante
 
 
 @pytest.fixture
 def ambiente(archivio):  # noqa: F811
-    rete = ReteFinta(*[risposta_ok(cache=5000)] * 10)
+    # Qui il cliente compila le offerte: nella scheda manca il campo in cui il mercante le ricaverebbe.
+    scheda = {nome: valore for nome, valore in TURNO_ESEMPIO.items() if nome != "offerta_del_cliente"}
+    rete = ReteFinta(*[risposta_ok(testo=json.dumps(scheda), cache=5000)] * 10)
     return Ambiente(MONDO, archivio, lambda raccolta: client(rete, raccolta, MODELLO_MERCANTE))
 
 
@@ -98,6 +101,7 @@ def test_un_turno_poi_l_uscita(pronte):
     assert leggi_contesto(raccolta).fine
     assert leggi_contesto(raccolta).riepilogo[MODELLO_MERCANTE].chiamate == 1
     assert leggi(registro_di(pronte)).fine.esito == "uscita del cliente"
+    assert leggi(registro_di(pronte)).partenza.compilate
     assert not registro_di(pronte).with_suffix(LUCCHETTO).exists()
 
 

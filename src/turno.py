@@ -12,7 +12,13 @@ from cliente_regole import MossaNonValida, controlla_accettazione, controlla_off
 from controllore import Errore, Verifica, conosciuti, lettura_sbagliata, verifica, verifica_congedo
 from economia import in_stallo
 from istruzioni import etichetta_cache
-from modelli import ClientModelli, ModelloNonDisponibile, RispostaModello
+from modelli import (
+    ClientModelli,
+    ModelloNonDisponibile,
+    RispostaModello,
+    costo_previsto,
+    token_massimi,
+)
 from mondo import TipoOggetto
 from offerta import Offerta
 from richiesta import componi, componi_congedo
@@ -40,6 +46,11 @@ RILEGGI = (
 SENZA_OFFERTA = "Nessuna offerta nuova"
 
 ESITI = {"accetta": "accordo", "caccia": "cliente cacciato", "rimanda": "trattativa rimandata"}
+
+
+def costo_massimo(modello: str, richiesta: list[dict[str, str]]) -> float:
+    """I dollari di un turno nel caso peggiore: tutti i tentativi e il congedo, ognuno lungo al massimo."""
+    return (TENTATIVI + 1) * costo_previsto(modello, [richiesta], token_massimi(modello))
 
 
 class Controllo(BaseModel):
@@ -224,6 +235,20 @@ def controlla_aperta(trattativa: Trattativa) -> None:
         raise ValueError(f"la trattativa è già chiusa: {trattativa.esito}")
 
 
+def sotto_la_battuta(scheda: Scheda, trattativa: Trattativa, catalogo: list[TipoOggetto]) -> str | None:
+    """L'offerta vera, scritta dal codice; manca solo se il mercante ha chiuso senza un accordo."""
+    if scheda.offerta:
+        inizio = "Accordo" if scheda.azione == "accetta" else "Offerta"
+        if trattativa.da_confermare():
+            inizio = "Accordo da confermare"
+        return f"{inizio}: {in_vista(scheda.offerta, catalogo)}"
+    if trattativa.esito:
+        return None
+    ultima = trattativa.ultima_del_mercante()
+    # Nelle chiacchiere il mercante ripete spesso il suo prezzo: il cliente deve sapere che vale ancora.
+    return f"{SENZA_OFFERTA}: {ancora_valida(ultima, catalogo)}" if ultima else SENZA_OFFERTA
+
+
 def rispondi(
     trattativa: Trattativa,
     messaggio: MessaggioCliente,
@@ -298,21 +323,11 @@ def rispondi(
         # Rimandata perché erano finiti i turni, non perché il mercante aveva fretta.
         per_durata = ultimo and scheda.azione == "rimanda" and not trattativa.statistiche.uscita_obbligata()
         trattativa.chiudi("chiusura dopo 30 turni" if per_durata else ESITI[scheda.azione])
-    offerta = None if trattativa.esito else SENZA_OFFERTA
-    ultima = trattativa.ultima_del_mercante()
-    if offerta and ultima:
-        # Nelle chiacchiere il mercante ripete spesso il suo prezzo: il cliente deve sapere che vale ancora.
-        offerta = f"{SENZA_OFFERTA}: {ancora_valida(ultima, catalogo)}"
-    if scheda.offerta:
-        inizio = "Accordo" if scheda.azione == "accetta" else "Offerta"
-        if trattativa.da_confermare():
-            inizio = "Accordo da confermare"
-        offerta = f"{inizio}: {in_vista(scheda.offerta, catalogo)}"
     return Turno(
         numero=numero,
         scheda=scheda,
         battuta=esito.battuta,
-        offerta=offerta,
+        offerta=sotto_la_battuta(scheda, trattativa, catalogo),
         risposte=risposte,
         controlli=controlli,
         stallo=stallo,

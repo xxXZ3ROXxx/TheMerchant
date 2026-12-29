@@ -365,12 +365,12 @@ def descrivi(contesto: Contesto) -> str:
         )
     if contesto.controlli:
         c = contesto.controlli
-        righe.append(f"- Controllore: {c.schede} schede, {c.scartate} scartate{a_parole(c.errori)}")
-        righe.append(f"- Corretti dal codice: {sum(c.correzioni.values())}{a_parole(c.correzioni)}")
+        righe.append(f"- Controllore: {c.schede} schede, {c.scartate} scartate{tra_parentesi(c.errori)}")
+        righe.append(f"- Corretti dal codice: {sum(c.correzioni.values())}{tra_parentesi(c.correzioni)}")
     return "\n".join(righe)
 
 
-def a_parole(conteggi: dict[str, int]) -> str:
+def tra_parentesi(conteggi: dict[str, int]) -> str:
     """« (soglia 1, battuta 2)», oppure niente se non c'è nulla da contare."""
     return f" ({', '.join(f'{nome} {quanti}' for nome, quanti in conteggi.items())})" if conteggi else ""
 
@@ -431,8 +431,15 @@ def copia_raccolta(raccolta: Path, destinazione: Path) -> None:
 
 
 def completa(raccolta: Path) -> bool:
-    """Vero se la raccolta c'è ed è leggibile: senza contesto è una copia rimasta a metà."""
-    return (raccolta / "contesto.json").exists()
+    """Vero se la raccolta c'è e il suo contesto si legge.
+
+    Manca in una copia rimasta a metà; Drive può mostrarlo vuoto finché non l'ha scaricato.
+    """
+    try:
+        leggi_contesto(raccolta)
+    except (OSError, ValueError):
+        return False
+    return True
 
 
 def ripresa_dopo(una: Contesto, altra: Contesto) -> bool:
@@ -460,7 +467,7 @@ def porta_sul_computer(archivio: Archivio, comune: Path) -> None:
     """Porta su questo computer le raccolte degli altri e i contesti cambiati: vale la copia comune."""
     for file in comune.glob("*/contesto.json"):
         comune_sua, mia = file.parent, archivio.cartella / file.parent.name
-        if comune_sua.name.endswith(PARZIALE):
+        if comune_sua.name.endswith(PARZIALE) or not completa(comune_sua):
             continue
         if not completa(mia):
             copia_raccolta(comune_sua, archivio.cartella)
@@ -486,10 +493,12 @@ def sincronizza(archivio: Archivio = ARCHIVIO) -> Path | None:
         if comune:
             porta_nella_comune(archivio, comune)
             porta_sul_computer(archivio, comune)
-    except OSError as errore:
+        contesti = leggi_contesti(archivio)
+    except (OSError, ValueError) as errore:
+        # ValueError: un contesto che Drive non ha ancora scaricato. Restano le raccolte di qui.
         print(f"ATTENZIONE: copia nella cartella comune non riuscita: {errore}")
         comune = None
-    contesti = leggi_contesti(archivio)
+        contesti = [leggi_contesto(file.parent) for file in sorted(archivio.cartella.glob("*/contesto.json"))]
     testo = (
         "# Indice delle prove\n\nSolo i contesti: le risposte stanno nella cartella con lo stesso nome.\n\n"
         + "\n\n".join(descrivi(contesto) for contesto in contesti)

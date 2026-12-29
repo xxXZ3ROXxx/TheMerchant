@@ -215,7 +215,7 @@ Le istruzioni sono state rilette per intero dopo il controllore e il registro, p
 ## 2026-12-28 — Tabella delle prove
 
 - **`prove.md` si riscrive a comando.** Lo fa `mostra_prove.py --tabella`, quando si vogliono pubblicare i numeri nuovi. Prima si riscriveva alla fine di ogni prova, su ogni computer: bastava una trattativa a testa perché Git trovasse due versioni diverse dello stesso file. Raccolte e indice si aggiornano ancora da soli, perché stanno fuori da Git.
-- **Solo le prove finite.** Una trattativa in pausa esiste su un computer solo. Senza, la tabella esce uguale chiunque la scriva.
+- **Solo le prove finite.** Una trattativa ancora aperta esiste su un computer solo. Senza, la tabella esce uguale chiunque la scriva. Quella in pausa c'è: fermandosi il programma l'ha già portata nella cartella comune.
 
 ## 2026-12-29 — Oggetti e conti di un'offerta
 
@@ -277,3 +277,10 @@ Le istruzioni sono state rilette per intero dopo il controllore e il registro, p
 - **«Riprendi» solo dove si può.** Se le istruzioni sono cambiate una trattativa in pausa non può continuare, e l'elenco la dà come interrotta invece di proporla e poi rifiutarla. Dal terminale si riprendono solo quelle a parole.
 - **Sul telefono il banco sta accanto a dove si scrive.** Prima era in cima alla pagina, e dopo qualche turno bisognava risalire tutta la chat. Ora si apre da un pulsante, sopra la chat.
 - **L'elenco delle salvate mostra le partite di persone.** Quelle giocate dalle prove, molte di più, compaiono con una spunta.
+
+## 2026-12-29 — Controllo di tutto il programma
+
+- **Chi compila usa sempre il modo compilato.** Tre programmi di prova davano al mercante offerte già compilate con le istruzioni e la scheda del modo a parole: `prova_trattative.py`, `prova_mercante.py` e `prova_regole.py --compilate`. Misuravano un terzo modo, che nel gioco non esiste. Ora istruzioni e scheda seguono il modo. I risultati salvati prima restano quelli del modo misto.
+- **Un file di Drive a metà non arriva sul computer.** Drive può mostrare un file prima di averlo scaricato. Un contesto vuoto nella cartella comune veniva copiato tra le raccolte locali e da lì in poi fermava indice e tabella. Ora si salta e si avvisa; la prova appena pagata resta salva.
+- **La spesa si stima in un posto solo.** Il costo previsto sta in `modelli.py`, accanto ai prezzi, e il caso peggiore di un turno in `turno.py`: il conto era scritto quattro volte. `prova_regole.py` dice quanto costerà circa la prova e avvisa se la spesa massima può fermarla a metà.
+- **Tolti due programmi.** `prova.py`, la prima chiamata di prova, non salvava la risposta nell'archivio, che è una regola del progetto. `prova_scheda.py` provava la forma della scheda con istruzioni ridotte che non conoscono più tutti i campi.

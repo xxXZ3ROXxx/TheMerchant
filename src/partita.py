@@ -19,15 +19,14 @@ from economia import Intervallo
 from giornata import carica_elenchi
 from istruzioni import etichetta_cache
 from mercante import carica_mercante
-from modelli import MODELLO_MERCANTE, ClientModelli, token_massimi
+from modelli import MODELLO_MERCANTE, ClientModelli
 from mondo import Esemplare, Mondo
 from offerta import Offerta
-from prova_scheda import costo_previsto
 from registro import Registrata, Registro, RigaTurno, leggi, occupa, trattative
 from richiesta import componi
 from scenario import Scenario, crea_scenario
 from trattativa import TURNI_MASSIMI, Esito, MessaggioCliente, Trattativa
-from turno import TENTATIVI, fai_turno, il_cliente_accetta, il_cliente_se_ne_va
+from turno import costo_massimo, fai_turno, il_cliente_accetta, il_cliente_se_ne_va
 from viste import aumenti_del_mercante, stime_del_mercante
 
 FILE_SITUAZIONI = Path(__file__).resolve().parent.parent / "dati" / "situazioni.json"
@@ -117,10 +116,9 @@ class Partita:
         return MessaggioCliente(testo=testo, offerta=offerta)
 
     def bastano_i_soldi(self, messaggio: MessaggioCliente) -> bool:
-        """Vero se il turno sta nella spesa massima anche con tutti i tentativi, ognuno lungo al massimo."""
+        """Vero se il turno sta nella spesa massima anche nel caso peggiore."""
         richiesta = componi(self.trattativa, messaggio, self.mondo.catalogo)
-        peggiore = (TENTATIVI + 1) * costo_previsto(self.modello, [richiesta], token_massimi(self.modello))
-        return self.speso() + peggiore <= self.massimo
+        return self.speso() + costo_massimo(self.modello, richiesta) <= self.massimo
 
     def manda(self, messaggio: MessaggioCliente) -> RigaTurno:
         """Un messaggio e la risposta del mercante, già salvata. Si paga.

@@ -10,11 +10,13 @@ from mistralai.client import Mistral
 import modelli
 from modelli import (
     MERCANTI,
+    MODELLO_MERCANTE,
     PREZZI,
     ClientModelli,
     ModelloNonDisponibile,
     Token,
     costo_in_dollari,
+    costo_previsto,
     formato_scheda,
     token_massimi,
 )
@@ -205,6 +207,14 @@ def test_congedo_senza_scheda():
 def test_costo_del_turno_tipico(modello, cache, atteso):
     costo = costo_in_dollari(modello, Token(entrata=6400, cache=cache, uscita=750))
     assert costo == pytest.approx(atteso, abs=0.00001)
+
+
+def test_la_spesa_si_stima_per_eccesso():
+    # Un messaggio di 3000 caratteri sono circa mille token; lo schema della scheda si aggiunge.
+    richiesta = [{"role": "user", "content": "x" * 3000}]
+    previsto = costo_previsto(MODELLO_MERCANTE, [richiesta], 750)
+    assert previsto > costo_in_dollari(MODELLO_MERCANTE, Token(entrata=1000, cache=0, uscita=750))
+    assert costo_previsto(MODELLO_MERCANTE, [richiesta] * 3, 750) == pytest.approx(3 * previsto)
 
 
 def test_errori_passeggeri_ripetuti(attese):

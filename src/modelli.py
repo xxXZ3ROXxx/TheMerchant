@@ -2,6 +2,7 @@
 # e conta token e costo (RI-7, RF-6.2). Una scheda scritta male non ferma il programma: torna
 # con il suo testo, perché è già pagata e se rifarla lo decide il controllore (RNF-9).
 
+import json
 import os
 import random
 import time
@@ -24,7 +25,9 @@ MODELLO_MERCANTE = next(iter(MERCANTI))
 # Va scritto sempre: se manca, ogni modello usa il suo livello, e Large 4 parte da quello alto,
 # che scrive più token e costa di più.
 RAGIONAMENTO = "low"
-# Una protezione contro le risposte senza fine: un turno tipico ne scrive circa 750.
+# Quanti token scrive il mercante in un turno normale, ragionamento compreso: serve a stimare la spesa.
+TOKEN_TIPICI = 750
+# Una protezione contro le risposte senza fine.
 TOKEN_MASSIMI = 4000
 # DeepSeek ragiona di più: con 4000 token 4 risposte su 322 si interrompevano a metà.
 TOKEN_DI_CHI_RAGIONA = {"deepseek-v4-1-flash-1017": 8000}
@@ -124,6 +127,17 @@ def costo_in_dollari(modello: str, token: Token) -> float:
     nuovi = token.entrata - token.cache
     totale = nuovi * prezzo.entrata + token.cache * prezzo.cache + token.uscita * prezzo.uscita
     return totale / 1_000_000
+
+
+def costo_previsto(modello: str, richieste: list[list[dict[str, str]]], uscita: int) -> float:
+    """Il costo delle chiamate prima di farle, se ogni risposta avesse questi token in uscita."""
+    # In italiano un token vale circa 3 caratteri; anche lo schema della scheda conta come entrata.
+    caratteri_schema = len(json.dumps(formato_scheda()))
+    totale = 0.0
+    for messaggi in richieste:
+        caratteri = caratteri_schema + sum(len(messaggio["content"]) for messaggio in messaggi)
+        totale += costo_in_dollari(modello, Token(entrata=caratteri // 3, cache=0, uscita=uscita))
+    return totale
 
 
 def conta_token(uso: UsageInfo) -> Token:

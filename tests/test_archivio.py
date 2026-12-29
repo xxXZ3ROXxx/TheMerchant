@@ -20,6 +20,7 @@ from archivio import (
     concludi,
     leggi_chiamate,
     leggi_contesti,
+    leggi_contesto,
     leggi_controlli,
     richiesta_intera,
     sincronizza,
@@ -278,6 +279,20 @@ def test_senza_cartella_comune_la_prova_resta_salva(archivio, comune, capsys):
     prova_breve(archivio)
     assert leggi_chiamate(comune / id_raccolta)
     assert leggi_contesti(archivio)[0].trovato == "Le bugie si annotano sempre."
+
+
+@pytest.mark.parametrize("scaricato", ["", '{"id": "di-un-al'])
+def test_un_contesto_a_meta_nella_comune_non_ferma_la_prova(archivio, comune, capsys, scaricato):
+    # Drive può mostrare un file prima di averne scaricato il contenuto.
+    (comune / "di-un-altro").mkdir()
+    (comune / "di-un-altro" / "contesto.json").write_text(scaricato, encoding="utf-8")
+    with Raccolta(SCOPO, archivio) as raccolta:
+        client(ReteFinta(risposta_ok()), raccolta).compila_scheda(MESSAGGI)
+    assert "non riuscita" in capsys.readouterr().out
+    assert leggi_contesto(raccolta.cartella).fine
+    # Il file a metà non arriva qui: rovinerebbe l'indice anche dopo.
+    assert not (archivio.cartella / "di-un-altro").exists()
+    assert raccolta.contesto.id in (archivio.cartella / "INDICE.md").read_text(encoding="utf-8")
 
 
 def test_una_copia_interrotta_si_rifa(archivio, comune, monkeypatch, capsys):

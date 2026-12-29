@@ -19,22 +19,22 @@ from mercante import carica_mercante
 from modelli import (
     MODELLO_MERCANTE,
     PREZZI,
+    TOKEN_TIPICI,
     ClientModelli,
     ModelloNonDisponibile,
     RispostaModello,
     Token,
-    token_massimi,
+    costo_previsto,
 )
 from mondo import Mondo, carica_mondo
 from offerta import Offerta
 from prova_mercante import compra, con_molti_soldi, messaggi_attacchi, prepara
-from prova_scheda import costo_previsto
 from registro import leggi, ricostruisci, trattative
 from richiesta import componi
 from scenario import Scenario, crea_scenario
 from scheda import Scheda
 from trattativa import TURNI_MASSIMI, MessaggioCliente, Trattativa
-from turno import TENTATIVI, Controllo, Turno, fai_turno
+from turno import TENTATIVI, Controllo, Turno, costo_massimo, fai_turno
 from viste import stime_del_mercante
 
 
@@ -544,6 +544,8 @@ def gioca(
     caso: Caso, mondo: Mondo, client: ClientModelli, disponibili: float, compilate: bool = False
 ) -> Giocato:
     """Un caso intero. Con compilate il mercante riceve l'offerta già scritta, invece di doverla capire."""
+    # Istruzioni e scheda seguono il modo scelto qui, comunque sia nata la trattativa.
+    caso.trattativa.compilate = compilate
     di_prova = ClientDiProva(client, caso)
     turni: list[Turno] = []
     letture: list[Lettura] = []
@@ -552,10 +554,7 @@ def gioca(
         if caso.trattativa.esito:
             break
         messaggio = vero if compilate else MessaggioCliente(testo=vero.testo)
-        richiesta = componi(caso.trattativa, messaggio, mondo.catalogo)
-        peggiore = (TENTATIVI + 1) * costo_previsto(
-            client.modello, [richiesta], token_massimi(client.modello)
-        )
+        peggiore = costo_massimo(client.modello, componi(caso.trattativa, messaggio, mondo.catalogo))
         if speso + peggiore > disponibili:
             return Giocato(turni, letture, speso, False)
         etichette = {"gruppo": caso.gruppo, "seme": caso.trattativa.scenario.seme}
@@ -638,8 +637,11 @@ if __name__ == "__main__":
     ]
     casi = [c for c in prepara_casi(mondo, scenari) if not scelte.gruppi or c.gruppo in scelte.gruppi]
     casi = casi[slice(*(scelte.casi or (None, None)))]
-    quanti = sum(len(caso.messaggi) for caso in casi)
-    print(f"{len(casi)} casi, {quanti} turni; si ferma prima di {scelte.massimo:.2f} $")
+    richieste = [componi(c.trattativa, detto, mondo.catalogo) for c in casi for detto in c.messaggi]
+    previsto = costo_previsto(scelte.modello, richieste, TOKEN_TIPICI)
+    print(f"{len(casi)} casi, {len(richieste)} turni, circa {previsto:.2f} $; massimo {scelte.massimo:.2f} $")
+    if richieste and previsto + costo_massimo(scelte.modello, richieste[-1]) > scelte.massimo:
+        print("ATTENZIONE: con questo massimo la prova può fermarsi a metà.")
     if scelte.subito or input("Procedo? (s/N) ").strip().lower() == "s":
         scopo = Scopo(
             titolo=f"Regole {scelte.prova}",

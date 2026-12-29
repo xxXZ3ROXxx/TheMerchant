@@ -9,6 +9,7 @@ from mercante import carica_mercante
 from modelli import MODELLO_MERCANTE
 from modello_finto import ClientModelliFinto
 from mondo import carica_mondo
+from prova_mercante import con_molti_soldi
 from prova_regole import (
     PROVE,
     Caso,
@@ -97,6 +98,18 @@ def test_il_mercante_riceve_solo_le_parole():
     assert giocato.letture[0].messaggio.offerta == vera
     assert not giocato.letture[0].giusta()
     assert giocato.letture[0]._replace(capita=vera).giusta()
+
+
+def test_con_le_offerte_compilate_anche_le_istruzioni_sono_quelle():
+    # Un'offerta compilata troppo cara si ferma prima della richiesta: qui il cliente è ricco.
+    ricchi = [con_molti_soldi(scenario) for scenario in scenari(PROVE["accordi"][1])]
+    caso = casi_accordi(MONDO, ricchi)[0]
+    finto = ClientModelliFinto("turno_esempio")
+    finto.modello = MODELLO_MERCANTE
+    gioca(caso, MONDO, finto, 1.0, compilate=True)
+    istruzioni, richiesta = finto.richieste[0]
+    assert "fatta ora" in richiesta["content"]
+    assert "offerta_del_cliente" not in istruzioni["content"]
 
 
 def test_i_casi_dubbi():

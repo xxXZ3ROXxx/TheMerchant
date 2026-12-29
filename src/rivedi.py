@@ -75,20 +75,20 @@ def con_segno(intervallo: tuple[int, int] | None) -> str:
     return f"da {intervallo[0]:+d} a {intervallo[1]:+d}" if intervallo else ""
 
 
-def a_parole(statistiche: Statistiche) -> str:
+def umore(statistiche: Statistiche) -> str:
     """«pazienza 70, fiducia 40, sospetto 30, fretta 20»."""
     return ", ".join(f"{nome} {valore}" for nome, valore in statistiche)
 
 
 def ragionamento(riga: RigaTurno, catalogo: list[TipoOggetto]) -> list[str]:
     """La scheda del turno e come è cambiato l'umore del mercante."""
-    righe = [f"  umore prima    {a_parole(riga.prima)}"]
+    righe = [f"  umore prima    {umore(riga.prima)}"]
     if riga.stallo:
         righe.append("  stallo         le offerte non si avvicinano più")
     if riga.scheda is None:
         return righe + ["  turno bloccato: nessuna delle tre schede andava bene"]
     righe += campi(riga.scheda, catalogo)
-    righe.append(f"  umore dopo     {a_parole(riga.dopo)}")
+    righe.append(f"  umore dopo     {umore(riga.dopo)}")
     for corretta in riga.controlli[-1].correzioni:
         righe.append(f"  dal codice     {corretta.tipo}: {corretta.testo}")
     return righe
@@ -195,7 +195,8 @@ def elenco(file_registri: list[Path]) -> str:
         cliente = leggi_contesto(file.parent.parent).scopo.cliente
         vero = f"{fine.guadagno_vero:+d}" if fine and fine.accordo else ""
         esito = fine.esito if fine else "interrotta"
-        segni = ["carte scoperte"] if partenza.carte_scoperte else []
+        segni = ["offerte compilate"] if partenza.compilate else []
+        segni += ["carte scoperte"] if partenza.carte_scoperte else []
         segni += [f"note {len(note)}"] if note else []
         righe.append(
             f"{file.parent.parent.name[:17]} {partenza.nome:<26} {cliente:<17} {len(turni):>5}  "

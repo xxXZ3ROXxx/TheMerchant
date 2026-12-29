@@ -178,7 +178,7 @@ def riassunto(osservati: list[Osservato]) -> str:
     """Una riga per voce e una colonna per trattativa, poi il totale di quella versione delle istruzioni."""
     turni = sum(visto.turni for visto in osservati)
     titoli = "".join(f"{visto.nome[:12]:>14}" for visto in osservati)
-    righe = [f"{osservati[0].istruzioni}{'':<18}{titoli}{'TOTALE':>16}"]
+    righe = [f"{osservati[0].istruzioni:<34}{titoli}{'TOTALE':>16}"]
     righe.append(f"{'turni':<34}" + "".join(f"{v.turni:>14}" for v in osservati) + f"{turni:>16}")
     for campo, voce in VOCI.items():
         conti = [len(getattr(visto, campo)) for visto in osservati]

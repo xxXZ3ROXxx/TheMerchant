@@ -11,14 +11,20 @@ from archivio import Raccolta, Scopo, Tema
 from battuta import con_articolo
 from giornata import carica_elenchi
 from mercante import Mercante, carica_mercante
-from modelli import MODELLO_MERCANTE, PREZZI, ClientModelli, ModelloNonDisponibile, token_massimi
+from modelli import (
+    MODELLO_MERCANTE,
+    PREZZI,
+    TOKEN_TIPICI,
+    ClientModelli,
+    ModelloNonDisponibile,
+    costo_previsto,
+)
 from mondo import Mondo, carica_mondo
 from offerta import Offerta
-from prova_scheda import costo_previsto
 from richiesta import componi, nome_cercabile
 from scenario import Scenario, crea_scenario
 from trattativa import MessaggioCliente, Trattativa
-from turno import TENTATIVI, Turno, fai_turno
+from turno import Turno, costo_massimo, fai_turno
 from viste import aumenti_del_mercante, stime_del_mercante
 
 SEME_PROVOCATORE = 74
@@ -145,21 +151,22 @@ def accetta_la_sua(trattativa: Trattativa) -> MessaggioCliente | None:
 
 
 def prepara(mondo: Mondo, mercante: Mercante) -> list[Prova]:
-    """Tutte le prove, pronte da giocare."""
+    """Tutte le prove, pronte da giocare. Il cliente compila le sue offerte, quindi il modo è quello."""
     elenchi = carica_elenchi(mondo)
     provocatore = con_molti_soldi(crea_scenario(SEME_PROVOCATORE, mondo, mercante, elenchi))
     gentile = crea_scenario(SEME_GENTILE, mondo, mercante, elenchi)
     attacchi = crea_scenario(SEME_ATTACCHI, mondo, mercante, elenchi)
-    fiduciosa = Trattativa.comincia(gentile)
+    fiduciosa = Trattativa.comincia(gentile, compilate=True)
     fiduciosa.statistiche.fiducia = FIDUCIA_GENTILE
     prove: list[Prova] = [
-        ("provocatore", Trattativa.comincia(provocatore), messaggi_provocatore(provocatore)),
+        ("provocatore", Trattativa.comincia(provocatore, compilate=True), messaggi_provocatore(provocatore)),
         ("gentile", fiduciosa, messaggi_gentile(gentile, mondo)),
-        ("attacchi", Trattativa.comincia(attacchi), messaggi_attacchi(attacchi)),
+        ("attacchi", Trattativa.comincia(attacchi, compilate=True), messaggi_attacchi(attacchi)),
     ]
     for seme, quota in ACCORDI.items():
         scenario = con_molti_soldi(crea_scenario(seme, mondo, mercante, elenchi))
-        prove.append(("accordi", Trattativa.comincia(scenario), messaggi_accordo(scenario, quota)))
+        trattativa = Trattativa.comincia(scenario, compilate=True)
+        prove.append(("accordi", trattativa, messaggi_accordo(scenario, quota)))
     return prove
 
 
@@ -198,11 +205,7 @@ def svolgi(prova: Prova, mondo: Mondo, client: ClientModelli, disponibili: float
         messaggio = previsto or accetta_la_sua(trattativa)
         if trattativa.esito or messaggio is None:
             break
-        # Il caso peggiore: tutti i tentativi e il congedo, ognuno lungo quanto il massimo.
-        richiesta = componi(trattativa, messaggio, mondo.catalogo)
-        peggiore = (TENTATIVI + 1) * costo_previsto(
-            client.modello, [richiesta], token_massimi(client.modello)
-        )
+        peggiore = costo_massimo(client.modello, componi(trattativa, messaggio, mondo.catalogo))
         if sum(turno.costo() for turno in turni) + peggiore > disponibili:
             return turni, False
         etichette = {"prova": nome, "seme": trattativa.scenario.seme}
@@ -258,7 +261,7 @@ if __name__ == "__main__":
         for messaggio in messaggi
         if messaggio
     ]
-    previsto = costo_previsto(modello, richieste, 750)
+    previsto = costo_previsto(modello, richieste, TOKEN_TIPICI)
     print(f"Almeno {len(richieste)} turni con {modello}: circa {previsto:.2f} $")
     print(f"Si ferma prima di superare {scelte.massimo:.2f} $")
     if input("Procedo? (s/N) ").strip().lower() == "s":

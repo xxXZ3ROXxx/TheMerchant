@@ -587,11 +587,14 @@ async function mossa(nome) {
   occupato(true);
   try {
     mostra(await chiedi(`trattative/${trattativa.id}/${nome}`, {}));
+    // Chi se ne va senza aver detto niente non ha una trattativa da rileggere.
+    if (trattativa.esito && !trattativa.resoconto) return benvenuto();
     if (trattativa.esito) cerca("annuncio").textContent = titoloFinale(trattativa.resoconto);
   } catch (errore) {
     avvisa(errore.problemi?.join("; ") ?? errore.spiegazione);
+  } finally {
+    occupato(false);
   }
-  occupato(false);
 }
 
 // Non era un sì: la domanda sparisce e si risponde al mercante.
