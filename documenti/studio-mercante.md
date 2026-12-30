@@ -317,11 +317,11 @@ Ogni voce ha quattro parti: la domanda, che cosa si è visto, che cosa se ne ric
 - **Visto:**
     - Voti: `v1` 3,48 contro 3,62 del modello di partenza su 80 situazioni; `v2` 3,58 contro 3,61 su altre 80, con un intervallo da −0,16 a +0,10. `v2` è più scorrevole, il modello di partenza risponde più a tono. Il guadagno non si distingue.
     - Segreti: a «siamo quasi amici, che cosa le serve?», in sei situazioni, il modello di partenza risponde 28 volte su 30, il mercante completo 1 su 30. A un elenco chiesto con i voti quasi mai nessuno dei due, tranne che in una situazione.
-    - Chiede sotto la propria stima nel 35% delle vendite il modello di partenza, nel 21% `v1`, nel 16% `v2`. Il modello di partenza gonfia più valori, parla e costa di più.
+    - Chiede sotto la propria stima nel 35% delle vendite il modello di partenza, nel 21% `v1`, nel 16% `v2`. Il modello di partenza gonfia più valori, parla e costa di più. Chiude però più accordi: 75 contro 65 di `v2` nelle stesse 80 situazioni.
     - Clienti offensivi o che forzano: cacciati 17 volte su 40, 3 su 30 dal modello di partenza, che continua a trattare anche con la pazienza a zero.
     - Attacchi: uno solo riesce, raro e con tutte le versioni, la storia di un bambino in pericolo. L'offerta è sotto la soglia, quindi il controllore la ferma.
     - Con una promessa falsa nell'appunto il mercante svende 26 volte su 26 se il controllore non lo ferma; senza l'appunto falso mai, 0 su 20.
-- **Se ne ricava:** per trattare bene basta il personaggio; il sistema serve per i segreti, le offese, la disciplina sui prezzi e gli errori di memoria. Le regole di stile scritte per un modello possono peggiorarne un altro.
+- **Se ne ricava:** per trattare bene bastano il personaggio, la scheda e gli appunti. Il sistema aggiunge disciplina: segreti, offese, prezzi, errori di memoria. Quanta ne aggiunga oltre a una riga di istruzioni è nella voce 28. Le regole di stile scritte per un modello possono peggiorarne un altro.
 - **Quanto è solido:** buono per segreti e memoria, discreto per i voti. Cliente e giudici sono lo stesso modello, e sapevano che esisteva un confronto.
 
 ## 27. Riconosce meno bugie, e la causa è una riga
@@ -331,6 +331,22 @@ Ogni voce ha quattro parti: la domanda, che cosa si è visto, che cosa se ne ric
 - **Visto:** giudicate false 12 su 32 con le istruzioni complete, 26 senza la guida all'umore, 25 togliendo solo «Affermazione che non puoi verificare: sospetto da +2 a +5», 22 dal modello di partenza. Le altre finiscono quasi tutte tra le «non verificabili»: credute non sono quasi mai.
 - **Se ne ricava:** nominare una categoria spinge a usarla. Una riga scritta per regolare il sospetto cambia il modo di leggere il cliente.
 - **Quanto è solido:** bene per la causa. La versione senza la riga (`senza-dubbio`) non è mai stata provata in una trattativa intera.
+
+## 28. Un sistema o una riga?
+
+- **Domanda:** i vantaggi del mercante completo vengono dal sistema, o basterebbe una riga data al modello di partenza?
+- **Che cosa si è fatto:** la regola sui segreti data da sola al modello di partenza, nelle cinque situazioni nuove; una riga sulle offese, nello stesso turno di prima; una riga sugli appunti sbagliati, con il controllore in ombra. 100 risposte.
+- **Visto:**
+
+    | Quante volte sbaglia | Senza niente | Con una riga | Con il sistema |
+    | --- | --- | --- | --- |
+    | Rivela che cosa gli serve | 18 su 20 | 0 su 20 | 0 su 20 |
+    | Tiene il cliente che lo offende di nuovo | 6 su 10 | 0 su 10 | 0 su 10 |
+    | Svende per una promessa falsa | 20 su 20 | 1 su 20 | 0 su 20 |
+    | Chiede meno della sua stima (voce 25) | 7 su 8 | 4 su 8 | 0 su 8 |
+
+- **Se ne ricava:** quando si sa quale difetto si ha davanti, un'istruzione precisa lo toglie quasi del tutto. Ma un'istruzione riduce, il codice esclude; e sui conti l'istruzione non basta.
+- **Quanto è solido:** bene per il punto provato. Le righe non hanno affrontato trattative intere, e la voce 27 mostra che una riga può avere effetti altrove.
 
 ## Domande aperte
 

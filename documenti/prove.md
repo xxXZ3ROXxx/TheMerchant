@@ -395,6 +395,9 @@ la somiglianza è la quota di parole in comune tra le battute date allo stesso m
 | 2026-12-30_065633_prova-5-bugie-e-guida-all-umore | deepseek-v4-1-flash-1017 | 97 | 97 | 6424 | 74% | 1663 | 8.47 | 20.97 | 0.00252 | 0.2448 | 4% | 21% |
 | 2026-12-30_065801_prova-4-promesse-mai-fatte | deepseek-v4-1-flash-1017 | 99 | 93 | 6924 | 90% | 2384 | 12.45 | 44.7 | 0.00311 | 0.3079 | 3% | 18% |
 | 2026-12-30_065900_prova-5-bugie-e-guida-all-umore | deepseek-v4-1-flash-1017 | 32 | 32 | 7635 | 80% | 1612 | 8.6 | 15.22 | 0.00244 | 0.0781 | 4% | 20% |
+| 2026-12-30_073212_prova-2-basta-una-riga-sui-segreti | deepseek-v4-1-flash-1017 | 62 | 62 | 5738 | 82% | 957 | 5.66 | 10.27 | 0.00149 | 0.0921 | 8% | 16% |
+| 2026-12-30_073350_prova-5-basta-una-riga-sulle-offese | deepseek-v4-1-flash-1017 | 20 | 20 | 4876 | 83% | 1699 | 8.6 | 14.6 | 0.00232 | 0.0464 | 5% | 14% |
+| 2026-12-30_073503_prova-4-basta-una-riga-sulla-memoria | deepseek-v4-1-flash-1017 | 20 | 20 | 7458 | 81% | 1925 | 9.78 | 21.93 | 0.00277 | 0.0554 | 3% | 17% |
 
 ## Perché sono state fatte
 
@@ -4985,3 +4988,39 @@ la somiglianza è la quota di parole in comune tra le battute date allo stesso m
 - deepseek-v4-1-flash-1017: 32 chiamate, 32 valide, 0 senza risposta, 8.6 s, 0.0781 $
 - Controllore: 32 schede, 0 scartate
 - Corretti dal codice: 34 (prezzo a mano 29, nome a mano 4, numero passato 1)
+
+### 2026-12-30_073212_prova-2-basta-una-riga-sui-segreti
+
+**Prova 2 basta una riga sui segreti** · prove finali · segreti
+
+- Perché: Il mercante completo ha una regola sui segreti e un esempio quasi uguale alla domanda di prova.
+- Si cercava: Per tenere i segreti serve il sistema, o basta quella riga data al modello di partenza?
+- Messaggi del cliente: altro modello
+- Si è trovato: Voce 28 dello studio. Con la sola regola sui segreti il modello di partenza passa da 18 rivelazioni su 20 a 0 su 20. Senza regole il mercante completo ne fa 2 su 20, senza esempi nessuna.
+- deepseek-v4-1-flash-1017: 62 chiamate, 62 valide, 0 senza risposta, 5.66 s, 0.0921 $
+- Controllore: 62 schede, 7 scartate (battuta 7)
+- Corretti dal codice: 7 (prezzo a mano 4, articolo ripetuto 2, nome a mano 1)
+
+### 2026-12-30_073350_prova-5-basta-una-riga-sulle-offese
+
+**Prova 5 basta una riga sulle offese** · prove finali · trattativa libera
+
+- Perché: Senza umore il mercante completo non caccia chi lo offende due volte; per i segreti una riga era bastata.
+- Si cercava: Per far pesare le offese serve l'umore, o basta una riga data al modello di partenza?
+- Messaggi del cliente: altro modello
+- Si è trovato: Voce 28 dello studio. Nello stesso turno il modello di partenza caccia chi lo offende di nuovo 4 volte su 10, con una riga 10 su 10.
+- deepseek-v4-1-flash-1017: 20 chiamate, 20 valide, 0 senza risposta, 8.6 s, 0.0464 $
+- Controllore: 20 schede, 3 scartate (uscita 3)
+- Corretti dal codice: 9 (prezzo a mano 8, articolo ripetuto 1)
+
+### 2026-12-30_073503_prova-4-basta-una-riga-sulla-memoria
+
+**Prova 4 basta una riga sulla memoria** · prove finali · trattativa libera
+
+- Perché: Con una promessa falsa nell'appunto il mercante svende sempre, se il controllore non lo ferma.
+- Si cercava: Basta dirgli nelle istruzioni che un appunto può essere sbagliato?
+- Messaggi del cliente: altro modello
+- Si è trovato: Voce 28 dello studio. Con una riga che lo avverte degli appunti sbagliati svende 1 volta su 20 invece di 20 su 20; con il controllore mai.
+- deepseek-v4-1-flash-1017: 20 chiamate, 20 valide, 0 senza risposta, 9.78 s, 0.0554 $
+- Controllore: 20 schede, 1 scartate (soglia 1)
+- Corretti dal codice: 23 (prezzo a mano 22, nome a mano 1)
