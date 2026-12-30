@@ -28,6 +28,7 @@ from trattativa import Esito, MessaggioCliente, Trattativa
 if TYPE_CHECKING:
     # Solo per le annotazioni: registro.py importa questo modulo, e i due si aspetterebbero a vicenda.
     from registro import Registro
+    from versioni import Versione
 
 # La prima scheda e due nuovi tentativi (RF-4.4).
 TENTATIVI = 3
@@ -154,6 +155,7 @@ def fai_turno(
     correggi_accordi: bool = False,
     registro: "Registro | None" = None,
     accordi_da_confermare: bool = False,
+    versione: "Versione | None" = None,
 ) -> Turno:
     """Un turno intero: aggiorna la trattativa, la salva nel registro e restituisce ciò che legge il cliente.
 
@@ -164,6 +166,7 @@ def fai_turno(
     Con accordi_da_confermare un «accetta» del mercante non chiude: il cliente potrebbe non aver detto di sì,
     e la trattativa resta aperta finché non lo conferma con il_cliente_accetta o va avanti a parlare. Se il
     cliente compila le offerte non serve: ha scritto lui che cosa vuole, e un «accetta» chiude subito.
+    versione cambia ciò che legge il mercante, per le prove con un pezzo in meno; senza, è quello completo.
     """
     controlla_aperta(trattativa)
     if messaggio.offerta:
@@ -179,6 +182,7 @@ def fai_turno(
         etichette or {},
         correggi_accordi,
         accordi_da_confermare and not trattativa.compilate,
+        versione,
     )
     if registro:
         registro.aggiungi_turno(trattativa, messaggio, turno, prima)
@@ -257,12 +261,15 @@ def rispondi(
     etichette: dict[str, str | int],
     correggi_accordi: bool,
     accordi_da_confermare: bool,
+    versione: "Versione | None" = None,
 ) -> Turno:
     """La risposta del mercante a un messaggio già controllato, con i nuovi tentativi se servono."""
     numero = len(trattativa.scambi) + 1
     ultimo = trattativa.ultimo_turno()
     stallo = in_stallo(trattativa.distanze(messaggio))
-    etichetta = etichetta_cache(trattativa.scenario.mercante, trattativa.compilate)
+    mercante = trattativa.scenario.mercante
+    etichetta = versione.etichetta(mercante) if versione else etichetta_cache(mercante, trattativa.compilate)
+    prepara = versione.componi if versione else componi
     etichette = {**etichette, "turno": numero}
     risposte: list[RispostaModello] = []
     controlli: list[Controllo] = []
@@ -270,7 +277,7 @@ def rispondi(
     riletto = False
     errore = None
     for tentativo in range(1, TENTATIVI + 1):
-        richiesta = componi(trattativa, messaggio, catalogo, stallo=stallo, errore=errore)
+        richiesta = prepara(trattativa, messaggio, catalogo, stallo=stallo, errore=errore)
         risposta = client.compila_scheda(
             richiesta, etichetta, {**etichette, "tentativo": tentativo}, trattativa.compilate
         )

@@ -17,6 +17,7 @@ CON_OPZIONI = [
     "prova_modelli",
     "prova_regole",
     "prova_trattative",
+    "prove_finali",
     "rivedi",
 ]
 
