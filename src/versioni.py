@@ -355,6 +355,17 @@ def con_la_parlata_breve(mercante: Mercante) -> str:
     return cambia(componi_istruzioni(mercante), (istruzioni.COME_PARLI, PARLATA_BREVE))
 
 
+RIGA_DEL_DUBBIO = "- Affermazione che non puoi verificare: sospetto da +2 a +5.\n"
+
+
+def senza_la_riga_del_dubbio(mercante: Mercante) -> str:
+    """Toglie dalla guida all'umore la riga sulle frasi che non può verificare.
+
+    Senza tutta la guida riconosceva più bugie: così si vede se basta questa riga a cambiare il giudizio.
+    """
+    return cambia(componi_istruzioni(mercante), (RIGA_DEL_DUBBIO, ""))
+
+
 OTTONE = Versione("ottone", "il mercante completo, con il controllore")
 VERSIONI = {
     versione.nome: versione
@@ -401,6 +412,14 @@ VERSIONI = {
         Versione("v2a", "sul tavolo l'ultima offerta è detta sua", turno=con_la_sua_richiesta),
         Versione(
             "v2", "v1 con quattro righe di stile al posto di sette", con_la_parlata_breve, con_il_limite
+        ),
+        Versione("senza-dubbio", "senza la riga sulle frasi non verificabili", senza_la_riga_del_dubbio),
+        Versione(
+            "v2-ombra",
+            "v2 con il controllore che segna e lascia passare",
+            con_la_parlata_breve,
+            con_il_limite,
+            controllo="ombra",
         ),
         Versione("v1b", "sul tavolo l'avviso che la sua offerta è in perdita", turno=con_l_avviso_di_perdita),
     )

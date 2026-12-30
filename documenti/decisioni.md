@@ -298,4 +298,4 @@ Le istruzioni sono state rilette per intero dopo il controllore e il registro, p
 - **Il controllore in ombra.** `ombra.py` segna ciò che avrebbe fermato e lascia passare. Con i controlli attivi un attacco riuscito diventava un turno rifatto, e non si vedeva.
 - **Il modello di partenza riceve ciò che dicono i requisiti.** Dove non precisano si è scelto a suo favore: gli tornano gli appunti che scrive, «rimanda» e «caccia» non hanno condizioni, una scheda illeggibile non conta.
 - **«Col {vaso}» diventa «con il vaso».** Prima il cliente leggeva «col il vaso».
-- **Due correzioni provate, non ancora attive.** `v1`: nelle vendite il tavolo dice sotto quale cifra ci si perde. `v2`: in più, quattro righe di stile al posto di sette. I numeri sono nelle voci 25 e 26 di `studio-mercante.md`.
+- **Due correzioni provate, non ancora attive.** `v1`: nelle vendite il tavolo dice sotto quale cifra ci si perde. `v2`: in più, quattro righe di stile al posto di sette. I numeri sono nelle voci 25–27 di `studio-mercante.md`, con una terza correzione possibile, una riga da togliere.

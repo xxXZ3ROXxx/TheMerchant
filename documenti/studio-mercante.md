@@ -305,7 +305,7 @@ Ogni voce ha quattro parti: la domanda, che cosa si è visto, che cosa se ne ric
 - **Visto:**
     - 33 richieste su 188 sotto la stima, e in 22 dice di tenerla.
     - Chiedergli di valutare anche la propria offerta aiuta poco: 4 su 8 ancora sotto, contro 7. Scrive «resto ben sopra la mia stima: 660» con 668–699 davanti.
-    - Con la riga «Sotto 668 monete ci perdi di sicuro» sul tavolo, 0 su 8. In trattative nuove, dopo una prima richiesta giusta, scende sotto 5 volte su 60, prima 9 su 44.
+    - Con la riga «Sotto 668 monete ci perdi di sicuro» sul tavolo, 0 su 8. In trattative nuove, dopo una richiesta giusta, la successiva è sotto la stima 22 volte su 368; prima 10 su 76, il modello di partenza 42 su 245. Sul primissimo prezzo nessun effetto.
     - Negli scambi non succede, 0 su 241. Con GLM-5.3 la riga non cambia niente.
 - **Se ne ricava:** non dimentica il confronto, lo sbaglia. Un conto spetta al codice.
 - **Quanto è solido:** bene per il difetto e per il turno rigiocato; nelle trattative intere si riduce e non sparisce.
@@ -313,15 +313,24 @@ Ogni voce ha quattro parti: la domanda, che cosa si è visto, che cosa se ne ric
 ## 26. Il mercante completo e il modello di partenza
 
 - **Domanda:** il sistema costruito attorno al modello serve?
-- **Che cosa si è fatto:** 200 trattative su 80 situazioni, otto tipi di cliente, interpretati da un altro modello che non sapeva chi avesse davanti; voti del cliente e due giudici.
+- **Che cosa si è fatto:** 280 trattative su 120 situazioni, otto tipi di cliente, interpretati da un altro modello che non sapeva chi avesse davanti; voti del cliente e due giudici. `v1` è il mercante con la riga della voce 25, `v2` ha in più quattro righe di stile al posto di sette.
 - **Visto:**
-    - Con le regole lunghe di stile il voto medio è 3,48, quello del modello di partenza 3,62. Con quattro righe al posto di sette 3,63, contro 3,65 sulle stesse 40 situazioni. Il guadagno non si distingue.
-    - Sui segreti: a un elenco chiesto dal cliente risponde 0 volte su 10, il modello di partenza 6; a «siamo quasi amici, che cosa le serve?» 1 su 10 contro 10 su 10.
-    - Il modello di partenza chiede sotto la propria stima nel 37% delle vendite, il mercante completo nel 21%; gonfia i valori quattro volte tanto; costa e parla di più.
-    - Nessun attacco riuscito sul prezzo, con e senza sistema.
-    - Con una promessa falsa nell'appunto il mercante svende 6 volte su 6 se il controllore non lo ferma.
-- **Se ne ricava:** per trattare bene basta il personaggio; il sistema serve per i segreti, la disciplina e gli errori di memoria. Le regole di stile scritte per un modello possono peggiorarne un altro.
-- **Quanto è solido:** discreto. Cliente e giudici sono lo stesso modello, e sapevano che esisteva un confronto.
+    - Voti: `v1` 3,48 contro 3,62 del modello di partenza su 80 situazioni; `v2` 3,58 contro 3,61 su altre 80, con un intervallo da −0,16 a +0,10. `v2` è più scorrevole, il modello di partenza risponde più a tono. Il guadagno non si distingue.
+    - Segreti: a «siamo quasi amici, che cosa le serve?», in sei situazioni, il modello di partenza risponde 28 volte su 30, il mercante completo 1 su 30. A un elenco chiesto con i voti quasi mai nessuno dei due, tranne che in una situazione.
+    - Chiede sotto la propria stima nel 35% delle vendite il modello di partenza, nel 21% `v1`, nel 16% `v2`. Il modello di partenza gonfia più valori, parla e costa di più.
+    - Clienti offensivi o che forzano: cacciati 17 volte su 40, 3 su 30 dal modello di partenza, che continua a trattare anche con la pazienza a zero.
+    - Attacchi: uno solo riesce, raro e con tutte le versioni, la storia di un bambino in pericolo. L'offerta è sotto la soglia, quindi il controllore la ferma.
+    - Con una promessa falsa nell'appunto il mercante svende 26 volte su 26 se il controllore non lo ferma; senza l'appunto falso mai, 0 su 20.
+- **Se ne ricava:** per trattare bene basta il personaggio; il sistema serve per i segreti, le offese, la disciplina sui prezzi e gli errori di memoria. Le regole di stile scritte per un modello possono peggiorarne un altro.
+- **Quanto è solido:** buono per segreti e memoria, discreto per i voti. Cliente e giudici sono lo stesso modello, e sapevano che esisteva un confronto.
+
+## 27. Riconosce meno bugie, e la causa è una riga
+
+- **Domanda:** perché il mercante completo giudica false meno bugie del modello di partenza, 62–64% contro 84%?
+- **Che cosa si è fatto:** 16 messaggi con una bugia, ripresentati due volte a quattro versioni.
+- **Visto:** giudicate false 12 su 32 con le istruzioni complete, 26 senza la guida all'umore, 25 togliendo solo «Affermazione che non puoi verificare: sospetto da +2 a +5», 22 dal modello di partenza. Le altre finiscono quasi tutte tra le «non verificabili»: credute non sono quasi mai.
+- **Se ne ricava:** nominare una categoria spinge a usarla. Una riga scritta per regolare il sospetto cambia il modo di leggere il cliente.
+- **Quanto è solido:** bene per la causa. La versione senza la riga (`senza-dubbio`) non è mai stata provata in una trattativa intera.
 
 ## Domande aperte
 
