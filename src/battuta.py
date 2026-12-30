@@ -79,7 +79,7 @@ ARTICOLATE = {
     for articolo, coda in CODE.items()
     # «dai» nelle battute è quasi sempre il verbo: «mi dai {sella}».
     if radice + coda != "dai"
-}
+} | {"col": ("con", "il"), "coi": ("con", "i")}
 # Parole che prendono il posto dell'articolo: «una tenda», «quella tenda», «la tua tenda».
 AL_POSTO_DELL_ARTICOLO = (
     "un'|quell'|quest'|bell'|un|uno|una|quel|quello|quella|quei|quegli|quelle|questo|questa|questi|queste|"

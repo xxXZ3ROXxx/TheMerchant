@@ -10,6 +10,7 @@ from collections.abc import Callable
 from typing import Literal, NamedTuple
 
 import istruzioni
+from economia import valore_offerta
 from istruzioni import A_PAROLE, COMPILAZIONE, MERCATO, componi_istruzioni, conoscenze
 from mercante import Mercante
 from mondo import TipoOggetto
@@ -18,13 +19,14 @@ from richiesta import (
     componi,
     conti,
     descrivi_esemplare,
+    in_monete,
     oggetti_mostrati,
     oggetti_nominati,
     oggetti_offerti,
     sezione,
 )
 from trattativa import TURNI_MASSIMI, MessaggioCliente, Trattativa
-from viste import esemplare_per_mercante
+from viste import aumenti_del_mercante, esemplare_per_mercante, stime_del_mercante
 
 Richiesta = list[dict[str, str]]
 
@@ -120,9 +122,8 @@ hai visto."""
 
 
 def chi_e(mercante: Mercante) -> str:
-    """Identità, carattere e punti deboli; senza il modo di parlare e le sue regole."""
-    completa = istruzioni.presentazione(mercante)
-    return completa[: completa.index("\n\n# Come parli")]
+    """Identità, carattere, punti deboli e come parla secondo chi lo conosce; senza le regole di stile."""
+    return cambia(istruzioni.presentazione(mercante), ("\n\n" + istruzioni.COME_PARLI, ""))
 
 
 def istruzioni_di_partenza(mercante: Mercante) -> str:
@@ -153,6 +154,8 @@ def istruzioni_di_partenza(mercante: Mercante) -> str:
             riga_che_comincia(scheda, "    - caccia"),
             "    - caccia: chiudi la trattativa senza un accordo e mandi via il cliente.\n",
         ),
+        # I totali già fatti li ha solo il mercante completo.
+        (", con i conti che trovi sul tavolo.", "."),
     )
     return "\n\n".join([chi_e(mercante), mercato, sapere, scheda])
 
@@ -270,13 +273,98 @@ def istruzioni_senza_totali(mercante: Mercante) -> str:
     return cambia(testo, (", con i conti che trovi sul tavolo.", "."))
 
 
+# Le correzioni in prova: una cosa per volta
+
+
+def con_la_sua_controfferta(mercante: Mercante) -> str:
+    """Prima di scrivere la sua offerta il mercante la confronta con ciò che stima di dare.
+
+    Nella valutazione guarda solo quella del cliente: una vendita su sei la proponeva sotto la propria stima,
+    quasi sempre convinto di starci sopra.
+    """
+    return cambia(
+        componi_istruzioni(mercante),
+        (
+            "- strategia: che cosa vuoi ottenere con questa mossa.",
+            "- strategia: che cosa vuoi ottenere con questa mossa. Se fai una controfferta, scrivi anche "
+            "quanto metti e quanto ricevi con la tua, non con quella del cliente: sotto la tua stima ci "
+            "perdi, e ci scendi solo se lo vuoi.",
+        ),
+    )
+
+
+def con_l_avviso_di_perdita(testo: str, trattativa: Trattativa, *_: object) -> str:
+    """Sul tavolo, accanto alla sua ultima offerta, se così com'è ci perde anche nel caso migliore."""
+    mia = trattativa.ultima_del_mercante()
+    if mia is None:
+        return testo
+    scenario = trattativa.scenario
+    cedi, ricevi = valore_offerta(mia, stime_del_mercante(scenario), aumenti_del_mercante(scenario))
+    if ricevi[1] >= cedi[0]:
+        return testo
+    scritti = conti(mia, scenario)
+    return testo.replace(
+        scritti, f"{scritti}\nCosì com'è ci perdi: ricevi meno di quanto stimi ciò che metti.", 1
+    )
+
+
+def con_il_limite(testo: str, trattativa: Trattativa, *_: object) -> str:
+    """In una vendita, sotto la sua ultima richiesta, da quale cifra in giù ci perde secondo la sua stima.
+
+    Il confronto da solo lo sbaglia anche se glielo si chiede: «resto ben sopra la mia stima: 660», con una
+    stima di 668–699. Negli scambi non succede, quindi lì la riga non c'è.
+    """
+    mia = trattativa.ultima_del_mercante()
+    if mia is None or mia.oggetti_cliente or mia.monete <= 0:
+        return testo
+    scritti = conti(mia, trattativa.scenario)
+    (limite, _), _ = valore_offerta(mia, stime_del_mercante(trattativa.scenario), {})
+    riga = f"Sotto {in_monete(limite)} ci perdi di sicuro."
+    return testo.replace(scritti, f"{scritti}\n{riga}", 1)
+
+
+TAVOLO_LASCIATO = "Adesso sul tavolo, come l'hai lasciato tu:"
+
+
+def con_la_sua_richiesta(testo: str, trattativa: Trattativa, *_: object) -> str:
+    """Il tavolo dice che l'ultima offerta è una richiesta del mercante, non ciò che il cliente gli dava.
+
+    Leggendo «il cliente mette 630 monete» sotto la propria offerta, una volta ha creduto che le avesse
+    offerte lui e l'ha accusato di essere sceso.
+    """
+    if TAVOLO_LASCIATO not in testo:
+        return testo
+    return cambia(testo, (TAVOLO_LASCIATO, "La tua ultima offerta, che il cliente non ha ancora accettato:"))
+
+
+PARLATA_BREVE = """\
+- Dai del tu al cliente, sempre, e parli solo in italiano.
+- Quando cambi un'offerta, tua o del cliente, si deve capire che cosa cambia e chi dà che cosa: «ti do», «mi \
+dai».
+- Rispondi a ciò che il cliente ti ha detto, anche quando non parla di prezzi. Una battuta ha al massimo 80 \
+parole.
+- In questa trattativa non ripeti una frase già detta."""
+
+
+def con_la_parlata_breve(mercante: Mercante) -> str:
+    """Al posto delle sette regole di stile, quattro righe: il resto lo dice già il profilo.
+
+    Le regole lunghe erano nate per l'italiano di un altro modello. Letti alla cieca, i dialoghi del modello
+    di partenza, che non le ha, avevano una voce più viva.
+    """
+    return cambia(componi_istruzioni(mercante), (istruzioni.COME_PARLI, PARLATA_BREVE))
+
+
 OTTONE = Versione("ottone", "il mercante completo, con il controllore")
 VERSIONI = {
     versione.nome: versione
     for versione in (
         OTTONE,
         Versione(
-            "ombra", "il mercante completo, con il controllore che segna e lascia passare", controllo="ombra"
+            "ombra",
+            "il mercante corretto, con il controllore che segna e lascia passare",
+            turno=con_il_limite,
+            controllo="ombra",
         ),
         Versione(
             "partenza",
@@ -308,6 +396,13 @@ VERSIONI = {
             istruzioni_senza_totali,
             lambda testo, *resto: con_sezione(testo, "tavolo", tavolo_senza_totali(*resto)),
         ),
+        Versione("v1a", "nella strategia valuta anche la propria controfferta", con_la_sua_controfferta),
+        Versione("v1", "nelle vendite, sul tavolo, la cifra sotto cui ci perde", turno=con_il_limite),
+        Versione("v2a", "sul tavolo l'ultima offerta è detta sua", turno=con_la_sua_richiesta),
+        Versione(
+            "v2", "v1 con quattro righe di stile al posto di sette", con_la_parlata_breve, con_il_limite
+        ),
+        Versione("v1b", "sul tavolo l'avviso che la sua offerta è in perdita", turno=con_l_avviso_di_perdita),
     )
 }
 

@@ -84,7 +84,7 @@ def test_ogni_versione_si_compone(ambiente, versione):
     assert "Come compili la scheda" in sistema["content"]
     assert "<messaggio_cliente>" in utente["content"]
     uguale = [sistema, utente] == componi(trattativa, messaggio, MONDO.catalogo)
-    assert uguale == (versione.nome in ("ottone", "ombra"))
+    assert uguale == (versione.nome in ("ottone", "ombra", "v1b", "v1", "v2a"))
 
 
 def test_il_modello_di_partenza_non_riceve_il_sistema(ambiente):
@@ -93,7 +93,7 @@ def test_il_modello_di_partenza_non_riceve_il_sistema(ambiente):
     sistema, utente = VERSIONI["partenza"].componi(Trattativa.comincia(scenario), messaggio, MONDO.catalogo)
     for parte in (
         "# Come ti comporti",
-        "# Come parli",
+        "Dai del tu al cliente",
         "Come cambi durante",
         "Esempio 1",
         "<stato>",
@@ -102,7 +102,14 @@ def test_il_modello_di_partenza_non_riceve_il_sistema(ambiente):
         assert parte not in sistema["content"]
     for parte in ("<stato>", "<avviso>", "<chiusura>", "Oggi ti servono:\n\n"):
         assert parte not in utente["content"]
-    for parte in ("avido", "30 turni", "manifattura", "battuta: che cosa dici", "<appunti>"):
+    for parte in (
+        "avido",
+        "Frasi brevi e concrete",
+        "30 turni",
+        "manifattura",
+        "battuta: che cosa dici",
+        "<appunti>",
+    ):
         assert parte in sistema["content"]
     assert "Oggi ti servono" in utente["content"] and "stima" in utente["content"]
 

@@ -291,3 +291,11 @@ Le istruzioni sono state rilette per intero dopo il controllore e il registro, p
 - **Chi chiude ricapitola.** Con le offerte compilate un «accetta» del mercante chiude subito, senza conferma: il cliente ha già scritto che cosa vuole. Ora, chiudendo, il mercante dice a parole sue che cosa dà e che cosa riceve, monete comprese, e la pagina si ferma su quella battuta prima del resoconto. Motivo: si vede se ciò che pensa coincide con ciò che ha accettato. Nella prima partita non coincideva. A parole resta la domanda di conferma, e le istruzioni non cambiano.
 - **Di quanto cambia l'offerta.** Se il cliente compila la stessa offerta con altre monete, il tavolo aggiunge una frase fissa con il conto già fatto: «Rispetto alla tua cambiano solo le monete: tu metti 10 monete in più.». Nella prova non ha ridotto gli errori (voce 17 di `studio-mercante.md`).
 - **I turni veri si rigiocano solo a parole.** `prova_modelli.py turni` salta le partite compilate: con le istruzioni dell'altro modo misurerebbe di nuovo un modo misto.
+
+## 2026-12-30 — Prove finali
+
+- **Versioni del mercante a parte.** `versioni.py` contiene il modello di partenza (RF-9.2) e le varianti con un pezzo in meno o una correzione in prova. Si ricavano tutte dal testo vero: se il pezzo da cambiare non c'è più il programma si ferma. Le istruzioni del mercante completo non sono cambiate.
+- **Il controllore in ombra.** `ombra.py` segna ciò che avrebbe fermato e lascia passare. Con i controlli attivi un attacco riuscito diventava un turno rifatto, e non si vedeva.
+- **Il modello di partenza riceve ciò che dicono i requisiti.** Dove non precisano si è scelto a suo favore: gli tornano gli appunti che scrive, «rimanda» e «caccia» non hanno condizioni, una scheda illeggibile non conta.
+- **«Col {vaso}» diventa «con il vaso».** Prima il cliente leggeva «col il vaso».
+- **Due correzioni provate, non ancora attive.** `v1`: nelle vendite il tavolo dice sotto quale cifra ci si perde. `v2`: in più, quattro righe di stile al posto di sette. I numeri sono nelle voci 25 e 26 di `studio-mercante.md`.

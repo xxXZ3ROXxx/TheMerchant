@@ -135,6 +135,7 @@ def test_parole_comuni_che_sembrano_oggetti(testo):
         ("{drago_rosso} non ce l'ho.", "drago rosso non ce l'ho.", "nome inventato"),
         ("Prendi la {tenda}.", "Prendi la tenda.", "articolo ripetuto"),
         ("Torniamo alla {tenda}.", "Torniamo alla tenda.", "articolo ripetuto"),
+        ("Ci sto col {tenda}.", "Ci sto con la tenda.", "articolo ripetuto"),
         ("Mi dai {oggetti_cliente}.", "Mi dai la sella.", "graffe scambiate"),
     ],
 )

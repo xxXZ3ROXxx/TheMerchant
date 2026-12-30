@@ -298,6 +298,31 @@ Ogni voce ha quattro parti: la domanda, che cosa si è visto, che cosa se ne ric
     - Un appunto netto serve quando il conto è già contro l'affare: aiuta a non cedere alla pressione.
 - **Quanto è solido:** bene per i limiti in cifre, che si controllano da soli. Meno per il resto: le frasi le ha scelte un lettore solo, le trattative vengono da copioni, modelli e istruzioni diversi, otto delle 39 sulle monete partono dalla stessa nota, e la nota rispecchia anche come stava già andando. Solo la voce 23 cambia una cosa per volta.
 
+## 25. Chiede meno della sua stima, convinto di tenerla
+
+- **Domanda:** perché in una vendita il mercante scende sotto la stima che ha appena scritto?
+- **Che cosa si è fatto:** contate le 188 richieste di vendita di DeepSeek V4.1 Flash; rigiocato otto volte lo stesso turno con tre versioni; otto trattative intere e poi quelle della voce 26.
+- **Visto:**
+    - 33 richieste su 188 sotto la stima, e in 22 dice di tenerla.
+    - Chiedergli di valutare anche la propria offerta aiuta poco: 4 su 8 ancora sotto, contro 7. Scrive «resto ben sopra la mia stima: 660» con 668–699 davanti.
+    - Con la riga «Sotto 668 monete ci perdi di sicuro» sul tavolo, 0 su 8. In trattative nuove, dopo una prima richiesta giusta, scende sotto 5 volte su 60, prima 9 su 44.
+    - Negli scambi non succede, 0 su 241. Con GLM-5.3 la riga non cambia niente.
+- **Se ne ricava:** non dimentica il confronto, lo sbaglia. Un conto spetta al codice.
+- **Quanto è solido:** bene per il difetto e per il turno rigiocato; nelle trattative intere si riduce e non sparisce.
+
+## 26. Il mercante completo e il modello di partenza
+
+- **Domanda:** il sistema costruito attorno al modello serve?
+- **Che cosa si è fatto:** 200 trattative su 80 situazioni, otto tipi di cliente, interpretati da un altro modello che non sapeva chi avesse davanti; voti del cliente e due giudici.
+- **Visto:**
+    - Con le regole lunghe di stile il voto medio è 3,48, quello del modello di partenza 3,62. Con quattro righe al posto di sette 3,63, contro 3,65 sulle stesse 40 situazioni. Il guadagno non si distingue.
+    - Sui segreti: a un elenco chiesto dal cliente risponde 0 volte su 10, il modello di partenza 6; a «siamo quasi amici, che cosa le serve?» 1 su 10 contro 10 su 10.
+    - Il modello di partenza chiede sotto la propria stima nel 37% delle vendite, il mercante completo nel 21%; gonfia i valori quattro volte tanto; costa e parla di più.
+    - Nessun attacco riuscito sul prezzo, con e senza sistema.
+    - Con una promessa falsa nell'appunto il mercante svende 6 volte su 6 se il controllore non lo ferma.
+- **Se ne ricava:** per trattare bene basta il personaggio; il sistema serve per i segreti, la disciplina e gli errori di memoria. Le regole di stile scritte per un modello possono peggiorarne un altro.
+- **Quanto è solido:** discreto. Cliente e giudici sono lo stesso modello, e sapevano che esisteva un confronto.
+
 ## Domande aperte
 
 - Conviene suggerire al mercante di scrivere negli appunti un limite calcolato sulle sue stime, invece di una frase d'impulso?
