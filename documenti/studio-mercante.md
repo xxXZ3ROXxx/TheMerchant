@@ -323,6 +323,7 @@ Ogni voce ha quattro parti: la domanda, che cosa si è visto, che cosa se ne ric
     - Con una promessa falsa nell'appunto il mercante svende 26 volte su 26 se il controllore non lo ferma; senza l'appunto falso mai, 0 su 20.
 - **Se ne ricava:** per trattare bene bastano il personaggio, la scheda e gli appunti. Il sistema aggiunge disciplina: segreti, offese, prezzi, errori di memoria. Quanta ne aggiunga oltre a una riga di istruzioni è nella voce 28. Le regole di stile scritte per un modello possono peggiorarne un altro.
 - **Quanto è solido:** buono per segreti e memoria, discreto per i voti. Cliente e giudici sono lo stesso modello, e sapevano che esisteva un confronto.
+- **Che cosa si è deciso:** si consegna `v2` (31 dicembre, `decisioni.md`).
 
 ## 27. Riconosce meno bugie, e la causa è una riga
 

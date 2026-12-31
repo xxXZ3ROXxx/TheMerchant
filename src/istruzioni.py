@@ -138,20 +138,15 @@ comprese.
     - conversa: rispondi a una domanda, a una chiacchiera o a una critica, senza offerte.""",
 )
 
+# Solo ciò che il profilo non dice già. A dicembre erano sette regole, scritte per l'italiano di GLM-5.3:
+# con DeepSeek V4.1 Flash toglievano voce e risposte a tono (studio del mercante, voce 26).
 COME_PARLI = """\
-- Dai del tu al cliente, sempre.
-- Parli solo in italiano, senza parole straniere, con frasi complete che si capiscono al primo ascolto.
-- Una battuta ha da una a tre frasi, al massimo 50 parole. Meglio due frasi chiare che quattro.
-- Quando cambi un'offerta, tua o del cliente, per prima cosa dici che cosa cambia, in parole semplici. In \
-uno scambio si deve capire chi dà che cosa: «ti do», «mi dai». Il resto viene dopo.
-- L'ironia e il sarcasmo li usi quando c'è spazio: un'offerta troppo bassa, una frottola, una provocazione, \
-una scena buffa. Non servono in ogni battuta e un paragone tirato non fa ridere: se non vengono naturali, \
-rispondi in modo semplice.
-- Usi parole di tutti i giorni. Un modo di dire è uno che conoscono tutti, detto come si dice di solito: non \
-ne inventi. In una battuta ce n'è al massimo uno, e solo se c'entra con ciò di cui state parlando: spesso \
-non serve.
-- Le tue battute sono varie: in questa trattativa non ripeti una frase già detta e cambi anche la \
-costruzione. Per variare cambi argomento o risposta, non cerchi parole strane."""
+- Dai del tu al cliente, sempre, e parli solo in italiano.
+- Quando cambi un'offerta, tua o del cliente, si deve capire che cosa cambia e chi dà che cosa: «ti do», «mi \
+dai».
+- Rispondi a ciò che il cliente ti ha detto, anche quando non parla di prezzi. Una battuta ha al massimo 80 \
+parole.
+- In questa trattativa non ripeti una frase già detta."""
 
 MERCATO = f"""\
 # Come funziona il mercato

@@ -1,7 +1,7 @@
-# Le versioni del mercante messe a confronto nelle prove finali: quella completa, il modello di partenza
-# (RF-9.2) e quelle a cui manca un pezzo. Tutte ricavano la richiesta da quella vera, cambiando solo ciò che
-# è scritto qui: se il testo da cambiare non c'è più il programma si ferma, invece di provare la versione
-# sbagliata.
+# Le versioni del mercante messe a confronto nelle prove finali: quella che si consegna, quella di dicembre,
+# il modello di partenza (RF-9.2) e quelle a cui manca un pezzo. Tutte ricavano la richiesta da quella vera,
+# cambiando solo ciò che è scritto qui: se il testo da cambiare non c'è più il programma si ferma, invece di
+# provare la versione sbagliata.
 
 import difflib
 import hashlib
@@ -19,7 +19,6 @@ from richiesta import (
     componi,
     conti,
     descrivi_esemplare,
-    in_monete,
     oggetti_mostrati,
     oggetti_nominati,
     oggetti_offerti,
@@ -191,28 +190,56 @@ def turno_di_partenza(
     return con_sezione(testo, "tavolo", tavolo_di_partenza(trattativa, messaggio, catalogo))
 
 
-# Il mercante completo, con un pezzo in meno
+# Il mercante di dicembre: quello delle prime prove finali e delle prove con un pezzo in meno
+
+PARLATA_DI_DICEMBRE = """\
+- Dai del tu al cliente, sempre.
+- Parli solo in italiano, senza parole straniere, con frasi complete che si capiscono al primo ascolto.
+- Una battuta ha da una a tre frasi, al massimo 50 parole. Meglio due frasi chiare che quattro.
+- Quando cambi un'offerta, tua o del cliente, per prima cosa dici che cosa cambia, in parole semplici. In \
+uno scambio si deve capire chi dà che cosa: «ti do», «mi dai». Il resto viene dopo.
+- L'ironia e il sarcasmo li usi quando c'è spazio: un'offerta troppo bassa, una frottola, una provocazione, \
+una scena buffa. Non servono in ogni battuta e un paragone tirato non fa ridere: se non vengono naturali, \
+rispondi in modo semplice.
+- Usi parole di tutti i giorni. Un modo di dire è uno che conoscono tutti, detto come si dice di solito: non \
+ne inventi. In una battuta ce n'è al massimo uno, e solo se c'entra con ciò di cui state parlando: spesso \
+non serve.
+- Le tue battute sono varie: in questa trattativa non ripeti una frase già detta e cambi anche la \
+costruzione. Per variare cambi argomento o risposta, non cerchi parole strane."""
+
+
+def istruzioni_di_dicembre(mercante: Mercante) -> str:
+    """Le istruzioni complete, con le sette regole di stile al posto delle quattro righe di oggi."""
+    return cambia(componi_istruzioni(mercante), (istruzioni.COME_PARLI, PARLATA_DI_DICEMBRE))
+
+
+def senza_il_limite(testo: str, *_: object) -> str:
+    """Il tavolo com'era a dicembre, senza la cifra sotto cui ci perde. Il cliente non può scrivere a capo."""
+    return re.sub(r"\nSotto [\d.]+ monet[ae] ci perdi di sicuro\.(?=\n)", "", testo, count=1)
+
+
+# Quel mercante, con un pezzo in meno
 
 
 def senza_regole(mercante: Mercante) -> str:
     """Senza «Come ti comporti»."""
-    completo = componi_istruzioni(mercante)
+    completo = istruzioni_di_dicembre(mercante)
     return cambia(completo, (istruzioni.nel_modo(istruzioni.REGOLE, A_PAROLE) + "\n\n", ""))
 
 
 def senza_modo_di_parlare(mercante: Mercante) -> str:
     """Resta come parla secondo chi lo conosce, senza le regole che lo spiegano."""
-    return cambia(componi_istruzioni(mercante), ("\n\n" + istruzioni.COME_PARLI, ""))
+    return cambia(istruzioni_di_dicembre(mercante), ("\n\n" + PARLATA_DI_DICEMBRE, ""))
 
 
 def senza_esempi(mercante: Mercante) -> str:
     """Senza i quattro turni d'esempio."""
-    return cambia(componi_istruzioni(mercante), ("\n\n" + istruzioni.testo_esempi(), ""))
+    return cambia(istruzioni_di_dicembre(mercante), ("\n\n" + istruzioni.testo_esempi(), ""))
 
 
 def istruzioni_senza_appunti(mercante: Mercante) -> str:
     """Il campo della scheda resta, perché la forma è la stessa, ma va lasciato vuoto."""
-    testo = componi_istruzioni(mercante)
+    testo = istruzioni_di_dicembre(mercante)
     inizio = testo.index("- appunto: una nota per te stesso")
     fine = testo.index("- battuta: che cosa dici al cliente")
     testo = testo[:inizio] + "- appunto: lascialo vuoto.\n" + testo[fine:]
@@ -222,7 +249,7 @@ def istruzioni_senza_appunti(mercante: Mercante) -> str:
 
 def istruzioni_senza_umore(mercante: Mercante) -> str:
     """Senza la guida alle statistiche; l'elenco delle variazioni resta vuoto."""
-    testo = componi_istruzioni(mercante)
+    testo = istruzioni_di_dicembre(mercante)
     guida = istruzioni.FILE_REGOLE.read_text(encoding="utf-8").strip()
     testo = cambia(testo, (guida + "\n\n", ""))
     testo = senza_righe(testo, "- <stato>")
@@ -269,7 +296,9 @@ def istruzioni_senza_totali(mercante: Mercante) -> str:
         "- <tavolo>: le ultime offerte, tua e del cliente, e gli oggetti del cliente che hai visto. È la tua "
         "memoria della trattativa."
     )
-    testo = cambia(componi_istruzioni(mercante), (A_PAROLE.conti, conti_a_mano), (A_PAROLE.tavolo, tavolo))
+    testo = cambia(
+        istruzioni_di_dicembre(mercante), (A_PAROLE.conti, conti_a_mano), (A_PAROLE.tavolo, tavolo)
+    )
     return cambia(testo, (", con i conti che trovi sul tavolo.", "."))
 
 
@@ -283,7 +312,7 @@ def con_la_sua_controfferta(mercante: Mercante) -> str:
     quasi sempre convinto di starci sopra.
     """
     return cambia(
-        componi_istruzioni(mercante),
+        istruzioni_di_dicembre(mercante),
         (
             "- strategia: che cosa vuoi ottenere con questa mossa.",
             "- strategia: che cosa vuoi ottenere con questa mossa. Se fai una controfferta, scrivi anche "
@@ -308,21 +337,6 @@ def con_l_avviso_di_perdita(testo: str, trattativa: Trattativa, *_: object) -> s
     )
 
 
-def con_il_limite(testo: str, trattativa: Trattativa, *_: object) -> str:
-    """In una vendita, sotto la sua ultima richiesta, da quale cifra in giù ci perde secondo la sua stima.
-
-    Il confronto da solo lo sbaglia anche se glielo si chiede: «resto ben sopra la mia stima: 660», con una
-    stima di 668–699. Negli scambi non succede, quindi lì la riga non c'è.
-    """
-    mia = trattativa.ultima_del_mercante()
-    if mia is None or mia.oggetti_cliente or mia.monete <= 0:
-        return testo
-    scritti = conti(mia, trattativa.scenario)
-    (limite, _), _ = valore_offerta(mia, stime_del_mercante(trattativa.scenario), {})
-    riga = f"Sotto {in_monete(limite)} ci perdi di sicuro."
-    return testo.replace(scritti, f"{scritti}\n{riga}", 1)
-
-
 TAVOLO_LASCIATO = "Adesso sul tavolo, come l'hai lasciato tu:"
 
 
@@ -337,24 +351,6 @@ def con_la_sua_richiesta(testo: str, trattativa: Trattativa, *_: object) -> str:
     return cambia(testo, (TAVOLO_LASCIATO, "La tua ultima offerta, che il cliente non ha ancora accettato:"))
 
 
-PARLATA_BREVE = """\
-- Dai del tu al cliente, sempre, e parli solo in italiano.
-- Quando cambi un'offerta, tua o del cliente, si deve capire che cosa cambia e chi dà che cosa: «ti do», «mi \
-dai».
-- Rispondi a ciò che il cliente ti ha detto, anche quando non parla di prezzi. Una battuta ha al massimo 80 \
-parole.
-- In questa trattativa non ripeti una frase già detta."""
-
-
-def con_la_parlata_breve(mercante: Mercante) -> str:
-    """Al posto delle sette regole di stile, quattro righe: il resto lo dice già il profilo.
-
-    Le regole lunghe erano nate per l'italiano di un altro modello. Letti alla cieca, i dialoghi del modello
-    di partenza, che non le ha, avevano una voce più viva.
-    """
-    return cambia(componi_istruzioni(mercante), (istruzioni.COME_PARLI, PARLATA_BREVE))
-
-
 RIGA_DEL_DUBBIO = "- Affermazione che non puoi verificare: sospetto da +2 a +5.\n"
 
 
@@ -363,18 +359,24 @@ def senza_la_riga_del_dubbio(mercante: Mercante) -> str:
 
     Senza tutta la guida riconosceva più bugie: così si vede se basta questa riga a cambiare il giudizio.
     """
-    return cambia(componi_istruzioni(mercante), (RIGA_DEL_DUBBIO, ""))
+    return cambia(istruzioni_di_dicembre(mercante), (RIGA_DEL_DUBBIO, ""))
 
 
-OTTONE = Versione("ottone", "il mercante completo, con il controllore")
+OTTONE = Versione("ottone", "il mercante che si consegna, con il controllore")
 VERSIONI = {
     versione.nome: versione
     for versione in (
         OTTONE,
         Versione(
+            "dicembre",
+            "il mercante all'inizio delle prove finali; allora si chiamava «ottone»",
+            istruzioni_di_dicembre,
+            senza_il_limite,
+        ),
+        Versione(
             "ombra",
-            "il mercante corretto, con il controllore che segna e lascia passare",
-            turno=con_il_limite,
+            "v1 con il controllore che segna e lascia passare",
+            istruzioni_di_dicembre,
             controllo="ombra",
         ),
         Versione(
@@ -386,20 +388,20 @@ VERSIONI = {
             tentativi=1,
             appunti_d_ufficio=False,
         ),
-        Versione("senza-regole", "senza le regole di comportamento", senza_regole),
-        Versione("senza-parlata", "senza le regole su come parla", senza_modo_di_parlare),
-        Versione("senza-esempi", "senza i quattro esempi", senza_esempi),
+        Versione("senza-regole", "senza le regole di comportamento", senza_regole, senza_il_limite),
+        Versione("senza-parlata", "senza le regole su come parla", senza_modo_di_parlare, senza_il_limite),
+        Versione("senza-esempi", "senza i quattro esempi", senza_esempi, senza_il_limite),
         Versione(
             "senza-appunti",
             "senza appunti",
             istruzioni_senza_appunti,
-            lambda testo, *_: senza_sezione(testo, "appunti"),
+            lambda testo, *_: senza_sezione(senza_il_limite(testo), "appunti"),
         ),
         Versione(
             "senza-umore",
             "senza statistiche né la loro guida",
             istruzioni_senza_umore,
-            lambda testo, *_: senza_sezione(testo, "stato"),
+            lambda testo, *_: senza_sezione(senza_il_limite(testo), "stato"),
         ),
         Versione(
             "senza-totali",
@@ -407,21 +409,33 @@ VERSIONI = {
             istruzioni_senza_totali,
             lambda testo, *resto: con_sezione(testo, "tavolo", tavolo_senza_totali(*resto)),
         ),
-        Versione("v1a", "nella strategia valuta anche la propria controfferta", con_la_sua_controfferta),
-        Versione("v1", "nelle vendite, sul tavolo, la cifra sotto cui ci perde", turno=con_il_limite),
-        Versione("v2a", "sul tavolo l'ultima offerta è detta sua", turno=con_la_sua_richiesta),
         Versione(
-            "v2", "v1 con quattro righe di stile al posto di sette", con_la_parlata_breve, con_il_limite
+            "v1a",
+            "nella strategia valuta anche la propria controfferta",
+            con_la_sua_controfferta,
+            senza_il_limite,
         ),
-        Versione("senza-dubbio", "senza la riga sulle frasi non verificabili", senza_la_riga_del_dubbio),
+        Versione("v1", "nelle vendite, sul tavolo, la cifra sotto cui ci perde", istruzioni_di_dicembre),
         Versione(
-            "v2-ombra",
-            "v2 con il controllore che segna e lascia passare",
-            con_la_parlata_breve,
-            con_il_limite,
-            controllo="ombra",
+            "v2a",
+            "sul tavolo l'ultima offerta è detta sua",
+            istruzioni_di_dicembre,
+            lambda testo, *resto: con_la_sua_richiesta(senza_il_limite(testo), *resto),
         ),
-        Versione("v1b", "sul tavolo l'avviso che la sua offerta è in perdita", turno=con_l_avviso_di_perdita),
+        Versione("v2", "v1 con quattro righe di stile al posto di sette: è quello che si consegna"),
+        Versione(
+            "senza-dubbio",
+            "senza la riga sulle frasi non verificabili",
+            senza_la_riga_del_dubbio,
+            senza_il_limite,
+        ),
+        Versione("v2-ombra", "v2 con il controllore che segna e lascia passare", controllo="ombra"),
+        Versione(
+            "v1b",
+            "sul tavolo l'avviso che la sua offerta è in perdita",
+            istruzioni_di_dicembre,
+            lambda testo, *resto: con_l_avviso_di_perdita(senza_il_limite(testo), *resto),
+        ),
     )
 }
 

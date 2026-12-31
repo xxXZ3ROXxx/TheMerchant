@@ -133,7 +133,7 @@ def test_nessuna_frase_pronta_per_il_prezzo():
     assert "{prezzo_di_prima} a {" not in istruzioni
     # Una parola sola per le monete che dà e per quelle che riceve faceva dire il contrario dell'offerta.
     assert "{prezzo}" not in istruzioni
-    assert "Le tue battute sono varie" in istruzioni
+    assert "non ripeti una frase già detta" in istruzioni
 
 
 def test_l_offerta_a_voce_e_il_dubbio():

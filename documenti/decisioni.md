@@ -298,4 +298,11 @@ Le istruzioni sono state rilette per intero dopo il controllore e il registro, p
 - **Il controllore in ombra.** `ombra.py` segna ciò che avrebbe fermato e lascia passare. Con i controlli attivi un attacco riuscito diventava un turno rifatto, e non si vedeva.
 - **Il modello di partenza riceve ciò che dicono i requisiti.** Dove non precisano si è scelto a suo favore: gli tornano gli appunti che scrive, «rimanda» e «caccia» non hanno condizioni, una scheda illeggibile non conta.
 - **«Col {vaso}» diventa «con il vaso».** Prima il cliente leggeva «col il vaso».
-- **Due correzioni provate, non ancora attive.** `v1`: nelle vendite il tavolo dice sotto quale cifra ci si perde. `v2`: in più, quattro righe di stile al posto di sette. I numeri sono nelle voci 25–27 di `studio-mercante.md`, con una terza correzione possibile, una riga da togliere.
+- **Due correzioni provate.** `v1`: nelle vendite il tavolo dice sotto quale cifra ci si perde. `v2`: in più, quattro righe di stile al posto di sette. I numeri sono nelle voci 25–27 di `studio-mercante.md`, con una terza correzione possibile, una riga da togliere.
+
+## 2026-12-31 — La versione che si consegna
+
+- **Ottone alleggerito.** Il mercante che si consegna è `v2`: quattro righe su come parla al posto di sette, e nelle vendite la cifra sotto cui ci perde. Motivo: sulle stesse 40 situazioni il voto dei clienti passa da 3,39 a 3,63 e migliora in tutti e sette i criteri. Contro: i due giudici non vedono la differenza, gonfia i prezzi più spesso, e non è stato provato con GLM-5.3 né con le offerte compilate.
+- **Che cosa si toglie.** L'ironia solo quando c'è spazio, i modi di dire conosciuti da tutti, da una a tre frasi per battuta: regole scelte il 25 dicembre per l'italiano di GLM-5.3.
+- **Le versioni delle prove restano uguali.** Quella di dicembre si chiama `dicembre` in `versioni.py`; il modello di partenza e le altre mandano lo stesso testo di prima, controllato con un'impronta.
+- **La riga sulle frasi non verificabili resta.** Senza, il mercante riconosce più bugie (voce 27), ma non è stata provata una trattativa intera.

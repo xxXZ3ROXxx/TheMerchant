@@ -150,6 +150,18 @@ def test_conti_quando_paga_il_mercante(trattativa):
     assert f"- il cliente mette sella {minimo}–{massimo}\n" in tavolo
 
 
+@pytest.mark.parametrize(
+    ("suoi", "monete", "attesa"), [([], 400, True), (["sella"], 100, False), ([], -50, False)]
+)
+def test_nelle_vendite_il_tavolo_dice_dove_si_comincia_a_perdere(trattativa, suoi, monete, attesa):
+    offerta = Offerta(oggetti_mercante=["tenda"], oggetti_cliente=suoi, monete=monete)
+    trattativa.aggiungi(SALUTO, SCHEDA.model_copy(update={"azione": "controfferta", "offerta": offerta}))
+    tavolo = parte(richiesta(trattativa), "tavolo")
+    basso, _ = stime_del_mercante(SCENARIO)["tenda"]
+    assert (f"Sotto {basso} monete ci perdi di sicuro." in tavolo) == attesa
+    assert ("ci perdi di sicuro" in tavolo) == attesa
+
+
 def test_il_totale_se_si_aggiunge_cio_che_il_cliente_nomina(avviata):
     altro = next(e for e in SCENARIO.banco if e.id != CERCATO)
     testo = f"Mettici anche {altro.tipo.articolo} {nome_cercabile(altro.tipo)}, e io aggiungo la sella."

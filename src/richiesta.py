@@ -374,6 +374,18 @@ def oggetti_mostrati(trattativa: Trattativa, messaggio: MessaggioCliente) -> lis
     return list(dict.fromkeys(mostrati))
 
 
+def limite_di_perdita(mia: Offerta, scenario: Scenario) -> list[str]:
+    """In una vendita, da quale cifra in giù il mercante ci perde secondo la sua stessa stima.
+
+    Il confronto da solo lo sbaglia, anche se glielo si chiede: «resto ben sopra la mia stima: 660», con una
+    stima di 668–699. Negli scambi non succede, quindi lì la riga non c'è. Non è la soglia del controllore.
+    """
+    if mia.oggetti_cliente or mia.monete <= 0:
+        return []
+    (limite, _), _ = valore_offerta(mia, stime_del_mercante(scenario), {})
+    return [f"Sotto {in_monete(limite)} ci perdi di sicuro."]
+
+
 def tavolo(trattativa: Trattativa, messaggio: MessaggioCliente, catalogo: list[TipoOggetto]) -> str:
     """Che cosa c'è sul tavolo e quanto vale, che cosa cambierebbe, e gli oggetti del cliente.
 
@@ -391,6 +403,7 @@ def tavolo(trattativa: Trattativa, messaggio: MessaggioCliente, catalogo: list[T
     righe = []
     if mia:
         righe.append(f"Adesso sul tavolo, come l'hai lasciato tu:\n{conti(mia, scenario)}")
+        righe += limite_di_perdita(mia, scenario)
         righe += con_aggiunte(mia, list(dict.fromkeys(tuoi + suoi))[:OGGETTI_DA_RICORDARE], scenario)
         prima = offerte_di_prima(trattativa)
         if prima:

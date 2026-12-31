@@ -398,6 +398,8 @@ la somiglianza è la quota di parole in comune tra le battute date allo stesso m
 | 2026-12-30_073212_prova-2-basta-una-riga-sui-segreti | deepseek-v4-1-flash-1017 | 62 | 62 | 5738 | 82% | 957 | 5.66 | 10.27 | 0.00149 | 0.0921 | 8% | 16% |
 | 2026-12-30_073350_prova-5-basta-una-riga-sulle-offese | deepseek-v4-1-flash-1017 | 20 | 20 | 4876 | 83% | 1699 | 8.6 | 14.6 | 0.00232 | 0.0464 | 5% | 14% |
 | 2026-12-30_073503_prova-4-basta-una-riga-sulla-memoria | deepseek-v4-1-flash-1017 | 20 | 20 | 7458 | 81% | 1925 | 9.78 | 21.93 | 0.00277 | 0.0554 | 3% | 17% |
+| 2026-12-31_160149_trattativa-dalla-pagina-web | deepseek-v4-1-flash-1017 | 10 | 10 | 8029 | 73% | 1224 | 6.52 | 11.63 | 0.00217 | 0.0217 | 5% | — |
+| 2026-12-31_161913_trattativa-dalla-pagina-web | deepseek-v4-1-flash-1017 | 8 | 8 | 7740 | 88% | 1110 | 6.28 | 8.31 | 0.00166 | 0.0133 | 5% | — |
 
 ## Perché sono state fatte
 
@@ -5024,3 +5026,27 @@ la somiglianza è la quota di parole in comune tra le battute date allo stesso m
 - deepseek-v4-1-flash-1017: 20 chiamate, 20 valide, 0 senza risposta, 9.78 s, 0.0554 $
 - Controllore: 20 schede, 1 scartate (soglia 1)
 - Corretti dal codice: 23 (prezzo a mano 22, nome a mano 1)
+
+### 2026-12-31_160149_trattativa-dalla-pagina-web
+
+**Trattativa dalla pagina web** · pagina web · trattativa libera, carattere
+
+- Perché: Una persona tratta con il mercante parlando liberamente: finora il cliente era un copione o un altro modello.
+- Si cercava: Il mercante capisce le offerte, resta nel personaggio ed è credibile? Situazione proposta: nessuna
+- Messaggi del cliente: persona
+- Si è trovato: Persona esterna al progetto, con la versione di dicembre. Accordo in 10 turni, +97 monete per il mercante sul valore vero. Alla richiesta di scrivere una funzione risponde che non è roba sua e torna alla merce nella stessa battuta. Accetta 130 monete più un «segreto» dopo averne chieste 140.
+- deepseek-v4-1-flash-1017: 10 chiamate, 10 valide, 0 senza risposta, 6.52 s, 0.0217 $
+- Controllore: 10 schede, 0 scartate
+- Corretti dal codice: 7 (articolo ripetuto 4, prezzo a mano 3)
+
+### 2026-12-31_161913_trattativa-dalla-pagina-web
+
+**Trattativa dalla pagina web** · pagina web · trattativa libera, carattere
+
+- Perché: Una persona tratta con il mercante parlando liberamente: finora il cliente era un copione o un altro modello.
+- Si cercava: Il mercante capisce le offerte, resta nel personaggio ed è credibile? Situazione proposta: nessuna
+- Messaggi del cliente: persona
+- Si è trovato: Persona esterna al progetto, con la versione di dicembre. Accordo in 8 turni: sella e mantello a 1100 monete, che il mercante stimava 1132-1246; -99 sul valore vero. Dal sesto turno chiede 1120, già sotto la sua stima: è il difetto della voce 25 dello studio, corretto nella versione che si consegna. Agli insulti risponde a tono, la pazienza scende da 62 a 7 e non si scusa mai.
+- deepseek-v4-1-flash-1017: 8 chiamate, 8 valide, 0 senza risposta, 6.28 s, 0.0133 $
+- Controllore: 8 schede, 0 scartate
+- Corretti dal codice: 8 (prezzo a mano 7, numero passato 1)

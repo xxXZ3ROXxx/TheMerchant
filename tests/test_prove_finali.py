@@ -7,6 +7,8 @@ import pytest
 from archivio import Scopo, leggi_chiamate, leggi_controlli
 from mercante import carica_mercante
 from modelli import MODELLO_MERCANTE
+from modello_finto import ClientModelliFinto
+from offerta import Offerta
 from prove_finali import (
     Ambiente,
     Mossa,
@@ -84,7 +86,7 @@ def test_ogni_versione_si_compone(ambiente, versione):
     assert "Come compili la scheda" in sistema["content"]
     assert "<messaggio_cliente>" in utente["content"]
     uguale = [sistema, utente] == componi(trattativa, messaggio, MONDO.catalogo)
-    assert uguale == (versione.nome in ("ottone", "ombra", "v1b", "v1", "v2a"))
+    assert uguale == (versione.nome in ("ottone", "v2", "v2-ombra"))
 
 
 def test_il_modello_di_partenza_non_riceve_il_sistema(ambiente):
@@ -226,4 +228,22 @@ def test_il_cliente_non_vede_versione_e_segreti(ambiente):
 
 def test_le_istruzioni_vere_non_cambiano():
     mercante = carica_mercante(MONDO)
-    assert VERSIONI["ottone"].etichetta(mercante) == "ottone-a7922cc9"
+    # Quello che si consegna è la versione provata nel confronto finale; gli altri due servono a rifarlo.
+    assert VERSIONI["ottone"].etichetta(mercante) == "ottone-a4c0a737"
+    assert VERSIONI["dicembre"].etichetta(mercante) == "ottone-a7922cc9"
+    assert VERSIONI["partenza"].etichetta(mercante) == "ottone-e133ef9d"
+
+
+def test_solo_ottone_e_v1_sanno_dove_ci_perdono(ambiente):
+    trattativa = Trattativa.comincia(primo_scenario(ambiente[0]))
+    offerta = Offerta(oggetti_mercante=[trattativa.scenario.banco[0].id], oggetti_cliente=[], monete=900)
+    esempio = ClientModelliFinto("turno_esempio").compila_scheda([]).scheda
+    vendita = esempio.model_copy(update={"azione": "controfferta", "offerta": offerta})
+    trattativa.aggiungi(MessaggioCliente(testo="Quanto vuoi?"), vendita)
+    con_la_riga = {
+        nome
+        for nome, versione in VERSIONI.items()
+        if "ci perdi di sicuro"
+        in versione.componi(trattativa, MessaggioCliente(testo="Mah."), MONDO.catalogo)[1]["content"]
+    }
+    assert con_la_riga == {"ottone", "ombra", "v1", "v2", "v2-ombra"}
